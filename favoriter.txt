@@ -1,2 +1,73 @@
 # Dina favoritband, ett per rad. Får de en ny spelning står de först i mejlet.
 # Rader som börjar med # räknas inte.
+# Från Stats for Spotify (topp 12 mån, 6 mån och 4 veckor), hämtat 2026-12-16
+Bob Dylan
+Lastkaj 14
+Ghost
+In Flames
+Orbit Culture
+The Halo Effect
+Kapten Grå
+Stephen Wilson Jr.
+Avatar
+The Offspring
+System Of A Down
+Metallica
+Sylosis
+Raised Fist
+Dark Tranquillity
+Trivium
+Armin van Buuren
+Arch Enemy
+Slipknot
+LOK
+Amon Amarth
+Eminem
+Timmy Trumpet
+Lamb of God
+Tiësto
+Insomnium
+Gaerea
+Imminence
+Mimikry
+Jinjer
+W&W
+Dimitri Vegas & Like Mike
+Rise Against
+Bassjackers
+Tigerhjärta
+Spiritbox
+Nomy
+Chart Attack
+Bolaget
+Ola Aurell
+Soilwork
+Eye of the Enemy
+David Guetta
+Pierre Pettersson
+AC/DC
+Øneheart
+Parkway Drive
+Gojira
+Linkin Park
+At The Gates
+Greta Van Fleet
+Björnarna
+Järnblod
+MØL
+AMH
+Horizon Ignited
+Korslagda
+Fit For An Autopsy
+Grommet
+Von Bacchi
+Hjalle & Heavy
+Mike Herrera
+As I Lay Dying
+Breaking Benjamin
+Motionless In White
+Fruktansvärld
+Broder Daniel
+Take Two
+Skraeckoedlan
+The Gaslight Anthem
