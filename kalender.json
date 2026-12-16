@@ -9,7 +9,8 @@
    "p": "Pris syns hos Ticketmaster.dk.",
    "u": "https://www.ticketmaster.dk/musik/hard-rock-metal/200/events",
    "nt": "Line-up ej släppt. Årlig vinterkväll med danska tunga band, arrangerad av Copenhell. NY i kalendern.",
-   "b": []
+   "b": [],
+   "ds": "Copenhells årliga vinterkväll inomhus på VEGA, med danska tunga band."
   },
   {
    "n": "Rocknytt Indoor",
@@ -188,7 +189,8 @@
     "Usurpation",
     "Nedover"
    ],
-   "nt": "NY i kalendern."
+   "nt": "NY i kalendern.",
+   "ds": "Oslos årliga festival för extrem metal, under påskhelgen sedan 2001."
   },
   {
    "n": "Wings of AOR",
@@ -213,7 +215,8 @@
     "The Devil Wears Nada",
     "Transatlantic Radio"
    ],
-   "nt": "Melodisk rock. NY i kalendern."
+   "nt": "Melodisk rock. NY i kalendern.",
+   "ds": "Festival för melodisk rock och AOR i Göteborg."
   },
   {
    "n": "Klubb HADES Festival",
@@ -249,7 +252,8 @@
    "p": "Pris syns hos Ticketmaster.dk.",
    "u": "https://www.ticketmaster.dk/musik/hard-rock-metal/200/events",
    "nt": "Line-up ej släppt. Death metal-festival. NY i kalendern.",
-   "b": []
+   "b": [],
+   "ds": "Death metal-festival i Köpenhamn."
   },
   {
    "n": "Close-Up Båten",
@@ -296,7 +300,8 @@
     "Tigerhjärta",
     "Skithuvve"
    ],
-   "nt": "Kryssning, mest punk hittills. NY i kalendern."
+   "nt": "Kryssning, mest punk hittills. NY i kalendern.",
+   "ds": "Festival på en kryssning från Stockholm, arrangerad av tidningen Close-Up."
   },
   {
    "n": "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel",
@@ -405,7 +410,8 @@
     "The Dark.FM",
     "Villanelle"
    ],
-   "nt": "Lineup läst från festivalens sida 16 december, fler väntas. Samma program spelas på båda orterna."
+   "nt": "Lineup läst från festivalens sida 16 december, fler väntas. Samma program spelas på båda orterna.",
+   "ds": "Två tyska tvillingfestivaler med samma program, vid racerbanan Nürburgring och i Nürnberg."
   },
   {
    "n": "Sweden Rock Festival",
@@ -485,7 +491,8 @@
     "Our Promise",
     "Asava"
    ],
-   "nt": "68 namngivna band plus ett dolt band (”?”), över 95 planeras. Endagsbiljetter väntas våren 2027."
+   "nt": "68 namngivna band plus ett dolt band (”?”), över 95 planeras. Endagsbiljetter väntas våren 2027.",
+   "ds": "Sveriges största festival för hårdrock och metal, fyra dagar i Norje utanför Sölvesborg. Startade 1992."
   },
   {
    "n": "Download Festival",
@@ -598,7 +605,8 @@
     "Winona Fighter",
     "XCOMM"
    ],
-   "nt": "Full lista enligt Time Out, fler kan komma."
+   "nt": "Full lista enligt Time Out, fler kan komma.",
+   "ds": "Storbritanniens stora rock- och metalfestival, på Donington Park där Monsters of Rock hölls förr."
   },
   {
    "n": "Mystic Festival",
@@ -670,7 +678,8 @@
     "King Yosef",
     "Accept"
    ],
-   "nt": "Torsdag 10 juni: 22 band. Fredag 11 juni: 19 band. Lördag 12 juni: 18 band."
+   "nt": "Torsdag 10 juni: 22 band. Fredag 11 juni: 19 band. Lördag 12 juni: 18 band.",
+   "ds": "Polsk metalfestival på det gamla varvsområdet i Gdańsk."
   },
   {
    "n": "Hellfest",
@@ -989,7 +998,8 @@
     "Nature Morte",
     "Midsummer Blaze"
    ],
-   "nt": "308 band totalt enligt arrangören. Alla namngivna är med (varje band räknas en gång), ett Very Special Guest-pass är ännu hemligt. Samma helg som Graspop."
+   "nt": "308 band totalt enligt arrangören. Alla namngivna är med (varje band räknas en gång), ett Very Special Guest-pass är ännu hemligt. Samma helg som Graspop.",
+   "ds": "Frankrikes största metalfestival, i Clisson sedan 2006."
   },
   {
    "n": "Graspop Metal Meeting",
@@ -1112,7 +1122,8 @@
     "White Lion",
     "Windwaker"
    ],
-   "nt": "Full lista, 110 band, läst direkt från Graspops listsida. 30-årsjubileum. Samma helg som Hellfest."
+   "nt": "Full lista, 110 band, läst direkt från Graspops listsida. 30-årsjubileum. Samma helg som Hellfest.",
+   "ds": "Belgiens stora metalfestival i Dessel, med rötter i 1990-talet."
   },
   {
    "n": "Copenhell",
@@ -1186,7 +1197,8 @@
     "Babe Haven",
     "Angel Du$t"
    ],
-   "nt": "Full lista, 60 namngivna band (sidan säger 61), läst från festivalens programsida (onsdag–lördag). Programmet är inte helt färdigt, fler kan tillkomma. Samma helg som Tons of Rock."
+   "nt": "Full lista, 60 namngivna band (sidan säger 61), läst från festivalens programsida (onsdag–lördag). Programmet är inte helt färdigt, fler kan tillkomma. Samma helg som Tons of Rock.",
+   "ds": "Danmarks största metalfestival, på Refshaleøen i Köpenhamn sedan 2010."
   },
   {
    "n": "Tons of Rock",
@@ -1250,7 +1262,8 @@
     "Showing Teeth",
     "Neckbreakker"
    ],
-   "nt": "Fler band annonseras löpande."
+   "nt": "Fler band annonseras löpande.",
+   "ds": "Stor norsk rock- och metalfestival på Ekebergsletta i Oslo."
   },
   {
    "n": "Impericon Festival",
@@ -1271,7 +1284,8 @@
     "Speed",
     "Bodysnatcher"
    ],
-   "nt": "NY i kalendern, delvis lista."
+   "nt": "NY i kalendern, delvis lista.",
+   "ds": "Tysk festival för metalcore och hardcore i Leipzig, arrangerad av klädföretaget Impericon."
   },
   {
    "n": "Tuska",
@@ -1330,7 +1344,8 @@
     "Split Dogs",
     "Celestial Sanctuary"
    ],
-   "nt": "Fredag 2 juli: 10 band. Lördag 3 juli: 12 band. Söndag 4 juli: 7 band. Läst från arrangörens pressmeddelande, fler väntas."
+   "nt": "Fredag 2 juli: 10 band. Lördag 3 juli: 12 band. Söndag 4 juli: 7 band. Läst från arrangörens pressmeddelande, fler väntas.",
+   "ds": "Finlands största metalfestival, i Helsingfors sedan 1998."
   },
   {
    "n": "Rockharz",
@@ -1393,7 +1408,8 @@
     "Myrath",
     "Vulvarine"
    ],
-   "nt": "Fyrdagarsbiljetterna är slutsålda enligt festivalens sida, dagsbiljetter säljs. Bandnamnen är delvis lästa från bildfiler."
+   "nt": "Fyrdagarsbiljetterna är slutsålda enligt festivalens sida, dagsbiljetter säljs. Bandnamnen är delvis lästa från bildfiler.",
+   "ds": "Tysk metalfestival vid flygfältet i Ballenstedt i Harz."
   },
   {
    "n": "Masters of Rock",
@@ -1439,7 +1455,8 @@
     "Citron",
     "Doga"
    ],
-   "nt": "NY i kalendern."
+   "nt": "NY i kalendern.",
+   "ds": "Tjeckisk metalfestival i Vizovice, med mycket power- och heavy metal."
   },
   {
    "n": "Alive Festival",
@@ -1536,7 +1553,8 @@
     "The Mind Palace",
     "Johan Tell"
    ],
-   "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa)."
+   "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa).",
+   "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne."
   },
   {
    "n": "Rock The Night Festival",
@@ -1669,7 +1687,8 @@
     "Towards The Sinister",
     "John Bush"
    ],
-   "nt": "36:e upplagan."
+   "nt": "36:e upplagan.",
+   "ds": "Världens kanske mest kända metalfestival, i byn Wacken i norra Tyskland sedan 1990."
   },
   {
    "n": "Brutal Assault",
@@ -1742,7 +1761,8 @@
     "Long Distance Calling",
     "Múr"
    ],
-   "nt": "34 nya band släpptes 11 december. Sisters of Mercy ställde in en tidigare upplaga, kolla om det gäller 2027."
+   "nt": "34 nya band släpptes 11 december. Sisters of Mercy ställde in en tidigare upplaga, kolla om det gäller 2027.",
+   "ds": "Festival för extrem metal inne i den gamla fästningen Josefov i Tjeckien."
   },
   {
    "n": "Skogsröjet Festival",
@@ -1840,7 +1860,8 @@
     "Uburen",
     "The Acacia Strain"
    ],
-   "nt": "62 band hittills enligt nyhetsartiklar (festivalens egen sida var inte nåbar). Fler väntas."
+   "nt": "62 band hittills enligt nyhetsartiklar (festivalens egen sida var inte nåbar). Fler väntas.",
+   "ds": "Brittisk metalfestival i Catton Park, Derbyshire."
   },
   {
    "n": "Party.San Metal Open Air",
@@ -1883,7 +1904,8 @@
     "Benighted",
     "Bölzer"
    ],
-   "nt": "30 band hittills, fler läggs till. Bilden är festivalens logga."
+   "nt": "30 band hittills, fler läggs till. Bilden är festivalens logga.",
+   "ds": "Tysk festival för death, black och thrash metal i Schlotheim."
   },
   {
    "n": "Alcatraz Metal Festival",
@@ -2015,7 +2037,8 @@
     "Traels",
     "Painted Scars"
    ],
-   "nt": "NY i kalendern."
+   "nt": "NY i kalendern.",
+   "ds": "Belgisk hårdrock- och metalfestival i Kortrijk."
   },
   {
    "n": "Reload Festival",
@@ -2050,7 +2073,8 @@
     "Rodeo 5000",
     "Peter Sinclair"
    ],
-   "nt": "NY i kalendern, delvis lista."
+   "nt": "NY i kalendern, delvis lista.",
+   "ds": "Tysk rock- och metalfestival i Sulingen, Niedersachsen."
   },
   {
    "n": "Summer Breeze",
@@ -2154,7 +2178,8 @@
     "Capacopter",
     "Blasmusik Illenschwang"
    ],
-   "nt": "91 band, läst från festivalens egen bandsida. Sidan nämner över 125 band totalt, så fler väntas. 30-årsjubileum."
+   "nt": "91 band, läst från festivalens egen bandsida. Sidan nämner över 125 band totalt, så fler väntas. 30-årsjubileum.",
+   "ds": "En av Tysklands största metalfestivaler, i Dinkelsbühl i Bayern."
   },
   {
    "n": "Motocultor",
@@ -2248,7 +2273,8 @@
     "Godsleep",
     "Witchorious"
    ],
-   "nt": "NY i kalendern."
+   "nt": "NY i kalendern.",
+   "ds": "Fransk metalfestival i Bretagne."
   },
   {
    "n": "Næstved Metalfest",
@@ -2276,7 +2302,8 @@
     "Psyched Up Janis",
     "The Sandmen"
    ],
-   "nt": "Endagsfestival med dansk rock. Full lista enligt arrangörens pressmeddelande. NY i kalendern."
+   "nt": "Endagsfestival med dansk rock. Full lista enligt arrangörens pressmeddelande. NY i kalendern.",
+   "ds": "Endagsfestival med dansk rock i Kongens Have i Odense."
   },
   {
    "n": "Orsa Rockfest",
@@ -8015,5 +8042,128 @@
   "The Chats|2027-09-15": "300 DKK",
   "Bruce Dickinson|2027-11-17": "545 DKK",
   "Kanonenfieber|2027-11-27": "415 DKK"
+ },
+ "LB": {
+  "Aktiv Dödshjelp": "Norge",
+  "Allt": "Sverige",
+  "Beherit": "Finland",
+  "Bernth": "Österrike",
+  "Bloodred Hourglass": "Finland",
+  "Bokassa": "Norge",
+  "Bryan Adams": "Kanada",
+  "Cannibal Corpse": "USA",
+  "Carcass": "Storbritannien",
+  "Cult Of Luna": "Sverige",
+  "Daughtry": "USA",
+  "De Staat": "Nederländerna",
+  "Dead By April": "Sverige",
+  "Dragged Into Sunlight": "Storbritannien",
+  "Dweezil Zappa": "USA",
+  "Editors": "Storbritannien",
+  "Floor Jansen": "Nederländerna",
+  "Foo Fighters": "USA",
+  "Frantic Amber": "Sverige",
+  "Frozen Soul": "USA",
+  "General Surgery": "Sverige",
+  "Grade 2": "Storbritannien",
+  "Greta Van Fleet": "USA",
+  "Gutalax": "Tjeckien",
+  "HENGE": "Storbritannien",
+  "Heilung": "Danmark",
+  "Hellripper": "Storbritannien",
+  "Hällas": "Sverige",
+  "Imminence": "Sverige",
+  "Iron Savior": "Tyskland",
+  "Jethro Tull": "Storbritannien",
+  "Judas Priest": "Storbritannien",
+  "Kaleo": "Island",
+  "Katatonia": "Sverige",
+  "Kee Marcello": "Sverige",
+  "Killswitch Engage": "USA",
+  "Kula Shaker": "Storbritannien",
+  "Lambrini Girls": "Storbritannien",
+  "Mallory Knox": "Storbritannien",
+  "Melrose Avenue": "Australien",
+  "Meshuggah": "Sverige",
+  "Mgła": "Polen",
+  "Mork": "Norge",
+  "Motorpsycho": "Norge",
+  "Mustasch": "Sverige",
+  "Nick Cave": "Australien",
+  "Nickelback": "Kanada",
+  "Orden Ogan": "Tyskland",
+  "Palaye Royale": "USA",
+  "Quicksand": "USA",
+  "Rod Stewart": "Storbritannien",
+  "Royal Republic": "Sverige",
+  "Rush": "Kanada",
+  "Saga": "Kanada",
+  "Scar Symmetry": "Sverige",
+  "Septicflesh": "Grekland",
+  "Simple Minds": "Storbritannien",
+  "Simple Plan": "Kanada",
+  "Slash": "USA",
+  "Smash Into Pieces": "Sverige",
+  "Spiders": "Sverige",
+  "TX2": "USA",
+  "Taake": "Norge",
+  "Takida": "Sverige",
+  "The Brian Jonestown Massacre": "USA",
+  "The Chats": "Australien",
+  "The Flower Kings": "Sverige",
+  "The Halo Effect": "Sverige",
+  "The Haunted": "Sverige",
+  "The Interrupters": "USA",
+  "The Velveteers": "USA",
+  "Toto": "USA",
+  "Trivium": "USA",
+  "U.D.O.": "Tyskland",
+  "UK Subs": "Storbritannien",
+  "Ugly Kid Joe": "USA",
+  "Vanir": "Danmark",
+  "Vintersorg": "Sverige",
+  "YONAKA": "Storbritannien",
+  "ZZ Top": "USA",
+  "Afsky": "Danmark",
+  "Bloodstain": "Sverige",
+  "Bruce Dickinson": "Storbritannien",
+  "Cockney Rejects": "Storbritannien",
+  "DIIV": "USA",
+  "Dead Poet Society": "USA",
+  "Dirty Honey": "USA",
+  "Dream Theater": "USA",
+  "Elder": "USA",
+  "Five Finger Death Punch": "USA",
+  "Funeral": "Norge",
+  "Harakiri for the Sky": "Österrike",
+  "Hollywood Undead": "USA",
+  "I Prevail": "USA",
+  "Iceage": "Danmark",
+  "Internal Bleeding": "USA",
+  "Kalandra": "Norge",
+  "Kanonenfieber": "Tyskland",
+  "Kreator": "Tyskland",
+  "Lamb of God": "USA",
+  "Lars Winnerbäck": "Sverige",
+  "Megadeth": "USA",
+  "Memphis May Fire": "USA",
+  "Ministry": "USA",
+  "Moonspell": "Portugal",
+  "MØL": "Danmark",
+  "Ocean Grove": "Australien",
+  "Revocation": "USA",
+  "Riddarna": "Sverige",
+  "Robert Plant": "Storbritannien",
+  "Saxon": "Storbritannien",
+  "Signs of the Swarm": "USA",
+  "Sivert Høyem": "Norge",
+  "The Black Dahlia Murder": "USA",
+  "The Hives": "Sverige",
+  "Thundermother": "Sverige",
+  "U2": "Irland",
+  "Weezer": "USA",
+  "Winterfylleth": "Storbritannien",
+  "Witch Club Satan": "Norge",
+  "Within Temptation": "Nederländerna"
  }
 }
