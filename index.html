@@ -86,6 +86,32 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .km{flex:none;color:var(--ink);font-weight:600}
 .hint{margin:.45rem 0 0;font-size:.85rem;color:var(--mu)}.hint.err{color:var(--ac)}
 .toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));translate:-50% 0;z-index:60;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:.8rem;font-weight:600;font-size:.92rem;max-width:calc(100% - 2rem);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
+
+/* Nära mig-knapp och karta */
+.nb{padding:0 .75rem;gap:.35rem;white-space:nowrap}.nb svg{width:1.1rem}.nb.busy svg{animation:nbp 1s ease-in-out infinite}@keyframes nbp{50%{opacity:.3}}
+@media(max-width:420px){.srch{gap:.4rem;padding-inline:.75rem}.srch input{padding-left:2.2rem;font-size:.95rem}.srch label svg{left:.7rem}.fb{padding:0 .6rem;font-size:.9rem;gap:.3rem}}
+.cntw{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.6rem 1rem 0}.cntw .cnt{margin:0}
+.vw{flex:none;display:flex;background:var(--soft);border-radius:.7rem;padding:.2rem}
+.vw button{border:0;background:none;border-radius:.55rem;padding:.35rem .7rem;font-size:.85rem;font-weight:700;color:var(--mu);display:inline-flex;align-items:center;gap:.3rem;cursor:pointer}
+.vw button svg{width:1rem;height:1rem}.vw button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#map{display:none;position:relative;z-index:0;height:calc(100dvh - 12.5rem - env(safe-area-inset-bottom));min-height:20rem;margin:.6rem 1rem 0;border-radius:1rem;overflow:hidden;border:1px solid var(--bd);background:var(--soft);font:inherit}
+#map.on{display:block}#map .leaflet-tile-pane{filter:saturate(.45) contrast(.92) brightness(1.04)}#map.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.35) brightness(.8) contrast(.9)}#map.dk{background:#1d1b1a}.mapon #out{display:none}
+#map .leaflet-control-attribution{font-size:.62rem;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--mu)}#map .leaflet-control-attribution a{color:inherit}
+#map .leaflet-bar{border:0;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:.7rem;overflow:hidden}
+#map .leaflet-bar a{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--bd);width:2.3rem;height:2.3rem;line-height:2.3rem}
+.mk{width:100%;height:100%;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 .78rem/1 Inter,system-ui,sans-serif;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .15s}
+.mk.f{background:#6a3fb5}.mk.fv{box-shadow:0 0 0 3px #ffcf40,0 3px 10px rgba(0,0,0,.35)}.leaflet-marker-icon:hover .mk{transform:scale(1.12)}
+.me{width:100%;height:100%;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25),0 2px 6px rgba(0,0,0,.3)}
+#map .leaflet-popup-content-wrapper{background:var(--bg);color:var(--ink);border-radius:1rem;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:0}
+#map .leaflet-popup-tip{background:var(--bg)}#map .leaflet-popup-content{margin:0;font:inherit;font-size:.9rem;line-height:1.3}
+#map a.leaflet-popup-close-button{color:var(--mu);font-size:1.3rem;width:2rem;height:2rem;line-height:2rem;top:.25rem;right:.25rem}
+.kp{width:min(16.5rem,70vw)}.mk.cl{outline:3px solid color-mix(in srgb,var(--red) 30%,transparent);outline-offset:2px}.kp-h{padding:.75rem 2.2rem .5rem .9rem;border-bottom:1px solid var(--bd)}.kp-h b{display:block;font:800 1.05rem Fraunces,Georgia,serif}.kp-h span{font-size:.78rem;color:var(--mu)}
+.kp-l{max-height:15rem;overflow:auto;padding:.3rem 0}
+.kp-i{display:grid;grid-template-columns:2.4rem 2.2rem 1fr auto;gap:.55rem;align-items:center;width:100%;padding:.4rem .9rem;border:0;background:none;text-align:left;cursor:pointer;color:inherit}.kp-i:hover,.kp-i:active{background:var(--soft)}
+.kp-d{text-align:center;line-height:1}.kp-d b{display:block;font:800 1.05rem Fraunces,Georgia,serif}.kp-d i{display:block;font-style:normal;font-size:.62rem;font-weight:700;text-transform:uppercase;color:var(--ac);margin-top:.1rem}
+.kp-p{width:2.2rem;height:2.2rem;border-radius:.5rem;background:hsl(var(--h) 40% 36%) center/cover;color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.kp-t{overflow:hidden}.kp-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-t small{display:block;color:var(--mu);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-i>span:last-child{color:var(--mu)}
+.mapnote{margin:.5rem 1rem 0;font-size:.8rem;color:var(--mu)}
 </style></head><body>
 <main>
 <header>
@@ -105,11 +131,12 @@ Kalendern uppdateras automatiskt måndag, onsdag och fredag morgon.
 </ul>
 Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details>
 </header>
-<div class="srch"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Sök band eller stad" aria-label="Sök"></label>
+<div class="srch" id="srchb"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Sök band eller stad" aria-label="Sök"></label>
 <button class="fb" id="fb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fn" hidden></b></button>
-<button class="fb ic2" id="nb" aria-label="Nära mig" title="Nära mig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button></div>
+<button class="fb nb" id="nb" title="Visa spelningar nära dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="nbt">Nära mig</span></button></div>
 <div class="act" id="act"></div>
-<div class="cnt" id="cnt"></div>
+<div class="cntw" id="cntw"><div class="cnt" id="cnt"></div><div class="vw" role="group" aria-label="Visa som"><button id="vl" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lista</button><button id="vm" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Karta</button></div></div>
+<div id="map" aria-label="Karta över spelningar"></div>
 <div id="out"></div>
 </main>
 <nav>
@@ -214,8 +241,9 @@ let x=F.find(y=>slug(y)==h),m="f";if(!x){x=C.find(y=>slug(y)==h);m="c"}
 if(!x){toast("Spelningen finns inte längre i kalendern.");return}
 S.mode=m;S.fav=false;S.q="";$("q").value="";S.co=S.ci=S.from=S.to="";S.ny=S.free=false;go();
 let k=cur.indexOf(x);if(k<0&&NR.r){NR.r=0;go();k=cur.indexOf(x)}if(k<0)return;
-if(k>=shown){shown=k+20;draw()}const b=document.querySelector('[data-o="'+k+'"]');if(!b)return;
-if(b.getAttribute("aria-expanded")!="true")b.click();b.classList.add("hl");setTimeout(()=>b.scrollIntoView({block:"start"}),50)}
+showRow(k)}
+function showRow(k){if(mapOn)setView(false);if(k>=shown){shown=k+20;draw()}const b=document.querySelector('[data-o="'+k+'"]');if(!b)return;
+if(b.getAttribute("aria-expanded")!="true")b.click();b.classList.remove("hl");void b.offsetWidth;b.classList.add("hl");setTimeout(()=>b.scrollIntoView({block:"start"}),50)}
 const nw=K.newWeek();
 $("intro").innerHTML=C.length+' konserter och '+F.length+' festivaler. '+(nw.c?'<button id="nyb">'+nw.c+' nya spelningar</button> senaste veckan.':'');
 if($("nyb"))$("nyb").onclick=()=>{S.mode="c";S.fav=false;S.ny=true;go()};
@@ -224,7 +252,7 @@ function nAct(){return[S.co,S.ci,S.from||S.to,S.ny,S.free,NR.o].filter(Boolean).
 function filtLabel(){const a=[];if(S.co)a.push([S.co,()=>{S.co=S.ci=""}]);if(S.ci)a.push([S.ci,()=>{S.ci=""}]);if(S.from||S.to)a.push([(S.from||"…")+" – "+(S.to||"…"),()=>{S.from=S.to=""}]);if(S.ny)a.push(["Nytt",()=>{S.ny=false}]);if(S.free)a.push(["Dölj slutsålda",()=>{S.free=false}]);if(NR.o)a.push([nearLabel(),()=>{NR.o=null;saveNR()}]);return a}
 function actives(){const a=filtLabel();$("act").innerHTML=a.map((x,k)=>'<button class="pill" data-k="'+k+'">'+e(x[0])+' <span aria-hidden="true">×</span><span hidden> ta bort</span></button>').join("");
 $("act").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;filtLabel()[+b.dataset.k][1]();go()};
-const n=nAct();$("fn").hidden=!n;$("fn").textContent=n;$("fb").className="fb"+(n?" on":"");$("nb").className="fb ic2"+(NR.o?" on":"")}
+const n=nAct();$("fn").hidden=!n;$("fn").textContent=n;$("fb").className="fb"+(n?" on":"");$("nb").className="fb nb"+(NR.o?" on":"")+($("nb").classList.contains("busy")?" busy":"")}
 function panel(){const A=L();$("po").textContent="Visa "+A.length+(S.mode=="f"?" festivaler":" konserter");
 $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button class="op'+(S.co==c?" on":"")+'" data-co="'+e(c)+'">'+e(c)+'</button>').join("")+'</div>'+
 '<h4>Stad</h4><select id="pci"><option value="">Alla städer</option>'+K.cities().map(c=>'<option'+(S.ci==c?" selected":"")+'>'+e(c)+'</option>').join("")+'</select>'+
@@ -233,7 +261,12 @@ $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button
 '<h4 id="nsec">Nära mig</h4><select id="pno" aria-label="Utgå från"><option value="">Välj var du utgår från</option><option value="@"'+(NR.o&&NR.o.me?" selected":"")+'>Min position (GPS)</option>'+ORIG.map(c=>'<option'+(NR.o&&!NR.o.me&&NR.o.n==c?" selected":"")+'>'+e(c)+'</option>').join("")+'</select><p class="hint" id="pnh">'+(NR.o?(NR.o.me?"Utgår från din position.":"Utgår från "+e(NR.o.n)+"."):"Välj en stad eller använd din position för att se avstånd och sortera på det.")+'</p>'+
 (NR.o?'<div class="ops" style="margin-top:.6rem">'+[[0,"Alla avstånd"],[50,"Inom 50 km"],[100,"Inom 100 km"],[200,"Inom 200 km"],[400,"Inom 400 km"]].map(r=>'<button class="op'+(NR.r==r[0]?" on":"")+'" data-r="'+r[0]+'">'+r[1]+'</button>').join("")+'</div><div class="ops" style="margin-top:.5rem"><button class="op'+(NR.sort?" on":"")+'" data-ns="1">Närmast först</button><button class="op'+(NR.sort?"":" on")+'" data-ns="0">Datumordning</button></div>':'')}
 function open(){panel();$("sh").hidden=false}
-$("nb").onclick=()=>{open();const n=$("nsec");if(n)n.scrollIntoView({block:"start"})};function shut(){$("sh").hidden=true}
+function openNear(msg){open();const n=$("nsec");if(n)n.scrollIntoView({block:"start"});const h=$("pnh");if(h&&msg){h.className="hint err";h.textContent=msg}}
+function nbBusy(on){$("nb").classList.toggle("busy",on);$("nbt").textContent=on?"Söker…":"Nära mig"}
+$("nb").onclick=()=>{if(NR.o){NR.o=null;NR.r=0;saveNR();go();toast("Nära mig är avstängt.");return}
+if(!navigator.geolocation){openNear("Din webbläsare kan inte dela position. Välj en stad i stället.");return}
+nbBusy(true);navigator.geolocation.getCurrentPosition(p=>{nbBusy(false);NR.o={n:"dig",me:1,p:[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)]};NR.sort=true;saveNR();go();top();toast("Visar spelningar närmast dig.")},
+er=>{nbBusy(false);openNear(er&&er.code==1?"Du delade inte din position. Välj en stad här i stället.":"Kunde inte hämta din position. Välj en stad här i stället.")},{timeout:12000,maximumAge:6e5})};function shut(){$("sh").hidden=true}
 $("fb").onclick=open;$("px").onclick=shut;$("po").onclick=shut;$("sh").onclick=ev=>{if(ev.target==$("sh"))shut()};
 $("pr").onclick=()=>{S.co=S.ci=S.from=S.to="";S.ny=S.free=false;NR.o=null;NR.r=0;saveNR();go();panel()};
 $("pb").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
@@ -262,9 +295,39 @@ info='<div class="xi"><div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')<
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+similar(x)+'</div>'}
 return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns"><a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>'+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
-function draw(){cur=L();$("cnt").textContent=cur.length+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
+function draw(){cur=L();$("cnt").textContent=cur.length+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()}}
+
+/* Karta (Leaflet laddas först när kartan öppnas) */
+let mapOn=false,MAP=null,ML=null,TL=null,lastFit="",LL=null;
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function tiles(){if(!MAP)return;$("map").classList.toggle("dk",dark());if(TL)return;TL=LL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAP)}
+function loadLeaflet(cb){if(LL)return cb();const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
+const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=()=>{LL=window.L;cb()};s.onerror=()=>{toast("Kartan kunde inte laddas. Kolla nätet och försök igen.");setView(false)};document.head.appendChild(s)}
+function setView(m){mapOn=m;document.body.classList.toggle("mapon",m);$("map").classList.toggle("on",m);$("vl").className=m?"":"on";$("vm").className=m?"on":"";$("vl").setAttribute("aria-pressed",String(!m));$("vm").setAttribute("aria-pressed",String(m));
+if(m){const y=$("cntw").getBoundingClientRect().top+scrollY-$("srchb").offsetHeight-4;if(scrollY<y)scrollTo({top:y,behavior:"smooth"});loadLeaflet(()=>{lastFit="";drawMap()})}}
+$("vl").onclick=()=>setView(false);$("vm").onclick=()=>setView(true);
+function spots(x){if(x.n&&FC[x.n])return FC[x.n].map(p=>[p[0],p[1],p[2]||K.city(x)]);const p=where(x);return p?[[p[0],p[1],K.city(x)]]:[]}
+let GR=[];
+function popHtml(g,f){const n=g.L.length,km=NR.o?kmTxt(hav(NR.o.p,g.p))+" bort":"";
+return'<div class="kp"><div class="kp-h"><b>'+e(g.p[2])+'</b><span>'+n+(f?(n==1?" festival":" festivaler"):(n==1?" konsert":" konserter"))+(km?" · "+km:"")+'</span></div><div class="kp-l">'+g.L.map(k=>{const x=cur[k],d=K.dt(x.i),nm=K.name(x),im=K.pic(x);
+return'<button class="kp-i" data-g="'+k+'"><span class="kp-d"><b>'+e(K.dayTxt(x))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="kp-p" style="--h:'+K.hue(nm)+(im?';background-image:url('+im+')':'')+'">'+(im?'':e(K.ini(nm)))+'</span><span class="kp-t"><b>'+e(nm)+'</b><small>'+e(f?x.d:x.v)+'</small></span><span>›</span></button>'}).join("")+'</div></div>'}
+function paint(){if(!MAP)return;ML.clearLayers();const f=S.mode=="f",z=MAP.getZoom(),CL=[];
+GR.slice().sort((a,b)=>b.L.length-a.L.length).forEach(g=>{const pt=MAP.project([g.p[0],g.p[1]],z),c=CL.find(c=>c.pt.distanceTo(pt)<38);if(c)c.G.push(g);else CL.push({pt:pt,G:[g]})});
+CL.forEach(c=>{const n=c.G.reduce((s,g)=>s+g.L.length,0),sz=Math.round(Math.min(28+Math.sqrt(n)*5,54)),ks=[].concat(...c.G.map(g=>g.L)),hasFav=ks.some(k=>{const x=cur[k];return x.n?(x.b||[]).some(K.fav):K.fav(x.a)}),many=c.G.length>1,g0=c.G[0];
+const m=LL.marker([g0.p[0],g0.p[1]],{title:many?c.G.map(g=>g.p[2]).join(", "):g0.p[2],icon:LL.divIcon({className:"",html:'<div class="mk'+(f?" f":"")+(hasFav?" fv":"")+(many?" cl":"")+'">'+n+'</div>',iconSize:[sz,sz]}),riseOnHover:true}).addTo(ML);
+if(many&&z<11)m.on("click",()=>MAP.fitBounds(c.G.map(g=>[g.p[0],g.p[1]]),{padding:[50,50],maxZoom:Math.max(z+2,11)}));
+else m.bindPopup(many?popHtml({p:[g0.p[0],g0.p[1],c.G.map(g=>g.p[2]).join(", ")],L:ks},f):popHtml(g0,f),{maxWidth:300,minWidth:220,autoPanPaddingTopLeft:[60,16],autoPanPaddingBottomRight:[16,16]})});
+if(NR.o){LL.marker(NR.o.p,{icon:LL.divIcon({className:"",html:'<div class="me"></div>',iconSize:[18,18]}),interactive:false,zIndexOffset:1000}).addTo(ML);if(NR.r)LL.circle(NR.o.p,{radius:NR.r*1000,color:"#1a73e8",weight:1.5,fillOpacity:.06,interactive:false}).addTo(ML)}}
+function drawMap(){if(!mapOn||!LL)return;
+if(!MAP){MAP=LL.map("map",{zoomControl:true,attributionControl:true,tap:true}).setView([58,14],5);MAP.attributionControl.setPrefix(false);tiles();ML=LL.layerGroup().addTo(MAP);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",tiles);
+MAP.on("zoomend",paint);MAP.on("popupopen",ev=>{ev.popup.getElement().onclick=e2=>{const b=e2.target.closest("[data-g]");if(b){MAP.closePopup();showRow(+b.dataset.g)}}})}
+const G={};cur.forEach((x,k)=>spots(x).forEach(p=>{const key=p[0]+","+p[1];(G[key]=G[key]||{p:p,L:[]}).L.push(k)}));GR=Object.values(G);paint();
+const pts=GR.map(g=>[g.p[0],g.p[1]]);
+const key=S.mode+"|"+cur.length+"|"+(NR.o?NR.o.p+NR.r:"");setTimeout(()=>{MAP.invalidateSize();if(key==lastFit)return;lastFit=key;
+if(NR.o&&NR.r)MAP.fitBounds(LL.latLng(NR.o.p).toBounds(NR.r*2000),{padding:[20,20]});else if(pts.length)MAP.fitBounds(NR.o?pts.concat([NR.o.p]):pts,{padding:[36,36],maxZoom:9})},60)}
 function go(){shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").className=S.mode=="f"?"on":"";$("mfav").className=S.fav?"on":"";actives();draw()}
 const top=()=>scrollTo(0,0);
 $("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
@@ -274,6 +337,7 @@ if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Följer":"☆ Följ"}
 else if(b.dataset.s!=null)shareX(cur[+b.dataset.s])
 else if(b.dataset.all!=null){const k=+b.dataset.all;$("sg"+k).innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
+if(matchMedia("(max-width:420px)").matches)$("q").placeholder="Sök";
 go();openLink();addEventListener("hashchange",openLink);
 }
 </script></body></html>
