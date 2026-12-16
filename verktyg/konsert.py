@@ -819,7 +819,23 @@ def sla_ihop(evenemang):
     return ut
 
 
-def cmd_rapport(_args):
+def spotify_lyssnare_kandidat(db, hb, e):
+    """Månadslyssnare på Spotify för ett nytt band, från SpotAPI-jobbets sökning (spotapi.json, "sok").
+    Sparas i band.json. Ger None om SpotAPI saknades eller bandet inte hittades; då tar Deezer över."""
+    sok = spotapi().get("sok") or {}
+    for v in [hb] + list(e.get("namnvarianter") or []):
+        sid = sok.get(v)
+        sp = spotapi_band(sid)
+        if sp and sp.get("lyssnare"):
+            db.setdefault(hb, {}).setdefault("spotify", sid)
+            return band_lyssnare(db, hb, sid)[0]
+    return None
+
+
+def cmd_rapport(args):
+    """Rapport och kandidater. Med "--samla" skrivs inget; i stället ges mängden band som behöver en
+    lyssnarsiffra (används av spotapi_hamta.py, så att nya band kan kontrolleras mot Spotify)."""
+    samla = set() if "--samla" in (args or []) else None
     regler = las(REGLER)
     kal = las(KAL)
     db = band_db()
@@ -876,6 +892,11 @@ def cmd_rapport(_args):
                      and i.get("lyssnare") is not None), None) or slå_upp(db, hb) or {}
         n = info.get("lyssnare")
         if n is None and not arena_ok:
+            if samla is not None:  # samlingsläge (spotapi-jobbet): vilka band behöver en lyssnarsiffra?
+                samla.add(hb)
+                continue
+            n = spotify_lyssnare_kandidat(db, hb, e)  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
+        if n is None and not arena_ok:
             fans = deezer_fans(db, hb)
             if fans is not None and fans < regler["deezer_fans_under_bort"]:
                 smaband += 1
@@ -895,6 +916,8 @@ def cmd_rapport(_args):
             continue
         kand.append({**e, "lyssnare": n, "under_grans": (n is not None and n < hog),
                      "arena_undantag": arena_ok})
+    if samla is not None:
+        return samla
     skriv(BAND, db)
     kand.sort(key=lambda c: c["datum"])
     for i, c in enumerate(kand, 1):
@@ -903,7 +926,7 @@ def cmd_rapport(_args):
 
     rader = [f"# Konsertrapport {IDAG.isoformat()}", "",
              f"Källor hämtade {k['hamtad']}. {len(grupper)} rock/metal-evenemang i {', '.join(regler['lander'])} "
-             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} är under {lag:,} lyssnare och {smaband} är små band enligt Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
+             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} är under {lag:,} lyssnare och {smaband} är små band enligt Spotify eller Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
     if k["fel"]:
         rader += ["**Fel vid hämtning:** " + "; ".join(k["fel"]), ""]
     rader += [f"## Nya konserter som klarar gränsen ({len(kand)})", "",
@@ -920,7 +943,7 @@ def cmd_rapport(_args):
                      f"{ly} | {c['status']} | {' + '.join(c.get('kallor') or [c['kalla']])} |")
     rader += ["", "\\* under 120 000: skriv ut siffran på kortet.", "",
               f"## Band som saknar lyssnarsiffra ({len(saknar)})", "",
-              "Banden hittades inte på Deezer. Ta med dem som verkar vara rock eller metal.", ""]
+              "Banden hittades varken på Spotify eller Deezer. Ta med dem som verkar vara rock eller metal.", ""]
     rader += [f"- {b} ({', '.join(d)})" for b, d in sorted(saknar.items())]
     with open(RAPPORT, "w", encoding="utf-8") as f:
         f.write("\n".join(rader) + "\n")
@@ -1931,14 +1954,19 @@ def cmd_berika(_args):
             continue
         info = db.setdefault(hb, {})
         sid = kal["SID"].get(hb)
-        if sid:
-            # Spotify-ID från källan är säkert. Deezer bara via MusicBrainz, så att namnkrockar
-            # (som "Chelsea" eller "Sadness") inte ger fel bild eller låtar.
-            did = deezer_via_musicbrainz(db, hb, sid)
-        else:
-            if info.get("deezer_id") is None:
-                deezer_fans(db, hb)
-            did = info.get("deezer_id")
+        did_cache = []
+
+        def deezer_id():
+            """Deezer är reserv: slås bara upp när Spotify (SpotAPI) saknar låtar eller bild.
+            Via MusicBrainz när Spotify-ID finns, så att namnkrockar (som "Chelsea") inte ger fel band."""
+            if not did_cache:
+                if sid:
+                    did_cache.append(deezer_via_musicbrainz(db, hb, sid))
+                else:
+                    if info.get("deezer_id") is None:
+                        deezer_fans(db, hb)
+                    did_cache.append(info.get("deezer_id"))
+            return did_cache[0]
         sp = spotify_artist(hb, sid)
         if sp and sp["id"] == info.get("spotify_fel"):
             sp = None  # känt fel band med samma namn (se "spotify_fel" i band.json)
@@ -1950,18 +1978,18 @@ def cmd_berika(_args):
         if behov_tt and spd and spd.get("top"):
             kal["TT"][hb] = spd["top"][:3]
             behov_tt = False
-        if behov_tt and did:
+        if behov_tt and deezer_id():
             try:
-                top = hamta_json(f"https://api.deezer.com/artist/{did}/top?limit=3")["data"]
+                top = hamta_json(f"https://api.deezer.com/artist/{deezer_id()}/top?limit=3")["data"]
                 if top:
                     kal["TT"][hb] = [t["title"] for t in top]
             except Exception:  # noqa: BLE001
                 pass
         if behov_ib:
             url = sp and sp["bild"]
-            if not url and did:
+            if not url and deezer_id():
                 try:
-                    url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_big"]
+                    url = hamta_json(f"https://api.deezer.com/artist/{deezer_id()}")["picture_big"]
                 except Exception:  # noqa: BLE001
                     url = None
             if url and "/artist//" not in url:
@@ -2506,13 +2534,25 @@ def skriv_mejl_html():
     return antal
 
 
+def kallor_farska(max_timmar=3):
+    """True om kallor.json hämtades nyligen, t.ex. av spotapi-jobbet i samma körning (då görs inte
+    de fem minuternas hämtning om). Annars False och allt hämtas som förut."""
+    k = las(KALLOR)
+    try:
+        ålder = dt.datetime.now() - dt.datetime.fromisoformat(k["hamtad"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return bool(k.get("evenemang")) and dt.timedelta(0) <= ålder < dt.timedelta(hours=max_timmar)
+
+
 def cmd_auto(args):
     """Hela uppdateringen utan att fråga: hämta, status, rapport, lägg in alla kandidater
     (gränsfall också), hoppa över festivalspelningar, berika och bygg. Körs av GitHub Actions."""
     for fil in (AVISERING, AVISERING_JSON, AVISERING_HTML):
         if os.path.exists(fil):
             os.remove(fil)
-    cmd_hamta(args)
+    if not kallor_farska():
+        cmd_hamta(args)
     k = las(KALLOR)
     skriv_larm(k["fel"] + k.get("fest_fel", []))
     if len(k["fel"]) >= 2 or not k["evenemang"]:
