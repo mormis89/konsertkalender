@@ -123,7 +123,12 @@ jobs:
           mkdir _site
           cp index.html data.js _site/
           cp -r bilder _site/
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)
+        # Går det fel publiceras sajten ändå, bara utan förhandsvisningarna.
+        continue-on-error: true
+        run: node verktyg/delningssidor.js data.js _site "${{ steps.pages.outputs.base_url }}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
