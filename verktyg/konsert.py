@@ -13,6 +13,7 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py hoppa K2 K3 ...              Kandidater som inte ska med (visas inte igen)
   python3 konsert.py status           Uppdaterar biljettstatus (TS) för konserter som redan finns
   python3 konsert.py festivaler      Line-up och nya rock-/metalfestivaler från spelning.se
+  python3 konsert.py spellistor      Färdiga Spotify-spellistor för festivalerna (Spotify-API)
   python3 konsert.py berika          Topplåtar, bild och Spotify-ID för nya band (Deezer + Spotify-API)
   python3 konsert.py land-lyssnare   Land (Wikidata/MusicBrainz) och månadslyssnare (Music Metrics Vault)
   python3 konsert.py bygg             Skriver data.js från kalender.json och kontrollerar den
@@ -1390,11 +1391,148 @@ def cmd_berika(_args):
     uppgradera_bilder(kal, db, token)
     land_och_lyssnare(kal, db, sorted({huvudband(b) for b in band}))
     liknande_artister(kal, db, sorted({huvudband(b) for b in band}))
+    festival_spellistor(kal, token)
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
     print(f"Berikade {len(klara)} band" + (" (med Spotify-API)" if token else " (Deezer, Spotify-nycklar saknas)")
           + f". Nya bilder att publicera: {len(set(nya_bilder))}")
+
+
+SPELLISTA_FYLL = {"festival", "festivalen", "festivals", "official", "officiell", "unofficial", "inofficiell",
+                  "playlist", "spellista", "lineup", "line", "up", "the", "edition", "of", "open", "air", "metal",
+                  "fest", "rock", "music", "musik", "bands", "band", "confirmed", "artists", "and", "x"}
+SPELLISTA_MIN_LATAR = 20
+SPELLISTA_MAX_ALDER = 3  # dagar innan sökningen görs om för en festival som redan har en lista
+
+
+def festival_karnord(namn):
+    """Festivalens kärnnamn, t.ex. "Rock am Ring / Rock im Park" -> "Rock am Ring",
+    "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel" -> "JÄRFÄLLA MANGELFEST", "Wacken Open Air" -> "Wacken Open Air"."""
+    namn = re.split(r"\s*[/@(]\s*", namn)[0]
+    return re.sub(r"\s+(19|20)\d\d$", "", namn).strip()
+
+
+def ord_lista(s):
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", s)
+
+
+def spellista_varianter(namn):
+    """Namnformer som räknas som festivalen: hela namnet, och utan "Festival"/"Open Air" om resten är tydligt."""
+    k = norm(festival_karnord(namn))
+    v = {k}
+    for svans in ("festivalen", "festival", "openair", "metalfestival", "fest"):
+        if k.endswith(svans) and len(k) - len(svans) >= 6:
+            v.add(k[:-len(svans)])
+    return v
+
+
+def spellista_poang(f, p, ar):
+    """None om listan inte gäller festivalen och året, annars en rangordningsnyckel (högre är bättre)."""
+    namn = p.get("name") or ""
+    ar_i_namn = set(re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", namn))
+    ar_i_namn |= {"20" + x for x in re.findall(r"(?<![\d'])'(\d\d)(?!\d)", namn)}
+    if ar_i_namn != {ar}:
+        return None  # inget år, fel år eller flera år
+    platt = norm(re.sub(r"(?<!\d)(?:19|20)\d\d(?!\d)|'\d\d", " ", namn))
+    var = spellista_varianter(f["n"])
+    traff = max((v for v in var if v in platt), key=len, default=None)
+    if not traff:
+        return None
+    latar = (p.get("items") or p.get("tracks") or {}).get("total")
+    if latar is not None and latar < SPELLISTA_MIN_LATAR:
+        return None  # (saknas antalet helt, vilket Spotify aviserat för andras listor, godtas listan ändå)
+    latar = latar or 0
+    # ord som blir över när festivalnamn, år och fyllnadsord tagits bort ("Hellfest West 2027" ger "west")
+    karn = set(ord_lista(festival_karnord(f["n"])))
+    over = [w for w in ord_lista(namn) if w not in karn and w not in SPELLISTA_FYLL and not w.isdigit()
+            and norm(w) not in traff]
+    agare = p.get("owner") or {}
+    officiell = any(v in norm(agare.get("display_name")) or v in norm(agare.get("id")) for v in var)
+    hel = traff == norm(festival_karnord(f["n"]))  # hela namnet, inte bara "Inferno" för "Inferno Metal Festival"
+    return {"officiell": officiell, "hel": hel, "ren": not over, "latar": latar}
+
+
+def spellista_senast(token, pid, latar):
+    """Datum då senaste låten lades till (bland de 50 sista), eller "" om det inte går att läsa."""
+    try:
+        q = urllib.parse.urlencode({"limit": 50, "offset": max(0, latar - 50), "fields": "items(added_at)"})
+        d = spotify_get(token, f"https://api.spotify.com/v1/playlists/{pid}/items?{q}")
+        return max((i.get("added_at") or "" for i in d.get("items", [])), default="")[:10]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def sok_spellista(token, f):
+    """Bästa färdiga Spotify-spellista för festivalen: festivalens eget konto först, sedan listor med hela
+    festivalnamnet, sedan listor där namnet bara är festival + år, sedan aktuella listor (låt tillagd senaste 60 dagarna), sist flest låtar."""
+    ar = f["i"][:4]
+    traffar = {}
+    karn = festival_karnord(f["n"])
+    kort = re.sub(r"\s+(festivalen|festival|open air|metal festival)$", "", karn, flags=re.I)
+    fragor = [f"{karn} {ar}"] + ([f"{kort} {ar}"] if kort != karn and len(norm(kort)) >= 6 else [])
+    for q in fragor:  # Spotifys sökning ger ibland olika svar, så två formuleringar ger säkrare träff
+        url = "https://api.spotify.com/v1/search?" + urllib.parse.urlencode({"q": q, "type": "playlist", "limit": 10})
+        for p in spotify_get(token, url)["playlists"]["items"]:
+            if p and p.get("id"):
+                traffar[p["id"]] = p
+    kand = []
+    for p in traffar.values():
+        po = spellista_poang(f, p, ar)
+        if po:
+            kand.append((p, po))
+    if not kand:
+        return None
+    # kolla aktualitet bara för de bästa, så att det blir få anrop
+    kand.sort(key=lambda x: (x[1]["officiell"], x[1]["hel"], x[1]["ren"], x[1]["latar"]), reverse=True)
+    grans = (IDAG - dt.timedelta(days=60)).isoformat()
+    bast = None
+    for p, po in kand[:6]:
+        po["senast"] = spellista_senast(token, p["id"], po["latar"])
+        nyckel_ = (po["officiell"], po["hel"], po["ren"], po["senast"] >= grans, po["latar"])
+        if not bast or nyckel_ > bast[0]:
+            bast = (nyckel_, p, po)
+    _, p, po = bast
+    return {"id": p["id"], "namn": p["name"], "av": (p.get("owner") or {}).get("display_name") or "",
+            "latar": po["latar"], "officiell": po["officiell"], "senast": po["senast"], "kollad": IDAG.isoformat()}
+
+
+def festival_spellistor(kal, token):
+    """Letar färdiga Spotify-spellistor för festivalerna och sparar dem i kal["SP"] (festivalnamn -> lista)."""
+    sp = kal.setdefault("SP", {})
+    namn = {f["n"] for f in kal["F"]}
+    for n in [n for n in sp if n not in namn]:
+        del sp[n]  # festivalen är borta eller arkiverad
+    if not token:
+        return
+    hittade = 0
+    for f in kal["F"]:
+        gammal_ = sp.get(f["n"])
+        if gammal_ and gammal_.get("kollad", "") > (IDAG - dt.timedelta(days=SPELLISTA_MAX_ALDER)).isoformat():
+            continue
+        try:
+            ny = sok_spellista(token, f)
+        except Exception as e:  # noqa: BLE001
+            print(f"Spellista för {f['n']} gick inte att söka: {e}", file=sys.stderr)
+            continue  # behåll den gamla listan
+        if ny:
+            sp[f["n"]] = ny
+            hittade += 1
+        elif gammal_ and gammal_.get("kollad", "") < (IDAG - dt.timedelta(days=30)).isoformat():
+            del sp[f["n"]]  # inte hittad på en månad: listan finns inte längre eller matchar inte
+    print(f"Spellistor: {len(sp)} av {len(kal['F'])} festivaler har en färdig lista ({hittade} sökta nu).")
+
+
+def cmd_spellistor(_args):
+    """Bara festivalernas spellistor (kräver SPOTIFY_CLIENT_ID/SECRET)."""
+    kal = las(KAL)
+    festival_spellistor(kal, spotify_token())
+    skriv(KAL, kal)
+    for f in kal["F"]:
+        s = kal["SP"].get(f["n"])
+        print(f"  {f['n']}: " + (f"{s['namn']} av {s['av']} ({s['latar']} låtar, senast {s['senast'] or '?'})"
+                                  + (" OFFICIELL" if s["officiell"] else "") if s else "–"))
 
 
 def svdatum_spann(fran, till):
@@ -1536,7 +1674,14 @@ def cmd_bygg(_args):
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
     kal.setdefault("RA", {})
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA"]
+    kal.setdefault("SP", {})
+    # Reservknappen "Skapa spellista" loggar in besökaren hos Spotify (PKCE, ingen hemlighet behövs) och
+    # kräver att sajtens adress finns som Redirect URI i Spotify-appen. Slås på med "skapa_spellista" i regler.json.
+    cid = os.environ.get("SPOTIFY_CLIENT_ID") or kal.get("SPC_ID", "")
+    if cid:
+        kal["SPC_ID"] = cid
+    kal["SPC"] = cid if las(REGLER).get("skapa_spellista") else ""
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
@@ -1843,7 +1988,7 @@ def cmd_testmejl(_args):
 
 
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,
-             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
+             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "spellistor": cmd_spellistor, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
              "testmejl": cmd_testmejl}
 
 if __name__ == "__main__":

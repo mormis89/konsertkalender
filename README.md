@@ -13,8 +13,12 @@ Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Action
    samt bandens ursprungsland (Wikidata via Spotify-ID, annars MusicBrainz) och månadslyssnare på Spotify
    (Music Metrics Vault, eller streamclout.io:s API om hemligheten `STREAMCLOUT_API_KEY` finns; gratisnyckel
    på streamclout.io/api). Lyssnarsiffror hämtas om var 30:e dag, högst 60 band per körning,
-6. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
-7. bygger `data.js` och publicerar sajten.
+6. letar upp en färdig Spotify-spellista för varje festival (sökning på "Festival År"; festivalens eget konto
+   först, sedan listor med hela festivalnamnet och rätt år, aktuella och med flest låtar). Den visas som knappen
+   "Spellista". Saknas lista kan knappen "Skapa spellista" visas i stället (slås på med `skapa_spellista` i
+   `verktyg/regler.json`; kräver att sajtens adress är Redirect URI i Spotify-appen),
+7. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
+8. bygger `data.js` och publicerar sajten.
 
 Vad som lades till syns i `rapport.md`. Regler (länder, gränser, uteslutna band) finns i
 `verktyg/regler.json`.
