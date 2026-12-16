@@ -1867,6 +1867,7 @@ def genre_och_reserv(kal, db, band):
 
 
 IDOVERRIDES = os.path.join(MAPP, "id_overrides.json")
+BILJETTLANKAR = os.path.join(MAPP, "biljettlankar.json")  # festival -> länk till biljettköp, handskriven och bevaras
 
 
 def tillampa_overrides(kal, db):
@@ -2259,11 +2260,17 @@ def cmd_bygg(_args):
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
+    try:
+        with open(BILJETTLANKAR, encoding="utf-8") as f:
+            tk = json.load(f)
+    except (OSError, ValueError):
+        tk = {}
+    kal["TK"] = {n: u for n, u in tk.items() if isinstance(u, str) and u.startswith("https://")}
     kal.setdefault("RA", {})
     kal.setdefault("SP", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "WP"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
