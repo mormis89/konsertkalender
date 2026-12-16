@@ -290,8 +290,9 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 .info{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;padding:.4rem var(--gx);font-size:.8rem;border-bottom:1px solid color-mix(in srgb,var(--ac) 25%,transparent)}
 .purp{margin:0;flex:1 1 100%;font-weight:700;color:var(--ink);font-size:.82rem}
 .intro,.upd{margin:0;font-size:.78rem}.info .src{margin:0;flex:0 0 auto}.info .src[open]{flex-basis:100%}.info .src summary{font-weight:700;color:var(--ac)}
-@media(min-width:1000px){.info{flex-wrap:nowrap;padding-block:.35rem;gap:1.2rem}.purp{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info .src[open]{flex-basis:auto;position:relative}.intro,.upd,.info .src{white-space:nowrap;flex:none}
+@media(min-width:1000px){.info{flex-wrap:nowrap;padding-block:.35rem;gap:.8rem}.purp{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info .src[open]{flex-basis:auto;position:relative}.intro,.upd,.info .src{white-space:nowrap;flex:none}.info .src{margin-left:auto}
 .info .src[open] div{position:absolute;right:0;top:1.6rem;width:min(34rem,80vw);z-index:12;box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:normal;background:var(--sf)}
+@media(min-width:1000px) and (max-width:1499px){.info{flex-wrap:wrap}.purp{flex:1 1 100%;white-space:normal}}
 .r{grid-template-columns:3.4rem 3.1rem 1fr}}
 @media(max-width:1499px){.dk{display:none!important}}
 .sh.pop{background:transparent;display:block}.sh.pop[hidden]{display:none}
@@ -359,7 +360,7 @@ function thi(u,n){return'<img src="'+esc(tmb(u))+'" alt="" width="63" height="63
 function pic(x){return x.n?fimg(x):img(x.a)}
 function sp(b){return SID[b]?"https://open.spotify.com/artist/"+SID[b]:"https://open.spotify.com/search/"+encodeURIComponent(b)+"/artists"}
 function song(a,t){return"https://open.spotify.com/search/"+encodeURIComponent(base(a)+" "+t)}
-function isNew(x){return!!x.ad&&(Date.now()-dt(x.ad).getTime())<21*864e5}
+function isNew(x){return!!x.ad&&(Date.now()-dt(x.ad).getTime())<7*864e5}
 function name(x){return x.n||x.a}
 function place(x){return x.n?x.pl:x.v+", "+x.c}
 function city(x){return x.n?String(x.pl).split(",").pop().trim():x.c}
