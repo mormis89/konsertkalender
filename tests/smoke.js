@@ -59,6 +59,11 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       if (await dela.count()) { await dela.click(); await pg.waitForTimeout(300); kolla(await pg.locator("#dsh:not([hidden])").count() === 1, "dator: delningsrutan öppnas"); await pg.keyboard.press("Escape"); }
       const gr = await pg.evaluate(() => [...document.querySelectorAll("#dt img,#dt svg.ic")].filter(e => { const r = e.getBoundingClientRect(); return r.width > 220 || r.height > 220; }).length);
       kolla(gr === 0, "dator: inga jätteikoner eller jättebilder i detaljvyn");
+      await pg.click("#fb"); const pop = await pg.locator("#sh.pop .pn").boundingBox(), fb = await pg.locator("#fb").boundingBox();
+      kolla(pop && fb && pop.y >= fb.y + fb.height && pop.y < 200 && pop.width < 600, "dator: Filter öppnas som ruta under knappen, inte som flik längst ner");
+      await pg.keyboard.press("Escape");
+      kolla(/biljettillgänglighet/i.test(await pg.evaluate(() => { const c = document.createElement("div"); return [...document.querySelectorAll("#out .x")].map(x => x.textContent).join(" "); })), "dator: biljettillgänglighet står under biljettinfon (eller 'Ingen info')");
+      kolla(await pg.locator("h3").first().evaluate(h => getComputedStyle(h).color !== getComputedStyle(document.body).color), "dator: månadsrubrikerna har egen färg");
       await pg.fill("#q", "zzzzqq"); kolla(await pg.locator("#dt").innerText().then(t => t.trim() === ""), "dator: tom sökning tömmer detaljvyn");
       await pg.fill("#q", "");
     } else {
