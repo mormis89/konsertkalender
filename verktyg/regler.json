@@ -106,5 +106,13 @@
   "latin",
   "americana",
   "ska"
+ ],
+ "festival_min_band": 5,
+ "uteslut_festivaler": [
+  "Melodifestivalen",
+  "Stadsfest",
+  "Tribute",
+  "Julshow",
+  "Allsång"
  ]
 }
