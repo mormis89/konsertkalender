@@ -112,6 +112,12 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .kp-p{width:2.2rem;height:2.2rem;border-radius:.5rem;background:hsl(var(--h) 40% 36%) center/cover;color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:800}
 .kp-t{overflow:hidden}.kp-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-t small{display:block;color:var(--mu);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-i>span:last-child{color:var(--mu)}
 .mapnote{margin:.5rem 1rem 0;font-size:.8rem;color:var(--mu)}
+.tur{display:inline-block;font-size:.74rem;font-weight:800;color:var(--ac);border:1px solid currentColor;border-radius:999px;padding:.02rem .5rem;white-space:nowrap}.tur{margin-right:.45rem}.tur+.lis::before{content:none}
+.tl{margin:.8rem 0 .4rem;border:1px solid var(--bd);border-radius:.9rem;background:var(--bg);overflow:hidden}.tlh{padding:.55rem .85rem;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);border-bottom:1px solid var(--bd)}
+.td{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.65rem;align-items:center;padding:.6rem .85rem}.td+.td{border-top:1px solid var(--bd)}
+.tdd{text-align:center;line-height:1}.tdd b{display:block;font:800 1.2rem Fraunces,Georgia,serif}.tdd i{display:block;font-style:normal;font-size:.64rem;font-weight:700;text-transform:uppercase;color:var(--ac);margin-top:.12rem}
+.tdt b{display:flex;align-items:center;gap:.35rem;font-size:.95rem}.tdt .ny{font-size:.6rem;font-weight:800;text-transform:uppercase;background:var(--red);color:#fff;border-radius:.3rem;padding:.05rem .3rem}.tdt small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.tdb{min-height:2.3rem;padding:0 .85rem;display:inline-flex;align-items:center;border-radius:.65rem;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}.td.so .tdb{background:none;color:var(--mu);border:1px solid var(--bd)}
 </style></head><body>
 <main>
 <header>
@@ -220,7 +226,10 @@ function hav(a,b){const t=Math.PI/180,s1=Math.sin((b[0]-a[0])*t/2),s2=Math.sin((
 function where(x){return POS[K.city(x)]||POS[String(K.city(x)).trim()]||null}
 function dist(x){const p=NR.o&&where(x);return p?hav(NR.o.p,p):null}
 function kmTxt(k){if(k<5)return"<5 km";return(k<100?Math.round(k/5)*5:Math.round(k/10)*10).toLocaleString("sv-SE")+" km"}
-function L(){let a=K.list();if(!NR.o)return a;a.forEach(x=>{x._km=dist(x)});if(NR.r)a=a.filter(x=>x._km!=null&&x._km<=NR.r);if(NR.sort)a=a.slice().sort((p,q)=>(p._km==null?1e9:p._km)-(q._km==null?1e9:q._km)||(p.i<q.i?-1:p.i>q.i?1:0));return a}
+function L(){return tours(L0())}
+function tours(a){if(S.mode=="f")return a;const by={},o=[];a.forEach(x=>{x._t=null});a.forEach(x=>{const h=by[x.a];if(h){if(!h._t)h._t=[h];h._t.push(x)}else{by[x.a]=x;o.push(x)}});o.forEach(h=>{if(h._t)h._t.sort((p,q)=>p.i<q.i?-1:p.i>q.i?1:0)});return o}
+function idx(x){let k=cur.indexOf(x);if(k<0)k=cur.findIndex(h=>h._t&&h._t.indexOf(x)>-1);return k}
+function L0(){let a=K.list();if(!NR.o)return a;a.forEach(x=>{x._km=dist(x)});if(NR.r)a=a.filter(x=>x._km!=null&&x._km<=NR.r);if(NR.sort)a=a.slice().sort((p,q)=>(p._km==null?1e9:p._km)-(q._km==null?1e9:q._km)||(p.i<q.i?-1:p.i>q.i?1:0));return a}
 const KB=[[50,"Inom 50 km"],[100,"50–100 km"],[200,"100–200 km"],[400,"200–400 km"],[1000,"400–1 000 km"],[1e8,"Längre bort"]];
 function groupKm(A){const g=[];let cur=null;A.forEach(x=>{const lab=x._km==null?"Okänt avstånd":KB.find(b=>x._km<=b[0])[1];if(!cur||cur.label!=lab){cur={label:lab,L:[]};g.push(cur)}cur.L.push(x)});return g}
 function nearLabel(){return NR.r?"Inom "+NR.r+" km från "+NR.o.n:NR.sort?"Närmast "+NR.o.n:"Avstånd från "+NR.o.n}
@@ -240,7 +249,7 @@ function openLink(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}ca
 let x=F.find(y=>slug(y)==h),m="f";if(!x){x=C.find(y=>slug(y)==h);m="c"}
 if(!x){toast("Spelningen finns inte längre i kalendern.");return}
 S.mode=m;S.fav=false;S.q="";$("q").value="";S.co=S.ci=S.from=S.to="";S.ny=S.free=false;go();
-let k=cur.indexOf(x);if(k<0&&NR.r){NR.r=0;go();k=cur.indexOf(x)}if(k<0)return;
+let k=idx(x);if(k<0&&NR.r){NR.r=0;go();k=idx(x)}if(k<0)return;
 showRow(k)}
 function showRow(k){if(mapOn)setView(false);if(k>=shown){shown=k+20;draw()}const b=document.querySelector('[data-o="'+k+'"]');if(!b)return;
 if(b.getAttribute("aria-expanded")!="true")b.click();b.classList.remove("hl");void b.offsetWidth;b.classList.add("hl");setTimeout(()=>b.scrollIntoView({block:"start"}),50)}
@@ -253,7 +262,7 @@ function filtLabel(){const a=[];if(S.co)a.push([S.co,()=>{S.co=S.ci=""}]);if(S.c
 function actives(){const a=filtLabel();$("act").innerHTML=a.map((x,k)=>'<button class="pill" data-k="'+k+'">'+e(x[0])+' <span aria-hidden="true">×</span><span hidden> ta bort</span></button>').join("");
 $("act").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;filtLabel()[+b.dataset.k][1]();go()};
 const n=nAct();$("fn").hidden=!n;$("fn").textContent=n;$("fb").className="fb"+(n?" on":"");$("nb").className="fb nb"+(NR.o?" on":"")+($("nb").classList.contains("busy")?" busy":"")}
-function panel(){const A=L();$("po").textContent="Visa "+A.length+(S.mode=="f"?" festivaler":" konserter");
+function panel(){const A=L();$("po").textContent="Visa "+A.reduce((n,x)=>n+(x._t?x._t.length:1),0)+(S.mode=="f"?" festivaler":" konserter");
 $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button class="op'+(S.co==c?" on":"")+'" data-co="'+e(c)+'">'+e(c)+'</button>').join("")+'</div>'+
 '<h4>Stad</h4><select id="pci"><option value="">Alla städer</option>'+K.cities().map(c=>'<option'+(S.ci==c?" selected":"")+'>'+e(c)+'</option>').join("")+'</select>'+
 '<h4>Datum</h4><div class="ops">'+PRE.map((p,k)=>'<button class="op" data-pre="'+k+'">'+p[0]+'</button>').join("")+'</div><div class="dts"><div><label for="pdf">Från</label><input type="date" id="pdf" value="'+S.from+'"></div><div><label for="pdt">Till</label><input type="date" id="pdt" value="'+S.to+'"></div></div>'+
@@ -283,19 +292,22 @@ function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).
 const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
 function similar(x){const R=(typeof RA!="undefined"&&(RA[x.a]||RA[x.a.replace(/\s*\(.*\)\s*$/,"")]))||[];if(!R.length)return"";
 return'<div>'+IC.users+'<span>Liknande artister<span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Spelar '+e(c.d)+'">'+e(b)+'<span class="on">spelar</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener">'+e(b)+'</a>'}).join("")+'</span></span></div>'}
+function tourList(T){return'<div class="tl"><div class="tlh">Turnén · '+T.length+' datum</div>'+T.map(y=>{const d=K.dt(y.i),st=K.status(y),pr=K.price(y),so=K.soldOut(y),km=NR.o&&dist(y)!=null?kmTxt(dist(y)):"";
+return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,st||pr].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
 function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x);
 const ls0=f?"":lisShort(x),lsS=ls0?'<span class="lis">'+e(ls0)+'</span>':'';
-const line=so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
+const T=x._t,tb=T?'<span class="tur">Turné · '+T.length+' datum</span>':'';
+const line=T?tb+lsS:so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
 let info="";
 if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+(pr?'<div>'+IC.tk+'<span>'+e(pr)+'</span></div>':'')+'</div>'+
 (x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=TT[x.a]||[],ls=K.listeners(x),gn=GN[x.a],lb=K.land(x);
-info='<div class="xi"><div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>'+(x.s?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(st||pr?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
+info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T&&(st||pr)?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
 (lb?'<div>'+IC.globe+'<span>Kommer från '+e(lb)+'</span></div>':'')+(gn?'<div>'+IC.tag+'<span>'+e(gn)+'</span></div>':'')+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+similar(x)+'</div>'}
-return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
-'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns"><a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>'+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
-function draw(){cur=L();$("cnt").textContent=cur.length+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
+return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
+'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
+function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()}}
 
@@ -311,11 +323,11 @@ $("vl").onclick=()=>setView(false);$("vm").onclick=()=>setView(true);
 function spots(x){if(x.n&&FC[x.n])return FC[x.n].map(p=>[p[0],p[1],p[2]||K.city(x)]);const p=where(x);return p?[[p[0],p[1],K.city(x)]]:[]}
 let GR=[];
 function popHtml(g,f){const n=g.L.length,km=NR.o?kmTxt(hav(NR.o.p,g.p))+" bort":"";
-return'<div class="kp"><div class="kp-h"><b>'+e(g.p[2])+'</b><span>'+n+(f?(n==1?" festival":" festivaler"):(n==1?" konsert":" konserter"))+(km?" · "+km:"")+'</span></div><div class="kp-l">'+g.L.map(k=>{const x=cur[k],d=K.dt(x.i),nm=K.name(x),im=K.pic(x);
+return'<div class="kp"><div class="kp-h"><b>'+e(g.p[2])+'</b><span>'+n+(f?(n==1?" festival":" festivaler"):(n==1?" konsert":" konserter"))+(km?" · "+km:"")+'</span></div><div class="kp-l">'+g.L.map(([k,x])=>{const d=K.dt(x.i),nm=K.name(x),im=K.pic(x);
 return'<button class="kp-i" data-g="'+k+'"><span class="kp-d"><b>'+e(K.dayTxt(x))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="kp-p" style="--h:'+K.hue(nm)+(im?';background-image:url('+im+')':'')+'">'+(im?'':e(K.ini(nm)))+'</span><span class="kp-t"><b>'+e(nm)+'</b><small>'+e(f?x.d:x.v)+'</small></span><span>›</span></button>'}).join("")+'</div></div>'}
 function paint(){if(!MAP)return;ML.clearLayers();const f=S.mode=="f",z=MAP.getZoom(),CL=[];
 GR.slice().sort((a,b)=>b.L.length-a.L.length).forEach(g=>{const pt=MAP.project([g.p[0],g.p[1]],z),c=CL.find(c=>c.pt.distanceTo(pt)<38);if(c)c.G.push(g);else CL.push({pt:pt,G:[g]})});
-CL.forEach(c=>{const n=c.G.reduce((s,g)=>s+g.L.length,0),sz=Math.round(Math.min(28+Math.sqrt(n)*5,54)),ks=[].concat(...c.G.map(g=>g.L)),hasFav=ks.some(k=>{const x=cur[k];return x.n?(x.b||[]).some(K.fav):K.fav(x.a)}),many=c.G.length>1,g0=c.G[0];
+CL.forEach(c=>{const n=c.G.reduce((s,g)=>s+g.L.length,0),sz=Math.round(Math.min(28+Math.sqrt(n)*5,54)),ks=[].concat(...c.G.map(g=>g.L)),hasFav=ks.some(([k,x])=>{return x.n?(x.b||[]).some(K.fav):K.fav(x.a)}),many=c.G.length>1,g0=c.G[0];
 const m=LL.marker([g0.p[0],g0.p[1]],{title:many?c.G.map(g=>g.p[2]).join(", "):g0.p[2],icon:LL.divIcon({className:"",html:'<div class="mk'+(f?" f":"")+(hasFav?" fv":"")+(many?" cl":"")+'">'+n+'</div>',iconSize:[sz,sz]}),riseOnHover:true}).addTo(ML);
 if(many&&z<11)m.on("click",()=>MAP.fitBounds(c.G.map(g=>[g.p[0],g.p[1]]),{padding:[50,50],maxZoom:Math.max(z+2,11)}));
 else m.bindPopup(many?popHtml({p:[g0.p[0],g0.p[1],c.G.map(g=>g.p[2]).join(", ")],L:ks},f):popHtml(g0,f),{maxWidth:300,minWidth:220,autoPanPaddingTopLeft:[60,16],autoPanPaddingBottomRight:[16,16]})});
@@ -324,7 +336,7 @@ function drawMap(){if(!mapOn||!LL)return;
 if(!MAP){MAP=LL.map("map",{zoomControl:true,attributionControl:true,tap:true}).setView([58,14],5);MAP.attributionControl.setPrefix(false);tiles();ML=LL.layerGroup().addTo(MAP);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",tiles);
 MAP.on("zoomend",paint);MAP.on("popupopen",ev=>{ev.popup.getElement().onclick=e2=>{const b=e2.target.closest("[data-g]");if(b){MAP.closePopup();showRow(+b.dataset.g)}}})}
-const G={};cur.forEach((x,k)=>spots(x).forEach(p=>{const key=p[0]+","+p[1];(G[key]=G[key]||{p:p,L:[]}).L.push(k)}));GR=Object.values(G);paint();
+const G={};cur.forEach((h,k)=>(h._t||[h]).forEach(x=>spots(x).forEach(p=>{const key=p[0]+","+p[1];(G[key]=G[key]||{p:p,L:[]}).L.push([k,x])})));GR=Object.values(G);paint();
 const pts=GR.map(g=>[g.p[0],g.p[1]]);
 const key=S.mode+"|"+cur.length+"|"+(NR.o?NR.o.p+NR.r:"");setTimeout(()=>{MAP.invalidateSize();if(key==lastFit)return;lastFit=key;
 if(NR.o&&NR.r)MAP.fitBounds(LL.latLng(NR.o.p).toBounds(NR.r*2000),{padding:[20,20]});else if(pts.length)MAP.fitBounds(NR.o?pts.concat([NR.o.p]):pts,{padding:[36,36],maxZoom:9})},60)}
