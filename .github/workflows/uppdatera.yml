@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -34,6 +35,21 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: python3 verktyg/konsert.py auto
+      - name: Mejla om nya konserter i Sverige
+        # Ett ärende (issue) i repot gör att GitHub skickar ett mejl till repoägaren.
+        if: hashFiles('nya-i-sverige.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "@${{ github.repository_owner }}"
+            echo
+            cat nya-i-sverige.md
+          } > avisering.md
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Nya konserter i kalendern $(date -u +%Y-%m-%d)" \
+            --body-file avisering.md
+          rm avisering.md
       - name: Spara ändringarna i repot
         run: |
           git config user.name "kalender-bot"
