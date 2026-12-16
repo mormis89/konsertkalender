@@ -1,0 +1,70 @@
+name: Uppdatera kalendern
+
+on:
+  schedule:
+    # Måndag, onsdag och fredag kl 05:15 UTC (06:15 svensk vintertid, 07:15 sommartid)
+    - cron: "15 5 * * 1,3,5"
+  workflow_dispatch: {}   # knappen "Run workflow" för att köra när du vill
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kalender
+  cancel-in-progress: false
+
+jobs:
+  uppdatera:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Hämta nya konserter och bygg data.js
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: python3 verktyg/konsert.py auto
+      - name: Spara ändringarna i repot
+        run: |
+          git config user.name "kalender-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Inga ändringar."
+          else
+            git commit -m "Automatisk uppdatering $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  publicera:
+    needs: uppdatera
+    if: always() && (needs.uppdatera.result == 'success' || needs.uppdatera.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Samla sajtens filer
+        run: |
+          mkdir _site
+          cp index.html data.js _site/
+          cp -r bilder _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

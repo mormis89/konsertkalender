@@ -1,0 +1,110 @@
+{
+ "lander": [
+  "Sverige",
+  "Danmark"
+ ],
+ "fran": "2027-01-01",
+ "till": "2028-12-31",
+ "lyssnargrans": 100000,
+ "lyssnare_min": 80000,
+ "lyssnare_markera_under": 120000,
+ "alltid_med_arena": [
+  "Kafé de luxe",
+  "Kafe de luxe"
+ ],
+ "genre_ord": [
+  "metal",
+  "hard rock",
+  "hard-rock",
+  "rock",
+  "punk",
+  "grunge",
+  "stoner",
+  "doom",
+  "core"
+ ],
+ "hard_genre_ord": [
+  "black metal",
+  "core",
+  "death metal",
+  "doom",
+  "garage",
+  "grunge",
+  "hard rock",
+  "hard-rock",
+  "industrial",
+  "metal",
+  "post-punk",
+  "prog",
+  "psychedelic",
+  "punk",
+  "sludge",
+  "stoner",
+  "thrash"
+ ],
+ "deezer_fans_under_bort": 1500,
+ "deezer_fans_over_med": 60000,
+ "uteslut_band": [
+  "Tomas Ledin",
+  "RAYE",
+  "Erasure",
+  "The Australian Pink Floyd Show",
+  "KILLER QUEEN",
+  "The Rock Orchestra",
+  "The Minds Of 99",
+  "Sek Loso",
+  "Keo",
+  "Meltt",
+  "Pascal",
+  "Jayler",
+  "Jerusalem"
+ ],
+ "spelning_genrer": [
+  "metal",
+  "rock"
+ ],
+ "livenation": [
+  {
+   "domän": "livenation.se",
+   "culture": "sv-se",
+   "genre": "hard-rock-and-metal"
+  },
+  {
+   "domän": "livenation.se",
+   "culture": "sv-se",
+   "genre": "rock"
+  },
+  {
+   "domän": "livenation.dk",
+   "culture": "da-dk",
+   "genre": "rock"
+  },
+  {
+   "domän": "livenation.dk",
+   "culture": "da-dk",
+   "genre": "hard-rock-and-metal"
+  }
+ ],
+ "ny_markering_dagar": 21,
+ "mjuka_genre_ord": [
+  "reggae",
+  "funk",
+  "jazz",
+  "folk",
+  "singer-songwriter",
+  "visa",
+  "electronic",
+  "classical",
+  "tribute",
+  "rockabilly",
+  "disco",
+  "r&b",
+  "rnb",
+  "soul",
+  "lofi",
+  "house",
+  "latin",
+  "americana",
+  "ska"
+ ]
+}
