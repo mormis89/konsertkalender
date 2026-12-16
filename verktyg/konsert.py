@@ -6,7 +6,7 @@ publiceras som data.js i artefakten. Sidan (index.html) rörs inte vid en
 vanlig uppdatering.
 
 Kommandon (kör från valfri mapp):
-  python3 konsert.py hamta            Hämtar Live Nation SE/DK, spelning.se, VEGA, Kafé de luxe och All Things Live
+  python3 konsert.py hamta            Hämtar Live Nation SE/DK, spelning.se, VEGA, Kafé de luxe, All Things Live och festivalernas egna line-up-sidor
   python3 konsert.py rapport          Jämför med kalendern, gallrar och skriver rapport.md + kandidater.json
   python3 konsert.py lyssnare "Band=123000" ...   Sparar lyssnarsiffror i band.json
   python3 konsert.py lagg-till K1 K5 ...          Lägger in kandidater (id ur rapporten) i kalender.json
@@ -21,6 +21,7 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py auto             Allt i ett utan frågor (används av GitHub Actions)
 """
 import datetime as dt
+import difflib
 import json
 import os
 import re
@@ -31,6 +32,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 
 MAPP = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.dirname(MAPP)  # repots rotmapp
@@ -391,6 +393,128 @@ def hamta_allthingslive(regler):
             break
     return ut
 
+# ---------- festivalernas egna sajter ----------
+
+FESTIVAL_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+               "Chrome/124.0 Safari/537.36 konsertkalender")
+FESTIVAL_MIN_BAND = 10   # färre namn än så från en sajt räknas som ett fel (sidan har ändrats)
+FESTIVAL_MIN_TRAFF = 0.4  # minst så stor andel av banden vi redan har måste finnas i sajtens lista
+
+
+class _ElementText(HTMLParser):
+    """Samlar texten i element med en viss tagg, (del av) klassnamn och, om det anges, en förälder med viss klass."""
+
+    def __init__(self, tagg, klass, inom):
+        super().__init__(convert_charrefs=True)
+        self.tagg, self.klass, self.inom = tagg, klass, inom
+        self.stack, self.ut = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("br", "img", "meta", "link", "input", "hr", "source", "path"):
+            return
+        self.stack.append((tag, dict(attrs).get("class") or "", []))
+
+    def handle_data(self, d):
+        for _, _, buf in self.stack:
+            buf.append(d)
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            t, k, buf = self.stack.pop()
+            if t == tag:
+                if t == self.tagg and self.klass in k and (
+                        not self.inom or any(self.inom in kk for _, kk, _ in self.stack)):
+                    self.ut.append("".join(buf))
+                return
+
+
+def festival_hamta_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": FESTIVAL_UA, "Accept": "text/html,application/json",
+                                               "Accept-Language": "en,sv;q=0.8"})
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception as e:  # noqa: BLE001
+            if n == 2 or not tillfalligt(e):
+                raise RuntimeError(f"{url}: {e}") from e
+            time.sleep(VANTA[n])
+
+
+def liknar(n, kanda):
+    """Sant om det normaliserade namnet n är samma band som något i kanda (även med ett stavfel)."""
+    return any(n == k or (len(n) > 6 and difflib.SequenceMatcher(None, n, k).ratio() >= 0.9) for k in kanda)
+
+
+def festival_rensa(namn, kanoniska):
+    """Städar ett bandnamn från en festivalsajt. VERSALER blir som bandet redan stavas i kalendern, annars
+    Inledande Versal (förkortningar utan vokaler, som NOFX, behåller versalerna)."""
+    n = re.sub(r"\s+", " ", namn.replace("\xa0", " ")).strip(" \t\n-–—•*")
+    if (not n or len(n) > 60 or norm(n) in ("tba", "tbc", "more", "") or re.search(r"https?:|@", n)
+            or re.search(r"tribute|celebrating the|\bplays\b|\bperforms\b", n, re.I)):
+        return None
+    if n.upper() == n and re.search(r"[A-ZÅÄÖ]", n):
+        k = kanoniska.get(norm(n))
+        if k:
+            return k
+        n = " ".join(w if (len(w) <= 4 and not re.search(r"[AEIOUYÅÄÖ]", w)) or re.search(r"[\d./&]", w) else w.capitalize()
+                     for w in n.split(" "))
+    return n
+
+
+def festival_namn_fran_sajt(k):
+    """Lista med bandnamn (råa) för en festivalsajt enligt dess konfiguration i regler.json."""
+    text = festival_hamta_text(k["url"])
+    typ = k.get("typ", "element")
+    if typ == "wacken":  # öppen JSON-lista med dagens line-up (tidsstämplarna i filen är opålitliga, så ingen årsfiltrering)
+        return [a["artist"]["title"] for a in json.loads(text)]
+    if typ == "regex":
+        import html as htmlmod
+        return [htmlmod.unescape(m) for m in re.findall(k["monster"], text)]
+    ut = []
+    for sel in k["val"] if isinstance(k["val"], list) else [k["val"]]:
+        p = _ElementText(sel["tagg"], sel.get("klass", ""), sel.get("inom"))
+        p.feed(text)
+        ut += p.ut
+    return ut
+
+
+def hamta_festivalsajter(regler, kal):
+    """Hämtar line-up direkt från festivalernas egna sajter (regler.json: festivalsajter). Varje sajt hämtas
+    för sig. En sajt som svarar fel, ger för få namn eller en lista som inte liknar den vi har hoppas över
+    och rapporteras, så att kalendern behåller det som redan finns. Ger (resultat, fel)."""
+    from concurrent.futures import ThreadPoolExecutor
+    kanoniska = {}
+    for c in kal.get("C", []):
+        kanoniska.setdefault(norm(c["a"]), c["a"])
+    for f in kal.get("F", []):
+        for b in f["b"]:
+            kanoniska.setdefault(norm(b), b)
+
+    def en(k):
+        try:
+            rå = festival_namn_fran_sajt(k)
+            namn = unika([n for n in (festival_rensa(x, kanoniska) for x in rå) if n])
+            f = next((x for x in kal["F"] if norm(x["n"]) == norm(k["festival"])), None) or festival_match(kal, k["festival"])
+            if not f:
+                return k["festival"], None, f"{k['festival']}: finns inte i kalendern"
+            if len(namn) < k.get("min", FESTIVAL_MIN_BAND):
+                return k["festival"], None, f"{k['festival']}: bara {len(namn)} namn på {k['url']} (har sidan ändrats?)"
+            fa = {norm(b) for b in f["b"]}
+            if len(fa) >= 10:
+                traff = len(fa & {norm(n) for n in namn}) / len(fa)
+                if traff < FESTIVAL_MIN_TRAFF:
+                    return k["festival"], None, (f"{k['festival']}: listan på {k['url']} liknar inte den vi har "
+                                                 f"({traff:.0%} träff), hoppar över")
+            return k["festival"], namn, None
+        except Exception as e:  # noqa: BLE001
+            return k["festival"], None, f"{k['festival']}: {e}"
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        svar = list(ex.map(en, regler.get("festivalsajter", [])))
+    return ([{"festival": n, "band": b} for n, b, _ in svar if b], [fel for _, b, fel in svar if fel])
+
+
 
 def tickster_status(url):
     """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
@@ -485,8 +609,16 @@ def cmd_hamta(_args):
             fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
         alla += r
     print(f"Festivaler från spelning.se: {len(FESTIVALER_FRAN_SPELNING)}")
+    try:
+        sajter, sajt_fel = hamta_festivalsajter(regler, las(KAL))
+    except Exception as e:  # noqa: BLE001
+        sajter, sajt_fel = [], [f"Festivalsajterna: {e}"]
+    print(f"Festivalernas egna sajter: {len(sajter)} av {len(regler.get('festivalsajter', []))} lästes"
+          + "".join(f"\n  FEL {x}" for x in sajt_fel), file=sys.stderr if sajt_fel else sys.stdout)
+    antal["Festivalsajter"] = len(sajter)
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
-                   "festivaler": FESTIVALER_FRAN_SPELNING, "antal": antal})
+                   "festivaler": FESTIVALER_FRAN_SPELNING, "festivalsajter": sajter, "fest_fel": sajt_fel,
+                   "antal": antal})
     spara_halsa(antal)
 
 
@@ -1644,6 +1776,16 @@ def cmd_festivaler(_args):
         for b, sid in e["spotify"].items():
             kal["SID"].setdefault(kanon(kal, b), sid)
         nya.append(f"{namn} {e['datum']} ({len(e['band'])} band)")
+    for e in k.get("festivalsajter", []):  # line-up direkt från festivalernas egna sajter, bara tillägg
+        f = next((x for x in kal["F"] if norm(x["n"]) == norm(e["festival"])), None) or festival_match(kal, e["festival"])
+        if not f:
+            continue
+        fore = len(f["b"])
+        har = [norm(x) for x in f["b"]]
+        # stavfel i källan ("Kanonefieber") ska inte bli en dubblett av "Kanonenfieber"
+        f["b"] = unika(f["b"] + [b for b in e["band"] if not liknar(norm(b), har)])
+        if len(f["b"]) > fore:
+            uppd.append(f"{f['n']} (+{len(f['b']) - fore} band)")
     kal["F"].sort(key=lambda x: x["i"])
     skriv(KAL, kal)
     print(f"Nya festivaler: {len(nya)}" + ("\n  " + "\n  ".join(nya) if nya else ""))
@@ -1977,7 +2119,7 @@ def cmd_auto(args):
             os.remove(fil)
     cmd_hamta(args)
     k = las(KALLOR)
-    skriv_larm(k["fel"])
+    skriv_larm(k["fel"] + k.get("fest_fel", []))
     if len(k["fel"]) >= 2 or not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
     else:
