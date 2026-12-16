@@ -1298,6 +1298,43 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
     return bytta
 
 
+def liknande_artister(kal, db, band, max_antal=120):
+    """Liknande artister (RA) från Deezers öppna /artist/{id}/related, högst sex per band.
+
+    Deezer-ID tas från MusicBrainz när bandet har Spotify-ID (undviker namnkrockar), annars
+    från Deezers namnsökning. Band utan träff får en tom lista så att de inte frågas igen;
+    listorna förnyas efter 90 dagar."""
+    ra = kal.setdefault("RA", {})
+    datum = kal.setdefault("RA_datum", {})
+    gammal = (IDAG - dt.timedelta(days=90)).isoformat()
+    klara = 0
+    for hb in band:
+        if hb in ra and datum.get(hb, "") >= gammal:
+            continue
+        if klara >= max_antal:
+            break
+        info = db.get(hb) or {}
+        sid = kal["SID"].get(hb)
+        did = deezer_via_musicbrainz(db, hb, sid) if sid else None
+        if not did and not sid:
+            if info.get("deezer_id") is None:
+                deezer_fans(db, hb)
+            did = (db.get(hb) or {}).get("deezer_id")
+        namn = []
+        if did:
+            try:
+                rel = hamta_json(f"https://api.deezer.com/artist/{did}/related?limit=10", forsok=2).get("data") or []
+                namn = [a["name"] for a in rel if a.get("name") and norm(a["name"]) != norm(hb)][:6]
+            except Exception:  # noqa: BLE001
+                continue  # försök igen nästa körning
+        ra[hb] = namn
+        datum[hb] = IDAG.isoformat()
+        klara += 1
+        time.sleep(0.2)
+    if klara:
+        print(f"Liknande artister: {klara} band uppdaterade")
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -1352,6 +1389,7 @@ def cmd_berika(_args):
         klara.append(hb)
     uppgradera_bilder(kal, db, token)
     land_och_lyssnare(kal, db, sorted({huvudband(b) for b in band}))
+    liknande_artister(kal, db, sorted({huvudband(b) for b in band}))
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -1497,7 +1535,8 @@ def cmd_bygg(_args):
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP"]
+    kal.setdefault("RA", {})
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
