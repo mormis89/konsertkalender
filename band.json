@@ -489,7 +489,8 @@
   "genre": "Rock",
   "deezer_fans": 7402611,
   "deezer_id": 163,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432"
  },
  "Toto": {
   "lyssnare": 26000000,
@@ -499,7 +500,8 @@
   "genre": "Rock / pop",
   "deezer_fans": 993330,
   "deezer_id": 215,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "aab5c954-cabe-432e-899e-1c4f99757327"
  },
  "Bryan Adams": {
   "lyssnare": 34000000,
@@ -509,7 +511,9 @@
   "genre": "Rock / pop",
   "deezer_fans": 1766875,
   "deezer_id": 170,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+  "mb_deezer": 170
  },
  "Simple Minds": {
   "lyssnare": 9500000,
@@ -519,7 +523,8 @@
   "genre": "Rock / new wave",
   "deezer_fans": 780974,
   "deezer_id": 2454,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "f41490ce-fe39-435d-86c0-ab5ce098b423"
  },
  "The Pineapple Thief": {
   "lyssnare": 152000,
@@ -529,7 +534,9 @@
   "genre": "Progressiv rock",
   "deezer_fans": 26834,
   "deezer_id": 94494,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+  "mb_deezer": 94494
  },
  "The Hives": {
   "lyssnare": 1900000,
@@ -539,7 +546,8 @@
   "genre": "Garagerock",
   "deezer_fans": 248961,
   "deezer_id": 621,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "487bfd74-71bf-46dd-b89c-80b7a0f06f2f"
  },
  "The Mission": {
   "lyssnare": 238000,
@@ -549,7 +557,8 @@
   "genre": "Gothrock",
   "deezer_fans": 42500,
   "deezer_id": 6810,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null
  },
  "The Interrupters": {
   "lyssnare": 861000,
@@ -559,7 +568,8 @@
   "genre": "Ska-punk",
   "deezer_fans": 39943,
   "deezer_id": 5945602,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "f8ed032c-0d34-4ae6-a069-91417097509e"
  },
  "Kaleo": {
   "lyssnare": 13000000,
@@ -569,7 +579,8 @@
   "genre": "Alternativ rock",
   "deezer_fans": 275140,
   "deezer_id": 1138351,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "260072fb-48e5-4653-9d17-b22e39e84d9c"
  },
  "802": {
   "spotify": "5YDGrpBSOHoiFr9ic1hss5"
@@ -956,7 +967,9 @@
   "spotify": "4EfSXeVFbCEYIde3E9k4wr",
   "deezer_fans": 12267,
   "deezer_id": 8317,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "9a4c746f-8ae7-47a1-8292-937ec6792e7a",
+  "mb_deezer": 8317
  },
  "Coilguns": {
   "spotify": "02NSYcRNKSTchMm72ZigOH"
@@ -1073,7 +1086,12 @@
   "spotify": "2lmQ4CUnjmLIIfnwZdRmMY"
  },
  "Afsky": {
-  "spotify": "1djxnRn6jJcQtVGJ4lTDvP"
+  "spotify": "1djxnRn6jJcQtVGJ4lTDvP",
+  "deezer_fans": 2208,
+  "deezer_id": 14490513,
+  "deezer_datum": "2026-12-16",
+  "mbid": "5f601c8d-24af-4eb6-a2bb-f7e04ad40ed8",
+  "mb_deezer": 14490513
  },
  "Sylosis": {
   "spotify": "2RiGIRDi4GoJpDbjDnPVJl"
@@ -1121,13 +1139,16 @@
   "spotify": "2otRZcOVNcmdkZ5nEoogy6",
   "deezer_fans": 75308,
   "deezer_id": 185889,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "5578d1ad-02db-4b17-ada1-32d1aa4efd49",
+  "mb_deezer": 185889
  },
  "Jethro Tull": {
   "genre": "Progressiv rock",
   "deezer_fans": 282288,
   "deezer_id": 2888,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "ece57992-dc2e-4f67-a269-fa43626c1a3d"
  },
  "The Chats": {
   "genre": "Punkrock",
@@ -1253,7 +1274,9 @@
  "Cult Of Luna": {
   "deezer_fans": 29652,
   "deezer_id": 7273,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "d347406f-839d-4423-9a28-188939282afa",
+  "mb_deezer": 7273
  },
  "Svart Katt": {
   "deezer_fans": 103,
@@ -1328,7 +1351,9 @@
  "Artillery": {
   "deezer_fans": 6553,
   "deezer_id": 327881,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "bd7febcc-fa2c-498a-a48b-9cf2be54dfed",
+  "mb_deezer": 327881
  },
  "Alpaca Haze": {
   "deezer_fans": 4,
@@ -1493,7 +1518,8 @@
  "Kee Marcello": {
   "deezer_fans": 2690,
   "deezer_id": 2017431,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "0495c2eb-3323-4610-8d78-fbd62c132a2a"
  },
  "Zabranjeno Pušenje": {
   "deezer_fans": 60911,
@@ -1753,7 +1779,8 @@
  "Bloodred Hourglass": {
   "deezer_fans": 5801,
   "deezer_id": 3668191,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "42004a2e-4066-4556-ba62-f88b9753f93d"
  },
  "Creedence Tribute": {
   "deezer_fans": 0,
@@ -1848,7 +1875,8 @@
  "Dead Poet Society": {
   "deezer_fans": 14865,
   "deezer_id": 4231855,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "435bcadf-2278-4492-a2d3-f7f0ce09badb"
  },
  "Tim \"Ripper\" Owens": {
   "deezer_fans": 778,
@@ -2208,12 +2236,14 @@
  "Allt": {
   "deezer_fans": 3397,
   "deezer_id": 105300172,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "bd25b4a6-09ee-4c88-96f3-04464e36c2e5"
  },
  "De Staat": {
   "deezer_fans": 12566,
   "deezer_id": 248998,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "873ba42d-4a18-4580-8893-3f9ff7b3e282"
  },
  "Motorpsycho": {
   "deezer_fans": 6817,
@@ -2343,7 +2373,9 @@
  "Beherit": {
   "deezer_fans": 11586,
   "deezer_id": 14747,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "65a8ee1c-20ef-4e2d-bf55-33a35bd7e644",
+  "mb_deezer": 14747
  },
  "Stone of Duna": {
   "deezer_fans": 88,
@@ -2368,7 +2400,9 @@
  "Katatonia": {
   "deezer_fans": 95924,
   "deezer_id": 4019,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "61ed9c9c-79eb-4e8f-8015-bd599ac0ab49",
+  "mb_deezer": 4019
  },
  "Siamese": {
   "deezer_fans": 4016,
@@ -2458,7 +2492,8 @@
  "Bokassa": {
   "deezer_fans": 1959,
   "deezer_id": 5878646,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "5a580a39-f25f-4f14-959c-909e605cb6d8"
  },
  "Paul Collins Beat": {
   "deezer_fans": 92,
@@ -2498,7 +2533,9 @@
  "Dragged Into Sunlight": {
   "deezer_fans": 1518,
   "deezer_id": 402773,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a9748b2c-4bb5-47ec-a113-ae7316fbce17",
+  "mb_deezer": 402773
  },
  "NECKBREAKKER": {
   "deezer_fans": 1302,
@@ -2598,12 +2635,15 @@
  "Rod Stewart": {
   "deezer_fans": 1471756,
   "deezer_id": 1440,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a35237a0-4f47-40a6-b6f3-1e786db23402"
  },
  "Dweezil Zappa": {
   "deezer_fans": 4224,
   "deezer_id": 1548,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "7f83b479-2030-47c5-937e-d4a8f142f1b1",
+  "mb_deezer": 1548
  },
  "UK Subs": {
   "deezer_fans": 16796,
@@ -2623,12 +2663,16 @@
  "Simple Plan": {
   "deezer_fans": 1709741,
   "deezer_id": 87,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "b345af35-205e-4eca-8006-029e5c20127e",
+  "mb_deezer": 87
  },
  "Slash": {
   "deezer_fans": 1272439,
   "deezer_id": 10336,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "5e7a7026-dfc5-4aba-8496-95140716f3db",
+  "mb_deezer": 10336
  },
  "SLASH ft. Myles Kennedy and The Conspirators": {
   "deezer_fans": 0,
@@ -2688,7 +2732,9 @@
  "The Sisters of Mercy": {
   "deezer_fans": 144410,
   "deezer_id": 2482,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "553d8166-27b0-49fe-b8e4-89a984e2c375",
+  "mb_deezer": 2482
  },
  "Adolphson & Falk": {
   "deezer_fans": 417,
@@ -2698,7 +2744,9 @@
  "Nick Cave": {
   "deezer_fans": 154194,
   "deezer_id": 10817,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "4aae17a7-9f0c-487b-b60e-f8eafb410b1d",
+  "mb_deezer": 10817
  },
  "The Haunted": {
   "deezer_fans": 14853,
@@ -2783,6 +2831,116 @@
  "Prince Daddy": {
   "deezer_fans": 2,
   "deezer_id": 777822,
+  "deezer_datum": "2026-12-16"
+ },
+ "SYL": {
+  "deezer_fans": 70,
+  "deezer_id": 6310248,
+  "deezer_datum": "2026-12-16"
+ },
+ "Iceage": {
+  "deezer_fans": 9186,
+  "deezer_id": 1150958,
+  "deezer_datum": "2026-12-16"
+ },
+ "When COPENHELL Freezes Over 2027": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-16"
+ },
+ "Beaks": {
+  "deezer_fans": 607,
+  "deezer_id": 5483662,
+  "deezer_datum": "2026-12-16"
+ },
+ "Clap Your Hands Say Yeah": {
+  "deezer_fans": 27161,
+  "deezer_id": 1352,
+  "deezer_datum": "2026-12-16"
+ },
+ "Los Bitchos & Friends": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-16"
+ },
+ "Party Cannon": {
+  "deezer_fans": 2322,
+  "deezer_id": 6896519,
+  "deezer_datum": "2026-12-16"
+ },
+ "MADSEN": {
+  "deezer_fans": 59182,
+  "deezer_id": 12817,
+  "deezer_datum": "2026-12-16"
+ },
+ "ROMES": {
+  "deezer_fans": 1344,
+  "deezer_id": 1648210,
+  "deezer_datum": "2026-12-16"
+ },
+ "Rhododendron": {
+  "deezer_fans": 469,
+  "deezer_id": 1703229,
+  "deezer_datum": "2026-12-16"
+ },
+ "Paris Jackson": {
+  "deezer_fans": 3759,
+  "deezer_id": 59148702,
+  "deezer_datum": "2026-12-16"
+ },
+ "Witch Club Satan": {
+  "deezer_fans": 2134,
+  "deezer_id": 171456867,
+  "deezer_datum": "2026-12-16"
+ },
+ "Boundaries": {
+  "deezer_fans": 3288,
+  "deezer_id": 1022029,
+  "deezer_datum": "2026-12-16"
+ },
+ "Shonen Knife": {
+  "deezer_fans": 3605,
+  "deezer_id": 187784,
+  "deezer_datum": "2026-12-16"
+ },
+ "A Colossal Weekend 2027": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-16"
+ },
+ "Steppeulvene 60års hyldestkoncert": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-16"
+ },
+ "The William Blakes": {
+  "deezer_fans": 366,
+  "deezer_id": 582548,
+  "deezer_datum": "2026-12-16"
+ },
+ "DIIV": {
+  "deezer_fans": 38938,
+  "deezer_id": 2699111,
+  "deezer_datum": "2026-12-16"
+ },
+ "Lars Winnerbäck": {
+  "deezer_fans": 14496,
+  "deezer_id": 12922,
+  "deezer_datum": "2026-12-16"
+ },
+ "The Savage Rose": {
+  "deezer_fans": 1284,
+  "deezer_id": 174283,
+  "deezer_datum": "2026-12-16"
+ },
+ "Mass Of The Fermenting Dregs": {
+  "deezer_fans": 8470,
+  "deezer_id": 633112,
+  "deezer_datum": "2026-12-16"
+ },
+ "HXC KIDS": {
+  "deezer_fans": 0,
+  "deezer_id": null,
   "deezer_datum": "2026-12-16"
  }
 }
