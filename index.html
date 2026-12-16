@@ -80,6 +80,9 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .pf .ok{flex:1;background:var(--red);color:#fff;border-color:var(--red)}
 .r{scroll-margin-top:4.6rem}.r.hl{animation:hl 2.2s ease-out}@keyframes hl{0%,40%{background:light-dark(#ffe9a8,#4a3a10)}100%{background:none}}
 .fb.ic2{padding:0 .7rem}.fb.ic2 svg{width:1.2rem}
+.lis{color:var(--mu);font-weight:500;font-size:.8rem;white-space:nowrap}.st+.lis::before,.lis+.st::before{content:" · "}
+.inl a{color:inherit;text-decoration:underline;text-decoration-color:var(--bd);text-underline-offset:3px}
+.sg a .on{font-size:.72rem;font-weight:800;color:var(--ac);margin-left:.3rem}
 .km{flex:none;color:var(--ink);font-weight:600}
 .hint{margin:.45rem 0 0;font-size:.85rem;color:var(--mu)}.hint.err{color:var(--ac)}
 .toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));translate:-50% 0;z-index:60;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:.8rem;font-weight:600;font-size:.92rem;max-width:calc(100% - 2rem);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
@@ -242,15 +245,21 @@ if(ev.target.id=="pci")S.ci=ev.target.value;else if(ev.target.id=="pdf")S.from=e
 function clean(nt){return String(nt||"").replace(/NY i kalendern(, delvis lista)?\./g,"").replace(/Hämtad automatiskt från spelning\.se\./,"").replace(/Line-up ej släppt\./,"").trim()}
 function fdesc(x){const t=x.ds||clean(x.nt);return t?'<p class="desc">'+e(t)+'</p>':''}
 function bands(x,k,all){const L=all?x.b:x.b.slice(0,12);return L.map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener"'+(K.fav(q)?' class="f"':'')+'>'+e(q)+'</a>').join("")+(x.b.length>12?'<button class="sm" data-all="'+k+'" data-open="'+(all?1:0)+'">'+(all?'Visa färre':'+'+(x.b.length-12)+' till')+'</button>':'')}
+function lisShort(x){const t=LS[x.a];if(t){const m=String(t).match(/(\d[\d ,]*)\s*(miljoner)?/);if(m)return m[1].trim()+(m[2]?" milj.":"")+" lyssnare"}const n=typeof DF!="undefined"&&(DF[x.a]||DF[x.a.replace(/\s*\(.*\)\s*$/,"")]);return n?(n>=1e6?String(Math.round(n/1e5)/10).replace(".",",")+" milj.":K.nf(n))+" fans på Deezer":""}
+function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).filter(Boolean).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener">'+e(b)+'</a>').join(", ")}
+const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
+function similar(x){const R=(typeof RA!="undefined"&&(RA[x.a]||RA[x.a.replace(/\s*\(.*\)\s*$/,"")]))||[];if(!R.length)return"";
+return'<div>'+IC.users+'<span>Liknande artister<span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Spelar '+e(c.d)+'">'+e(b)+'<span class="on">spelar</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener">'+e(b)+'</a>'}).join("")+'</span></span></div>'}
 function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x);
-const line=so?'<span class="st">'+e(st)+'</span>':(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':st?'<span class="st g">'+e(st)+'</span>':pr?'<span class="st g">'+e(pr)+'</span>':'');
+const ls0=f?"":lisShort(x),lsS=ls0?'<span class="lis">'+e(ls0)+'</span>':'';
+const line=so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
 let info="";
 if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+(pr?'<div>'+IC.tk+'<span>'+e(pr)+'</span></div>':'')+'</div>'+
 (x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=TT[x.a]||[],ls=K.listeners(x),gn=GN[x.a],lb=K.land(x);
-info='<div class="xi"><div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>'+(x.s?'<div>'+IC.users+'<span>Med '+e(x.s)+'</span></div>':'')+(st||pr?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
+info='<div class="xi"><div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>'+(x.s?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(st||pr?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
 (lb?'<div>'+IC.globe+'<span>Kommer från '+e(lb)+'</span></div>':'')+(gn?'<div>'+IC.tag+'<span>'+e(gn)+'</span></div>':'')+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
-(t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+'</div>'}
+(t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+similar(x)+'</div>'}
 return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns"><a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>'+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
 function draw(){cur=L();$("cnt").textContent=cur.length+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
