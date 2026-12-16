@@ -1083,12 +1083,16 @@ def deezer_via_musicbrainz(db, band, sid):
         return post["mb_deezer"]
     did = None
     try:
-        q = urllib.parse.quote(f"https://open.spotify.com/artist/{sid}", safe="")
-        u = musicbrainz(f"https://musicbrainz.org/ws/2/url?resource={q}&inc=artist-rels&fmt=json")
-        mbid = next((r["artist"]["id"] for r in u.get("relations", []) if r.get("artist")), None)
+        mbid = post.get("mbid")
+        if not mbid:
+            q = urllib.parse.quote(f"https://open.spotify.com/artist/{sid}", safe="")
+            u = musicbrainz(f"https://musicbrainz.org/ws/2/url?resource={q}&inc=artist-rels&fmt=json")
+            mbid = next((r["artist"]["id"] for r in u.get("relations", []) if r.get("artist")), None)
         if mbid:
             post["mbid"] = mbid
             a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?inc=url-rels&fmt=json")
+            post["mb_land_kod"] = a.get("country") or None  # sparas så att landet inte kräver ett till anrop
+            post["mb_omrade"] = (a.get("area") or {}).get("id")
             for r in a.get("relations", []):
                 m = re.search(r"deezer\.com/(?:\w+/)?artist/(\d+)", (r.get("url") or {}).get("resource", ""))
                 if m:
@@ -1244,7 +1248,9 @@ def band_land(db, band, sid, wd=None):
                         raise
                 if mbid:
                     post["mbid"] = mbid
-            if mbid:
+            if mbid and post.get("mb_land_kod"):
+                a = {"country": post["mb_land_kod"]}  # redan hämtad tillsammans med Deezer-länken
+            elif mbid:
                 a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?fmt=json")
             else:
                 a = mb_namnsok(band)
@@ -1859,6 +1865,35 @@ def genre_och_reserv(kal, db, band):
         print(f"Genre och reservkällor hoppades över: {e}", file=sys.stderr)
 
 
+IDOVERRIDES = os.path.join(MAPP, "id_overrides.json")
+
+
+def tillampa_overrides(kal, db):
+    """Handskrivna rättelser av fel träffar: verktyg/id_overrides.json, t.ex.
+    {"Chelsea": {"spotify": "22 tecken", "mbid": "uuid", "deezer": 12345, "land": "England"}}.
+    Gäller före allt annat och skrivs över på det sparade värdet varje körning. "deezer": null betyder
+    'bandet finns inte på Deezer'."""
+    for band, o in (las(IDOVERRIDES, {}) or {}).items():
+        if band.startswith("_"):
+            continue
+        post = db.setdefault(band, {})
+        if o.get("spotify"):
+            kal["SID"][band] = o["spotify"]
+            post["spotify"] = o["spotify"]
+        if o.get("mbid"):
+            if post.get("mbid") != o["mbid"]:  # ny MusicBrainz-träff: gamla härledda värden är fel
+                for k in ("mb_land_kod", "mb_omrade", "mb_deezer"):
+                    post.pop(k, None)
+            post["mbid"] = o["mbid"]
+        if "deezer" in o:
+            post["mb_deezer"] = o["deezer"]
+            post["deezer_id"] = o["deezer"]
+        if o.get("land"):
+            post["land"] = o["land"]
+            post["land_datum"] = IDAG.isoformat()
+            post["land_kalla"] = "manuell"
+
+
 def parallellt(jobb, trådar=None):
     """Kör funktionerna samtidigt. Första felet kastas om när alla är klara."""
     from concurrent.futures import ThreadPoolExecutor
@@ -1871,6 +1906,7 @@ def parallellt(jobb, trådar=None):
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
+    tillampa_overrides(kal, db)
     token = spotify_token()
     nya_bilder, klara = las(NYA_BILDER, []), []
     band = sorted({c["a"] for c in kal["C"] if c["i"] >= IDAG.isoformat()})

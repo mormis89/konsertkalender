@@ -1,0 +1,3 @@
+{
+ "_hjälp": "Rätta fel träffar för ett band här. Fält: spotify (22 tecken), mbid (MusicBrainz-id), deezer (tal, eller null om bandet saknas på Deezer), land (på svenska). Exempel: \"Chelsea\": {\"spotify\": \"...\", \"deezer\": 12345}. Raderna börjar med _ hoppas över."
+}
