@@ -293,13 +293,44 @@ def hamta_vega(regler):
     return ut
 
 
+def hamta_kafedeluxe(regler):
+    """Kafé de luxe i Växjö via sajtens JSON-flöde (Squarespace). Stand-up och liknande hoppas över."""
+    import html as htmlmod
+    ut, url = [], "https://www.kafedeluxe.se/kalendarium?format=json"
+    for _ in range(10):
+        d = hamta_json(url)
+        poster = d.get("upcoming") or []
+        for e in poster:
+            titel = htmlmod.unescape(re.sub(r"\s+", " ", e.get("title") or "")).strip()
+            tagg = " ".join((e.get("categories") or []) + (e.get("tags") or [])).lower()
+            if not titel or re.search(r"stand-?up|quiz|bingo", f"{titel} {tagg}", re.I):
+                continue
+            datum = dt.date.fromtimestamp(e["startDate"] / 1000).isoformat()
+            rent = re.sub(r"^(live|konsert)\s*:\s*", "", titel, flags=re.I)
+            ut.append({
+                "kalla": "kafedeluxe.se", "kalla_id": e["id"],
+                "datum": datum, "namn": titel,
+                "band": unika(re.split(r"\s+\+\s+", rent)),
+                "spotify": {},
+                "land": "Sverige", "stad": "Växjö", "arena": "Kafé de luxe",
+                "lat": 56.8778, "lon": 14.8065, "genrer": [],
+                "status": "Okänd", "pris": None, "biljett": None,
+                "lank": "https://www.kafedeluxe.se" + e.get("fullUrl", "/kalendarium"),
+            })
+        nasta = (d.get("pagination") or {}).get("nextPageUrl")
+        if not poster or not nasta:
+            break
+        url = "https://www.kafedeluxe.se" + nasta + "&format=json"
+    return ut
+
+
 # ---------- kommandon ----------
 
 def cmd_hamta(_args):
     regler = las(REGLER)
     alla, fel = [], []
     for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning),
-                    ("VEGA", hamta_vega)):
+                    ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe)):
         try:
             r = f(regler)
             print(f"{namn}: {len(r)} evenemang")
@@ -1101,8 +1132,42 @@ def cmd_auto(args):
     skriv_mejl_html()
 
 
+def cmd_testmejl(_args):
+    """Skickar ett testmejl med riktiga poster ur kalendern (för att prova Resend och mallen)."""
+    nyckel_, till = os.environ.get("RESEND_API_KEY"), os.environ.get("MAIL_TILL")
+    if not nyckel_ or not till:
+        sys.exit("Saknar hemligheten RESEND_API_KEY eller MAIL_TILL i repots inställningar.")
+    kal = las(KAL)
+    fav = favoriter()
+    sv = [c for c in kal["C"] if c["co"] == "Sverige"]
+
+    def post(c, status="Till salu"):
+        return {"datum": c["i"], "band": [c["a"]], "alla": [c["a"]], "stad": c["c"], "arena": c["v"],
+                "land": "Sverige", "status": status, "pris": None, "lank": c["u"]}
+    favposter = [post(c) for c in sv if norm(c["a"]) in fav][:3]
+    ovriga = [post(c) for c in sv if norm(c["a"]) not in fav][:3]
+    skriv(AVISERING_JSON, {"fav": favposter, "sv": ovriga, "fest": ["Exempelfestivalen"]})
+    skriv_mejl_html()
+    body = {"from": "Konsertkalendern <onboarding@resend.dev>", "to": [till],
+            "subject": "TESTMEJL: Nytt i kalendern",
+            "html": open(AVISERING_HTML, encoding="utf-8").read()}
+    req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {nyckel_}", "Content-Type": "application/json",
+                                          "User-Agent": "konsertkalender"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print("Resend svarade", r.status, r.read().decode()[:200])
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Resend svarade {e.code}: {e.read().decode()[:400]}")
+    finally:
+        for fil in (AVISERING_JSON, AVISERING_HTML):
+            if os.path.exists(fil):
+                os.remove(fil)
+
+
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,
-             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "festivaler": cmd_festivaler, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt}
+             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "festivaler": cmd_festivaler, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
+             "testmejl": cmd_testmejl}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in KOMMANDON:

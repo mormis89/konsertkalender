@@ -1,0 +1,21 @@
+name: Testmejl
+
+on:
+  workflow_dispatch: {}   # Actions → Testmejl → Run workflow
+
+permissions:
+  contents: read
+
+jobs:
+  testmejl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skicka testmejl
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_TILL: ${{ secrets.MAIL_TILL }}
+        run: python3 verktyg/konsert.py testmejl
