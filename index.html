@@ -509,7 +509,7 @@ $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
 function fold(x){const k=x.id.slice(1),r=document.querySelector('.r[data-o="'+k+'"]');x.hidden=true;if(r){r.classList.remove("open");r.setAttribute("aria-expanded","false");if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"center"})}}
 $("out").onclick=ev=>{const xx=ev.target.closest(".x");
 /* tryck på tom yta i ett öppet kort fäller ihop det (länkar, knappar och textmarkering påverkas inte) */
-if(xx&&!String(getSelection()).trim()){if(!ev.target.closest("a,button,input,select,textarea,label,summary")){fold(xx);return}}
+if(xx&&!String(getSelection()).trim()){if(!ev.target.closest("a,button,input,select,textarea,label,summary,svg,img")&&![...ev.target.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())){fold(xx);return}}
 const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
 if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden))}
