@@ -6324,7 +6324,105 @@
   "The Chats": "Punkrock",
   "Signs Of The Swarm": "Deathcore",
   "Uncle Acid & The Deadbeats": "Doom / psykedelisk rock",
-  "KALEO": "Alternativ rock"
+  "KALEO": "Alternativ rock",
+  "Bokassa": "Hardcore punk",
+  "Nick Cave": "Alternativ rock",
+  "Neurosis": "Hardcore punk",
+  "Smash Into Pieces": "Alternativ metal",
+  "Prince Daddy": "Posthardcore",
+  "Rush": "Heavy metal music",
+  "Takida": "Alternativ rock",
+  "Big Country": "Alternativ rock",
+  "De Staat": "Alternativ rock",
+  "Royal Republic": "Alternativ rock",
+  "Sivert Høyem": "Alternativ rock",
+  "Mass Of The Fermenting Dregs": "Alternativ rock",
+  "Imminence": "Metalcore",
+  "Gutalax": "Pornogrind",
+  "HENGE": "Experimental rock",
+  "Frantic Amber": "Melodisk death metal",
+  "Grade 2": "Street punk",
+  "Dweezil Zappa": "Psykedelisk rock",
+  "Rod Stewart": "Rhythm and blues",
+  "Eivør": "Rock music",
+  "Lars Winnerbäck": "Rock music",
+  "Melrose Avenue": "Punk metal",
+  "In Flames": "Melodisk death metal",
+  "Katatonia": "Alternativ metal",
+  "Quicksand": "Alternativ metal",
+  "Dead By April": "Alternativ metal",
+  "Judas Priest": "Traditional heavy metal",
+  "Robert Plant": "Heavy metal music",
+  "Iron Savior": "Heavy metal music",
+  "Mustasch": "Heavy metal music",
+  "Cult Of Luna": "Postmetal",
+  "Saga": "Progressiv rock",
+  "Hammerfall": "Power metal",
+  "Slash": "Traditional heavy metal",
+  "Graveyard": "Hårdrock",
+  "Hardcore Superstar": "Glam metal",
+  "D-A-D": "Hårdrock",
+  "Kee Marcello": "Hårdrock",
+  "Septicflesh": "Melodisk death metal",
+  "Beherit": "Black metal",
+  "Taake": "Black metal",
+  "Mgła": "Black metal",
+  "MADSEN": "Indierock",
+  "Clap Your Hands Say Yeah": "Indierock",
+  "DIIV": "Indierock",
+  "Funeral": "Doom metal",
+  "Dragged Into Sunlight": "Doom metal",
+  "Kula Shaker": "Psykedelisk rock",
+  "KMFDM": "Industrial metal",
+  "Scar Symmetry": "Melodisk death metal",
+  "Bloodred Hourglass": "Melodisk death metal",
+  "Revocation": "Thrash metal",
+  "Floor Jansen": "Symfonisk metal",
+  "Simple Plan": "Pop-punk",
+  "Killswitch Engage": "Melodic metalcore",
+  "The Sisters of Mercy": "Postpunk",
+  "The Velveteers": "Alternativ rock",
+  "UK Subs": "Hardcore punk",
+  "U.D.O.": "Heavy metal music",
+  "Trivium": "Heavy metal music",
+  "Witch Club Satan": "Black metal",
+  "Vanir": "Melodisk death metal",
+  "The Haunted": "Thrash metal",
+  "The Flower Kings": "Progressiv rock",
+  "Thundermother": "Hårdrock",
+  "Siamese": "Alternativ metal",
+  "Paris Jackson": "Pop music",
+  "Mork": "Symfonisk metal",
+  "Hellripper": "Black metal",
+  "Spiders": "Hårdrock",
+  "Party Cannon": "Grindcore",
+  "Allt": "Progressiv metalcore",
+  "Hällas": "Bluesrock",
+  "Bloodstain": "Thrash metal",
+  "Motorpsycho": "Progressiv rock",
+  "The Brian Jonestown Massacre": "Psykedelisk rock",
+  "General Surgery": "Death metal",
+  "Internal Bleeding": "Death metal",
+  "Artillery": "Thrash metal",
+  "Vintersorg": "Progressiv metal",
+  "Winterfylleth": "Black metal",
+  "Uncle Acid": "Doom metal",
+  "The Chameleons": "Postpunk",
+  "Shonen Knife": "Alternativ rock",
+  "Zeke": "Hardcore punk",
+  "Afsky": "Atmosfärisk black metal",
+  "Chelsea": "Punkrock",
+  "Cockney Rejects": "Punkrock",
+  "Dead Poet Society": "Alternativ rock",
+  "Frozen Soul": "Death metal",
+  "Getdown Services": "Postpunk",
+  "Iceage": "Posthardcore",
+  "Lambrini Girls": "Garagepunk",
+  "MØL": "Atmosfärisk black metal",
+  "Sadness": "Atmosfärisk black metal",
+  "YONAKA": "Alternativ rock",
+  "Boundaries": "Metal",
+  "Sparzanza": "Metal"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -9468,13 +9566,15 @@
  },
  "WP": {
   "Afsky": {
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Aktiv Dödshjelp": {
    "y": 2008,
    "o": "Oslo",
    "q": "Q124622163",
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Allt": {
    "d": "Swedish progressive metalcore band",
@@ -9502,7 +9602,8 @@
    "t": "2026-12-16"
   },
   "Bernth": {
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Big Country": {
    "d": "Skotsk rockgrupp",
@@ -9773,7 +9874,11 @@
    "t": "2026-12-16"
   },
   "Frozen Soul": {
-   "t": "2026-12-16"
+   "d": "American metal band",
+   "w": "https://en.wikipedia.org/wiki/Frozen_Soul",
+   "q": "Q136388334",
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Funeral": {
    "d": "Norsk musikgrupp",
@@ -9982,7 +10087,8 @@
   },
   "Kalandra": {
    "q": "Q113559096",
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Kaleo": {
    "d": "Icelandic rock band",
@@ -10298,7 +10404,8 @@
    "t": "2026-12-16"
   },
   "Riddarna": {
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Robert Plant": {
    "d": "Brittisk kompositör och sångare",
@@ -10341,7 +10448,8 @@
    "t": "2026-12-16"
   },
   "Sadness": {
-   "t": "2026-12-16"
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "Saga": {
    "d": "Kanadensisk rockgrupp",
@@ -10768,7 +10876,13 @@
    "t": "2026-12-16"
   },
   "Zeke": {
-   "t": "2026-12-16"
+   "d": "American hardcore punk band",
+   "y": 1993,
+   "o": "Seattle",
+   "w": "https://en.wikipedia.org/wiki/Zeke_(band)",
+   "q": "Q187219",
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   },
   "When Copenhell Freezes Over": {
    "t": "2026-12-16"
@@ -10990,6 +11104,23 @@
   },
   "House of Metal": {
    "t": "2026-12-16"
+  },
+  "Boundaries": {
+   "d": "American metalcore band",
+   "w": "https://en.wikipedia.org/wiki/Boundaries_(band)",
+   "q": "Q131367212",
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Shonen Knife": {
+   "d": "Japansk punk/garagegrupp",
+   "y": 1981,
+   "o": "Osaka",
+   "w": "https://sv.wikipedia.org/wiki/Shonen_Knife",
+   "q": "Q1891518",
+   "sv": true,
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   }
  }
 }

@@ -1651,6 +1651,168 @@ def wikipedia_fakta(kal, db, band):
         print(f"Wikidata-fakta hoppades över: {e}", file=sys.stderr)
 
 
+# ---------- genre och reservkällor för band som saknar fakta ----------
+
+GENRE_SV = [  # engelska ord -> svenska, längst först
+    ("melodic death metal", "Melodisk death metal"), ("progressive metal", "Progressiv metal"),
+    ("symphonic metal", "Symfonisk metal"), ("gothic metal", "Gotisk metal"), ("gothic rock", "Gotisk rock"),
+    ("progressive rock", "Progressiv rock"), ("symphonic black metal", "Symfonisk black metal"),
+    ("atmospheric", "atmosfärisk"), ("post-hardcore", "Posthardcore"), ("garage punk", "Garagepunk"),
+    ("post-punk", "Postpunk"), ("post punk", "Postpunk"), ("new wave", "New wave"), ("pop punk", "Poppunk"),
+    ("hard rock", "Hårdrock"), ("heavy metal", "Heavy metal"), ("folk metal", "Folkmetal"),
+    ("pagan metal", "Pagan metal"), ("viking metal", "Viking metal"), ("power metal", "Power metal"),
+    ("thrash metal", "Thrash metal"), ("death metal", "Death metal"), ("black metal", "Black metal"),
+    ("doom metal", "Doom metal"), ("stoner rock", "Stonerrock"), ("stoner metal", "Stonermetal"),
+    ("sludge metal", "Sludge metal"), ("industrial metal", "Industrial metal"), ("nu metal", "Nu metal"),
+    ("groove metal", "Groove metal"), ("alternative metal", "Alternativ metal"), ("alternative rock", "Alternativ rock"),
+    ("punk rock", "Punkrock"), ("hardcore punk", "Hardcore punk"), ("psychedelic rock", "Psykedelisk rock"),
+    ("blues rock", "Bluesrock"), ("glam metal", "Glam metal"), ("heavy rock", "Heavy rock"),
+    ("indie rock", "Indierock"), ("garage rock", "Garagerock"), ("post-metal", "Postmetal"),
+    ("post-rock", "Postrock"), ("metalcore", "Metalcore"), ("deathcore", "Deathcore"), ("grindcore", "Grindcore"),
+    ("goregrind", "Goregrind"), ("hardcore", "Hardcore"), ("industrial", "Industrial"), ("punk", "Punk"),
+    ("rock", "Rock"), ("metal", "Metal"), ("pop", "Pop"), ("folk", "Folk"), ("blues", "Blues"),
+]
+GENRE_OK = re.compile(r"metal|rock|punk|core|grind|doom|stoner|grunge|goth|wave|industrial|hardcore|blues|folk|pop", re.I)
+DEEZER_GENRE_SV = {"Rock": "Rock", "Metal": "Metal", "Alternative": "Alternativ rock", "Pop": "Pop", "Blues": "Blues",
+                   "Folk": "Folk", "Electro": "Elektroniskt"}
+
+
+def genre_sv(en):
+    """Engelskt genrenamn -> kort svenskt namn (hela etiketten behålls om inget ord känns igen)."""
+    t = (en or "").strip().lower()
+    for k, v in GENRE_SV:
+        if t == k:
+            return v
+    for k, v in GENRE_SV:
+        if k in t:
+            return t.replace(k, v.lower()).capitalize()
+    return t.capitalize()
+
+
+def valj_genre(namn):
+    """Bästa genre ur en lista engelska namn: den mest specifika rock-/metaletiketten."""
+    kand = [n for n in namn if GENRE_OK.search(n)]
+    kand.sort(key=lambda n: (0 if re.search(r"metal|punk|core|grind|doom|stoner", n, re.I) else 1, -len(n)))
+    return genre_sv(kand[0]) if kand else None
+
+
+def wd_genrer(nycklar):
+    """{namn: [engelska genrenamn]} ur Wikidata (P136) via Spotify-ID (P1902) eller MusicBrainz-ID (P434)."""
+    ut = {}
+    for prop in ("P1902", "P434"):
+        ids = {i: n for n, p, i in nycklar if p == prop}
+        lista = list(ids)
+        for a in range(0, len(lista), 80):
+            q = ("SELECT ?key ?gl WHERE { VALUES ?key { " + " ".join(f'"{i}"' for i in lista[a:a + 80])
+                 + f" }} ?item wdt:{prop} ?key . ?item wdt:P136 ?g . ?g rdfs:label ?gl FILTER(LANG(?gl)='en') }}")
+            for b in wd_sparql(q):
+                n = ids.get(b["key"]["value"])
+                if n:
+                    ut.setdefault(n, []).append(b["gl"]["value"])
+            time.sleep(2)
+    return ut
+
+
+def wd_via_namn(namn):
+    """{namn: (post, [genrer])} för musikgrupper med exakt samma engelska etikett som bandet. Bara när träffen
+    är entydig (en enda musikgrupp med det namnet), annars hellre ingen fakta än fel fakta."""
+    ut = {}
+    namn = list(namn)
+    for a in range(0, len(namn), 40):
+        delar = namn[a:a + 40]
+        q = ("SELECT ?lab ?item ?inc ?plats ?dsv ?den ?svw ?enw ?gl WHERE { VALUES ?lab { "
+             + " ".join('"' + n.replace('"', "").replace("\\", "") + '"@en' for n in delar) + " } "
+             "?item rdfs:label ?lab . ?item wdt:P31/wdt:P279* wd:Q215380 ." + WD_FALT
+             + " OPTIONAL { ?item wdt:P136 ?g . ?g rdfs:label ?gl FILTER(LANG(?gl)='en') } }")
+        per = {}
+        for b in wd_sparql(q):
+            per.setdefault(b["lab"]["value"], {}).setdefault(b["item"]["value"], []).append(b)
+        for lab, poster in per.items():
+            if len(poster) != 1:
+                continue
+            rader = next(iter(poster.values()))
+            ut[lab] = (wd_post(rader[0]), sorted({r["gl"]["value"] for r in rader if r.get("gl")}))
+        time.sleep(2)
+    return ut
+
+
+def deezer_genre(did, genrer):
+    """Genre från Deezer: genre-id på artistens senaste album, uppslaget i Deezers genrelista."""
+    try:
+        alb = hamta_json(f"https://api.deezer.com/artist/{did}/albums?limit=3", forsok=2).get("data") or []
+        for a in alb:
+            gid = a.get("genre_id")
+            if gid and gid > 0:
+                return genrer.get(gid)
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def genre_och_reserv(kal, db, band):
+    """Fyller GN (genre) för alla band och fakta (WP) för band som saknar det, i ordning:
+    1. Wikidata via Spotify-/MusicBrainz-ID, 2. MusicBrainz-taggar, 3. Wikidata via exakt bandnamn
+    (bara entydiga träffar), 4. Deezer. Resultatet sparas (GN, WP, band.json) så att körningarna går snabbt."""
+    idag = IDAG.isoformat()
+    gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
+    try:
+        saknar = [b for b in band if b not in gn]
+        nyck = []
+        for b in saknar:
+            sid, mb = kal["SID"].get(b) or db.get(b, {}).get("spotify"), db.get(b, {}).get("mbid")
+            if sid:
+                nyck.append((b, "P1902", sid))
+            if mb:
+                nyck.append((b, "P434", mb))
+        for b, g in (wd_genrer(nyck) if nyck else {}).items():
+            v = valj_genre(g)
+            if v:
+                gn[b] = v
+                db.setdefault(b, {})["genre_kalla"] = "wikidata"
+        # fakta via exakt namn för band utan beskrivning/länk (och genre om den fortfarande saknas)
+        utan_fakta = [b for b in band if not (wp.get(b, {}).get("d") or wp.get(b, {}).get("w")) and not wp.get(b, {}).get("n")]
+        utan_genre = [b for b in band if b not in gn]
+        namn = sorted(set(utan_fakta) | set(utan_genre))
+        via = wd_via_namn(namn) if namn else {}
+        for b in utan_fakta:
+            if b in via and via[b][0]:
+                wp[b] = dict(via[b][0], t=idag, n=idag)
+            else:
+                wp[b] = dict(wp.get(b, {}), t=idag, n=idag)
+        for b in utan_genre:
+            if b in via and b not in gn:
+                v = valj_genre(via[b][1])
+                if v:
+                    gn[b] = v
+                    db.setdefault(b, {})["genre_kalla"] = "wikidata-namn"
+        # MusicBrainz-taggar
+        for b in [b for b in band if b not in gn and db.get(b, {}).get("mbid")][:60]:
+            try:
+                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{db[b]['mbid']}?inc=tags+genres&fmt=json")
+            except Exception:  # noqa: BLE001
+                break  # MusicBrainz upptaget, försök nästa körning
+            tagg = sorted((a.get("genres") or []) + (a.get("tags") or []), key=lambda t: -t.get("count", 0))
+            v = valj_genre([t["name"] for t in tagg])
+            if v:
+                gn[b] = v
+                db[b]["genre_kalla"] = "musicbrainz"
+        # Deezer
+        rest = [b for b in band if b not in gn and (db.get(b, {}).get("mb_deezer") or db.get(b, {}).get("deezer_id"))]
+        if rest:
+            lista = {g["id"]: DEEZER_GENRE_SV.get(g["name"], g["name"])
+                     for g in hamta_json("https://api.deezer.com/genre", forsok=2).get("data", [])}
+            for b in rest:
+                did = db[b].get("mb_deezer") or db[b].get("deezer_id")
+                v = deezer_genre(did, lista)
+                if v and v not in ("All", "Alla"):
+                    gn[b] = v
+                    db[b]["genre_kalla"] = "deezer"
+        print(f"Genre: {sum(1 for b in band if b in gn)} av {len(band)} band har genre. "
+              f"Fakta: {sum(1 for b in band if wp.get(b, {}).get('d') or wp.get(b, {}).get('w'))} av {len(band)}.")
+    except Exception as e:  # noqa: BLE001
+        print(f"Genre och reservkällor hoppades över: {e}", file=sys.stderr)
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -1708,6 +1870,7 @@ def cmd_berika(_args):
     liknande_artister(kal, db, sorted({huvudband(b) for b in band}))
     festival_spellistor(kal, token)
     wikipedia_fakta(kal, db, sorted({huvudband(b) for b in band}))
+    genre_och_reserv(kal, db, sorted({huvudband(b) for b in band}))
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
