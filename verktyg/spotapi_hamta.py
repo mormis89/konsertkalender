@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Hämtar Spotify-data via SpotAPI (inofficiellt, anonym webbspelartoken, ingen inloggning) och
+skriver spotapi.json. Körs i ett EGET jobb utan hemligheter och utan skrivrättigheter, eftersom
+SpotAPI är tredjepartskod. Uppdateringen (konsert.py) läser filen och faller tillbaka på Deezer,
+streamclout och Music Metrics Vault för det som saknas, så sajten går aldrig sönder om detta fallerar.
+
+Användning: python3 verktyg/spotapi_hamta.py [utfil]
+Innehåll: band (per Spotify-ID: lyssnare, följare, topplåtar, liknande, bild), sok (bandnamn -> ID för
+band utan ID) och spellistor (festival -> kandidater)."""
+import asyncio, datetime as dt, json, os, re, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import konsert as K  # bara hjälpfunktioner (norm, huvudband); gör inga anrop vid import
+
+UT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(K.DATA, "spotapi.json")
+MAX_MIN = float(os.environ.get("SPOTAPI_MAX_MIN", "25"))
+MAX_I_RAD_FEL = 8
+START = time.time()
+
+
+def tid_kvar():
+    return time.time() - START < MAX_MIN * 60
+
+
+def rensa_lat(namn):
+    """Spotify ger remasters och dubbletter ("Song - Remastered 2012"); samma låt räknas en gång."""
+    return re.sub(r"\s+-\s+(remaster\w*|\d{4}\s+(re)?master\w*|\d{4}\s+remix|live\b.*|radio edit|single version|"
+                  r"album version|12\"? version).*$", "", namn, flags=re.I).strip()
+
+
+def toppar(lista, n=3):
+    sett, ut = set(), []
+    for namn in lista:
+        r = rensa_lat(namn)
+        if r and K.norm(r) not in sett:
+            sett.add(K.norm(r))
+            ut.append(r)
+    return ut[:n]
+
+
+class Klient:
+    """En webbspelarsession som återanvänds (en anonym nyckel i stället för en per anrop). Öppnas på nytt
+    efter ett fel eller var 150:e anrop, så att en utgången nyckel inte stoppar resten."""
+
+    def __init__(self, Catalogue):
+        self.Catalogue, self.cat, self.n = Catalogue, None, 0
+
+    async def __call__(self):
+        if self.cat is None or self.n >= 150:
+            await self.stang()
+            self.cat = self.Catalogue()
+            await self.cat.__aenter__()
+            self.n = 0
+        self.n += 1
+        return self.cat
+
+    async def stang(self):
+        if self.cat is not None:
+            try:
+                await self.cat.__aexit__(None, None, None)
+            except Exception:  # noqa: BLE001
+                pass
+        self.cat = None
+
+
+async def band_data(kl, sid):
+    a = await (await kl()).get_artist(sid)
+    ut = {"namn": a.profile.name}
+    if a.stats:
+        ut["lyssnare"], ut["foljare"] = a.stats.monthly_listeners, a.stats.followers
+    tt = a.discography.top_tracks.items if a.discography and a.discography.top_tracks else []
+    ut["top"] = toppar([i.track.name for i in tt], 5)
+    rel = a.related_content.related_artists.items if a.related_content and a.related_content.related_artists else []
+    ut["lika"] = [r.name for r in rel if r.name and K.norm(r.name) != K.norm(a.profile.name)][:10]
+    kall = a.visuals.avatar_image.sources if a.visuals and a.visuals.avatar_image else []
+    if kall:
+        ut["bild"] = max(kall, key=lambda s: s.width or 0).url
+    return ut
+
+
+async def hamta_band(kl, kal, db, ut):
+    kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
+    sidar = {}
+    for b in kommande:
+        sid = kal["SID"].get(b) or db.get(b, {}).get("spotify")
+        if sid:
+            sidar[b] = sid
+    ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
+    for b, sid in sidar.items():
+        if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
+            print(f"Avbryter bandhämtning efter {klara} band (tid eller för många fel i rad).")
+            break
+        try:
+            ut["band"][sid] = await band_data(kl, sid)
+            fel_i_rad, klara = 0, klara + 1
+        except Exception as e:  # noqa: BLE001
+            fel += 1
+            fel_i_rad += 1
+            await kl.stang()
+            print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
+            await asyncio.sleep(3)
+        await asyncio.sleep(0.4)
+    ut["statistik"] = {"band_efterfragade": len(sidar), "band_klara": klara, "fel": fel}
+    print(f"Band: {klara} av {len(sidar)} hämtade, {fel} fel.")
+    # band utan Spotify-ID: exakt namnträff i sökningen (samma regel som förut)
+    ut["sok"] = {}
+    saknas = [b for b in kommande if b not in sidar and not db.get(b, {}).get("spotify_fel")]
+    for b in saknas[:60]:
+        if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
+            break
+        try:
+            res = await (await kl()).search(b, types="artist", limit=10)
+            for h in res.artists:
+                if K.norm(h.name) == K.norm(b):
+                    ut["sok"][b] = h.uri.rsplit(":", 1)[-1]
+                    break
+            fel_i_rad = 0
+        except Exception as e:  # noqa: BLE001
+            fel_i_rad += 1
+            print(f"  sökning {b}: {type(e).__name__}")
+            await kl.stang()
+        await asyncio.sleep(0.4)
+
+
+async def hamta_spellistor(kl, kal, ut):
+    ut["spellistor"] = {}
+    fel_i_rad = 0
+    for f in kal["F"]:
+        if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
+            break
+        ar = f["i"][:4]
+        karn = K.festival_karnord(f["n"])
+        kort = re.sub(r"\s+(festivalen|festival|open air|metal festival)$", "", karn, flags=re.I)
+        fragor = [f"{karn} {ar}"] + ([f"{kort} {ar}"] if kort != karn and len(K.norm(kort)) >= 6 else [])
+        traffar = {}
+        try:
+            for q in fragor:
+                res = await (await kl()).search(q, types="playlist", limit=10)
+                for p in res.playlists:
+                    d = p.owner_v2.data if p.owner_v2 and p.owner_v2.data else None
+                    traffar[p.uri.rsplit(":", 1)[-1]] = {
+                        "id": p.uri.rsplit(":", 1)[-1], "name": p.name,
+                        "owner": {"display_name": d.name if d else "", "id": d.username if d else ""}}
+                await asyncio.sleep(0.4)
+            fel_i_rad = 0
+        except Exception as e:  # noqa: BLE001
+            fel_i_rad += 1
+            print(f"  spellistesökning {f['n']}: {type(e).__name__}: {str(e)[:100]}")
+            continue
+        # antal låtar och senast tillagd bara för kandidater som klarar namn- och årskraven
+        kand = []
+        for p in traffar.values():
+            if K.spellista_poang(f, p, ar):
+                try:
+                    det = await (await kl()).get_playlist(p["id"])
+                    p["items"] = {"total": det.total_count}
+                    tot = det.total_count or 0
+                    senast = ""
+                    if tot:
+                        async for sida in (await kl()).get_playlist_items(p["id"], limit=100):
+                            senast = max([(e.added_at or "")[:10] for e in sida] or [""])  # sista sidan gäller
+                    p["senast"] = senast
+                except Exception as e:  # noqa: BLE001
+                    p["items"], p["senast"] = {}, ""
+                    print(f"  spellista {p['id']}: {type(e).__name__}")
+                kand.append(p)
+                await asyncio.sleep(0.4)
+        ut["spellistor"][f["n"]] = kand[:8]
+    print(f"Spellistor: kandidater för {sum(1 for v in ut['spellistor'].values() if v)} av {len(kal['F'])} festivaler.")
+
+
+async def main():
+    kal, db = K.las(K.KAL), K.band_db()
+    ut = {"datum": K.IDAG.isoformat(), "kalla": "spotapi"}
+    try:
+        from spotapi import Catalogue
+    except Exception as e:  # noqa: BLE001
+        print(f"SpotAPI kunde inte läsas in ({e}); inga data hämtas, reservkällorna används.")
+        ut["fel"] = str(e)
+        json.dump(ut, open(UT, "w", encoding="utf-8"), ensure_ascii=False)
+        return
+    kl = Klient(Catalogue)
+    try:
+        await hamta_band(kl, kal, db, ut)
+        await hamta_spellistor(kl, kal, ut)
+    finally:
+        await kl.stang()
+    json.dump(ut, open(UT, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Skrev {UT} ({os.path.getsize(UT) // 1024} kB, {time.time() - START:.0f} s).")
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except Exception as e:  # noqa: BLE001  (aldrig fälla jobbet: reservkällorna tar över)
+        print(f"SpotAPI-hämtningen föll: {type(e).__name__}: {e}")
+        if not os.path.exists(UT):
+            json.dump({"fel": str(e)}, open(UT, "w", encoding="utf-8"))

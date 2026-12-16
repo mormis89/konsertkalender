@@ -12,22 +12,24 @@ Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Action
    sajter (Hellfest, Graspop, Wacken, Copenhell, Rock am Ring, Brutal Assault m.fl., se `festivalsajter` i
    `verktyg/regler.json`). Bara band läggs till, aldrig tas några bort. En sajt som ändrats (för få namn eller en
    lista som inte liknar den vi har) hoppas över och ger ett larm,
-5. hämtar topplåtar och bandbilder (Spotify och Deezer; MusicBrainz ser till att rätt band väljs när flera heter likadant),
-   samt bandens ursprungsland (Wikidata via Spotify-ID, annars MusicBrainz) och månadslyssnare på Spotify
-   (Music Metrics Vault, eller streamclout.io:s API om hemligheten `STREAMCLOUT_API_KEY` finns; gratisnyckel
-   på streamclout.io/api). Lyssnarsiffror hämtas om var 30:e dag, högst 60 band per körning,
+5. hämtar månadslyssnare, topplåtar, liknande artister och bandbilder från Spotify via SpotAPI (se nedan), med
+   Deezer, streamclout.io (om hemligheten `STREAMCLOUT_API_KEY` finns) och Music Metrics Vault som automatisk reserv
+   (MusicBrainz ser till att rätt band väljs när flera heter likadant), samt bandens ursprungsland (Wikidata via
+   Spotify-ID, annars MusicBrainz),
 6. letar upp en färdig Spotify-spellista för varje festival (sökning på "Festival År"; festivalens eget konto
    först, sedan listor med hela festivalnamnet och rätt år, aktuella och med flest låtar). Den visas som knappen
-   "Spellista". Saknas lista kan knappen "Skapa spellista" visas i stället (slås på med `skapa_spellista` i
-   `verktyg/regler.json`; kräver att sajtens adress är Redirect URI i Spotify-appen),
+   "Spellista",
 7. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
 8. bygger `data.js` och publicerar sajten.
 
 Vad som lades till syns i `rapport.md`. Regler (länder, gränser, uteslutna band) finns i
 `verktyg/regler.json`.
 
-Spotify-nycklarna ligger som hemligheter i repots inställningar (Settings → Secrets and
-variables → Actions: `SPOTIFY_CLIENT_ID` och `SPOTIFY_CLIENT_SECRET`), aldrig i koden.
+**SpotAPI** (github.com/Aran404/SpotAPI) är ett inofficiellt bibliotek som använder samma anonyma nyckel som
+Spotifys webbspelare. Inget Spotify-konto eller utvecklarapp används. Det strider mot Spotifys villkor och kan sluta
+fungera när som helst. Därför körs det i ett eget jobb (`spotapi` i workflowen) utan hemligheter och med bara
+läsrätt, från en granskad, fastlåst version, och skriver `spotapi.json` som uppdateringen läser. Fallerar jobbet
+används reservkällorna och sajten uppdateras ändå.
 
 Nyhetsbrevet skickas som HTML-mejl via Resend om hemligheterna `RESEND_API_KEY` och `MAIL_TILL`
 finns. Annars skickas en enkel lista som GitHub-ärende (issue) som GitHub mejlar.
