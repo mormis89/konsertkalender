@@ -36,6 +36,7 @@ jobs:
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
         run: python3 verktyg/konsert.py auto
       - name: Skicka nyhetsbrev om nya konserter
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
