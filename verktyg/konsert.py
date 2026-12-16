@@ -27,6 +27,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -75,6 +76,8 @@ def skriv(p, d):
     os.replace(tmp, p)
 
 
+UA_BOT = "konsertkalender/1.0 (+https://github.com/mormis89/konsertkalender; privat, ickekommersiell)"
+UA_HTML = "Mozilla/5.0 (compatible; konsertkalender/1.0; +https://github.com/mormis89/konsertkalender)"
 VANTA = (3, 10, 30, 60)  # sekunder mellan försöken: tillfälliga fel brukar gå över inom en minut
 
 
@@ -85,15 +88,31 @@ def tillfalligt(e):
     return True
 
 
+DEEZER_FEL = [0]  # fel i rad från Deezer; efter några hoppar vi över Deezer resten av körningen
+DEEZER_MAX_FEL = 5
+
+
 def hamta_json(url, forsok=4):
-    """JSON från en adress. Tillfälliga fel provas igen med allt längre väntan (3, 10, 30 s)."""
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (konsertkalender)",
+    """JSON från en adress. Tillfälliga fel provas igen med allt längre väntan (3, 10, 30 s).
+    Deezer: 403 (blockerad/för många anrop) provas inte om, och efter flera fel i rad pausas Deezer."""
+    deezer = "api.deezer.com" in url
+    if deezer and DEEZER_FEL[0] >= DEEZER_MAX_FEL:
+        raise RuntimeError(f"{url}: Deezer hoppas över (för många fel i rad)")
+    req = urllib.request.Request(url, headers={"User-Agent": UA_HTML,
                                                "Accept": "application/json"})
     for n in range(forsok):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                d = json.load(r)
+            if deezer:
+                DEEZER_FEL[0] = 0
+            return d
         except Exception as e:  # noqa: BLE001
+            if deezer and isinstance(e, urllib.error.HTTPError) and e.code in (403, 429):
+                DEEZER_FEL[0] += 1
+                raise RuntimeError(f"{url}: {e}") from e
+            if deezer and n == forsok - 1:
+                DEEZER_FEL[0] += 1
             if n == forsok - 1 or not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
             print(f"  nytt försök om {VANTA[n]} s ({e})", file=sys.stderr)
@@ -220,7 +239,7 @@ def hamta_spelning(regler):
 def spelning_biljett(url):
     """Direkt biljettlänk från en eventsida på spelning.se (ticketUrl)."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (konsertkalender)"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
         with urllib.request.urlopen(req, timeout=30) as r:
             html = r.read().decode("utf-8", "replace")
         m = re.search(r'ticketUrl\\?"?:\\?"(https?://[^"\\]+)', html)
@@ -399,8 +418,7 @@ def hamta_allthingslive(regler):
 
 # ---------- festivalernas egna sajter ----------
 
-FESTIVAL_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-               "Chrome/124.0 Safari/537.36 konsertkalender")
+FESTIVAL_UA = UA_HTML
 FESTIVAL_MIN_BAND = 10   # färre namn än så från en sajt räknas som ett fel (sidan har ändrats)
 FESTIVAL_MIN_TRAFF = 0.4  # minst så stor andel av banden vi redan har måste finnas i sajtens lista
 
@@ -532,7 +550,7 @@ def tickster_status(url):
         return None
     kod = m.group(1)
     oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-    oppnare.addheaders = [("User-Agent", "Mozilla/5.0 (konsertkalender)"), ("Accept-Language", "sv-SE")]
+    oppnare.addheaders = [("User-Agent", UA_HTML), ("Accept-Language", "sv-SE")]
     try:
         oppnare.open(f"https://secure.tickster.com/{kod}", timeout=30).read()
         html = oppnare.open(f"https://secure.tickster.com/sv/{kod}/products", timeout=30).read().decode("utf-8", "replace")
@@ -593,21 +611,29 @@ def kallor_att_hamta(regler):
 def cmd_hamta(_args):
     regler = las(REGLER)
     alla, fel, antal = [], [], {}
-    for namn, f in kallor_att_hamta(regler):
+
+    def hamta_kalla(kalla):
+        namn, f = kalla
         for forsok in (1, 2):
-            fest_fore = len(FESTIVALER_FRAN_SPELNING)
+            fest_fore = len(FESTIVALER_FRAN_SPELNING)  # bara spelning.se lägger till här
             try:
-                r = f(regler)
-                break
+                return namn, f(regler), None
             except Exception as e:  # noqa: BLE001
                 del FESTIVALER_FRAN_SPELNING[fest_fore:]  # inga halva listor från ett avbrutet försök
                 if forsok == 1:
                     print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
                     time.sleep(OMFORSOK_KALLA)
                     continue
-                r = None
-                fel.append(f"{namn}: {e}")
                 print(f"FEL {namn}: {e}", file=sys.stderr)
+                return namn, None, e
+
+    from concurrent.futures import ThreadPoolExecutor
+    kallor = kallor_att_hamta(regler)
+    with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
+        resultat = list(ex.map(hamta_kalla, kallor))
+    for namn, r, e in resultat:
+        if e is not None:
+            fel.append(f"{namn}: {e}")
         if r is None:
             antal[namn] = None
             continue
@@ -1023,13 +1049,17 @@ def spotify_artist(token, band, sid=None):
 MB_SENAST = [0.0]
 
 
+MB_LAS = threading.Lock()
+
+
 def musicbrainz(url):
     """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent."""
-    vanta = 1.1 - (time.time() - MB_SENAST[0])
-    if vanta > 0:
-        time.sleep(vanta)
-    MB_SENAST[0] = time.time()
-    req = urllib.request.Request(url, headers={"User-Agent": "konsertkalender/1.0 (github.com/mormis89/konsertkalender)",
+    with MB_LAS:  # ett anrop per sekund totalt, även när flera trådar frågar
+        vanta = 1.1 - (time.time() - MB_SENAST[0])
+        if vanta > 0:
+            time.sleep(vanta)
+        MB_SENAST[0] = time.time()
+    req = urllib.request.Request(url, headers={"User-Agent": UA_BOT,
                                                "Accept": "application/json"})
     for n in range(4):
         try:
@@ -1084,7 +1114,6 @@ ISOLAND = {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland", "IS
            "IN": "Indien", "CO": "Colombia", "PE": "Peru", "BY": "Belarus", "LU": "Luxemburg",
            "XW": "Flera länder", "XE": "Europa"}
 
-UA_BOT = "konsertkalender/1.0 (github.com/mormis89/konsertkalender)"
 FORSOK_IGEN_DAGAR = 30  # band utan land eller lyssnare provas igen efter så här många dagar
 LYSSNARE_MAX_ALDER = 30  # dagar innan en lyssnarsiffra hämtas på nytt
 LYSSNARE_MAX_PER_KORNING = 60  # snällt mot källorna; resten tas nästa körning
@@ -1259,12 +1288,25 @@ def spotify_via_musicbrainz(db, band):
     return sid
 
 
+STREAMCLOUT_ANROP = os.path.join(DATA, "streamclout_anrop.json")
+STREAMCLOUT_MAX_PER_DAG = 90
+STREAMCLOUT_AV = [False]
+
+
 def streamclout_lyssnare(sid):
     """Månadslyssnare via streamclout.io:s API. Kräver en gratis nyckel (100 anrop/dag) i
     hemligheten STREAMCLOUT_API_KEY. Ger (antal, datum) eller None."""
     nyckel_ = os.environ.get("STREAMCLOUT_API_KEY")
-    if not nyckel_:
+    if not nyckel_ or STREAMCLOUT_AV[0]:
         return None
+    # Gratisgränsen är 100 anrop per dag: räkna per datum (sparas i repot) och sluta vid 90
+    rakn = las(STREAMCLOUT_ANROP, {})
+    if rakn.get("datum") != IDAG.isoformat():
+        rakn = {"datum": IDAG.isoformat(), "antal": 0}
+    if rakn["antal"] >= STREAMCLOUT_MAX_PER_DAG:
+        return None  # resten tas med Music Metrics Vault
+    rakn["antal"] += 1
+    skriv(STREAMCLOUT_ANROP, rakn)
     req = urllib.request.Request(f"https://apiv2.streamclout.io/api/v1/artists/{sid}",
                                  headers={"Authorization": f"Bearer {nyckel_}", "User-Agent": UA_BOT,
                                           "Accept": "application/json"})
@@ -1272,6 +1314,10 @@ def streamclout_lyssnare(sid):
         with urllib.request.urlopen(req, timeout=30) as r:
             n = json.load(r).get("monthly_listeners")
         return (int(n), IDAG.isoformat()) if n else None
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 402, 403, 429):
+            STREAMCLOUT_AV[0] = True  # fel nyckel eller slut på anrop: resten av körningen går via MMV
+        return None
     except Exception:  # noqa: BLE001
         return None
 
@@ -1470,7 +1516,7 @@ def cmd_land_lyssnare(_args):
 
 
 def ladda_bild(url, fil):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (konsertkalender)"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     os.makedirs(BILDER, exist_ok=True)
@@ -1589,15 +1635,15 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
     return bytta
 
 
-def liknande_artister(kal, db, band, max_antal=120):
+def liknande_artister(kal, db, band, max_antal=40):
     """Liknande artister (RA) från Deezers öppna /artist/{id}/related, högst sex per band.
 
     Deezer-ID tas från MusicBrainz när bandet har Spotify-ID (undviker namnkrockar), annars
     från Deezers namnsökning. Band utan träff får en tom lista så att de inte frågas igen;
-    listorna förnyas efter 90 dagar."""
+    listorna förnyas efter 180 dagar."""
     ra = kal.setdefault("RA", {})
     datum = kal.setdefault("RA_datum", {})
-    gammal = (IDAG - dt.timedelta(days=90)).isoformat()
+    gammal = (IDAG - dt.timedelta(days=180)).isoformat()
     klara = 0
     for hb in band:
         if hb in ra and datum.get(hb, "") >= gammal:
@@ -1909,6 +1955,15 @@ def genre_och_reserv(kal, db, band):
         print(f"Genre och reservkällor hoppades över: {e}", file=sys.stderr)
 
 
+def parallellt(jobb, trådar=None):
+    """Kör funktionerna samtidigt. Första felet kastas om när alla är klara."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=trådar or len(jobb)) as ex:
+        framtider = [ex.submit(j) for j in jobb]
+        for f in framtider:
+            f.result()
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -1962,13 +2017,18 @@ def cmd_berika(_args):
                     pass
         klara.append(hb)
     uppgradera_bilder(kal, db, token)
-    land_och_lyssnare(kal, db, sorted({huvudband(b) for b in band}))
-    liknande_artister(kal, db, sorted({huvudband(b) for b in band}))
-    festival_spellistor(kal, token)
-    wikipedia_fakta(kal, db, sorted({huvudband(b) for b in band}))
-    genre_och_reserv(kal, db, sorted({huvudband(b) for b in band}))
-    spotify_slapp(kal, db, sorted({huvudband(b) for b in band}), token)
-    itunes_slapp(kal, db, sorted({huvudband(b) for b in band}))
+    hb_lista = sorted({huvudband(b) for b in band})
+    for hb in hb_lista:
+        db.setdefault(hb, {})  # alla poster finns innan trådarna startar
+    land_och_lyssnare(kal, db, hb_lista)  # fyller i Spotify-ID som de andra stegen använder
+
+    def fakta():
+        wikipedia_fakta(kal, db, hb_lista)
+        genre_och_reserv(kal, db, hb_lista)
+    # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
+    parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal, token), fakta])
+    spotify_slapp(kal, db, hb_lista, token)
+    itunes_slapp(kal, db, hb_lista)
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -2210,15 +2270,21 @@ def cmd_status(_args):
         if e.get("pris") and not kal["CP"].get(nyck):
             kal["CP"][nyck] = e["pris"]
     # Tickster-länkar: läs status direkt från biljettsidan (gäller även konserter utan källträff)
-    for c in kal["C"]:
-        nyck = f"{c['a']}|{c['i']}"
-        if "tickster.com" not in c.get("u", "") or kal["TS"].get(nyck) == "Slutsålt":
-            continue
+    att_lasa = [c for c in kal["C"] if "tickster.com" in c.get("u", "")
+                and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt"]
+
+    def tickster_en(c):
         st = tickster_status(c["u"])
-        if st and kal["TS"].get(nyck) != st:
-            kal["TS"][nyck] = st
-            andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
-        time.sleep(0.5)
+        time.sleep(1.0)  # lugnt mot Tickster: högst ca 2 anrop/s totalt (3 trådar)
+        return st
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for c, st in zip(att_lasa, ex.map(tickster_en, att_lasa)):
+            nyck = f"{c['a']}|{c['i']}"
+            if st and kal["TS"].get(nyck) != st:
+                kal["TS"][nyck] = st
+                andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
     skriv(KAL, kal)
     print(f"Ändrad status eller länk: {len(andrat)}" + ("\n  " + "\n  ".join(andrat) if andrat else ""))
 
