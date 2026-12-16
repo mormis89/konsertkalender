@@ -14,6 +14,7 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py status           Uppdaterar biljettstatus (TS) för konserter som redan finns
   python3 konsert.py festivaler      Line-up och nya rock-/metalfestivaler från spelning.se
   python3 konsert.py berika          Topplåtar, bild och Spotify-ID för nya band (Deezer + Spotify-API)
+  python3 konsert.py land-lyssnare   Land (Wikidata/MusicBrainz) och månadslyssnare (Music Metrics Vault)
   python3 konsert.py bygg             Skriver data.js från kalender.json och kontrollerar den
   python3 konsert.py allt             hamta + status + rapport
   python3 konsert.py auto             Allt i ett utan frågor (används av GitHub Actions)
@@ -627,8 +628,18 @@ def musicbrainz(url):
     MB_SENAST[0] = time.time()
     req = urllib.request.Request(url, headers={"User-Agent": "konsertkalender/1.0 (github.com/mormis89/konsertkalender)",
                                                "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for n in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or n == 3:
+                raise
+        except (ConnectionError, TimeoutError, urllib.error.URLError):
+            if n == 3:
+                raise
+        time.sleep(5 * (n + 1))  # MusicBrainz säger 503 när den har för mycket att göra
+        MB_SENAST[0] = time.time()
 
 
 def deezer_via_musicbrainz(db, band, sid):
@@ -665,46 +676,298 @@ ISOLAND = {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland", "IS
            "PL": "Polen", "CZ": "Tjeckien", "GR": "Grekland", "IE": "Irland", "AU": "Australien", "NZ": "Nya Zeeland",
            "JP": "Japan", "BR": "Brasilien", "MX": "Mexiko", "EE": "Estland", "LV": "Lettland", "LT": "Litauen",
            "HU": "Ungern", "RO": "Rumänien", "UA": "Ukraina", "RU": "Ryssland", "IL": "Israel", "ZA": "Sydafrika",
-           "AR": "Argentina", "CL": "Chile", "XW": "Flera länder", "XE": "Europa"}
+           "AR": "Argentina", "CL": "Chile", "FO": "Färöarna", "SK": "Slovakien", "SI": "Slovenien",
+           "HR": "Kroatien", "RS": "Serbien", "BG": "Bulgarien", "TR": "Turkiet", "CN": "Kina", "KR": "Sydkorea",
+           "IN": "Indien", "CO": "Colombia", "PE": "Peru", "BY": "Belarus", "LU": "Luxemburg",
+           "XW": "Flera länder", "XE": "Europa"}
+
+UA_BOT = "konsertkalender/1.0 (github.com/mormis89/konsertkalender)"
+FORSOK_IGEN_DAGAR = 30  # band utan land eller lyssnare provas igen efter så här många dagar
+LYSSNARE_MAX_ALDER = 30  # dagar innan en lyssnarsiffra hämtas på nytt
+LYSSNARE_MAX_PER_KORNING = 60  # snällt mot källorna; resten tas nästa körning
 
 
-def land_via_musicbrainz(db, band, sid):
-    """Bandets ursprungsland (på svenska) via MusicBrainz, utifrån Spotify-ID. Sparas i band.json som
-    "land". Ger None om MusicBrainz inte känner bandet. Misslyckade anrop sparas inte, så de provas igen."""
-    post = db.setdefault(band, {})
-    if "land" in post:
-        return post["land"]
-    try:
-        mbid = post.get("mbid")
-        if not mbid and sid:
-            q = urllib.parse.quote(f"https://open.spotify.com/artist/{sid}", safe="")
-            u = musicbrainz(f"https://musicbrainz.org/ws/2/url?resource={q}&inc=artist-rels&fmt=json")
-            mbid = next((r["artist"]["id"] for r in u.get("relations", []) if r.get("artist")), None)
-            if mbid:
-                post["mbid"] = mbid
-        land, a = None, None
-        if mbid:
-            a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?fmt=json")
-        else:
-            # Reserv: namnsökning, men bara när exakt ett band i MusicBrainz har just det namnet,
-            # så att namnkrockar (som "Funeral") inte ger fel land.
-            q = urllib.parse.quote(f'artist:"{band}"')
-            r = musicbrainz(f"https://musicbrainz.org/ws/2/artist/?query={q}&limit=10&fmt=json")
-            lika = [x for x in r.get("artists", []) if norm(x.get("name", "")) == norm(band)]
-            if len(lika) == 1:
-                a = lika[0]
-        if a:
-            kod = a.get("country") or next(iter((a.get("area") or {}).get("iso-3166-1-codes") or []), None)
-            if kod:
-                land = ISOLAND.get(kod, kod)
-    except urllib.error.HTTPError as e:
-        if e.code != 404:
+def gammal(datum, dagar):
+    return not datum or datum < (IDAG - dt.timedelta(days=dagar)).isoformat()
+
+
+def wikidata_land(sids):
+    """Land och Wikidata-id för många Spotify-ID i ett enda anrop till Wikidatas SPARQL-tjänst
+    (fri data, CC0). Ursprungsland (P495) går före bildad i (P740) och medborgarskap (P27, soloartister).
+    Ger {spotify_id: {"land": "Sverige", "qid": "Q..."}} eller {} om tjänsten inte svarar."""
+    sids = [s for s in sids if s and re.fullmatch(r"[0-9A-Za-z]{22}", s)]
+    if not sids:
+        return {}
+    q = ("SELECT ?sid ?item ?c495 ?c740 ?c27 WHERE { VALUES ?sid { " + " ".join(f'"{s}"' for s in sids) + " }"
+         " ?item wdt:P1902 ?sid ."
+         " OPTIONAL { ?item wdt:P495 ?x . ?x wdt:P297 ?c495 }"
+         " OPTIONAL { ?item wdt:P740 ?z . ?z wdt:P17 ?zc . ?zc wdt:P297 ?c740 }"
+         " OPTIONAL { ?item wdt:P27 ?y . ?y wdt:P297 ?c27 } }")
+    req = urllib.request.Request("https://query.wikidata.org/sparql",
+                                 data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
+                                 headers={"User-Agent": UA_BOT, "Accept": "application/sparql-results+json"})
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                rader = json.load(r)["results"]["bindings"]
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"Wikidata svarade inte ({e})", file=sys.stderr)
+            time.sleep(30 * (n + 1))
+    else:
+        return {}
+    koder = {}
+    for b in rader:
+        v = {k: x["value"].rsplit("/", 1)[-1] for k, x in b.items()}
+        post = koder.setdefault(v["sid"], {"qid": v["item"], "c495": set(), "c740": set(), "c27": set()})
+        for k in ("c495", "c740", "c27"):
+            if v.get(k):
+                post[k].add(v[k])
+    ut = {}
+    for sid, p in koder.items():
+        # Ett entydigt land, i första hand ursprungsland. Flera länder (som Kalandra NO/SE) ger inget.
+        kod = next((min(p[k]) for k in ("c495", "c740", "c27") if len(p[k]) == 1), None)
+        ut[sid] = {"qid": p["qid"], "land": ISOLAND.get(kod, kod) if kod else None}
+    return ut
+
+
+def mb_omrade_land(area):
+    """Landkod för ett MusicBrainz-område. Städer ('Bristol') följs uppåt via 'part of' till landet."""
+    for _ in range(5):
+        if not area:
             return None
-        land = None
-    except Exception:  # noqa: BLE001
+        koder = area.get("iso-3166-1-codes") or []
+        if koder:
+            return koder[0]
+        a = musicbrainz(f"https://musicbrainz.org/ws/2/area/{area['id']}?inc=area-rels&fmt=json")
+        if a.get("iso-3166-1-codes"):
+            return a["iso-3166-1-codes"][0]
+        area = next((r["area"] for r in a.get("relations", [])
+                     if r.get("type") == "part of" and r.get("direction") == "backward" and r.get("area")), None)
+    return None
+
+
+ROCKORD = ("metal", "rock", "punk", "core", "grunge", "doom", "sludge", "stoner", "goth", "post-punk",
+           "shoegaze", "indie", "emo", "grind", "thrash", "industrial", "prog", "hardcore", "blackgaze")
+
+
+def rockig(x):
+    txt = " ".join([x.get("disambiguation", "")] + [t["name"] for t in x.get("tags", [])]).lower()
+    return any(o in txt for o in ROCKORD)
+
+
+def mb_valj(band, artister):
+    """Väljer rätt artist bland flera i MusicBrainz: samma namn, helst rock/metal, och vid flera sådana
+    den som är klart mest taggad (mest känd). Annars ingen, hellre tomt än fel band."""
+    lika = [x for x in artister if norm(x.get("name", "")) == norm(band)
+            or any(norm(a.get("name", "")) == norm(band) for a in x.get("aliases", []) or [])]
+    if len(lika) <= 1:
+        return lika[0] if lika else None
+    rock = sorted((x for x in lika if rockig(x)), key=lambda x: -sum(t.get("count", 0) for t in x.get("tags", [])))
+    if len(rock) == 1:
+        return rock[0]
+    if len(rock) > 1:
+        a, b = (sum(t.get("count", 0) for t in x.get("tags", [])) for x in rock[:2])
+        if a >= 5 and a >= 3 * b:
+            return rock[0]
+    return None
+
+
+def mb_namnsok(band):
+    """Bandet i MusicBrainz via namn när Spotify-länk saknas. Bara exakt samma namn räknas, och finns flera
+    med samma namn väljs det enda som har rock-/metaltaggar eller beskrivning, annars inget (så att
+    namnkrockar som 'Sadness' eller 'Chelsea' inte ger fel land)."""
+    q = urllib.parse.quote(f'artist:"{band}"')
+    r = musicbrainz(f"https://musicbrainz.org/ws/2/artist/?query={q}&limit=10&fmt=json")
+    return mb_valj(band, r.get("artists", []))
+
+
+def band_land(db, band, sid, wd=None):
+    """Bandets ursprungsland (på svenska), sparat i band.json som "land". Källor i ordning:
+    1. Wikidata via Spotify-ID (wd, från wikidata_land), 2. MusicBrainz via Spotify-länk,
+    3. MusicBrainz via namn (se mb_namnsok). Band utan träff provas igen efter FORSOK_IGEN_DAGAR.
+    Misslyckade anrop sparas inte, så de provas igen nästa körning."""
+    post = db.setdefault(band, {})
+    if post.get("land"):
+        return post["land"]
+    if "land" in post and not gammal(post.get("land_datum"), FORSOK_IGEN_DAGAR):
+        return None
+    land, kalla = None, None
+    if sid and (wd or {}).get(sid):
+        post["wikidata"] = wd[sid]["qid"]
+        land, kalla = wd[sid]["land"], "wikidata"
+    try:
+        if not land:
+            mbid, a = post.get("mbid"), None
+            if not mbid and sid:
+                q = urllib.parse.quote(f"https://open.spotify.com/artist/{sid}", safe="")
+                try:
+                    u = musicbrainz(f"https://musicbrainz.org/ws/2/url?resource={q}&inc=artist-rels&fmt=json")
+                    kopplade = [r["artist"] for r in u.get("relations", []) if r.get("artist")]
+                    if len(kopplade) > 1:  # samma länk på flera artister: ta den som heter som bandet
+                        kopplade = [x for x in kopplade if norm(x.get("name", "")) == norm(band)][:1] or kopplade[:1]
+                    mbid = kopplade[0]["id"] if kopplade else None
+                except urllib.error.HTTPError as e:
+                    if e.code != 404:
+                        raise
+                if mbid:
+                    post["mbid"] = mbid
+            if mbid:
+                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?fmt=json")
+            else:
+                a = mb_namnsok(band)
+                if a:
+                    post["mbid"] = a["id"]
+            if a:
+                kod = a.get("country") or mb_omrade_land(a.get("area"))
+                if kod:
+                    land, kalla = ISOLAND.get(kod, kod), "musicbrainz"
+    except Exception as e:  # noqa: BLE001
+        print(f"Land för {band}: {e}", file=sys.stderr)
         return None
     post["land"] = land
+    post["land_datum"] = IDAG.isoformat()
+    if kalla:
+        post["land_kalla"] = kalla
     return land
+
+
+def spotify_via_musicbrainz(db, band):
+    """Spotify-ID från bandets MusicBrainz-länkar, för band där källan inte gav något ID."""
+    post = db.setdefault(band, {})
+    if post.get("spotify") or "mb_spotify" in post:
+        return post.get("spotify")
+    try:
+        if not post.get("mbid"):
+            hit = mb_namnsok(band)
+            if not hit:
+                post["mb_spotify"] = None
+                return None
+            post["mbid"] = hit["id"]
+        a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{post['mbid']}?inc=url-rels&fmt=json")
+    except Exception:  # noqa: BLE001
+        return None
+    sid = next((m.group(1) for r in a.get("relations", [])
+                for m in [re.search(r"open\.spotify\.com/artist/([0-9A-Za-z]{22})", (r.get("url") or {}).get("resource", ""))]
+                if m), None)
+    post["mb_spotify"] = sid
+    if sid:
+        post["spotify"] = sid
+    return sid
+
+
+def streamclout_lyssnare(sid):
+    """Månadslyssnare via streamclout.io:s API. Kräver en gratis nyckel (100 anrop/dag) i
+    hemligheten STREAMCLOUT_API_KEY. Ger (antal, datum) eller None."""
+    nyckel_ = os.environ.get("STREAMCLOUT_API_KEY")
+    if not nyckel_:
+        return None
+    req = urllib.request.Request(f"https://apiv2.streamclout.io/api/v1/artists/{sid}",
+                                 headers={"Authorization": f"Bearer {nyckel_}", "User-Agent": UA_BOT,
+                                          "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            n = json.load(r).get("monthly_listeners")
+        return (int(n), IDAG.isoformat()) if n else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+MMV_SENAST = [0.0]
+ENHET_DAGAR = {"second": 0, "minute": 0, "hour": 0, "day": 1, "week": 7, "month": 30, "year": 365}
+
+
+def mmv_lyssnare(sid):
+    """Månadslyssnare på Spotify enligt Music Metrics Vault (musicmetricsvault.com, öppen sida som
+    tillåter robotar). Siffran läses ur sidans beskrivning, som '1.7 million monthly listeners' eller
+    '19,275 monthly listeners', och datumet ur 'Last updated: 3 weeks ago'. Ger (antal, datum) eller None.
+    Sidans uppdateringsknapp används aldrig."""
+    vanta = 2.0 - (time.time() - MMV_SENAST[0])
+    if vanta > 0:
+        time.sleep(vanta)
+    MMV_SENAST[0] = time.time()
+    req = urllib.request.Request(f"https://www.musicmetricsvault.com/artists/x/{sid}", headers={"User-Agent": UA_BOT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            t = r.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.search(r'statistics: ([\d.,]+)( million| billion|K)? monthly listeners', t)
+    if not m:
+        return None
+    tal = float(m.group(1).replace(",", ""))
+    n = int(tal * {" million": 1e6, " billion": 1e9, "K": 1e3}.get(m.group(2), 1))
+    u = re.search(r"Last updated:\s*(\d+|an?|one)\s+(second|minute|hour|day|week|month|year)s? ago", t)
+    datum = IDAG
+    if u:
+        antal = 1 if u.group(1) in ("a", "an", "one") else int(u.group(1))
+        datum = IDAG - dt.timedelta(days=antal * ENHET_DAGAR[u.group(2)])
+    if datum < IDAG - dt.timedelta(days=400):
+        return None  # för gammal för att lita på
+    return (n, datum.isoformat()) if n else None
+
+
+def band_lyssnare(db, band, sid):
+    """Månadslyssnare på Spotify, sparade i band.json ("lyssnare", "datum", "kalla"). Hämtas på nytt när
+    siffran är äldre än LYSSNARE_MAX_ALDER dagar. Källor: streamclout-API:t (om nyckel finns), annars
+    Music Metrics Vault. "datum" är källans datum för siffran, "hamtad" när den senast hämtades.
+    Ger (antal, hämtad) där hämtad är True om ett anrop gjordes."""
+    post = db.setdefault(band, {})
+    if not sid:
+        return post.get("lyssnare"), False
+    if post.get("lyssnare") and not gammal(post.get("hamtad") or post.get("datum"), LYSSNARE_MAX_ALDER):
+        return post["lyssnare"], False
+    if not post.get("lyssnare") and not gammal(post.get("lyssnare_provad"), 7):
+        return None, False
+    svar, kalla = streamclout_lyssnare(sid), "streamclout"
+    if not svar:
+        svar, kalla = mmv_lyssnare(sid), "musicmetricsvault"
+    if svar:
+        post.update({"lyssnare": svar[0], "datum": svar[1], "kalla": kalla, "hamtad": IDAG.isoformat()})
+    else:
+        post["lyssnare_provad"] = IDAG.isoformat()
+    return post.get("lyssnare"), True
+
+def land_och_lyssnare(kal, db, band):
+    """Fyller i land (LB) och månadslyssnare (LS) för banden. Wikidata först i ett samlat anrop,
+    sedan MusicBrainz och Music Metrics Vault band för band."""
+    kal.setdefault("LB", {})
+    for hb in band:  # Spotify-ID från MusicBrainz för band som saknar det, så att fler källor kan användas
+        if not kal["SID"].get(hb) and not db.get(hb, {}).get("spotify_fel"):
+            sid = spotify_via_musicbrainz(db, hb)
+            if sid:
+                kal["SID"][hb] = sid
+    utan_land = [hb for hb in band if not kal["LB"].get(hb) and not db.get(hb, {}).get("land")]
+    wd = wikidata_land([kal["SID"].get(hb) for hb in utan_land])
+    nya_land, nya_ls, anrop = 0, 0, 0
+    for hb in band:
+        if not kal["LB"].get(hb):
+            land = band_land(db, hb, kal["SID"].get(hb), wd)
+            if land:
+                kal["LB"][hb] = land
+                nya_land += 1
+        if not kal["SID"].get(hb) and db.get(hb, {}).get("mbid") and not db[hb].get("spotify_fel"):
+            sid = spotify_via_musicbrainz(db, hb)
+            if sid:
+                kal["SID"][hb] = sid
+        if anrop >= LYSSNARE_MAX_PER_KORNING:
+            continue
+        fore = db.get(hb, {}).get("lyssnare")
+        n, hamtad = band_lyssnare(db, hb, kal["SID"].get(hb))
+        anrop += hamtad
+        if n and (hamtad and n != fore or not kal["LS"].get(hb)):
+            nya_ls += not kal["LS"].get(hb)
+            kal["LS"][hb] = lyssnare_text(n)
+    print(f"Land: {nya_land} nya ({sum(1 for hb in band if kal['LB'].get(hb))} av {len(band)} band). "
+          f"Lyssnare: {nya_ls} nya ({sum(1 for hb in band if kal['LS'].get(hb))} av {len(band)}), {anrop} hämtningar.")
+
+
+def cmd_land_lyssnare(_args):
+    """Bara land och lyssnare för alla band i kalendern (utan Spotify-nycklar)."""
+    kal, db = las(KAL), band_db()
+    land_och_lyssnare(kal, db, sorted({huvudband(c["a"]) for c in kal["C"]}))
+    skriv(KAL, kal)
+    skriv(BAND, db)
 
 
 def ladda_bild(url, fil):
@@ -778,6 +1041,8 @@ def cmd_berika(_args):
                 deezer_fans(db, hb)
             did = info.get("deezer_id")
         sp = spotify_artist(token, hb, sid) if token else None
+        if sp and sp["id"] == info.get("spotify_fel"):
+            sp = None  # känt fel band med samma namn (se "spotify_fel" i band.json)
         if sp:
             kal["SID"].setdefault(hb, sp["id"])
             if sp["genrer"] and hb not in kal["GN"]:
@@ -806,14 +1071,7 @@ def cmd_berika(_args):
                     pass
         klara.append(hb)
     uppgradera_bilder(kal, db, token)
-    kal.setdefault("LB", {})
-    for b in band:
-        hb = huvudband(b)
-        if hb in kal["LB"]:
-            continue
-        land = land_via_musicbrainz(db, hb, kal["SID"].get(hb))
-        if land:
-            kal["LB"][hb] = land
+    land_och_lyssnare(kal, db, sorted({huvudband(b) for b in band}))
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -1226,7 +1484,7 @@ def cmd_testmejl(_args):
 
 
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,
-             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "festivaler": cmd_festivaler, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
+             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
              "testmejl": cmd_testmejl}
 
 if __name__ == "__main__":
