@@ -1,0 +1,6 @@
+kallor.json
+kandidater.json
+nya-bilder.json
+__pycache__/
+*.tmp
+_site/
