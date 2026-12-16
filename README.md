@@ -19,4 +19,7 @@ Vad som lades till syns i `rapport.md`. Regler (länder, gränser, uteslutna ban
 Spotify-nycklarna ligger som hemligheter i repots inställningar (Settings → Secrets and
 variables → Actions: `SPOTIFY_CLIENT_ID` och `SPOTIFY_CLIENT_SECRET`), aldrig i koden.
 
+Nyhetsbrevet skickas som HTML-mejl via Resend om hemligheterna `RESEND_API_KEY` och `MAIL_TILL`
+finns. Annars skickas en enkel lista som GitHub-ärende (issue) som GitHub mejlar.
+
 Köra direkt: fliken **Actions** → **Uppdatera kalendern** → **Run workflow**.
