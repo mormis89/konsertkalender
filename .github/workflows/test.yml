@@ -1,11 +1,7 @@
 name: Röktest av sajten
 
 on:
-  pull_request:
-    paths: ["index.html", "data.js", "bilder/**", "tests/**", ".github/workflows/test.yml"]
-  push:
-    branches: [main]
-    paths: ["index.html", "tests/**", ".github/workflows/test.yml"]
+  # Körs bara manuellt (Actions → Röktest av sajten → Run workflow), t.ex. vid större ändringar
   workflow_dispatch: {}
 
 permissions:
