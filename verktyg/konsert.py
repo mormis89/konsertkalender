@@ -659,6 +659,54 @@ def deezer_via_musicbrainz(db, band, sid):
     return did
 
 
+ISOLAND = {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland", "IS": "Island", "DE": "Tyskland",
+           "GB": "Storbritannien", "US": "USA", "CA": "Kanada", "FR": "Frankrike", "IT": "Italien", "ES": "Spanien",
+           "PT": "Portugal", "NL": "Nederländerna", "BE": "Belgien", "CH": "Schweiz", "AT": "Österrike",
+           "PL": "Polen", "CZ": "Tjeckien", "GR": "Grekland", "IE": "Irland", "AU": "Australien", "NZ": "Nya Zeeland",
+           "JP": "Japan", "BR": "Brasilien", "MX": "Mexiko", "EE": "Estland", "LV": "Lettland", "LT": "Litauen",
+           "HU": "Ungern", "RO": "Rumänien", "UA": "Ukraina", "RU": "Ryssland", "IL": "Israel", "ZA": "Sydafrika",
+           "AR": "Argentina", "CL": "Chile", "XW": "Flera länder", "XE": "Europa"}
+
+
+def land_via_musicbrainz(db, band, sid):
+    """Bandets ursprungsland (på svenska) via MusicBrainz, utifrån Spotify-ID. Sparas i band.json som
+    "land". Ger None om MusicBrainz inte känner bandet. Misslyckade anrop sparas inte, så de provas igen."""
+    post = db.setdefault(band, {})
+    if "land" in post:
+        return post["land"]
+    try:
+        mbid = post.get("mbid")
+        if not mbid and sid:
+            q = urllib.parse.quote(f"https://open.spotify.com/artist/{sid}", safe="")
+            u = musicbrainz(f"https://musicbrainz.org/ws/2/url?resource={q}&inc=artist-rels&fmt=json")
+            mbid = next((r["artist"]["id"] for r in u.get("relations", []) if r.get("artist")), None)
+            if mbid:
+                post["mbid"] = mbid
+        land, a = None, None
+        if mbid:
+            a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?fmt=json")
+        else:
+            # Reserv: namnsökning, men bara när exakt ett band i MusicBrainz har just det namnet,
+            # så att namnkrockar (som "Funeral") inte ger fel land.
+            q = urllib.parse.quote(f'artist:"{band}"')
+            r = musicbrainz(f"https://musicbrainz.org/ws/2/artist/?query={q}&limit=10&fmt=json")
+            lika = [x for x in r.get("artists", []) if norm(x.get("name", "")) == norm(band)]
+            if len(lika) == 1:
+                a = lika[0]
+        if a:
+            kod = a.get("country") or next(iter((a.get("area") or {}).get("iso-3166-1-codes") or []), None)
+            if kod:
+                land = ISOLAND.get(kod, kod)
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            return None
+        land = None
+    except Exception:  # noqa: BLE001
+        return None
+    post["land"] = land
+    return land
+
+
 def ladda_bild(url, fil):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (konsertkalender)"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -758,6 +806,14 @@ def cmd_berika(_args):
                     pass
         klara.append(hb)
     uppgradera_bilder(kal, db, token)
+    kal.setdefault("LB", {})
+    for b in band:
+        hb = huvudband(b)
+        if hb in kal["LB"]:
+            continue
+        land = land_via_musicbrainz(db, hb, kal["SID"].get(hb))
+        if land:
+            kal["LB"][hb] = land
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -884,8 +940,12 @@ def rensa_passerade(kal):
 
 def cmd_bygg(_args):
     kal = las(KAL)
+    kal.setdefault("LB", {})
     rensa_passerade(kal)
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "IMG", "IB", "W", "TS", "CP"]
+    db = band_db()
+    kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
+                 if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
