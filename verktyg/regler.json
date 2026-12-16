@@ -120,5 +120,129 @@
   "Rock",
   "Punk/Hardcore"
  ],
- "skapa_spellista": true
+ "skapa_spellista": true,
+ "festivalsajter": [
+  {
+   "festival": "Hellfest",
+   "url": "https://hellfest.fr/en/line-up",
+   "val": {
+    "tagg": "a",
+    "klass": "lineup__stage-artist-name"
+   }
+  },
+  {
+   "festival": "Graspop Metal Meeting",
+   "url": "https://www.graspop.be/en/line-up/list",
+   "val": {
+    "tagg": "h3",
+    "klass": "artist__name"
+   }
+  },
+  {
+   "festival": "Rock am Ring / Rock im Park",
+   "url": "https://www.rock-am-ring.com/en/line-up",
+   "val": {
+    "tagg": "span",
+    "klass": "name artist-label"
+   }
+  },
+  {
+   "festival": "Alcatraz Metal Festival",
+   "url": "https://www.alcatraz.be/en/line-up/",
+   "val": [
+    {
+     "tagg": "h4",
+     "klass": "card-title"
+    },
+    {
+     "tagg": "h5",
+     "klass": "card-title"
+    }
+   ]
+  },
+  {
+   "festival": "Sweden Rock Festival",
+   "url": "https://swedenrock.com/en/line-up",
+   "val": {
+    "tagg": "h3",
+    "klass": "inline font-bold"
+   }
+  },
+  {
+   "festival": "Brutal Assault",
+   "url": "https://brutalassault.cz/en/line-up",
+   "val": {
+    "tagg": "strong",
+    "klass": "band_lineup_title"
+   }
+  },
+  {
+   "festival": "Copenhell",
+   "url": "https://copenhell.dk/program/",
+   "val": {
+    "tagg": "h3",
+    "klass": "font-display"
+   }
+  },
+  {
+   "festival": "Summer Breeze",
+   "url": "https://www.summer-breeze.de/en/bands/",
+   "val": {
+    "tagg": "h3",
+    "klass": "teaser__title"
+   }
+  },
+  {
+   "festival": "Download Festival",
+   "url": "https://downloadfestival.co.uk/artists-a-z/",
+   "val": {
+    "tagg": "div",
+    "klass": "artist-title"
+   }
+  },
+  {
+   "festival": "Party.San Metal Open Air",
+   "url": "https://www.party-san.de/bands-2027",
+   "val": {
+    "tagg": "h3",
+    "klass": "",
+    "inom": "card-body"
+   }
+  },
+  {
+   "festival": "Reload Festival",
+   "url": "https://reload-festival.de/bands",
+   "val": {
+    "tagg": "h2",
+    "klass": "",
+    "inom": "artist-overview-single"
+   }
+  },
+  {
+   "festival": "Motocultor",
+   "url": "https://www.motocultor-festival.com/en/",
+   "val": {
+    "tagg": "span",
+    "klass": "lineup__name"
+   }
+  },
+  {
+   "festival": "Rockharz",
+   "url": "https://www.rockharz-festival.com/bands",
+   "typ": "regex",
+   "monster": "<a class=\"ngg-simplelightbox\" title=\"([^\"]+)\""
+  },
+  {
+   "festival": "Bloodstock Open Air",
+   "url": "https://bloodstock.uk.com/",
+   "typ": "regex",
+   "monster": "alt=\"Band Logo for ([^\"]+)\""
+  },
+  {
+   "festival": "Wacken Open Air",
+   "url": "https://www.wacken.com/fileadmin/Json/bandlist-concert.json",
+   "typ": "wacken",
+   "ar": 2027
+  }
+ ]
 }
