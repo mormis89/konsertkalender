@@ -277,6 +277,24 @@ nav button:hover{color:#fff}
 .db .xi,.db>.sg,.db .tl{margin:0;background:var(--sf);border:1px solid var(--bd);border-radius:.9rem;padding:.9rem 1.1rem}
 .db .tl{padding:0}
 }
+
+/* Justeringar efter Tims synpunkter */
+h3{color:var(--ac);font-weight:800;font-size:.78rem}h3 span{color:var(--mu)}
+h3{border-left:3px solid var(--ac);margin:.9rem 0 .2rem .5rem;padding:.1rem .75rem .1rem .6rem}
+.d{min-width:3.2rem}.d.w b{font-size:1.05rem;white-space:nowrap}.d i{white-space:nowrap;font-size:.66rem}
+.r{grid-template-columns:3.4rem 3.1rem 1fr auto}
+small.av{color:var(--mu)}small.av.no{font-style:italic}
+.sg a.f .on,.sg a.f:hover .on{background:var(--acs);color:var(--acx);border:1px solid var(--ac)}
+.sg a.f .on svg{color:var(--acx)}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;padding:.4rem var(--gx);font-size:.8rem;border-bottom:1px solid color-mix(in srgb,var(--ac) 25%,transparent)}
+.purp{margin:0;flex:1 1 100%;font-weight:700;color:var(--ink);font-size:.82rem}
+.intro,.upd{margin:0;font-size:.78rem}.info .src{margin:0;flex:0 0 auto}.info .src[open]{flex-basis:100%}.info .src summary{font-weight:700;color:var(--ac)}
+@media(min-width:1000px){.info{flex-wrap:nowrap;padding-block:.35rem;gap:1.2rem}.purp{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info .src[open]{flex-basis:auto;position:relative}.intro,.upd,.info .src{white-space:nowrap;flex:none}
+.info .src[open] div{position:absolute;right:0;top:1.6rem;width:min(34rem,80vw);z-index:12;box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:normal;background:var(--sf)}
+.r{grid-template-columns:3.4rem 3.1rem 1fr}}
+@media(max-width:1499px){.dk{display:none!important}}
+.sh.pop{background:transparent;display:block}.sh.pop[hidden]{display:none}
+.sh.pop .pn{position:fixed;max-width:none;border-radius:1rem;border:1px solid var(--bd);box-shadow:0 14px 44px rgba(0,0,0,.3);background:var(--sf);animation:dpop .16s ease-out;transform-origin:top left}
 </style></head><body>
 <main>
 <header>
@@ -290,8 +308,8 @@ nav button:hover{color:#fff}
 <button id="mfav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Mina band</button>
 </nav>
 </header>
-<div class="info"><div class="ib"><p class="intro" id="intro"></p><span class="upd" id="upd"></span></div>
-<details class="src"><summary><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Bra att veta: var kommer informationen ifrån?</summary><div>
+<div class="info"><p class="purp">Alla rock- och metalspelningar i Sverige och Europa på ett ställe, med extra info om banden</p><p class="intro" id="intro"></p><span class="upd" id="upd"></span>
+<details class="src"><summary><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Bra att veta och källor</summary><div>
 Kalendern uppdateras automatiskt måndag, onsdag och fredag morgon.
 <ul>
 <li><b>Konserter och biljetter:</b> Live Nation (Sverige, Danmark, Norge, Finland och Tyskland), spelning.se, VEGA i Köpenhamn och Kafé de Luxe.</li>
@@ -472,7 +490,8 @@ $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button
 '<h4>Visa</h4><div class="ops"><button class="op'+(S.ny?" on":"")+'" id="pny">Bara nytt</button><button class="op'+(S.free?" on":"")+'" id="pfr">Dölj slutsålda</button></div>'+
 '<h4 id="nsec">Nära mig</h4><select id="pno" aria-label="Utgå från"><option value="">Välj var du utgår från</option><option value="@"'+(NR.o&&NR.o.me?" selected":"")+'>Min position (GPS)</option>'+ORIG.map(c=>'<option'+(NR.o&&!NR.o.me&&NR.o.n==c?" selected":"")+'>'+e(c)+'</option>').join("")+'</select><p class="hint" id="pnh">'+(NR.o?(NR.o.me?"Utgår från din position.":"Utgår från "+e(NR.o.n)+"."):"Välj en stad eller använd din position för att se avstånd och sortera på det.")+'</p>'+
 (NR.o?'<div class="ops" style="margin-top:.6rem">'+[[0,"Alla avstånd"],[50,"Inom 50 km"],[100,"Inom 100 km"],[200,"Inom 200 km"],[400,"Inom 400 km"]].map(r=>'<button class="op'+(NR.r==r[0]?" on":"")+'" data-r="'+r[0]+'">'+r[1]+'</button>').join("")+'</div><div class="ops" style="margin-top:.5rem"><button class="op'+(NR.sort?" on":"")+'" data-ns="1">Närmast först</button><button class="op'+(NR.sort?"":" on")+'" data-ns="0">Datumordning</button></div>':'')}
-function openFilter(){panel();$("sh").hidden=false}
+function openFilter(){panel();const sh=$("sh"),pn=sh.firstElementChild;sh.hidden=false;pn.removeAttribute("style");sh.classList.toggle("pop",DESK());
+if(DESK()){const r=$("fb").getBoundingClientRect(),w=Math.min(26*17,innerWidth-16),L=Math.max(8,Math.min(r.left,innerWidth-w-8));pn.style.cssText="left:"+L+"px;top:"+(r.bottom+8)+"px;width:"+w+"px;max-height:calc(100dvh - "+(r.bottom+24)+"px)"}}
 function openNear(msg){openFilter();const n=$("nsec");if(n)n.scrollIntoView({block:"start"});const h=$("pnh");if(h&&msg){h.className="hint err";h.textContent=msg}}
 function nbBusy(on){$("nb").classList.toggle("busy",on);$("nbt").textContent=on?"Söker…":"Nära mig"}
 $("nb").onclick=()=>{if(NR.o){NR.o=null;NR.r=0;saveNR();go();toast("Nära mig är avstängt.");return}
@@ -504,7 +523,7 @@ const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
 function similar(x){const R=(typeof RA!="undefined"&&(RA[x.a]||RA[x.a.replace(/\s*\(.*\)\s*$/,"")]))||[];if(!R.length)return"";
 return'<div>'+IC.users+'<span>Liknande artister<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Har kommande spelning, visa den">'+e(b)+'<span class="on">'+IC.cal+'Har kommande spelning</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>'}).join("")+'</span></span></div>'}
 function tourList(T){return'<div class="tl"><div class="tlh">Turnén · '+T.length+' datum</div>'+T.map(y=>{const d=K.dt(y.i),st=K.status(y),pr=K.price(y),so=K.soldOut(y),km=NR.o&&dist(y)!=null?kmTxt(dist(y)):"";
-return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,st||pr].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
+return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,pr,st||NOAV].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
 /* Spellistor: färdig lista från Spotify (SP, hittas av uppdateringsskriptet). Ingen inloggning hos Spotify. */
 const SPOT='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
 const SPL0=typeof SP!="undefined"?SP:{};
@@ -514,18 +533,20 @@ function splBtn(x,k){const p=SPL0[x.n];
 if(p&&/^[0-9A-Za-z]{22}$/.test(p.id))return'<a class="spl" href="https://open.spotify.com/playlist/'+p.id+'" target="_blank" rel="noopener" title="'+e(p.namn+(p.av?" av "+p.av:"")+(p.latar?", "+p.latar+" låtar":""))+'">'+SPOT+'Spellista</a>';
 const m=myLists()[fkey(x)];if(m&&/^[0-9A-Za-z]{22}$/.test(m))return'<a class="spl" href="https://open.spotify.com/playlist/'+m+'" target="_blank" rel="noopener">'+SPOT+'Din spellista</a>';
 return''}
-function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x);
+const NOAV="Ingen info om biljettillgänglighet";
+function tkRow(st,pr){return'<div>'+IC.tk+'<span>'+e(pr||"Pris saknas")+'<small class="av'+(st?"":" no")+'">'+e(st||NOAV)+'</small></span></div>'}
+function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x),rg=f&&String(x.d).match(/^\s*(\d+)\s*[–-]\s*(\d+)/),wdr=rg?K.WD[d.getDay()]+"–"+K.WD[new Date(d.getFullYear(),d.getMonth(),+rg[2]).getDay()]:K.WD[d.getDay()];
 const ls0=f?"":lisShort(x),lsS=ls0?'<span class="lis">'+e(ls0)+'</span>':'';
 const T=x._t,tb=T?'<span class="tur">Turné · '+T.length+' datum</span>':'';
 const line=T?tb+lsS:so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
 let info="";
-if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+wpRow(x.n,true)+(pr?'<div>'+IC.tk+'<span>'+e(pr)+'</span></div>':'')+'</div>'+
+if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+wpRow(x.n,true)+tkRow(st,pr)+'</div>'+
 (x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=pick(TT,x.a)||[],ls=K.listeners(x),gn=pick(GN,x.a),lb=K.land(x);
-info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T&&(st||pr)?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
+info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T?tkRow(st,pr):'')+
 wpRow(x.a,false,gn,lb)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+t.slice(0,3).map(n=>'<a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener" class="spa" title="Spela '+e(n)+' på Spotify">'+SPOT+e(n)+'</a>').join("")+'</span></span></div>':'')+similar(x)+'</div>'}
-return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
+return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+wdr+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
 function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("dt").innerHTML="";SELX=null;$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
