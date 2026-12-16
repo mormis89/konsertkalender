@@ -283,6 +283,7 @@ h3{color:var(--ac);font-weight:800;font-size:.78rem}h3 span{color:var(--mu)}
 h3{border-left:3px solid var(--ac);margin:.9rem 0 .2rem .5rem;padding:.1rem .75rem .1rem .6rem}
 .d{min-width:3.2rem}.d.w b{font-size:1.05rem;white-space:nowrap}.d i{white-space:nowrap;font-size:.66rem}
 .r{grid-template-columns:3.4rem 3.1rem 1fr auto}
+.tmb{display:inline-block;margin:.25rem 0 .1rem .4rem;padding:.3rem .75rem;border:1px solid var(--ac);border-radius:999px;color:var(--ac);font-weight:700;font-size:.85rem;text-decoration:none}.tmb:hover{background:var(--ac);color:var(--onac)}
 small.av{color:var(--mu)}small.av.no{font-style:italic}
 .sg a.f .on,.sg a.f:hover .on{background:var(--acs);color:var(--acx);border:1px solid var(--ac)}
 .sg a.f .on svg{color:var(--acx)}
@@ -534,13 +535,18 @@ if(p&&/^[0-9A-Za-z]{22}$/.test(p.id))return'<a class="spl" href="https://open.sp
 const m=myLists()[fkey(x)];if(m&&/^[0-9A-Za-z]{22}$/.test(m))return'<a class="spl" href="https://open.spotify.com/playlist/'+m+'" target="_blank" rel="noopener">'+SPOT+'Din spellista</a>';
 return''}
 const NOAV="Ingen info om biljettillgänglighet";
-function tkRow(st,pr){return'<div>'+IC.tk+'<span>'+e(pr||"Pris saknas")+'<small class="av'+(st?"":" no")+'">'+e(st||NOAV)+'</small></span></div>'}
+/* Festivaler där priset bara finns hos Ticketmaster: ersätt förklaringen med en länkknapp */
+function tmClean(x,pr){pr=pr||"";if(!x||!x.n||!/ticketmaster/i.test(pr))return{t:pr,l:""};
+const A=pr.split(/(?<=\.)\s+/),B=A.filter(q=>!/^pris(er)?\b[^.]*ticketmaster/i.test(q));if(B.length==A.length)return{t:pr,l:""};
+const tld={"Danmark":"dk","Norge":"no","Sverige":"se","Finland":"fi","Tyskland":"de"}[x.co]||"com",u=K.safe(x.u);
+return{t:B.join(" "),l:/^https:\/\/www\.ticketmaster\.[a-z.]+\/event\//.test(u)?u:"https://www.ticketmaster."+tld+"/search?q="+encodeURIComponent(x.n)}}
+function tkRow(st,pr,x){const c=tmClean(x,pr);pr=c.t;return'<div>'+IC.tk+'<span>'+e(pr||(c.l?"":"Pris saknas"))+(c.l?'<a class="tmb" href="'+e(c.l)+'" target="_blank" rel="noopener">Se priser hos Ticketmaster</a>':'')+'<small class="av'+(st?"":" no")+'">'+e(st||NOAV)+'</small></span></div>'}
 function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x),rg=f&&String(x.d).match(/^\s*(\d+)\s*[–-]\s*(\d+)/),wdr=rg?K.WD[d.getDay()]+"–"+K.WD[new Date(d.getFullYear(),d.getMonth(),+rg[2]).getDay()]:K.WD[d.getDay()];
 const ls0=f?"":lisShort(x),lsS=ls0?'<span class="lis">'+e(ls0)+'</span>':'';
 const T=x._t,tb=T?'<span class="tur">Turné · '+T.length+' datum</span>':'';
 const line=T?tb+lsS:so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
 let info="";
-if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+wpRow(x.n,true)+tkRow(st,pr)+'</div>'+
+if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+wpRow(x.n,true)+tkRow(st,pr,x)+'</div>'+
 (x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=pick(TT,x.a)||[],ls=K.listeners(x),gn=pick(GN,x.a),lb=K.land(x);
 info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T?tkRow(st,pr):'')+
@@ -593,7 +599,7 @@ function dhead(x){const f=!!x.n,nm=K.name(x),img=K.pic(x),T=x._t,d=K.dt(x.i),st=
 const kick=f?x.d+(x.pl?" · "+x.pl:""):T?"Turné · "+T.length+" datum":(+x.i.slice(8))+" "+K.MOL[d.getMonth()]+" "+x.i.slice(0,4)+" · "+x.v;
 const where=f?x.pl+", "+x.co:T?[...new Set(T.map(K.city))].join(", "):x.v+", "+x.c+", "+x.co;
 const bg=(K.isNew(x)?'<span class="bg2 n">NY</span>':'')+(K.soldOut(x)?'<span class="bg2 s">Slutsålt</span>':'');
-return'<div class="dh">'+(img?'<img class="dimg" src="'+e(img)+'" alt="" width="132" height="132" decoding="async">':'<div class="dimg" style="--h:'+K.hue(nm)+'">'+e(K.ini(nm))+'</div>')+'<div><div class="kick">'+e(kick)+'</div><h2>'+e(nm)+'</h2><div class="inf"><span>'+IC.pin+e(where)+'</span>'+(!T&&(st||pr)?'<span>'+IC.tk+e(st||pr)+'</span>':'')+'</div>'+(bg?'<div class="bgs">'+bg+'</div>':'')+'</div></div>'}
+return'<div class="dh">'+(img?'<img class="dimg" src="'+e(img)+'" alt="" width="132" height="132" decoding="async">':'<div class="dimg" style="--h:'+K.hue(nm)+'">'+e(K.ini(nm))+'</div>')+'<div><div class="kick">'+e(kick)+'</div><h2>'+e(nm)+'</h2><div class="inf"><span>'+IC.pin+e(where)+'</span>'+(!T&&(st||tmClean(x,pr).t)?'<span>'+IC.tk+e(st||tmClean(x,pr).t)+'</span>':'')+'</div>'+(bg?'<div class="bgs">'+bg+'</div>':'')+'</div></div>'}
 function choose(k){const x=cur[k],src=$("x"+k);if(!x||!src)return;SELX=x;
 document.querySelectorAll(".r.on").forEach(r=>{r.classList.remove("on");r.setAttribute("aria-expanded","false")});
 const r=document.querySelector('.r[data-o="'+k+'"]');if(r){r.classList.add("on");r.setAttribute("aria-expanded","true")}
