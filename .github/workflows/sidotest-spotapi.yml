@@ -1,0 +1,25 @@
+name: Sidotest SpotAPI
+# Isolerat test. Inga hemligheter, ingen skrivning till repot, rör inte sajten eller uppdateringen.
+on:
+  push:
+    branches: [claude/project-thread-vh39sk]
+    paths: ["sidotest/**", ".github/workflows/sidotest-spotapi.yml"]
+permissions:
+  contents: read
+jobs:
+  spotapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installera SpotAPI (fast version)
+        run: pip install "spotapi==2.1.3"
+      - name: Kör test (20 band)
+        run: python sidotest/spotapi_test.py 20 | tee sidotest/logg.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spotapi-resultat
+          path: sidotest/
