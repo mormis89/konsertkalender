@@ -8,7 +8,10 @@ Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Action
 1. hämtar konserter från Live Nation (SE/DK), spelning.se, VEGA i Köpenhamn och Kafé de luxe (öppna flöden),
 2. uppdaterar biljettstatus, pris och direktlänkar,
 3. lägger in nya rock- och metalkonserter (populära band och gränsfall enligt Deezer),
-4. uppdaterar line-up för svenska festivaler och lägger till nya rock- och metalfestivaler från spelning.se,
+4. uppdaterar line-up för svenska festivaler och lägger till nya rock- och metalfestivaler från spelning.se. Dessutom läses line-up direkt från 15 europeiska festivalers egna
+   sajter (Hellfest, Graspop, Wacken, Copenhell, Rock am Ring, Brutal Assault m.fl., se `festivalsajter` i
+   `verktyg/regler.json`). Bara band läggs till, aldrig tas några bort. En sajt som ändrats (för få namn eller en
+   lista som inte liknar den vi har) hoppas över och ger ett larm,
 5. hämtar topplåtar och bandbilder (Spotify och Deezer; MusicBrainz ser till att rätt band väljs när flera heter likadant),
    samt bandens ursprungsland (Wikidata via Spotify-ID, annars MusicBrainz) och månadslyssnare på Spotify
    (Music Metrics Vault, eller streamclout.io:s API om hemligheten `STREAMCLOUT_API_KEY` finns; gratisnyckel
