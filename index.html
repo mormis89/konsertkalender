@@ -130,13 +130,20 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .kp-p{width:3rem;height:3rem;border-radius:.65rem;font-size:.85rem}.kp-t b{font-size:1rem}.kp-t small{font-size:.82rem}
 #map .leaflet-control-zoom{transition:opacity .15s}#map.pop .leaflet-control-zoom{opacity:0;pointer-events:none}
 /* delningsmeny */
-.dpn{padding-bottom:calc(.8rem + env(safe-area-inset-bottom))}
+.sh.dsh{background:transparent;display:block}.sh.dsh[hidden]{display:none}
+.dpn{position:fixed;width:min(21rem,calc(100vw - 1rem));max-width:none;max-height:none;border-radius:1rem;border:1px solid var(--bd);box-shadow:0 12px 40px rgba(0,0,0,.28);padding:.2rem .3rem .6rem;transform-origin:var(--ox,50%) var(--oy,0);animation:dpop .16s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes dpop{from{opacity:0;transform:scale(.88) translateY(-6px)}to{opacity:1;transform:none}}
+.dpn .ph h2{font-size:1.05rem}.dpn .dpv{margin:.1rem 0 .7rem}.dpn .dgr{grid-template-columns:repeat(4,1fr);row-gap:.2rem}
+.dpn .dsb{animation:dpop .22s both}.dpn .dsb:nth-child(2){animation-delay:.03s}.dpn .dsb:nth-child(3){animation-delay:.06s}.dpn .dsb:nth-child(4){animation-delay:.09s}.dpn .dsb:nth-child(5){animation-delay:.12s}.dpn .dsb:nth-child(6){animation-delay:.15s}
+.dnote{margin:.6rem .3rem 0;font-size:.78rem;color:var(--mu);line-height:1.35}
+@media(prefers-reduced-motion:reduce){.dpn,.dpn .dsb{animation:none}}
 .dpv{display:grid;grid-template-columns:3.5rem 1fr;gap:.8rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--bd);border-radius:.9rem;background:var(--soft);margin:.3rem 0 1rem}.dpv b{display:block;font-weight:800}.dpv span{display:block;font-size:.88rem;color:var(--mu)}
 .dgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.6rem,1fr));gap:.3rem}
 .dsb{display:flex;flex-direction:column;align-items:center;gap:.4rem;border:0;background:none;padding:.4rem 0;color:inherit;text-decoration:none;font-size:.74rem;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
 .dsi{width:3.1rem;height:3.1rem;border-radius:50%;display:grid;place-items:center;color:#fff}.dsi svg{width:1.6rem;height:1.6rem}
 
 /* putsning: hover, Spotify-märkning, spelningsbadge */
+.top3 .spa svg{width:.95em;height:.95em;color:#1DB954;margin:0 .4rem -.12em 0}.top3 li::marker{color:var(--mu)}
 .sg .spa svg{width:.95em;height:.95em;color:#1DB954;margin:0 .35rem -.12em 0;vertical-align:baseline}
 .xi small.spn{display:block;margin-top:.1rem;color:var(--mu);font-size:.78rem}
 .sg a.f{display:inline-flex;align-items:center;gap:.1rem;padding:.2rem .35rem .2rem .7rem;background:var(--bg);border:1.5px solid var(--ac);color:inherit}
@@ -210,7 +217,7 @@ Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details
 </nav>
 <div class="sh" id="sh" hidden><div class="pn" role="dialog" aria-label="Filter"><div class="ph"><h2>Filter</h2><button id="px" aria-label="Stäng">×</button></div>
 <div class="pb" id="pb"></div><div class="pf"><button id="pr">Rensa</button><button class="ok" id="po">Visa</button></div></div></div>
-<div class="sh" id="dsh" hidden><div class="pn dpn" role="dialog" aria-label="Dela"><div class="ph"><h2>Dela</h2><button id="dx" aria-label="Stäng">×</button></div><div class="pb"><div class="dpv" id="dpv"></div><div class="dgr" id="dgr"></div></div></div></div>
+<div class="sh dsh" id="dsh" hidden><div class="pn dpn" id="dpn" role="dialog" aria-label="Dela"><div class="ph"><h2>Dela</h2><button id="dx" aria-label="Stäng">×</button></div><div class="pb"><div class="dpv" id="dpv"></div><div class="dgr" id="dgr"></div><p class="dnote" id="dnote" hidden></p></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script>
@@ -302,22 +309,42 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on"
 function copy(txt){const ok=()=>toast("Länken är kopierad. Klistra in den i ett meddelande."),old=()=>{const a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(er){}a.remove();r?ok():toast("Kunde inte kopiera. Länk: "+txt.split("\n").pop())};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,old);else old()}
 function shareInfo(x){const p=x.i.split("-"),nar=x.n?x.d:(+p[2])+" "+K.MOL[+p[1]-1]+" "+p[0];
-const dir=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"");return{url:dir+"s/"+slug(x),txt:[K.name(x),x.n?x.pl:x.v+", "+x.c,nar].join(" · ")}}
+/* Länken i delningen går till själva spelningen (biljett- eller eventsidan), inte till Rockkalendern */
+const dir=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,""),g=K.safe(x.n?(W[x.n]||x.u):x.u);return{url:g&&g!="#"?g:dir+"s/"+slug(x),txt:[K.name(x),x.n?x.pl:x.v+", "+x.c,nar].join(" · ")}}
 const SI=(bg,p,c)=>'<span class="dsi" style="background:'+bg+(c?';color:'+c:'')+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+p+'</svg></span>';
-let SX=null;
-function shareX(x){SX=x;const s=shareInfo(x),full=s.txt+"\n"+s.url,en=encodeURIComponent,mob=matchMedia("(pointer:coarse)").matches,im=K.pic(x);
+let SX=null,SY=0;
+const IG='<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>';
+const MSG='<path d="M12 2.5C6.6 2.5 2.5 6.4 2.5 11.4c0 2.7 1.2 5 3.2 6.6V21.5l3-1.7c1 .3 2.1.4 3.3.4 5.4 0 9.5-3.9 9.5-8.8S17.4 2.5 12 2.5zm1 11.8-2.4-2.6-4.7 2.6 5.2-5.5 2.5 2.6 4.6-2.6z"/>';
+const MSGBG="linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5c87)",IGBG="linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#4f5bd5)";
+function nativeShare(x){const s=shareInfo(x);return navigator.share({title:K.name(x),text:s.txt,url:s.url})}
+function shareX(x,bt){const s=shareInfo(x),full=s.txt+"\n"+s.url,en=encodeURIComponent,mob=matchMedia("(pointer:coarse)").matches;
+/* På mobil används telefonens egen delningsruta (där finns Messenger, Instagram m.fl.) */
+if(mob&&navigator.share){SX=null;nativeShare(x).catch(()=>{});return}
+SX=x;const im=K.pic(x);
 $("dpv").innerHTML='<div class="th" style="--h:'+K.hue(K.name(x))+(im?';background-image:url('+im+')':'')+'">'+(im?'':e(K.ini(K.name(x))))+'</div><div><b>'+e(K.name(x))+'</b><span>'+e(s.txt.split(" · ").slice(1).join(" · "))+'</span></div>';
 const B=[];
-if(mob)B.push(['<a class="dsb" href="fb-messenger://share/?link='+en(s.url)+'">',SI("linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5c87)",'<path d="M12 2.5C6.6 2.5 2.5 6.4 2.5 11.4c0 2.7 1.2 5 3.2 6.6V21.5l3-1.7c1 .3 2.1.4 3.3.4 5.4 0 9.5-3.9 9.5-8.8S17.4 2.5 12 2.5zm1 11.8-2.4-2.6-4.7 2.6 5.2-5.5 2.5 2.6 4.6-2.6z"/>'),"Messenger"]);
 B.push(['<a class="dsb" href="https://wa.me/?text='+en(full)+'" target="_blank" rel="noopener">',SI("#25d366",'<path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm5.3 13.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/>'),"WhatsApp"]);
+B.push(mob?['<a class="dsb" href="fb-messenger://share/?link='+en(s.url)+'">',SI(MSGBG,MSG),"Messenger"]:['<button class="dsb" id="dms" type="button">',SI(MSGBG,MSG),"Messenger"]);
+B.push(['<button class="dsb" id="dig" type="button">',SI(IGBG,IG),"Instagram"]);
 if(mob)B.push(['<a class="dsb" href="sms:?&body='+en(full)+'">',SI("#34c759",'<path d="M12 3C6.8 3 2.5 6.5 2.5 10.9c0 2.4 1.3 4.6 3.4 6.1-.2 1.5-.9 2.9-2 3.9 2.2 0 4-.8 5.3-1.9 1 .3 1.9.4 2.8.4 5.2 0 9.5-3.5 9.5-7.9S17.2 3 12 3z"/>'),"Sms"]);
 B.push(['<button class="dsb" id="dcp" type="button">',SI("var(--ink)",'<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0z"/><path d="M8.5 11.3 6.4 13.4a3 3 0 0 0 4.2 4.2l2.1-2.1 1.4 1.4-2.1 2.1a5 5 0 0 1-7-7l2.1-2.1zm7-.6 2.1-2.1a3 3 0 0 0-4.2-4.2l-2.1 2.1L9.9 5l2.1-2.1a5 5 0 0 1 7 7l-2.1 2.1z"/>',"var(--bg)"),"Kopiera länk"]);
-if(navigator.share&&mob)B.push(['<button class="dsb" id="dmr" type="button">',SI("var(--soft)",'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',"var(--ink)"),"Mer"]);
+if(navigator.share)B.push(['<button class="dsb" id="dmr" type="button">',SI("var(--soft)",'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',"var(--ink)"),"Mer"]);
 $("dgr").innerHTML=B.map(b=>b[0]+b[1]+'<span>'+b[2]+'</span>'+(b[0][1]=="a"?'</a>':'</button>')).join("");
-$("dsh").hidden=false}
+$("dnote").hidden=false;$("dnote").textContent="Instagram och Messenger på dator har ingen delningslänk. Länken kopieras och appen öppnas, så klistrar du in den i ett meddelande.";
+if(mob)$("dnote").hidden=true;
+SY=scrollY;const pn=$("dpn");$("dsh").hidden=false;pn.style.visibility="hidden";
+const r=bt&&bt.getBoundingClientRect?bt.getBoundingClientRect():{left:innerWidth/2,right:innerWidth/2,top:innerHeight/3,bottom:innerHeight/3,width:0},w=pn.offsetWidth,h=pn.offsetHeight;
+let L=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),up=r.bottom+h+10>innerHeight&&r.top-h-10>8,T=up?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8);
+pn.style.left=L+"px";pn.style.top=Math.max(8,T)+"px";pn.style.setProperty("--ox",(r.left+r.width/2-L)+"px");pn.style.setProperty("--oy",up?"100%":"0");pn.style.visibility="";
+const f=pn.querySelector(".dsb");if(f&&!mob)f.focus({preventScroll:true})}
 function shutShare(){$("dsh").hidden=true}
-$("dx").onclick=shutShare;$("dsh").onclick=ev=>{if(ev.target==$("dsh")){shutShare();return}const b=ev.target.closest(".dsb");if(!b||!SX)return;const s=shareInfo(SX);
-if(b.id=="dcp"){copy(s.txt+"\n"+s.url);shutShare()}else if(b.id=="dmr"){navigator.share({title:K.name(SX),text:s.txt,url:s.url}).catch(()=>{});shutShare()}else setTimeout(shutShare,300)};
+$("dx").onclick=shutShare;$("dsh").onclick=ev=>{if(!ev.target.closest(".dpn")){shutShare();return}const b=ev.target.closest(".dsb");if(!b||!SX)return;const s=shareInfo(SX),full=s.txt+"\n"+s.url;
+if(b.id=="dcp"){copy(full);shutShare()}else if(b.id=="dmr"){nativeShare(SX).catch(()=>{});shutShare()}
+else if(b.id=="dms"||b.id=="dig"){const ig=b.id=="dig",url=ig?"https://www.instagram.com/direct/inbox/":"https://www.messenger.com/";
+if(navigator.share&&ig){nativeShare(SX).catch(()=>{});shutShare();return}
+copy(full);toast("Länken är kopierad. Klistra in den i "+(ig?"Instagram":"Messenger")+".");window.open(url,"_blank","noopener");shutShare()}
+else setTimeout(shutShare,300)};
+addEventListener("resize",shutShare);addEventListener("scroll",()=>{if(!$("dsh").hidden&&Math.abs(scrollY-SY)>60)shutShare()},{passive:true,capture:true});
 addEventListener("keydown",ev=>{if(ev.key=="Escape"){shutShare();shut()}});
 function openLink(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(er){}if(!h)return;
 let x=F.find(y=>slug(y)==h),m="f";if(!x){x=C.find(y=>slug(y)==h);m="c"}
@@ -365,7 +392,7 @@ function lisShort(x){const t=LS[x.a];if(t){const m=String(t).match(/(\d[\d ,]*)\
 function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).filter(Boolean).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>').join(", ")}
 const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
 function similar(x){const R=(typeof RA!="undefined"&&(RA[x.a]||RA[x.a.replace(/\s*\(.*\)\s*$/,"")]))||[];if(!R.length)return"";
-return'<div>'+IC.users+'<span>Liknande artister<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Spelar '+e(c.d)+'">'+e(b)+'<span class="on">'+IC.cal+'Spelar '+e(c.d)+'</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>'}).join("")+'</span></span></div>'}
+return'<div>'+IC.users+'<span>Liknande artister<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Har kommande spelning, visa den">'+e(b)+'<span class="on">'+IC.cal+'Har kommande spelning</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>'}).join("")+'</span></span></div>'}
 function tourList(T){return'<div class="tl"><div class="tlh">Turnén · '+T.length+' datum</div>'+T.map(y=>{const d=K.dt(y.i),st=K.status(y),pr=K.price(y),so=K.soldOut(y),km=NR.o&&dist(y)!=null?kmTxt(dist(y)):"";
 return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,st||pr].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
 /* Spellistor: färdig lista från Spotify (SP, hittas av uppdateringsskriptet), annars "Skapa spellista" som
@@ -420,9 +447,9 @@ if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div
 else{const t=TT[x.a]||[],ls=K.listeners(x),gn=GN[x.a],lb=K.land(x);
 info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T&&(st||pr)?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
 (lb?'<div>'+IC.globe+'<span>Kommer från '+e(lb)+'</span></div>':'')+(gn?'<div>'+IC.tag+'<span>'+e(gn)+'</span></div>':'')+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
-(t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+similar(x)+'</div>'}
+(t.length?'<div>'+IC.note+'<span>Mest spelade låtar<small class="spn">Länkarna öppnar Spotify</small><ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener" class="spa" title="Spela '+e(n)+' på Spotify">'+SPOT+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+similar(x)+'</div>'}
 return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
-'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
+'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+'<button data-c="'+k+'" aria-label="Minimera">Minimera ▲</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
 function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()}}
@@ -464,11 +491,15 @@ function go(){shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").cla
 const top=()=>scrollTo(0,0);
 $("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
-$("out").onclick=ev=>{const b=ev.target.closest("button,.r");if(!b)return;
+function fold(x){const k=x.id.slice(1),r=document.querySelector('.r[data-o="'+k+'"]');x.hidden=true;if(r){r.classList.remove("open");r.setAttribute("aria-expanded","false");if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"center"})}}
+$("out").onclick=ev=>{const xx=ev.target.closest(".x");
+/* tryck på tom yta i ett öppet kort fäller ihop det (länkar, knappar och textmarkering påverkas inte) */
+if(xx&&!String(getSelection()).trim()){const c=ev.target.closest("button[data-c]");if(c||!ev.target.closest("a,button,input,select,textarea,label,summary")){fold(xx);return}}
+const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
 if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden))}
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Följer":"☆ Följ"}
-else if(b.dataset.s!=null)shareX(cur[+b.dataset.s])
+else if(b.dataset.s!=null)shareX(cur[+b.dataset.s],b)
 else if(b.dataset.mk!=null)makeList(cur[+b.dataset.mk],b)
 else if(b.dataset.all!=null){const k=+b.dataset.all;$("sg"+k).innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
 $("out").onkeydown=ev=>{if((ev.key=="Enter"||ev.key==" ")&&ev.target.classList.contains("r")){ev.preventDefault();ev.target.click()}};
