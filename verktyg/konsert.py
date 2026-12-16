@@ -248,12 +248,58 @@ def hamta_livenation(regler):
     return ut
 
 
+def hamta_vega(regler):
+    """VEGA i Köpenhamn (Store VEGA, Lille VEGA, Ideal Bar) via sajtens öppna Payload-API.
+
+    Ger titel, datum, scen, genrer, pris och direkt Ticketmaster-länk. Bara konserter med
+    någon av genrerna i regler["vega_genrer"] tas med; resten av filtreringen sker som vanligt."""
+    genrer_ok = set(regler.get("vega_genrer", ["Metal", "Rock", "Punk/Hardcore"]))
+    ut, sida = [], 1
+    while True:
+        q = urllib.parse.urlencode({"limit": 200, "page": sida, "depth": 1,
+                                    "where[firstDate][greater_than]": IDAG.isoformat()})
+        d = hamta_json(f"https://payload.vega.dk/api/events?{q}")
+        for e in d.get("docs") or []:
+            genrer = [(e.get(k) or {}).get("name") for k in ("genre", "secondaryGenre")]
+            genrer = [g for g in genrer if g]
+            if not genrer_ok.intersection(genrer):
+                continue
+            titel = re.sub(r"\s+", " ", e.get("title") or "").strip()
+            if not titel:
+                continue
+            ven = (e.get("venue") or {}).get("name") or "VEGA"
+            for dag in e.get("dates") or [{"date": e.get("firstDate")}]:
+                datum = (dag.get("date") or e.get("firstDate") or "")[:10]
+                if not datum or datum < IDAG.isoformat():
+                    continue
+                status = ((dag.get("state") or {}).get("name") or "").lower()
+                ut.append({
+                    "kalla": "vega.dk", "kalla_id": f"{e['id']}-{datum}",
+                    "datum": datum, "namn": titel,
+                    "band": unika(re.split(r"\s+\+\s+", re.sub(r"\s+-\s+(Ekstrakoncert|Udsolgt).*$", "", titel))),
+                    "spotify": {},
+                    "land": "Danmark", "stad": "Köpenhamn",
+                    "arena": ven if "VEGA" in ven else f"{ven}, VEGA",
+                    "lat": 55.6676, "lon": 12.5442,
+                    "genrer": genrer,
+                    "status": "Slutsålt" if "udsolgt" in status else ("Till salu" if "køb" in status else "Okänd"),
+                    "pris": f"{e['price']} DKK" if e.get("price") else None,
+                    "biljett": re.sub(r"[&?]_gl=.*$", "", dag.get("purchaseAtHref") or "") or None,
+                    "lank": f"https://vega.dk/kalender/{e.get('slug')}" if e.get("slug") else "https://vega.dk/",
+                })
+        if not d.get("hasNextPage"):
+            break
+        sida += 1
+    return ut
+
+
 # ---------- kommandon ----------
 
 def cmd_hamta(_args):
     regler = las(REGLER)
     alla, fel = [], []
-    for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning)):
+    for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning),
+                    ("VEGA", hamta_vega)):
         try:
             r = f(regler)
             print(f"{namn}: {len(r)} evenemang")
