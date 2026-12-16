@@ -78,6 +78,7 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       const dela = pg.locator(".x:not([hidden]) button[data-s]:visible").first();
       kolla(await dela.count() > 0, "mobil: Dela-knapp finns i öppet kort");
     }
+    if (namn === "dator") kolla(await pg.evaluate(() => spUri("https://open.spotify.com/artist/" + "a".repeat(22)) === "spotify:artist:" + "a".repeat(22) && spUri("https://open.spotify.com/search/Iron%20Maiden/artists") === "spotify:search:Iron%20Maiden" && spUri("https://example.com/") === ""), "dator: Spotify-länkar görs om till spotify:-adresser");
     await pg.close();
   }
   await b.close(); srv.close();
