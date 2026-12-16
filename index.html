@@ -319,7 +319,7 @@ let SX=null,SY=0;
 const IG='<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>';
 const MSG='<path d="M12 2.5C6.6 2.5 2.5 6.4 2.5 11.4c0 2.7 1.2 5 3.2 6.6V21.5l3-1.7c1 .3 2.1.4 3.3.4 5.4 0 9.5-3.9 9.5-8.8S17.4 2.5 12 2.5zm1 11.8-2.4-2.6-4.7 2.6 5.2-5.5 2.5 2.6 4.6-2.6z"/>';
 const MSGBG="linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5c87)",IGBG="linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#4f5bd5)";
-function nativeShare(x){const s=shareInfo(x);return navigator.share({title:K.name(x),text:s.txt,url:s.url})}
+function nativeShare(x){const s=shareInfo(x);return navigator.share({title:K.name(x),text:s.txt+"\n"+s.url})}
 function shareX(x,bt){const s=shareInfo(x),full=s.txt+"\n"+s.url,en=encodeURIComponent,mob=matchMedia("(pointer:coarse)").matches;
 /* På mobil används telefonens egen delningsruta (där finns Messenger, Instagram m.fl.) */
 if(mob&&navigator.share){SX=null;nativeShare(x).catch(()=>{});return}
@@ -373,14 +373,14 @@ $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button
 '<h4>Visa</h4><div class="ops"><button class="op'+(S.ny?" on":"")+'" id="pny">Bara nytt</button><button class="op'+(S.free?" on":"")+'" id="pfr">Dölj slutsålda</button></div>'+
 '<h4 id="nsec">Nära mig</h4><select id="pno" aria-label="Utgå från"><option value="">Välj var du utgår från</option><option value="@"'+(NR.o&&NR.o.me?" selected":"")+'>Min position (GPS)</option>'+ORIG.map(c=>'<option'+(NR.o&&!NR.o.me&&NR.o.n==c?" selected":"")+'>'+e(c)+'</option>').join("")+'</select><p class="hint" id="pnh">'+(NR.o?(NR.o.me?"Utgår från din position.":"Utgår från "+e(NR.o.n)+"."):"Välj en stad eller använd din position för att se avstånd och sortera på det.")+'</p>'+
 (NR.o?'<div class="ops" style="margin-top:.6rem">'+[[0,"Alla avstånd"],[50,"Inom 50 km"],[100,"Inom 100 km"],[200,"Inom 200 km"],[400,"Inom 400 km"]].map(r=>'<button class="op'+(NR.r==r[0]?" on":"")+'" data-r="'+r[0]+'">'+r[1]+'</button>').join("")+'</div><div class="ops" style="margin-top:.5rem"><button class="op'+(NR.sort?" on":"")+'" data-ns="1">Närmast först</button><button class="op'+(NR.sort?"":" on")+'" data-ns="0">Datumordning</button></div>':'')}
-function open(){panel();$("sh").hidden=false}
-function openNear(msg){open();const n=$("nsec");if(n)n.scrollIntoView({block:"start"});const h=$("pnh");if(h&&msg){h.className="hint err";h.textContent=msg}}
+function openFilter(){panel();$("sh").hidden=false}
+function openNear(msg){openFilter();const n=$("nsec");if(n)n.scrollIntoView({block:"start"});const h=$("pnh");if(h&&msg){h.className="hint err";h.textContent=msg}}
 function nbBusy(on){$("nb").classList.toggle("busy",on);$("nbt").textContent=on?"Söker…":"Nära mig"}
 $("nb").onclick=()=>{if(NR.o){NR.o=null;NR.r=0;saveNR();go();toast("Nära mig är avstängt.");return}
 if(!navigator.geolocation){openNear("Din webbläsare kan inte dela position. Välj en stad i stället.");return}
 nbBusy(true);navigator.geolocation.getCurrentPosition(p=>{nbBusy(false);NR.o={n:"dig",me:1,p:[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)]};NR.sort=true;saveNR();go();top();toast("Visar spelningar närmast dig.")},
 er=>{nbBusy(false);openNear(er&&er.code==1?"Du delade inte din position. Välj en stad här i stället.":"Kunde inte hämta din position. Välj en stad här i stället.")},{timeout:12000,maximumAge:6e5})};function shut(){$("sh").hidden=true}
-$("fb").onclick=open;$("px").onclick=shut;$("po").onclick=shut;$("sh").onclick=ev=>{if(ev.target==$("sh"))shut()};
+$("fb").onclick=openFilter;$("px").onclick=shut;$("po").onclick=shut;$("sh").onclick=ev=>{if(ev.target==$("sh"))shut()};
 $("pr").onclick=()=>{S.co=S.ci=S.from=S.to="";S.ny=S.free=false;NR.o=null;NR.r=0;saveNR();go();panel()};
 $("pb").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.co!=null){S.co=S.co==b.dataset.co?"":b.dataset.co;S.ci=""}
