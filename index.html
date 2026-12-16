@@ -305,6 +305,7 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 .sg a.f .on,.sg a.f:hover .on{background:var(--ac);color:#fff;border:0}.sg a.f .on svg{color:#fff}
 #mfav svg{transition:color .15s,fill .15s}#mfav:hover svg,#mfav:focus-visible svg{color:#ffc933;fill:#ffc933}.fv{transition:color .15s}.fv .st{transition:color .15s,text-shadow .15s}.fv:hover .st,.fv:focus-visible .st{color:#ffc933;text-shadow:0 0 8px #ffc93388}
 @media(min-width:1000px){.srch .cntw{position:static;padding:0!important;margin:0 0 0 auto!important;border:0;background:none;flex:none;gap:1rem}}
+@media(min-width:1200px){.srch nav{margin-left:.4rem}}
 </style></head><body>
 <main>
 <header>
@@ -635,7 +636,8 @@ if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":
 else if(b.dataset.s!=null)shareX(x,b)
 else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands(x,k,b.dataset.open!="1")}};
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
-function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(d){if(c.parentNode!==b)b.appendChild(c)}else if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);
+function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.insertBefore(n,$("cntw")||null)}else if(n.parentNode===b)document.querySelector("header").appendChild(n)}
+function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(d){if(c.parentNode!==b)b.appendChild(c)}else if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
 $("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
 /* högst 3 öppna kort: det äldsta fälls ihop, och kortet man tryckte på ligger kvar på samma plats */
