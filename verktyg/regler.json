@@ -60,7 +60,8 @@
   "Meltt",
   "Pascal",
   "Jayler",
-  "Jerusalem"
+  "Jerusalem",
+  "Role Model"
  ],
  "spelning_genrer": [
   "metal",
@@ -301,5 +302,36 @@
   "Summer Breeze": "Summer Breeze Open Air",
   "Motocultor": "Motocultor Festival",
   "Alcatraz Metal Festival": "Alcatraz Hard Rock & Metal Festival"
- }
+ },
+ "icke_rock_genre_ord": [
+  "pop",
+  "hip hop",
+  "hip-hop",
+  "hiphop",
+  "rap",
+  "folk",
+  "r&b",
+  "rnb",
+  "soul",
+  "dance",
+  "electronic",
+  "country",
+  "schlager",
+  "reggae",
+  "jazz",
+  "singer-songwriter",
+  "k-pop"
+ ],
+ "rock_genre_skydd": [
+  "rock",
+  "metal",
+  "punk",
+  "core",
+  "grunge",
+  "emo",
+  "goth",
+  "industrial",
+  "doom",
+  "stoner"
+ ]
 }

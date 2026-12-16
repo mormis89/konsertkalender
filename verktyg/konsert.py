@@ -879,6 +879,8 @@ def cmd_rapport(args):
         if any(norm(v) in bort for v in e.get("namnvarianter") or [hb]):
             continue
         genrer = " ".join(e["genrer"]).lower()
+        if ar_icke_rock((slå_upp(db, hb) or {}).get("genre"), regler) and norm(hb) not in favoriter():
+            continue  # genredatan säger pop/hiphop/folk m.m. (t.ex. Role Model)
         if not genrer and any(norm(v) in i_kalendern_band for v in e.get("namnvarianter") or [hb]):
             genrer = "rock"  # källan saknar genrer (All Things Live, Kafé de luxe), men bandet finns redan
         if not any(g in genrer for g in regler["genre_ord"]):
@@ -2665,6 +2667,35 @@ def kallor_farska(max_timmar=3):
     return bool(k.get("evenemang")) and dt.timedelta(0) <= ålder < dt.timedelta(hours=max_timmar)
 
 
+def ar_icke_rock(genre, regler):
+    """True om genredatan tydligt säger pop/hiphop/folk m.m. och inget rock-/metalord finns med
+    ("Pop music", "Rap/Hip Hop", men inte "Pop-punk", "Rock / pop" eller "Rap rock")."""
+    g = (genre or "").lower()
+    if not g or any(w in g for w in regler.get("rock_genre_skydd", [])):
+        return False
+    return any(w in g for w in regler.get("icke_rock_genre_ord", []))
+
+
+def ta_bort_icke_rock(nya_band):
+    """Tar bort band som lades in i den här körningen men vars genre (efter berikningen) tydligt inte är
+    rock/metal. Favoriter rörs aldrig. Banden läggs i uteslut_band så de inte kommer tillbaka."""
+    kal, regler, fav = las(KAL), las(REGLER), favoriter()
+    bort = [b for b in sorted(set(nya_band))
+            if norm(b) not in fav and ar_icke_rock(kal["GN"].get(b), regler)]
+    if not bort:
+        return []
+    for b in bort:
+        kal["C"] = [c for c in kal["C"] if c["a"] != b]
+        for m in kal.values():
+            if isinstance(m, dict):
+                m.pop(b, None)
+        regler.setdefault("uteslut_band", []).append(b)
+        print(f"Borttagen (genre ej rock/metal): {b}")
+    skriv(KAL, kal)
+    skriv(REGLER, regler)
+    return bort
+
+
 def cmd_auto(args):
     """Hela uppdateringen utan att fråga: hämta, status, rapport, lägg in alla kandidater
     (gränsfall också), hoppa över festivalspelningar, berika och bygg. Körs av GitHub Actions."""
@@ -2674,6 +2705,7 @@ def cmd_auto(args):
     if not kallor_farska():
         cmd_hamta(args)
     k = las(KALLOR)
+    nya_band = []
     skriv_larm(k["fel"] + k.get("fest_fel", []))
     if len(k["fel"]) >= 2 or not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
@@ -2685,6 +2717,7 @@ def cmd_auto(args):
         med = [c["id"] for c in kand if c["id"] not in fest]
         if fest:
             cmd_hoppa(fest)
+        nya_band = [c["band"][0] for c in kand if c["id"] in med]
         if med:
             cmd_lagg_till(med)
         with open(RAPPORT, "a", encoding="utf-8") as f:
@@ -2698,6 +2731,10 @@ def cmd_auto(args):
             f.write(f"Nya festivaler: {', '.join(nya_f) or 'inga'}. Utökad line-up: {', '.join(uppd_f) or 'ingen'}.\n")
         skriv_avisering(kand, med, nya_f)
     cmd_berika(args)
+    if k.get("evenemang") and len(k["fel"]) < 2:
+        for b in ta_bort_icke_rock([kanon(las(KAL), x) for x in nya_band]):
+            with open(RAPPORT, "a", encoding="utf-8") as f:
+                f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")
     cmd_bygg(args)
     skriv(NYA_BILDER, [])
     skriv_mejl_html()
