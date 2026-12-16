@@ -47,12 +47,17 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       // lista till vänster, detaljvy till höger, första spelningen vald direkt
       const l = await pg.locator("#out").boundingBox(), d = await pg.locator("#dt").boundingBox();
       kolla(d && l && d.x >= l.x + l.width - 2 && d.width > 400, "dator: detaljvyn ligger till höger om listan");
-      kolla(await pg.locator(".r.on").count() === 1 && (await pg.locator("#dt h2").innerText()).length > 1, "dator: första spelningen är vald och visas stort");
-      const före = await pg.locator("#dt h2").innerText();
+      kolla(await pg.locator(".r.on").count() === 0 && await pg.locator("#dt h2").count() === 0 && await pg.locator("#dt .dem").count() === 1, "dator: ingen spelning vald vid start, panelen visar tom-vy");
+      const före = "(tom)";
       await pg.locator(".r").nth(3).click();
       const efter = await pg.locator("#dt h2").innerText();
       kolla(efter !== före && await pg.locator(".r.on").count() === 1 && await pg.locator(".r.on").getAttribute("data-o") === "3", `dator: klick på rad 4 byter detaljvy (${före} till ${efter})`);
       kolla(await pg.locator(".x:visible").count() === 0, "dator: inga uppfällda kort i listan");
+      const mh = pg.locator("h3.mh").first(), mg = pg.locator(".mg").first(), n0 = await pg.locator(".r:visible").count();
+      await mh.click();
+      kolla(await mg.isHidden() && await mh.getAttribute("aria-expanded") === "false" && await pg.locator(".r:visible").count() < n0, "dator: klick på månadsrubrik fäller ihop månaden");
+      await mh.click();
+      kolla(await mg.isVisible() && await pg.locator(".r:visible").count() === n0, "dator: andra klicket fäller ut månaden igen");
       kolla(await pg.locator("#dt .xi").count() > 0 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
       const dela = pg.locator("#dt button[data-s]");
       kolla(await dela.count() > 0, "dator: Dela-knapp finns i detaljvyn");
