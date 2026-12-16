@@ -38,8 +38,33 @@ def toppar(lista, n=3):
     return ut[:n]
 
 
-async def band_data(Public, sid):
-    a = await Public.get_artist(sid)
+class Klient:
+    """En webbspelarsession som återanvänds (en anonym nyckel i stället för en per anrop). Öppnas på nytt
+    efter ett fel eller var 150:e anrop, så att en utgången nyckel inte stoppar resten."""
+
+    def __init__(self, Catalogue):
+        self.Catalogue, self.cat, self.n = Catalogue, None, 0
+
+    async def __call__(self):
+        if self.cat is None or self.n >= 150:
+            await self.stang()
+            self.cat = self.Catalogue()
+            await self.cat.__aenter__()
+            self.n = 0
+        self.n += 1
+        return self.cat
+
+    async def stang(self):
+        if self.cat is not None:
+            try:
+                await self.cat.__aexit__(None, None, None)
+            except Exception:  # noqa: BLE001
+                pass
+        self.cat = None
+
+
+async def band_data(kl, sid):
+    a = await (await kl()).get_artist(sid)
     ut = {"namn": a.profile.name}
     if a.stats:
         ut["lyssnare"], ut["foljare"] = a.stats.monthly_listeners, a.stats.followers
@@ -53,7 +78,7 @@ async def band_data(Public, sid):
     return ut
 
 
-async def hamta_band(Public, kal, db, ut):
+async def hamta_band(kl, kal, db, ut):
     kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
     sidar = {}
     for b in kommande:
@@ -66,11 +91,12 @@ async def hamta_band(Public, kal, db, ut):
             print(f"Avbryter bandhämtning efter {klara} band (tid eller för många fel i rad).")
             break
         try:
-            ut["band"][sid] = await band_data(Public, sid)
+            ut["band"][sid] = await band_data(kl, sid)
             fel_i_rad, klara = 0, klara + 1
         except Exception as e:  # noqa: BLE001
             fel += 1
             fel_i_rad += 1
+            await kl.stang()
             print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
             await asyncio.sleep(3)
         await asyncio.sleep(0.4)
@@ -83,7 +109,7 @@ async def hamta_band(Public, kal, db, ut):
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
         try:
-            res = await Public.search(b, types="artist", limit=10)
+            res = await (await kl()).search(b, types="artist", limit=10)
             for h in res.artists:
                 if K.norm(h.name) == K.norm(b):
                     ut["sok"][b] = h.uri.rsplit(":", 1)[-1]
@@ -92,10 +118,11 @@ async def hamta_band(Public, kal, db, ut):
         except Exception as e:  # noqa: BLE001
             fel_i_rad += 1
             print(f"  sökning {b}: {type(e).__name__}")
+            await kl.stang()
         await asyncio.sleep(0.4)
 
 
-async def hamta_spellistor(Public, kal, ut):
+async def hamta_spellistor(kl, kal, ut):
     ut["spellistor"] = {}
     fel_i_rad = 0
     for f in kal["F"]:
@@ -108,7 +135,7 @@ async def hamta_spellistor(Public, kal, ut):
         traffar = {}
         try:
             for q in fragor:
-                res = await Public.search(q, types="playlist", limit=10)
+                res = await (await kl()).search(q, types="playlist", limit=10)
                 for p in res.playlists:
                     d = p.owner_v2.data if p.owner_v2 and p.owner_v2.data else None
                     traffar[p.uri.rsplit(":", 1)[-1]] = {
@@ -125,12 +152,12 @@ async def hamta_spellistor(Public, kal, ut):
         for p in traffar.values():
             if K.spellista_poang(f, p, ar):
                 try:
-                    det = await Public.get_playlist(p["id"])
+                    det = await (await kl()).get_playlist(p["id"])
                     p["items"] = {"total": det.total_count}
                     tot = det.total_count or 0
                     senast = ""
                     if tot:
-                        async for sida in Public.get_playlist_items(p["id"], limit=100):
+                        async for sida in (await kl()).get_playlist_items(p["id"], limit=100):
                             senast = max([(e.added_at or "")[:10] for e in sida] or [""])  # sista sidan gäller
                     p["senast"] = senast
                 except Exception as e:  # noqa: BLE001
@@ -146,14 +173,18 @@ async def main():
     kal, db = K.las(K.KAL), K.band_db()
     ut = {"datum": K.IDAG.isoformat(), "kalla": "spotapi"}
     try:
-        from spotapi import Public
+        from spotapi import Catalogue
     except Exception as e:  # noqa: BLE001
         print(f"SpotAPI kunde inte läsas in ({e}); inga data hämtas, reservkällorna används.")
         ut["fel"] = str(e)
         json.dump(ut, open(UT, "w", encoding="utf-8"), ensure_ascii=False)
         return
-    await hamta_band(Public, kal, db, ut)
-    await hamta_spellistor(Public, kal, ut)
+    kl = Klient(Catalogue)
+    try:
+        await hamta_band(kl, kal, db, ut)
+        await hamta_spellistor(kl, kal, ut)
+    finally:
+        await kl.stang()
     json.dump(ut, open(UT, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"Skrev {UT} ({os.path.getsize(UT) // 1024} kB, {time.time() - START:.0f} s).")
 
