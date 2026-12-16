@@ -325,6 +325,54 @@ def hamta_kafedeluxe(regler):
     return ut
 
 
+def tickster_status(url):
+    """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
+
+    Sidan kräver en sessionscookie: första anropet sätter den, det andra hämtar produktlistan.
+    Ger "Slutsålt" när alla biljettsorter är slutsålda, "Få biljetter kvar" när Tickster
+    skriver det, annars None."""
+    import http.cookiejar
+    m = re.search(r"tickster\.com/(?:[a-z]{2}/)?([a-z0-9]{10,})", url or "")
+    if not m:
+        return None
+    kod = m.group(1)
+    oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    oppnare.addheaders = [("User-Agent", "Mozilla/5.0 (konsertkalender)"), ("Accept-Language", "sv-SE")]
+    try:
+        oppnare.open(f"https://secure.tickster.com/{kod}", timeout=30).read()
+        html = oppnare.open(f"https://secure.tickster.com/sv/{kod}/products", timeout=30).read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    sorter = len(re.findall(r'id="quantity\d+"', html))
+    etiketter = [re.sub(r"\s+", " ", t).strip().lower()
+                 for t in re.findall(r'c-pill[^"]*"[^>]*>\s*<span>([^<]+)</span>', html)]
+    if sorter and sum("slutsål" in t for t in etiketter) >= sorter:
+        return "Slutsålt"
+    if any(re.search(r"få (biljetter )?kvar|fåtal|nästan slutsål", t) for t in etiketter):
+        return "Få biljetter kvar"
+    return None
+
+
+def geokoda_stader(kal, max_antal=25):
+    """Koordinater (CO) för konserternas orter som saknar dem, via OpenStreetMap (Nominatim).
+
+    Används av sajtens Nära mig-filter. Högst en fråga per sekund enligt Nominatims regler."""
+    saknas = sorted({c["c"] for c in kal["C"] if c["c"] not in kal["CO"]
+                     and not re.search(r"flera|se orten|från ", c["c"], re.I)})
+    for stad in saknas[:max_antal]:
+        land = next((c["co"] for c in kal["C"] if c["c"] == stad), "")
+        kod = {"Sverige": "se", "Danmark": "dk", "Norge": "no", "Finland": "fi"}.get(land, "")
+        q = urllib.parse.urlencode({"q": stad, "format": "json", "limit": 1, "countrycodes": kod})
+        try:
+            svar = hamta_json(f"https://nominatim.openstreetmap.org/search?{q}", forsok=1)
+        except Exception:  # noqa: BLE001
+            svar = []
+        if svar:
+            kal["CO"][stad] = [round(float(svar[0]["lat"]), 2), round(float(svar[0]["lon"]), 2)]
+            print(f"Koordinater för {stad}: {kal['CO'][stad]}")
+        time.sleep(1.1)
+
+
 # ---------- kommandon ----------
 
 def cmd_hamta(_args):
@@ -1164,6 +1212,16 @@ def cmd_status(_args):
             andrat.append(f"{c['a']} {c['i']}: direktlänk")
         if e.get("pris") and not kal["CP"].get(nyck):
             kal["CP"][nyck] = e["pris"]
+    # Tickster-länkar: läs status direkt från biljettsidan (gäller även konserter utan källträff)
+    for c in kal["C"]:
+        nyck = f"{c['a']}|{c['i']}"
+        if "tickster.com" not in c.get("u", "") or kal["TS"].get(nyck) == "Slutsålt":
+            continue
+        st = tickster_status(c["u"])
+        if st and kal["TS"].get(nyck) != st:
+            kal["TS"][nyck] = st
+            andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
+        time.sleep(0.5)
     skriv(KAL, kal)
     print(f"Ändrad status eller länk: {len(andrat)}" + ("\n  " + "\n  ".join(andrat) if andrat else ""))
 
@@ -1200,6 +1258,7 @@ def cmd_bygg(_args):
     kal = las(KAL)
     kal.setdefault("LB", {})
     rensa_passerade(kal)
+    geokoda_stader(kal)
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
