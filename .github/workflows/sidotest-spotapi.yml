@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Installera SpotAPI (fast version)
-        run: pip install "spotapi==2.1.3"
+      - name: Installera SpotAPI (granskad commit, inte PyPI)
+        run: pip install "git+https://github.com/Aran404/SpotAPI.git@f692e1adccd4212c96de8b7175f39d14f90dcf7a"
       - name: Kör test (20 band)
         run: python sidotest/spotapi_test.py 20 | tee sidotest/logg.txt
       - uses: actions/upload-artifact@v4
