@@ -306,6 +306,10 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 #mfav svg{transition:color .15s,fill .15s}#mfav:hover svg,#mfav:focus-visible svg{color:#ffc933;fill:#ffc933}.fv{transition:color .15s}.fv .st{transition:color .15s,text-shadow .15s}.fv:hover .st,.fv:focus-visible .st{color:#ffc933;text-shadow:0 0 8px #ffc93388}
 @media(min-width:1000px){.srch .cntw{position:static;padding:0!important;margin:0 0 0 auto!important;border:0;background:none;flex:none;gap:1rem}}
 @media(min-width:1200px){.srch nav{margin-left:.4rem}}
+.info .intro:empty{display:none}
+@media(min-width:1500px){.info .purp{padding-right:.9rem;border-right:1px solid color-mix(in srgb,var(--acx) 35%,transparent)}.info .intro:empty+.upd{margin-left:0}}
+.info .upd{opacity:.85}
+@media(min-width:700px){.info .intro:not(:empty)+.upd{padding-left:.9rem;border-left:1px solid color-mix(in srgb,var(--acx) 35%,transparent)}}
 </style></head><body>
 <main>
 <header>
@@ -319,7 +323,7 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 <button id="mfav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></svg>Favoriter</button>
 </nav>
 </header>
-<div class="info"><p class="purp">Alla rock- och metalspelningar i Sverige och Europa på ett ställe, med extra info om banden</p><p class="intro" id="intro"></p><span class="upd" id="upd"></span>
+<div class="info"><p class="purp">Rock- och metalspelningar i Sverige/Europa samlade på ett ställe</p><p class="intro" id="intro"></p><span class="upd" id="upd"></span>
 <details class="src"><summary><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 9h.01" /> <path d="M11 12h1v4h1" /></svg>Bra att veta och källor</summary><div>
 Kalendern uppdateras automatiskt måndag, onsdag och fredag morgon.
 <ul>
