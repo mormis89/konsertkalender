@@ -372,7 +372,7 @@ function km(c){var P=CO[c];if(!P)return null;var t=Math.PI/180,a=57.78,b=14.16;r
 function nf(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function fans(x){var a=x.a,n=typeof DF!="undefined"&&(DF[a]||DF[base(a)]);return n?(n>=1e6?String(Math.round(n/1e5)/10).replace(".",",")+" miljoner":nf(n))+" fans på Deezer":""}
 for(const k in LS)LS[k]=String(LS[k]).replace(/\s*\(nära gränsen\)|,?\s*nära gränsen/gi,"");
-function listeners(x){return LS[x.a]?LS[x.a]+" lyssnare per månad på Spotify":fans(x)}
+function listeners(x){var t=LS[x.a]?LS[x.a]+" lyssnare per månad på Spotify":fans(x);return t?t.charAt(0).toUpperCase()+t.slice(1):t}
 function land(x){return typeof LB!="undefined"?(LB[x.a]||LB[base(x.a)]||""):""}
 function when(i){var n=daysTo(i);if(n<0)return"";if(n==0)return"i dag";if(n==1)return"i morgon";if(n<7)return"om "+n+" dagar";if(n<60)return"om "+Math.round(n/7)+" veckor";return"om "+Math.round(n/30.4)+" månader"}
 var FAV={};try{FAV=JSON.parse(localStorage.getItem("fav")||"{}")}catch(e){}
