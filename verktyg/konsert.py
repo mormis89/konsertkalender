@@ -6,7 +6,7 @@ publiceras som data.js i artefakten. Sidan (index.html) rörs inte vid en
 vanlig uppdatering.
 
 Kommandon (kör från valfri mapp):
-  python3 konsert.py hamta            Hämtar Live Nation SE/DK och spelning.se till kallor.json
+  python3 konsert.py hamta            Hämtar Live Nation SE/DK, spelning.se, VEGA, Kafé de luxe och All Things Live
   python3 konsert.py rapport          Jämför med kalendern, gallrar och skriver rapport.md + kandidater.json
   python3 konsert.py lyssnare "Band=123000" ...   Sparar lyssnarsiffror i band.json
   python3 konsert.py lagg-till K1 K5 ...          Lägger in kandidater (id ur rapporten) i kalender.json
@@ -345,6 +345,53 @@ def hamta_kafedeluxe(regler):
     return ut
 
 
+def atl_band(titel):
+    """'Sabaton &#8211; Den stora Sverigeturnén' -> 'Sabaton', 'Steve Hackett hösten 2027' -> 'Steve Hackett'."""
+    import html as htmlmod
+    t = re.sub(r"\s+", " ", htmlmod.unescape(titel or "")).strip()
+    t = re.split(r"\s+[–—|-]\s+", t)[0]
+    t = re.sub(r"\s+(på\s+)?(vår|höst|sommar|jul|klubb)turn[ée].*$", "", t, flags=re.I)
+    t = re.sub(r"\s+(våren|hösten|sommaren)\s+\d{4}$", "", t, flags=re.I)
+    return t.strip(" ,;:")
+
+
+def hamta_allthingslive(regler):
+    """All Things Live Sweden via sajtens öppna WordPress-API (atl/v2/events), 100 per sida, ca 5 anrop.
+
+    Bara konserter (inte humor, teater, festivaldagar som saknar exakt speldag). Ger biljettstatus
+    (slutsålt, få kvar) och direkt biljettlänk. Genrer saknas i källan."""
+    ut = []
+    for sida in range(1, 21):
+        d = hamta_json(f"https://allthingslive.se/wp-json/atl/v2/events?per_page=100&page={sida}")
+        for e in d:
+            typer = {t.get("slug") for t in e.get("types") or []}
+            ven = e.get("venue") or {}
+            if "concert" not in typer or not ven.get("city") or not e.get("date_start"):
+                continue
+            if re.search(r"speldag|speldatum", e.get("custom_info") or "", re.I):
+                continue  # festivalspelning utan fast dag
+            ort, _, land = ven["city"].partition(",")
+            band = atl_band(e.get("title"))
+            if not band:
+                continue
+            bilj = (e.get("ticket_url") or "").strip()
+            ut.append({
+                "kalla": "allthingslive.se", "kalla_id": e["id"],
+                "datum": e["date_start"][:10], "namn": band,
+                "band": [band], "spotify": {},
+                "land": land.strip() or "Sverige", "stad": stad(ort.strip()),
+                "arena": ven.get("name") or ort.strip(), "lat": None, "lon": None, "genrer": [],
+                "status": {"sold_out": "Slutsålt", "few_left": "Få biljetter kvar",
+                           "on_sale": "Till salu"}.get((e.get("status") or {}).get("value"), "Okänd"),
+                "pris": None,
+                "biljett": bilj if bilj.startswith("http") else None,
+                "lank": e.get("link") or "https://allthingslive.se/",
+            })
+        if len(d) < 100:
+            break
+    return ut
+
+
 def tickster_status(url):
     """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
 
@@ -396,7 +443,7 @@ def geokoda_stader(kal, max_antal=25):
 # ---------- kommandon ----------
 
 KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "spelning.se": "spelning.se",
-            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe"}
+            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe", "allthingslive.se": "All Things Live"}
 OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
 
 
@@ -407,7 +454,8 @@ def kallor_att_hamta(regler):
     ut = [(KALLNAMN.get(d, d), lambda r, d=d: [e for s in r["livenation"] if s["domän"] == d
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
-    return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe)]
+    return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
+                 ("All Things Live", hamta_allthingslive)]
 
 
 def cmd_hamta(_args):
@@ -546,7 +594,8 @@ def samma_band(a, b):
         r"(featuring|feat|ft|with|med|plus|support|special|live|tour|\d{4})", lang[len(kort):]) is not None
 
 
-KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "vega.dk": 1, "kafedeluxe.se": 2, "spelning.se": 3}
+KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "vega.dk": 1, "kafedeluxe.se": 2, "allthingslive.se": 2,
+            "spelning.se": 3}
 STATUSRANG = {"Slutsålt": 0, "Få biljetter kvar": 1, "Till salu": 2, "Okänd": 3}
 
 
@@ -615,6 +664,7 @@ def cmd_rapport(_args):
         for s in re.split(r"\s*,\s*", c.get("s", "")):
             if s:
                 i_kalendern.add(nyckel(s, c["i"]))
+    i_kalendern_band = {norm(c["a"]) for c in kal["C"]}
     bort = {norm(x) for x in regler["uteslut_band"]}
     hoppade = set(las(HOPPADE, []))
     alltid = [norm(x) for x in regler["alltid_med_arena"]]
@@ -645,6 +695,8 @@ def cmd_rapport(_args):
         if any(norm(v) in bort for v in e.get("namnvarianter") or [hb]):
             continue
         genrer = " ".join(e["genrer"]).lower()
+        if not genrer and any(norm(v) in i_kalendern_band for v in e.get("namnvarianter") or [hb]):
+            genrer = "rock"  # källan saknar genrer (All Things Live, Kafé de luxe), men bandet finns redan
         if not any(g in genrer for g in regler["genre_ord"]):
             continue
         # pop med lite rock (James Blunt, Westlife) bort, om inget hårdare finns med
