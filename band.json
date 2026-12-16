@@ -524,7 +524,8 @@
   "deezer_fans": 780974,
   "deezer_id": 2454,
   "deezer_datum": "2026-12-16",
-  "mbid": "f41490ce-fe39-435d-86c0-ab5ce098b423"
+  "mbid": "f41490ce-fe39-435d-86c0-ab5ce098b423",
+  "mb_deezer": 2454
  },
  "The Pineapple Thief": {
   "lyssnare": 152000,
@@ -547,7 +548,8 @@
   "deezer_fans": 248961,
   "deezer_id": 621,
   "deezer_datum": "2026-12-16",
-  "mbid": "487bfd74-71bf-46dd-b89c-80b7a0f06f2f"
+  "mbid": "487bfd74-71bf-46dd-b89c-80b7a0f06f2f",
+  "mb_deezer": 621
  },
  "The Mission": {
   "lyssnare": 238000,
@@ -580,7 +582,8 @@
   "deezer_fans": 275140,
   "deezer_id": 1138351,
   "deezer_datum": "2026-12-16",
-  "mbid": "260072fb-48e5-4653-9d17-b22e39e84d9c"
+  "mbid": "260072fb-48e5-4653-9d17-b22e39e84d9c",
+  "mb_deezer": 1138351
  },
  "802": {
   "spotify": "5YDGrpBSOHoiFr9ic1hss5"
@@ -844,7 +847,9 @@
   "spotify": "6uG9Od49dC2XZyHVJS9aEZ",
   "deezer_fans": 463,
   "deezer_id": 260379811,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "de866041-9155-4ffc-a89a-ae1bbc5fb533",
+  "mb_deezer": 260379811
  },
  "Blue Medusa": {
   "spotify": "4BMOQ1GSXhTvuv6a05wk7z"
@@ -1047,7 +1052,9 @@
   "spotify": "2I6gQ8HicF6er2NgjfkwGd",
   "deezer_fans": 14325,
   "deezer_id": 15603,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "47f94b87-c184-4a9a-9f17-7c4e7e5abeff",
+  "mb_deezer": 15603
  },
  "Damantra": {
   "spotify": "7oTrVzkmUKvoEKWidkCKqV"
@@ -1154,7 +1161,8 @@
   "genre": "Punkrock",
   "deezer_fans": 12254,
   "deezer_id": 13700325,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "aafe3816-2d68-4528-adda-d68514c940d4"
  },
  "John Lindberg Trio": {
   "deezer_fans": 1640,
@@ -1169,7 +1177,9 @@
  "Imminence": {
   "deezer_fans": 35103,
   "deezer_id": 1004734,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "431ed486-4606-485a-b11d-f05feb860257",
+  "mb_deezer": 1004734
  },
  "Angus": {
   "deezer_fans": 511,
@@ -1269,7 +1279,9 @@
  "Funeral": {
   "deezer_fans": 1762,
   "deezer_id": 194130,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "6ab7de0d-ef93-4d70-b17a-750344625b4a",
+  "mb_deezer": 194130
  },
  "Cult Of Luna": {
   "deezer_fans": 29652,
@@ -1398,7 +1410,8 @@
  "Iron Savior": {
   "deezer_fans": 9731,
   "deezer_id": 13056,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "56806de5-eeed-4081-9475-d585dc049081"
  },
  "Radar": {
   "deezer_fans": 1207,
@@ -1483,7 +1496,8 @@
  "Taake": {
   "deezer_fans": 14594,
   "deezer_id": 323505,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "52d858dc-d61d-4572-b70f-cc467d1612d8"
  },
  "Floor Jansen": {
   "deezer_fans": 22813,
@@ -1508,7 +1522,8 @@
  "Mork": {
   "deezer_fans": 1675,
   "deezer_id": 60390692,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "b2c081c8-4fa8-46d1-8b8e-34c0c0d4ab71"
  },
  "Mikkey Dee": {
   "deezer_fans": 1376,
@@ -1519,7 +1534,8 @@
   "deezer_fans": 2690,
   "deezer_id": 2017431,
   "deezer_datum": "2026-12-16",
-  "mbid": "0495c2eb-3323-4610-8d78-fbd62c132a2a"
+  "mbid": "0495c2eb-3323-4610-8d78-fbd62c132a2a",
+  "mb_deezer": null
  },
  "Zabranjeno Pušenje": {
   "deezer_fans": 60911,
@@ -1629,7 +1645,8 @@
  "Spiders": {
   "deezer_fans": 1687,
   "deezer_id": 370944,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "fd377f1f-c62f-4284-8399-9ff80ef45835"
  },
  "Ozzie Luz": {
   "deezer_fans": 0,
@@ -1654,7 +1671,8 @@
  "Melrose Avenue": {
   "deezer_fans": 2881,
   "deezer_id": 168631067,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "736ef674-df25-4757-9d6e-f2ca8482c3e5"
  },
  "Dead Kosmonaut": {
   "deezer_fans": 94,
@@ -1664,7 +1682,9 @@
  "Vanir": {
   "deezer_fans": 2200,
   "deezer_id": 1205990,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "f222d1dd-9050-4a89-9edf-74a80ab6cff3",
+  "mb_deezer": null
  },
  "Morupe": {
   "deezer_fans": 0,
@@ -1694,7 +1714,8 @@
  "YONAKA": {
   "deezer_fans": 13982,
   "deezer_id": 9834474,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "3ae6f3b9-0cb7-4083-ab23-34847f5fcda9"
  },
  "Los Bitchos": {
   "deezer_fans": 8900,
@@ -1704,12 +1725,16 @@
  "U.D.O.": {
   "deezer_fans": 37372,
   "deezer_id": 6748,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "3fef3bbc-53eb-46f8-8679-980d0c943c34",
+  "mb_deezer": 6748
  },
  "The Flower Kings": {
   "deezer_fans": 8552,
   "deezer_id": 619187,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "0a389268-6fd8-4f8c-ab6e-0dba5ecec66b",
+  "mb_deezer": 619187
  },
  "Metalucifer": {
   "deezer_fans": 601,
@@ -1795,7 +1820,9 @@
  "Frozen Soul": {
   "deezer_fans": 3681,
   "deezer_id": 62453252,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "6bba25e7-c470-4917-9f6b-f8501d8caadc",
+  "mb_deezer": 62453252
  },
  "Remu Aaltonen": {
   "deezer_fans": 46,
@@ -1810,7 +1837,9 @@
  "The Velveteers": {
   "deezer_fans": 2370,
   "deezer_id": 11121598,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "c602c091-19d7-4f3a-82f3-636d318c5445",
+  "mb_deezer": 11121598
  },
  "Rudyard": {
   "deezer_fans": 1,
@@ -1840,7 +1869,9 @@
  "General Surgery": {
   "deezer_fans": 2415,
   "deezer_id": 57493,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "acc71360-3448-4df1-8a93-f247dfe089fd",
+  "mb_deezer": 57493
  },
  "Hårdrock för Helvete": {
   "deezer_fans": 0,
@@ -1876,7 +1907,8 @@
   "deezer_fans": 14865,
   "deezer_id": 4231855,
   "deezer_datum": "2026-12-16",
-  "mbid": "435bcadf-2278-4492-a2d3-f7f0ce09badb"
+  "mbid": "435bcadf-2278-4492-a2d3-f7f0ce09badb",
+  "mb_deezer": 4231855
  },
  "Tim \"Ripper\" Owens": {
   "deezer_fans": 778,
@@ -1891,12 +1923,16 @@
  "Gutalax": {
   "deezer_fans": 7001,
   "deezer_id": 1346242,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "8f0762e1-5c72-4392-a022-9d77ffad3207",
+  "mb_deezer": 1346242
  },
  "Smash Into Pieces": {
   "deezer_fans": 33730,
   "deezer_id": 288319,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "65b83862-32e4-444a-ad59-aa8f4866a0ad",
+  "mb_deezer": 288319
  },
  "Matti & Conny": {
   "deezer_fans": 0,
@@ -1941,7 +1977,8 @@
  "Frantic Amber": {
   "deezer_fans": 3674,
   "deezer_id": 1253538,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "986559bd-1e54-40d0-8c0f-2986093adc39"
  },
  "Rydell and Quick": {
   "deezer_fans": 29,
@@ -1966,7 +2003,9 @@
  "Kula Shaker": {
   "deezer_fans": 21045,
   "deezer_id": 2919,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "9403a688-503e-464e-bb37-84626c57bb42",
+  "mb_deezer": 2919
  },
  "Getdown Services": {
   "deezer_fans": 4676,
@@ -1986,7 +2025,9 @@
  "The Chameleons": {
   "deezer_fans": 17003,
   "deezer_id": 8531,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "8d07f60f-b9f4-46c0-9c27-31de0fb9b671",
+  "mb_deezer": 8531
  },
  "Jamie Perrett": {
   "deezer_fans": 22,
@@ -2096,7 +2137,9 @@
  "Mustasch": {
   "deezer_fans": 8698,
   "deezer_id": 14549,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "7845ff6d-8c9d-43d8-a563-bcf4206ceb6a",
+  "mb_deezer": 14549
  },
  "Mikael Rickfors": {
   "deezer_fans": 164,
@@ -2141,7 +2184,9 @@
  "Grade 2": {
   "deezer_fans": 2807,
   "deezer_id": 8287736,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "4811aa0b-020e-4085-84b6-a27ed83fb064",
+  "mb_deezer": 8287736
  },
  "The Rock Orchestra": {
   "deezer_fans": 2335,
@@ -2176,7 +2221,8 @@
  "KMFDM": {
   "deezer_fans": 35969,
   "deezer_id": 2109,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "45074d7c-5307-44a8-854f-ae072e1622ae"
  },
  "Wild Roses": {
   "deezer_fans": 551,
@@ -2201,7 +2247,8 @@
  "Mgła": {
   "deezer_fans": 21492,
   "deezer_id": 62316192,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "e7b4c928-8c45-4ecf-9f08-da64fe5c2ddd"
  },
  "Bernt Andersson": {
   "deezer_fans": 0,
@@ -2211,7 +2258,8 @@
  "Takida": {
   "deezer_fans": 16820,
   "deezer_id": 78856,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "2bc20c29-8c70-49e1-a92a-0738cda521a9"
  },
  "King Falcon": {
   "deezer_fans": 108,
@@ -2226,7 +2274,9 @@
  "Thundermother": {
   "deezer_fans": 11164,
   "deezer_id": 5605854,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "b8ef3584-ccc5-4797-8281-c68afd09df3c",
+  "mb_deezer": 5605854
  },
  "The Animals": {
   "deezer_fans": 359603,
@@ -2237,18 +2287,22 @@
   "deezer_fans": 3397,
   "deezer_id": 105300172,
   "deezer_datum": "2026-12-16",
-  "mbid": "bd25b4a6-09ee-4c88-96f3-04464e36c2e5"
+  "mbid": "bd25b4a6-09ee-4c88-96f3-04464e36c2e5",
+  "mb_deezer": 105300172
  },
  "De Staat": {
   "deezer_fans": 12566,
   "deezer_id": 248998,
   "deezer_datum": "2026-12-16",
-  "mbid": "873ba42d-4a18-4580-8893-3f9ff7b3e282"
+  "mbid": "873ba42d-4a18-4580-8893-3f9ff7b3e282",
+  "mb_deezer": 248998
  },
  "Motorpsycho": {
   "deezer_fans": 6817,
   "deezer_id": 9602,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "5d0764c8-b14a-47fb-adc7-2ba9fb5f0d76",
+  "mb_deezer": 9602
  },
  "Korslagda": {
   "deezer_fans": 80,
@@ -2338,7 +2392,8 @@
  "Revocation": {
   "deezer_fans": 16787,
   "deezer_id": 395770,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "2441c9e6-7e05-44f1-8da9-62025df367ab"
  },
  "Spirit Possession": {
   "deezer_fans": 411,
@@ -2353,7 +2408,8 @@
  "Zeke": {
   "deezer_fans": 3654,
   "deezer_id": 4230,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null
  },
  "ROSALIE CUNNINGHAM": {
   "deezer_fans": 993,
@@ -2407,7 +2463,9 @@
  "Siamese": {
   "deezer_fans": 4016,
   "deezer_id": 4683762,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "1dbece7e-c6f9-4f94-91e8-47fb4c88e2ab",
+  "mb_deezer": null
  },
  "Big Country": {
   "deezer_fans": 16321,
@@ -2432,12 +2490,15 @@
  "Hällas": {
   "deezer_fans": 4572,
   "deezer_id": 4762616,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "dd1e923f-78b3-4e01-abac-090386893b8b",
+  "mb_deezer": 4762616
  },
  "Sparzanza": {
   "deezer_fans": 4374,
   "deezer_id": 183043,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null
  },
  "Det Stora Monstret": {
   "deezer_fans": 191,
@@ -2452,12 +2513,15 @@
  "Saga": {
   "deezer_fans": 16018,
   "deezer_id": 16188,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "cc5b8e90-07fd-416d-bd90-8a524b29d1f7"
  },
  "Vintersorg": {
   "deezer_fans": 6453,
   "deezer_id": 6476,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "012f2687-b9e8-400e-838d-d96707ea3a5e",
+  "mb_deezer": 6476
  },
  "Psyched Up Janis": {
   "deezer_fans": 397,
@@ -2508,12 +2572,16 @@
  "Chelsea": {
   "deezer_fans": 1709,
   "deezer_id": 365351,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "986118fd-e339-457f-8b19-11aa741fdb06",
+  "mb_deezer": 365351
  },
  "The Brian Jonestown Massacre": {
   "deezer_fans": 47018,
   "deezer_id": 5406,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "381e8434-109a-439c-8acc-5d328359f2e0",
+  "mb_deezer": 235042991
  },
  "The Floor Is Made Of Lava": {
   "deezer_fans": 1338,
@@ -2560,7 +2628,8 @@
  "Scar Symmetry": {
   "deezer_fans": 22572,
   "deezer_id": 65412,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "b9a20306-a4f5-4d3c-8680-e9cdc7e3af5b"
  },
  "Sek Loso": {
   "deezer_fans": 16134,
@@ -2590,7 +2659,8 @@
  "Quicksand": {
   "deezer_fans": 6662,
   "deezer_id": 149221,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "3c9f8bef-a658-4204-9ee8-7e95d2535b32"
  },
  "Legacy - A Pink Floyd Show": {
   "deezer_fans": 0,
@@ -2648,7 +2718,8 @@
  "UK Subs": {
   "deezer_fans": 16796,
   "deezer_id": 3486,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a57d7a1b-b7ef-4f36-bbf6-9f5a167cd08d"
  },
  "250kg Kärlek": {
   "deezer_fans": 387,
@@ -2692,7 +2763,8 @@
  "Neurosis": {
   "deezer_fans": 31558,
   "deezer_id": 2981,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a9416fb3-4d28-4575-abae-f0d160be83ed"
  },
  "Göteborg Brinner": {
   "deezer_fans": 0,
@@ -2712,7 +2784,9 @@
  "Royal Republic": {
   "deezer_fans": 50646,
   "deezer_id": 74446,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "4c557e83-d72f-4a93-92c1-645db5031a96",
+  "mb_deezer": 74446
  },
  "Neverland Express": {
   "deezer_fans": 0,
@@ -2751,7 +2825,9 @@
  "The Haunted": {
   "deezer_fans": 14853,
   "deezer_id": 1246,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "4a60824c-be84-44c5-8632-c0c2b2ff145f",
+  "mb_deezer": 1246
  },
  "Joddla Med Siv": {
   "deezer_fans": 653,
@@ -2781,17 +2857,21 @@
  "HENGE": {
   "deezer_fans": 2916,
   "deezer_id": 10264810,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "47b63ff9-7c33-4747-921b-7410f92adbb2",
+  "mb_deezer": 10264810
  },
  "Septicflesh": {
   "deezer_fans": 34265,
   "deezer_id": 69024,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "f23d00be-5619-43aa-a9b0-b32b73e5ba4f"
  },
  "Hellripper": {
   "deezer_fans": 4657,
   "deezer_id": 12925061,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "1db52a3c-7739-4c90-935c-3458e733955e"
  },
  "Sportlov": {
   "deezer_fans": 66,
