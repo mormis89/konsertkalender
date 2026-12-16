@@ -49,7 +49,11 @@ NYA_BILDER = os.path.join(DATA, "nya-bilder.json")
 
 IDAG = dt.date.today()
 MAN = ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"]
-LANDNAMN = {"SE": "Sverige", "DK": "Danmark", "Sweden": "Sverige", "Denmark": "Danmark"}
+LANDNAMN = {"SE": "Sverige", "DK": "Danmark", "Sweden": "Sverige", "Denmark": "Danmark",
+            "NO": "Norge", "Norway": "Norge", "FI": "Finland", "Germany": "Tyskland", "Switzerland": "Schweiz",
+            "Netherlands": "Nederländerna", "Belgium": "Belgien", "Poland": "Polen", "United Kingdom": "England",
+            "Ireland": "Irland", "France": "Frankrike", "Spain": "Spanien", "Italy": "Italien",
+            "Austria": "Österrike", "Czech Republic": "Tjeckien"}
 STADNAMN = {"København": "Köpenhamn", "Copenhagen": "Köpenhamn", "København K": "Köpenhamn",
             "København V": "Köpenhamn", "København N": "Köpenhamn", "København S": "Köpenhamn",
             "Gothenburg": "Göteborg", "Århus": "Aarhus", "Aarhus C": "Aarhus"}
@@ -566,7 +570,11 @@ def geokoda_stader(kal, max_antal=25):
 
 # ---------- kommandon ----------
 
-KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "spelning.se": "spelning.se",
+KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "livenation.no": "Live Nation NO",
+            "livenation.fi": "Live Nation FI", "livenation.de": "Live Nation DE", "livenation.nl": "Live Nation NL",
+            "livenation.be": "Live Nation BE", "livenation.pl": "Live Nation PL", "livenation.co.uk": "Live Nation UK",
+            "livenation.fr": "Live Nation FR", "livenation.es": "Live Nation ES", "livenation.it": "Live Nation IT",
+            "livenation.at": "Live Nation AT", "livenation.cz": "Live Nation CZ", "spelning.se": "spelning.se",
             "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe", "allthingslive.se": "All Things Live"}
 OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
 
@@ -726,7 +734,9 @@ def samma_band(a, b):
         r"(featuring|feat|ft|with|med|plus|support|special|live|tour|\d{4})", lang[len(kort):]) is not None
 
 
-KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "vega.dk": 1, "kafedeluxe.se": 2, "allthingslive.se": 2,
+KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "livenation.no": 0, "livenation.fi": 0, "livenation.de": 0,
+            "livenation.nl": 0, "livenation.be": 0, "livenation.pl": 0, "livenation.co.uk": 0, "livenation.fr": 0,
+            "livenation.es": 0, "livenation.it": 0, "livenation.at": 0, "livenation.cz": 0, "vega.dk": 1, "kafedeluxe.se": 2, "allthingslive.se": 2,
             "spelning.se": 3}
 STATUSRANG = {"Slutsålt": 0, "Få biljetter kvar": 1, "Till salu": 2, "Okänd": 3}
 
