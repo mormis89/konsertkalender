@@ -81,7 +81,7 @@ a.sg{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.
 <main>
 <h1>Metal- och rockkalender 2027–2028</h1>
 <p class="sub">Senast uppdaterad 16 december 2026. Nya poster är märkta NY i tre veckor. Stjärnan följer ett band och sparas bara i din webbläsare.</p>
-<div class="w"><b>Bra att veta:</b> 2028 är ännu nästan tomt eftersom få bokningar är offentliga. Listorna är hämtade från officiella sidor och nyhetsartiklar. Där en festival ännu inte släppt alla band, eller jag inte kunnat läsa hela listan, står det ”delvis lista”. Spotify-lyssnare är kontrollerade för de konserter där det står. Övriga konsertband är välkända, men deras lyssnarantal är inte slagna upp. Kolla alltid länken innan du bokar.</div>
+<div class="w" id="nyinfo"></div>
 <div class="bar">
 <button id="tf" class="on">Festivaler</button><button id="tc">Konserter</button>
 <select id="co" aria-label="Land"><option value="">Alla länder</option></select>
@@ -89,7 +89,7 @@ a.sg{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.
 <div class="dw"><button id="dbt" aria-expanded="false" aria-controls="dp">Datum</button><div class="dp" id="dp" hidden><label class="dr">Från <input id="df" type="date" min="2027-01-01" aria-label="Från datum"></label><label class="dr">Till <input id="dt2" type="date" min="2027-01-01" aria-label="Till datum"></label><button id="dclr">Rensa datum</button></div></div><button id="mp" title="Visa karta">Karta</button><button id="fb" title="Visa bara favoritband">★ Favoriter</button>
 <input id="q" type="search" placeholder="Sök band, stad eller festival">
 </div>
-<div class="tb"><button id="ua" class="btn">Uppdatera allt</button><span id="st" class="m"></span></div>
+<span id="st" class="m" hidden></span>
 <div id="map"></div>
 <div id="out"></div>
 </main>
@@ -174,7 +174,7 @@ NEWC=NEWC.concat(n);save();stop(found+" nya band och "+n.length+" nya konserter 
 $("out").onclick=function(e){if(e.target.className.indexOf("fv")==0){var a=e.target.dataset.a;if(FAV[a])delete FAV[a];else FAV[a]=1;try{localStorage.setItem("fav",JSON.stringify(FAV))}catch(x){}draw();return}if(e.target.className=="sh"){share(cur[+e.target.dataset.i],e.target);return}if(e.target.className=="more"){var r=e.target.previousElementSibling;r.hidden=!r.hidden;e.target.textContent=r.hidden?"Visa fler":"Visa färre"}};
 $("tf").onclick=function(){set("f")};$("tc").onclick=function(){set("c")};
 $("co").onchange=function(){fill();draw()};$("ci").onchange=draw;function dlab(){var f=$("df").value,t=$("dt2").value,s=function(v){var p=v.split("-");return +p[2]+"/"+(+p[1])+" "+p[0]};$("dbt").innerHTML=ICAL+(!f&&!t?"Datum":(f?s(f):"…")+" – "+(t?s(t):"…"));$("dbt").className=f||t?"on":""}dlab();
-$("df").onchange=$("dt2").onchange=function(){dlab();draw()};$("dbt").onclick=function(e){e.stopPropagation();var p=$("dp");p.hidden=!p.hidden;this.setAttribute("aria-expanded",String(!p.hidden))};$("dclr").onclick=function(){$("df").value="";$("dt2").value="";dlab();draw()};document.addEventListener("click",function(e){if(!e.target.closest(".dw")){$("dp").hidden=true;$("dbt").setAttribute("aria-expanded","false")}});$("mp").onclick=function(){mapOn=!mapOn;this.className=mapOn?"on":"";$("map").className=mapOn?"on":"";drawMap()};$("fb").onclick=function(){favOn=!favOn;this.className=favOn?"on":"";draw()};$("q").oninput=draw;$("ua").onclick=updAll;
+$("df").onchange=$("dt2").onchange=function(){dlab();draw()};$("dbt").onclick=function(e){e.stopPropagation();var p=$("dp");p.hidden=!p.hidden;this.setAttribute("aria-expanded",String(!p.hidden))};$("dclr").onclick=function(){$("df").value="";$("dt2").value="";dlab();draw()};document.addEventListener("click",function(e){if(!e.target.closest(".dw")){$("dp").hidden=true;$("dbt").setAttribute("aria-expanded","false")}});$("mp").onclick=function(){mapOn=!mapOn;this.className=mapOn?"on":"";$("map").className=mapOn?"on":"";drawMap()};$("fb").onclick=function(){favOn=!favOn;this.className=favOn?"on":"";draw()};$("q").oninput=draw;(function(){var g=Date.now()-7*864e5,n=0,f=0;C.forEach(function(x){if(x.ad&&new Date(x.ad).getTime()>=g)n++});F.forEach(function(x){if(x.ad&&new Date(x.ad).getTime()>=g)f++});$("nyinfo").innerHTML="<b>Senaste veckan:</b> "+(n?n+(n==1?" ny spelning":" nya spelningar"):"inga nya spelningar")+(f?" och "+f+(f==1?" ny festival":" nya festivaler"):"")+" har lagts till."})();
 set("f");
 </script>
 </body>
