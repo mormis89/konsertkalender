@@ -39,14 +39,38 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     kolla(trasiga === 0, `${namn}: inga trasiga miniatyrer (${trasiga})`);
     const horisontell = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     kolla(!horisontell, `${namn}: ingen sidledes scroll`);
-    // öppna fem kort: högst tre får vara öppna
-    for (let i = 0; i < 5; i++) { await pg.locator(".r").nth(i).scrollIntoViewIfNeeded(); await pg.locator(".r").nth(i).click({ position: { x: 20, y: 10 } }); }
-    const oppna = await pg.locator(".r.open").count();
-    kolla(oppna >= 1 && oppna <= 3, `${namn}: högst 3 öppna kort (${oppna})`);
+    // sidans nya layout: mörk toppbalk, flikar, sök och Lista/Karta finns
+    kolla(await pg.locator("header nav button").count() === 3, `${namn}: flikarna Konserter/Festivaler/Mina band finns`);
+    kolla(await pg.locator("#q:visible, #fb:visible, #nb:visible, #vl:visible, #vm:visible").count() === 5, `${namn}: sök, Filter, Nära mig och Lista/Karta syns`);
+    kolla(await pg.locator("#intro").innerText().then(t => /konserter och \d+ festivaler/.test(t)), `${namn}: inforaden visar antal`);
     if (namn === "dator") {
-      const dela = pg.locator("button[data-s]:visible").first();
-      kolla(await dela.count() > 0, "dator: Dela-knapp finns i öppet kort");
-      if (await dela.count()) { await dela.click(); await pg.waitForTimeout(300); kolla(await pg.locator("#dsh:not([hidden])").count() === 1, "dator: delningsrutan öppnas"); }
+      // lista till vänster, detaljvy till höger, första spelningen vald direkt
+      const l = await pg.locator("#out").boundingBox(), d = await pg.locator("#dt").boundingBox();
+      kolla(d && l && d.x >= l.x + l.width - 2 && d.width > 400, "dator: detaljvyn ligger till höger om listan");
+      kolla(await pg.locator(".r.on").count() === 1 && (await pg.locator("#dt h2").innerText()).length > 1, "dator: första spelningen är vald och visas stort");
+      const före = await pg.locator("#dt h2").innerText();
+      await pg.locator(".r").nth(3).click();
+      const efter = await pg.locator("#dt h2").innerText();
+      kolla(efter !== före && await pg.locator(".r.on").count() === 1 && await pg.locator(".r.on").getAttribute("data-o") === "3", `dator: klick på rad 4 byter detaljvy (${före} till ${efter})`);
+      kolla(await pg.locator(".x:visible").count() === 0, "dator: inga uppfällda kort i listan");
+      kolla(await pg.locator("#dt .xi").count() > 0 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
+      const dela = pg.locator("#dt button[data-s]");
+      kolla(await dela.count() > 0, "dator: Dela-knapp finns i detaljvyn");
+      if (await dela.count()) { await dela.click(); await pg.waitForTimeout(300); kolla(await pg.locator("#dsh:not([hidden])").count() === 1, "dator: delningsrutan öppnas"); await pg.keyboard.press("Escape"); }
+      const gr = await pg.evaluate(() => [...document.querySelectorAll("#dt img,#dt svg.ic")].filter(e => { const r = e.getBoundingClientRect(); return r.width > 220 || r.height > 220; }).length);
+      kolla(gr === 0, "dator: inga jätteikoner eller jättebilder i detaljvyn");
+      await pg.fill("#q", "zzzzqq"); kolla(await pg.locator("#dt").innerText().then(t => t.trim() === ""), "dator: tom sökning tömmer detaljvyn");
+      await pg.fill("#q", "");
+    } else {
+      // mobil: korten viks ut i listan, högst tre öppna, bottenflik syns
+      for (let i = 0; i < 5; i++) { await pg.locator(".r").nth(i).scrollIntoViewIfNeeded(); await pg.locator(".r").nth(i).click({ position: { x: 20, y: 10 } }); }
+      const oppna = await pg.locator(".r.open").count();
+      kolla(oppna >= 1 && oppna <= 3, `${namn}: högst 3 öppna kort (${oppna})`);
+      kolla(await pg.locator("#dt:visible").count() === 0, "mobil: detaljvyn till höger är dold");
+      const nb = await pg.locator("nav").boundingBox();
+      kolla(nb && nb.y + nb.height >= 843 - 2, "mobil: bottenfliken ligger längst ner");
+      const dela = pg.locator(".x:not([hidden]) button[data-s]:visible").first();
+      kolla(await dela.count() > 0, "mobil: Dela-knapp finns i öppet kort");
     }
     await pg.close();
   }
