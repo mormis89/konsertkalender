@@ -772,7 +772,7 @@ def basta_biljett(grupp):
     (Live Nation/Ticketmaster först), annars None så att arrangörens sida används."""
     for e in sorted(grupp, key=lambda e: KALLRANG.get(e["kalla"], 9)):
         b = e.get("biljett")
-        if b and not any(x in b for x in SAMMANSTALLNING):
+        if b and not ar_sammanstallning(b):
             return b
     return None
 
@@ -1014,6 +1014,14 @@ def cmd_lagg_till(args):
 
 
 SAMMANSTALLNING = ("songkick.com", "hurbra.se", "eventworld.com", "concerts50", "mynewsdesk", "allthingslive")
+# Länkar som bara pekar på en översiktssida (ingen enskild konsert) räknas också som sammanställning
+OVERSIKTSLANKAR = (re.compile(r"ticketsweden\.se/evenemang/ar/\d{4}/?$"),
+                   re.compile(r"ticketsweden\.se/?$"), re.compile(r"axs\.com/se/?$"))
+
+
+def ar_sammanstallning(url):
+    """True om länken är en aggregator eller en generell översiktssida, inte säljarens egen eventsida."""
+    return bool(url) and (any(x in url for x in SAMMANSTALLNING) or any(r.search(url) for r in OVERSIKTSLANKAR))
 
 
 def cmd_hoppa(args):
@@ -2224,8 +2232,8 @@ def cmd_status(_args):
             kal["TS"][nyck] = e["status"]
             andrat.append(f"{c['a']} {c['i']}: {e['status']}")
         bilj = e.get("biljett") or (spelning_biljett(e["lank"]) if e["kalla"] == "spelning.se"
-                                     and any(x in c["u"] for x in SAMMANSTALLNING) else None)
-        if bilj and any(x in c["u"] for x in SAMMANSTALLNING):
+                                     and ar_sammanstallning(c["u"]) else None)
+        if bilj and ar_sammanstallning(c["u"]) and not ar_sammanstallning(bilj):
             c["u"] = bilj
             c.pop("l", None) if "sammanställning" in c.get("l", "") else None
             andrat.append(f"{c['a']} {c['i']}: direktlänk")
