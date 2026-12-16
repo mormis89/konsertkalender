@@ -257,6 +257,8 @@ def cmd_hamta(_args):
         try:
             r = f(regler)
             print(f"{namn}: {len(r)} evenemang")
+            if not r:
+                fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
             alla += r
         except Exception as e:  # noqa: BLE001
             fel.append(f"{namn}: {e}")
@@ -529,8 +531,9 @@ def spotify_artist(token, band, sid=None):
             a = next((h for h in hits if norm(h["name"]) == norm(band)), None)
         if not a:
             return None
-        bild = min((i for i in a.get("images", []) if i.get("width", 0) >= 150),
-                   key=lambda i: i["width"], default=None)
+        bilder = a.get("images", [])
+        bild = (min((i for i in bilder if i.get("width", 0) >= 600), key=lambda i: i["width"], default=None)
+                or max(bilder, key=lambda i: i.get("width", 0), default=None))
         return {"id": a["id"], "genrer": a.get("genres", []), "bild": bild and bild["url"]}
     except Exception:  # noqa: BLE001
         return None
@@ -588,6 +591,45 @@ def ladda_bild(url, fil):
         f.write(data)
 
 
+LITEN_BILD = 30_000  # byte; äldre bilder var 160 px och syns suddiga som bakgrund
+
+
+def uppgradera_bilder(kal, db, token, max_antal=80):
+    """Byter små bilder mot 640 px från Spotify (via Spotify-ID) eller 500 px från Deezer."""
+    bytta = []
+    for band, sokv in list(kal["IB"].items()):
+        if len(bytta) >= max_antal or not sokv.startswith("bilder/"):
+            continue
+        fil = os.path.join(DATA, sokv)
+        if os.path.exists(fil) and os.path.getsize(fil) >= LITEN_BILD:
+            continue
+        url = None
+        hb = huvudband(band)
+        sid = kal["SID"].get(band) or kal["SID"].get(hb)
+        if kal["IMG"].get(band):
+            url = "https://i.scdn.co/image/" + kal["IMG"][band].replace("ab6761610000f178", "ab6761610000e5eb")
+        elif token and sid:
+            sp = spotify_artist(token, hb, sid)
+            url = sp and sp["bild"]
+        if not url:
+            info = db.get(hb, {})
+            did = deezer_via_musicbrainz(db, hb, sid) if sid else info.get("deezer_id")
+            if did:
+                try:
+                    url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_big"]
+                except Exception:  # noqa: BLE001
+                    url = None
+        if url and "/artist//" not in url:
+            try:
+                ladda_bild(url, os.path.basename(sokv))
+                bytta.append(band)
+            except Exception:  # noqa: BLE001
+                pass
+    if bytta:
+        print(f"Skarpare bilder: {len(bytta)}")
+    return bytta
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -626,8 +668,7 @@ def cmd_berika(_args):
             url = sp and sp["bild"]
             if not url and did:
                 try:
-                    url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_medium"].replace(
-                        "250x250", "160x160")
+                    url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_big"]
                 except Exception:  # noqa: BLE001
                     url = None
             if url and "/artist//" not in url:
@@ -639,6 +680,7 @@ def cmd_berika(_args):
                 except Exception:  # noqa: BLE001
                     pass
         klara.append(hb)
+    uppgradera_bilder(kal, db, token)
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -797,11 +839,71 @@ def cmd_allt(args):
 FESTIVALORD = re.compile(r"festival|\bfest\b|open air|openair|fest$", re.I)
 
 
+AVISERING = os.path.join(DATA, "nya-i-sverige.md")
+LARM = os.path.join(DATA, "larm.md")
+
+
+def skriv_larm(fel):
+    """Text till ett larmmejl när en källa inte gick att läsa. Ingen fil när allt fungerade."""
+    if os.path.exists(LARM):
+        os.remove(LARM)
+    if fel:
+        with open(LARM, "w", encoding="utf-8") as f:
+            f.write("En eller flera källor gick inte att läsa vid dagens körning:\n\n"
+                    + "".join(f"- {x}\n" for x in fel)
+                    + "\nKalendern är kvar som den var för de källorna. Be Claude titta på det om det"
+                      " händer två körningar i rad.\n")
+
+
+FAVORITER = os.path.join(DATA, "favoriter.txt")
+
+
+def favoriter():
+    """Banden i favoriter.txt (ett per rad, # för kommentarer), normaliserade."""
+    if not os.path.exists(FAVORITER):
+        return set()
+    with open(FAVORITER, encoding="utf-8") as f:
+        return {norm(r.split("#")[0]) for r in f if r.split("#")[0].strip()}
+
+
+def skriv_avisering(kand, med, nya_f):
+    """Text till mejlet om nya konserter och festivaler i Sverige. Ingen fil om inget är nytt."""
+    if os.path.exists(AVISERING):
+        os.remove(AVISERING)
+    sv = [c for c in kand if c["id"] in med and c["land"] == "Sverige"]
+    fav = favoriter()
+    favnya = [c for c in kand if c["id"] in med and any(norm(b) in fav for b in c["band"])]
+    if not sv and not nya_f and not favnya:
+        return
+    rader = []
+    if favnya:
+        rader += ["**Dina favoritband har nya spelningar**", ""]
+        for c in sorted(favnya, key=lambda c: c["datum"]):
+            rader.append(f"- {svdatum(c['datum'])}: [{', '.join(b for b in c['band'] if norm(b) in fav)}]"
+                         f"({c.get('biljett') or c['lank']}), {c['stad']} ({c['arena']})")
+        rader.append("")
+    if sv:
+        rader += [f"**{len(sv)} {'ny konsert' if len(sv) == 1 else 'nya konserter'} i Sverige**", ""]
+        for c in sorted(sv, key=lambda c: c["datum"]):
+            lank = c.get("biljett") or c["lank"]
+            rader.append(f"- {svdatum(c['datum'])}: [{c['band'][0]}]({lank}), {c['stad']} ({c['arena']})"
+                         + (f", {c['status'].lower()}" if c["status"] == "Slutsålt" else ""))
+        rader.append("")
+    if nya_f:
+        rader += ["**Nya festivaler**", ""] + [f"- {f}" for f in nya_f] + [""]
+    rader.append("Hela kalendern: https://mormis89.github.io/konsertkalender/")
+    with open(AVISERING, "w", encoding="utf-8") as f:
+        f.write("\n".join(rader) + "\n")
+
+
 def cmd_auto(args):
     """Hela uppdateringen utan att fråga: hämta, status, rapport, lägg in alla kandidater
     (gränsfall också), hoppa över festivalspelningar, berika och bygg. Körs av GitHub Actions."""
+    if os.path.exists(AVISERING):
+        os.remove(AVISERING)
     cmd_hamta(args)
     k = las(KALLOR)
+    skriv_larm(k["fel"])
     if len(k["fel"]) >= 2 or not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
     else:
@@ -823,6 +925,7 @@ def cmd_auto(args):
         nya_f, uppd_f = cmd_festivaler(args)
         with open(RAPPORT, "a", encoding="utf-8") as f:
             f.write(f"Nya festivaler: {', '.join(nya_f) or 'inga'}. Utökad line-up: {', '.join(uppd_f) or 'ingen'}.\n")
+        skriv_avisering(kand, med, nya_f)
     cmd_berika(args)
     cmd_bygg(args)
     skriv(NYA_BILDER, [])
