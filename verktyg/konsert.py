@@ -1754,6 +1754,10 @@ GENRE_SV = [  # engelska ord -> svenska, längst först
     ("indie rock", "Indierock"), ("garage rock", "Garagerock"), ("post-metal", "Postmetal"),
     ("post-rock", "Postrock"), ("metalcore", "Metalcore"), ("deathcore", "Deathcore"), ("grindcore", "Grindcore"),
     ("goregrind", "Goregrind"), ("hardcore", "Hardcore"), ("industrial", "Industrial"), ("punk", "Punk"),
+    ("technical death metal", "Teknisk death metal"), ("brutal death metal", "Brutal death metal"),
+    ("speed metal", "Speed metal"), ("melodic metalcore", "Melodisk metalcore"), ("melodic hardcore", "Melodisk hardcore"),
+    ("skate punk", "Skatepunk"), ("folk punk", "Folkpunk"), ("glam rock", "Glamrock"), ("southern rock", "Southern rock"),
+    ("melodic rock", "Melodisk rock"), ("noise rock", "Noiserock"), ("crossover thrash", "Crossover thrash"),
     ("rock", "Rock"), ("metal", "Metal"), ("pop", "Pop"), ("folk", "Folk"), ("blues", "Blues"),
 ]
 GENRE_OK = re.compile(r"metal|rock|punk|core|grind|doom|stoner|grunge|goth|wave|industrial|hardcore|blues|folk|pop", re.I)
@@ -1763,7 +1767,7 @@ DEEZER_GENRE_SV = {"Rock": "Rock", "Metal": "Metal", "Alternative": "Alternativ 
 
 def genre_sv(en):
     """Engelskt genrenamn -> kort svenskt namn (hela etiketten behålls om inget ord känns igen)."""
-    t = (en or "").strip().lower()
+    t = re.sub(r"\s+music$", "", (en or "").strip().lower())
     for k, v in GENRE_SV:
         if t == k:
             return v
@@ -1897,6 +1901,110 @@ def genre_och_reserv(kal, db, band):
         print(f"Genre och reservkällor hoppades över: {e}", file=sys.stderr)
 
 
+# ---------- tydligare genre: en extra, mer specifik genre från Last.fm och MusicBrainz-taggar ----------
+
+VAGA_GENRER = {"hårdrock", "heavy metal", "metal", "rock", "pop", "alternativ rock", "rhythm and blues", "indierock",
+               "pop / rock", "rock / pop", "folk", "blues"}
+# Taggar som räknas som specifika undergenrer (engelska, små bokstäver). Allt annat (länder, årtionden, "seen live") ignoreras.
+SPECIFIKA_TAGGAR = {
+    "thrash metal", "death metal", "melodic death metal", "technical death metal", "brutal death metal", "black metal",
+    "atmospheric black metal", "symphonic black metal", "doom metal", "stoner rock", "stoner metal", "sludge metal",
+    "power metal", "symphonic metal", "gothic metal", "gothic rock", "progressive metal", "progressive rock",
+    "folk metal", "viking metal", "pagan metal", "groove metal", "speed metal", "nu metal", "industrial metal",
+    "alternative metal", "metalcore", "melodic metalcore", "deathcore", "grindcore", "post-hardcore", "hardcore punk",
+    "melodic hardcore", "post-metal", "post-rock", "post-punk", "punk rock", "pop punk", "skate punk", "folk punk",
+    "garage rock", "psychedelic rock", "blues rock", "glam metal", "glam rock", "southern rock", "melodic rock",
+    "noise rock", "grunge", "post-grunge", "emo", "crossover thrash", "heavy psych", "new wave", "indie rock",
+    "industrial", "hardcore", "traditional heavy metal", "hard rock", "alternative rock", "goth rock", "shoegaze",
+}
+TAGG_ALIAS = {"melodeath": "melodic death metal", "prog metal": "progressive metal", "prog rock": "progressive rock",
+              "stoner": "stoner rock", "doom": "doom metal", "thrash": "thrash metal", "folk rock metal": "folk metal",
+              "nwobhm": "traditional heavy metal", "heavy psychedelic rock": "heavy psych", "post hardcore": "post-hardcore",
+              "pop-punk": "pop punk", "gothic": "gothic rock", "goth": "gothic rock", "progressive": "progressive rock"}
+# Hårdrock/heavy metal/vanlig rock räknas inte som "extra" genre; de är redan huvudgenren eller för vaga.
+EJ_EXTRA = {"hard rock", "alternative rock", "traditional heavy metal"}
+
+
+def lastfm_taggar(namn, mbid=None):
+    """[(tagg, räknare 0-100)] från Last.fm artist.getTopTags. Tom lista utan LASTFM_API_KEY eller vid fel."""
+    nyckel = os.environ.get("LASTFM_API_KEY", "").strip()
+    if not nyckel:
+        return []
+    q = {"method": "artist.gettoptags", "api_key": nyckel, "format": "json", "autocorrect": 1}
+    q.update({"mbid": mbid} if mbid else {"artist": namn})
+    try:
+        d = hamta_json("https://ws.audioscrobbler.com/2.0/?" + urllib.parse.urlencode(q), forsok=2)
+        return [(t["name"], int(t.get("count") or 0)) for t in (d.get("toptags") or {}).get("tag", [])]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def basta_specifika(taggar, antal=1):
+    """Viktad röstning: varje källas räknare normeras mot källans högsta, taggarna normaliseras (alias,
+    gemener) och bara kända undergenrer räknas. Returnerar de bästa svenska namnen, de mest specifika först vid lika."""
+    poang = {}
+    for lista in taggar:  # en lista per källa
+        topp = max([c for _, c in lista] + [1])
+        for namn, c in lista:
+            n = re.sub(r"\s+", " ", namn.strip().lower().replace("music", "")).strip()
+            n = TAGG_ALIAS.get(n, n)
+            if n in SPECIFIKA_TAGGAR and n not in EJ_EXTRA:
+                poang[n] = poang.get(n, 0) + c / topp
+    ranka = sorted(poang, key=lambda n: (-round(poang[n], 2), -len(n)))
+    return [genre_sv(n) for n in ranka[:antal] if poang[n] >= 0.25]
+
+
+def lagg_till_genre(nuv, extra):
+    """'Hårdrock' + 'Thrash metal' -> 'Hårdrock / Thrash metal'. Ingen dubblett om extra redan ingår."""
+    if not extra or extra.lower() in nuv.lower() or nuv.lower() in extra.lower():
+        return extra if nuv.lower() in extra.lower() else nuv
+    return f"{nuv} / {extra}"
+
+
+def forfina_genrer(kal, db, band):
+    """Band med bara en vag genre (Hårdrock, Heavy metal, Rock ...) får en extra specifik genre om Last.fm eller
+    MusicBrainz-taggarna har någon. Det är okej att ett band stannar på Hårdrock om inget bättre finns.
+    Varje band prövas högst en gång per 60 dagar (db[band]['genre_forfinad'])."""
+    idag = dt.date.today()
+    gn = kal.setdefault("GN", {})
+    for b, g in list(gn.items()):
+        if re.search(r"\smusic$", g, re.I):
+            gn[b] = genre_sv(g)  # "Heavy metal music" -> "Heavy metal"
+    kand = []
+    for b in band:
+        g = gn.get(b)
+        if not g or g.lower().strip() not in VAGA_GENRER:
+            continue
+        sent = db.get(b, {}).get("genre_forfinad")
+        if sent and (idag - dt.date.fromisoformat(sent)).days < 60:
+            continue
+        kand.append(b)
+    ny = 0
+    mb_ok = True
+    for b in kand[:80]:
+        info = db.setdefault(b, {})
+        listor = []
+        lf = lastfm_taggar(b, info.get("mbid"))
+        if lf:
+            listor.append(lf)
+        if mb_ok and info.get("mbid"):
+            try:
+                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{info['mbid']}?inc=tags+genres&fmt=json")
+                listor.append([(t["name"], t.get("count", 0)) for t in (a.get("genres") or []) + (a.get("tags") or [])])
+            except Exception:  # noqa: BLE001
+                mb_ok = False  # MusicBrainz upptaget, försök igen nästa körning
+        if not listor or (not lf and not mb_ok):
+            continue
+        extra = basta_specifika(listor)
+        if extra:
+            gn[b] = lagg_till_genre(gn[b], extra[0])
+            info["genre_kalla"] = (info.get("genre_kalla") or "") + "+taggar"
+            ny += 1
+        info["genre_forfinad"] = idag.isoformat()
+    print(f"Genre: {ny} av {len(kand)} vaga genrer fick en extra specifik genre"
+          f"{'' if os.environ.get('LASTFM_API_KEY') else ' (utan Last.fm, ingen LASTFM_API_KEY)'}.")
+
+
 IDOVERRIDES = os.path.join(MAPP, "id_overrides.json")
 BILJETTLANKAR = os.path.join(MAPP, "biljettlankar.json")  # festival -> länk till biljettköp, handskriven och bevaras
 
@@ -2019,6 +2127,10 @@ def cmd_berika(_args):
     def fakta():
         wikipedia_fakta(kal, db, hb_lista)
         genre_och_reserv(kal, db, hb_lista)
+        try:
+            forfina_genrer(kal, db, hb_lista)
+        except Exception as e:  # noqa: BLE001
+            print(f"Genreförfining hoppades över: {e}", file=sys.stderr)
     # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
     parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal), fakta])
     skriv(KAL, kal)
