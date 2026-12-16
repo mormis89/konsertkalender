@@ -303,6 +303,7 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 .tkp{font-weight:700}
 .sg{gap:.5rem .55rem}.sg a{padding:.3rem .8rem}.sg a.f{padding:.32rem .4rem .32rem .9rem;gap:.55rem;border-radius:999px}.sg a.f .on{margin:0;padding:.22rem .65rem;gap:.35rem;font-size:.74rem;line-height:1.2}
 .sg a.f .on,.sg a.f:hover .on{background:var(--ac);color:#fff;border:0}.sg a.f .on svg{color:#fff}
+#mfav svg{transition:color .15s,fill .15s}#mfav:hover svg,#mfav:focus-visible svg{color:#ffc933;fill:#ffc933}.fv{transition:color .15s}.fv .st{transition:color .15s,text-shadow .15s}.fv:hover .st,.fv:focus-visible .st{color:#ffc933;text-shadow:0 0 8px #ffc93388}
 </style></head><body>
 <main>
 <header>
@@ -577,7 +578,7 @@ info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+
 wpRow(x.a,false,gn,lb)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar <small class="spn">(länkarna öppnar Spotify)</small><span class="sg" style="margin:.35rem 0 0">'+t.slice(0,3).map(n=>'<a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener" class="spa" title="Spela '+e(n)+' på Spotify">'+SPOT+e(n)+'</a>').join("")+'</span></span></div>':'')+similar(x)+'</div>'}
 return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+wdr+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
-'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?tkBtn(x).u:x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?tkBtn(x).t:"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Favorit":"☆ Favorit")+'</button>')+'</div></div>'}
+'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?tkBtn(x).u:x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?tkBtn(x).t:"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+'<span class="st">'+(K.fav(x.a)?"★":"☆")+'</span> Favorit'+'</button>')+'</div></div>'}
 function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av dina favoriter":"");drawMap();if(!cur.length){$("dt").innerHTML="";SELX=null;$("out").innerHTML='<div class="empty">'+(S.fav?"Du har inga favoriter med spelningar ännu. Tryck på Favorit i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()};if(DESK()){const k=SELX?idx(SELX):-1;choose(k>-1?k:0)}else $("dt").innerHTML=""}
@@ -629,7 +630,7 @@ document.querySelectorAll(".r.on").forEach(r=>{r.classList.remove("on");r.setAtt
 const r=document.querySelector('.r[data-o="'+k+'"]');if(r){r.classList.add("on");r.setAttribute("aria-expanded","true")}
 $("dt").innerHTML=dhead(x)+'<div class="db">'+src.innerHTML.replace(/ id="sg\d+"/g,"")+'</div>';$("dt").scrollTop=0}
 $("dt").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const x=SELX;if(!x)return;
-if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Favorit":"☆ Favorit"}
+if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.innerHTML='<span class="st">'+(on?"★":"☆")+'</span> Favorit'}
 else if(b.dataset.s!=null)shareX(x,b)
 else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands(x,k,b.dataset.open!="1")}};
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
@@ -648,7 +649,7 @@ if(xx&&!String(getSelection()).trim()){if(!ev.target.closest("a,button,input,sel
 const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
 if(b.dataset.o!=null){if(DESK()){choose(+b.dataset.o);return}const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden)limitOpen(x,b)}
-else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Favorit":"☆ Favorit"}
+else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.innerHTML='<span class="st">'+(on?"★":"☆")+'</span> Favorit'}
 else if(b.dataset.s!=null)shareX(cur[+b.dataset.s],b)
 else if(b.dataset.all!=null){const k=+b.dataset.all;b.parentNode.innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
 $("out").onkeydown=ev=>{if((ev.key=="Enter"||ev.key==" ")&&ev.target.classList.contains("r")){ev.preventDefault();ev.target.click()}};
