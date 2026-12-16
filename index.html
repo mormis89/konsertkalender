@@ -391,14 +391,19 @@ function when(i){var n=daysTo(i);if(n<0)return"";if(n==0)return"i dag";if(n==1)r
 var FAV={};try{FAV=JSON.parse(localStorage.getItem("fav")||"{}")}catch(e){}
 function fav(a){return!!FAV[a]}
 function togFav(a){if(FAV[a])delete FAV[a];else FAV[a]=1;try{localStorage.setItem("fav",JSON.stringify(FAV))}catch(e){}return!!FAV[a]}
-var S={mode:"c",q:"",co:"",ci:"",from:"",to:"",fav:false,ny:false,free:false};
+var S={mode:"c",q:"",co:"",ci:"",ge:"",from:"",to:"",fav:false,ny:false,free:false};
 function all(){return S.mode=="f"?F:C}
+var GR=[["Thrash & groove",/thrash|groove metal/],["Death metal",/death(?!core)|grind/],["Black metal",/black|viking/],["Doom, stoner & sludge",/doom|stoner|sludge|postmetal|post-metal/],["Power & symfonisk",/power|symfonisk|gothic metal/],["Progressivt",/progressiv/],["Metalcore & hardcore",/metalcore|deathcore|hardcore/],["Alternativ, nu & industrial metal",/alternativ metal|nu metal|industrial|neue/],["Punk",/punk/],["Alternativ, indie & grunge",/alternativ rock|indie|grunge|emo\b|garage/],["Blues- & psykedelisk rock",/blues|psykedelisk|stonerrock/],["Rock",/\brock\b|rock$|new wave/]];
+function pk(D,a){var b=a.replace(/\s*\(.*\)\s*$/,"");return D[a]!=null?D[a]:D[b]!=null?D[b]:D[b.split(/ & | – |: | \+ /)[0].trim()]}
+function genOf(a){if(!a)return[];var g=pk(GN,a);if(!g)return[];var l=g.toLowerCase(),r=[];GR.forEach(function(p){if(p[1].test(l))r.push(p[0])});if(/heavy metal|glam metal|hårdrock|hard rock|traditional|^metal$|nwobhm/.test(l)||(!r.length&&/metal/.test(l)))r.unshift("Heavy metal & hårdrock");if(!r.length)r.push("Annat");return r}
+function genres(x){var a=x.n?(x.b||[]):[x.a],s=[];a.forEach(function(b){genOf(b).forEach(function(g){if(s.indexOf(g)<0)s.push(g)})});if(!s.length)s.push("Okänd genre");return s}
 function hay(x){return(name(x)+" "+place(x)+" "+x.co+" "+(x.s||"")+" "+(x.b||[]).join(" ")+" "+(GN[x.a]||"")+" "+land(x)).toLowerCase()}
 function list(){var q=S.q.trim().toLowerCase();return all().filter(function(x){
-return(!S.co||x.co==S.co)&&(!S.ci||city(x)==S.ci)&&(!S.from||x.i>=S.from)&&(!S.to||x.i<=S.to)&&(!S.ny||isNew(x))&&(!S.free||!soldOut(x))&&
+return(!S.co||x.co==S.co)&&(!S.ci||city(x)==S.ci)&&(!S.ge||genres(x).indexOf(S.ge)>-1)&&(!S.from||x.i>=S.from)&&(!S.to||x.i<=S.to)&&(!S.ny||isNew(x))&&(!S.free||!soldOut(x))&&
 (!S.fav||(x.n?(x.b||[]).some(fav):fav(x.a)))&&(!q||hay(x).indexOf(q)>-1)}).sort(function(a,b){return a.i<b.i?-1:a.i>b.i?1:0})}
 function countries(){var s={};all().forEach(function(x){s[x.co]=(s[x.co]||0)+1});return Object.keys(s).sort(function(a,b){return s[b]-s[a]})}
 function cities(){var s={};all().forEach(function(x){if(!S.co||x.co==S.co)s[city(x)]=(s[city(x)]||0)+1});return Object.keys(s).sort(function(a,b){return s[b]-s[a]})}
+function genreList(){var s={};all().forEach(function(x){genres(x).forEach(function(g){s[g]=(s[g]||0)+1})});return Object.keys(s).sort(function(a,b){var u=function(k){return k=="Okänd genre"||k=="Annat"?1:0};return u(a)-u(b)||s[b]-s[a]})}
 function groupMonth(L){var g=[],cur=null;L.forEach(function(x){var k=x.i.slice(0,7);if(!cur||cur.k!=k){cur={k:k,label:MOL[+k.slice(5)-1]+" "+k.slice(0,4),short:MO[+k.slice(5)-1],y:k.slice(0,4),L:[]};g.push(cur)}cur.L.push(x)});return g}
 function newWeek(){var g=Date.now()-7*864e5,n=0,f=0;C.forEach(function(x){if(x.ad&&dt(x.ad).getTime()>=g)n++});F.forEach(function(x){if(x.ad&&dt(x.ad).getTime()>=g)f++});return{c:n,f:f}}
 function share(x,bt){var txt=name(x)+", "+x.d+", "+place(x),url=safe(x.n?(W[x.n]||x.u):x.u),old=bt.textContent;
@@ -406,7 +411,7 @@ var done=function(m){bt.textContent=m;setTimeout(function(){bt.textContent=old},
 if(navigator.share){navigator.share({title:txt,text:txt,url:url}).catch(function(){})}else{try{navigator.clipboard.writeText(txt+"\n"+url).then(function(){done("Kopierat!")},function(){done("Gick inte")})}catch(e){done("Gick inte")}}}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function ini(s){return String(s).replace(/^the\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w[0]||""}).join("").toUpperCase()}
-return{thi:thi,nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
+return{thi:thi,nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,genres:genreList,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
 })();
 
 </script>
@@ -487,7 +492,7 @@ addEventListener("keydown",ev=>{if(ev.key=="Escape"){shutShare();shut()}});
 function openLink(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(er){}if(!h)return;
 let x=F.find(y=>slug(y)==h),m="f";if(!x){x=C.find(y=>slug(y)==h);m="c"}
 if(!x){toast("Spelningen finns inte längre i kalendern.");return}
-S.mode=m;S.fav=false;S.q="";$("q").value="";S.co=S.ci=S.from=S.to="";S.ny=S.free=false;go();
+S.mode=m;S.fav=false;S.q="";$("q").value="";S.co=S.ci=S.ge=S.from=S.to="";S.ny=S.free=false;go();
 let k=idx(x);if(k<0&&NR.r){NR.r=0;go();k=idx(x)}if(k<0)return;
 showRow(k)}
 function showRow(k){if(mapOn)setView(false);if(k>=shown){shown=k+20;draw()}let b=document.querySelector('[data-o="'+k+'"]');if(!b)return;const mg=b.closest('.mg');if(mg&&mg.classList.contains('c')){COL.delete(mg.previousElementSibling.dataset.mk);draw();b=document.querySelector('[data-o="'+k+'"]')}
@@ -497,14 +502,15 @@ const nw=K.newWeek();
 $("intro").innerHTML=C.length+' konserter och '+F.length+' festivaler. '+(nw.c?'<button id="nyb">'+nw.c+' nya spelningar</button> senaste veckan.':'');
 if($("nyb"))$("nyb").onclick=()=>{S.mode="c";S.fav=false;S.ny=true;go()};
 const PRE=[["Närmaste 30 dagarna",0,30],["Våren 2027","2027-03-01","2027-05-31"],["Sommaren 2027","2027-06-01","2027-08-31"],["Hösten 2027","2027-09-01","2027-11-30"],["2028","2028-01-01","2028-12-31"]];
-function nAct(){return[S.co,S.ci,S.from||S.to,S.ny,S.free,NR.o].filter(Boolean).length}
-function filtLabel(){const a=[];if(S.co)a.push([S.co,()=>{S.co=S.ci=""}]);if(S.ci)a.push([S.ci,()=>{S.ci=""}]);if(S.from||S.to)a.push([(S.from||"…")+" – "+(S.to||"…"),()=>{S.from=S.to=""}]);if(S.ny)a.push(["Nytt",()=>{S.ny=false}]);if(S.free)a.push(["Dölj slutsålda",()=>{S.free=false}]);if(NR.o)a.push([nearLabel(),()=>{NR.o=null;saveNR()}]);return a}
+function nAct(){return[S.co,S.ci,S.ge,S.from||S.to,S.ny,S.free,NR.o].filter(Boolean).length}
+function filtLabel(){const a=[];if(S.co)a.push([S.co,()=>{S.co=S.ci=""}]);if(S.ci)a.push([S.ci,()=>{S.ci=""}]);if(S.ge)a.push([S.ge,()=>{S.ge=""}]);if(S.from||S.to)a.push([(S.from||"…")+" – "+(S.to||"…"),()=>{S.from=S.to=""}]);if(S.ny)a.push(["Nytt",()=>{S.ny=false}]);if(S.free)a.push(["Dölj slutsålda",()=>{S.free=false}]);if(NR.o)a.push([nearLabel(),()=>{NR.o=null;saveNR()}]);return a}
 function actives(){const a=filtLabel();$("act").innerHTML=a.map((x,k)=>'<button class="pill" data-k="'+k+'">'+e(x[0])+' <span aria-hidden="true">×</span><span hidden> ta bort</span></button>').join("");
 $("act").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;filtLabel()[+b.dataset.k][1]();go()};
 const n=nAct();$("fn").hidden=!n;$("fn").textContent=n;$("fb").className="fb"+(n?" on":"");$("nb").className="fb nb"+(NR.o?" on":"")+($("nb").classList.contains("busy")?" busy":"")}
 function panel(){const A=L();$("po").textContent="Visa "+A.reduce((n,x)=>n+(x._t?x._t.length:1),0)+(S.mode=="f"?" festivaler":" konserter");
 $("pb").innerHTML='<h4>Land</h4><div class="ops">'+K.countries().map(c=>'<button class="op'+(S.co==c?" on":"")+'" data-co="'+e(c)+'">'+e(c)+'</button>').join("")+'</div>'+
 '<h4>Stad</h4><div class="cbw"><input id="pci" class="cbi" type="search" autocomplete="off" placeholder="Alla städer, skriv för att söka" value="'+e(S.ci)+'" aria-label="Stad"><div id="pcis" class="sug"></div></div>'+
+'<h4>Genre</h4><div class="cbw"><input id="pge" class="cbi" type="search" autocomplete="off" placeholder="Alla genrer, välj eller skriv" value="'+e(S.ge)+'" aria-label="Genre"><div id="pges" class="sug"></div></div>'+
 '<h4>Datum</h4><div class="ops">'+PRE.map((p,k)=>'<button class="op" data-pre="'+k+'">'+p[0]+'</button>').join("")+'</div><div class="dts"><div><label for="pdf">Från</label><input type="date" id="pdf" value="'+S.from+'"></div><div><label for="pdt">Till</label><input type="date" id="pdt" value="'+S.to+'"></div></div>'+
 '<h4>Visa</h4><div class="ops"><button class="op'+(S.ny?" on":"")+'" id="pny">Bara nytt</button><button class="op'+(S.free?" on":"")+'" id="pfr">Dölj slutsålda</button></div>'+
 '<h4 id="nsec">Nära mig</h4><div class="cbw"><input id="pno" class="cbi" type="search" autocomplete="off" placeholder="Sök din stad" value="'+e(NR.o&&!NR.o.me?NR.o.n:"")+'" aria-label="Sök din stad"><div id="pnos" class="sug"></div></div><button class="op'+(NR.o&&NR.o.me?" on":"")+'" id="pgps" style="margin-top:.5rem">Använd GPS</button><p class="hint" id="pnh">'+(NR.o?(NR.o.me?"Utgår från din position.":"Utgår från "+e(NR.o.n)+"."):"Välj en stad eller använd din position för att se avstånd och sortera på det.")+'</p>'+
@@ -518,21 +524,22 @@ if(!navigator.geolocation){openNear("Din webbläsare kan inte dela position. Vä
 nbBusy(true);navigator.geolocation.getCurrentPosition(p=>{nbBusy(false);NR.o={n:"dig",me:1,p:[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)]};NR.sort=true;saveNR();go();top();toast("Visar spelningar närmast dig.")},
 er=>{nbBusy(false);openNear(er&&er.code==1?"Du delade inte din position. Välj en stad här i stället.":"Kunde inte hämta din position. Välj en stad här i stället.")},{timeout:12000,maximumAge:6e5})};function shut(){$("sh").hidden=true}
 $("fb").onclick=openFilter;$("px").onclick=shut;$("po").onclick=shut;$("sh").onclick=ev=>{if(ev.target==$("sh"))shut()};
-$("pr").onclick=()=>{S.co=S.ci=S.from=S.to="";S.ny=S.free=false;NR.o=null;NR.r=0;saveNR();go();panel()};
-$("pb").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
+$("pr").onclick=()=>{S.co=S.ci=S.ge=S.from=S.to="";S.ny=S.free=false;NR.o=null;NR.r=0;saveNR();go();panel()};
+$("pb").onclick=ev=>{if(ev.target.id=="pge"){showGe();return}const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.cb){cbApply(b.dataset.cb,b.dataset.v);return}if(b.id=="pgps"){locate();return}
 if(b.dataset.co!=null){S.co=S.co==b.dataset.co?"":b.dataset.co;S.ci=""}
 else if(b.dataset.pre!=null){const p=PRE[+b.dataset.pre];if(p[1]===0){const t=new Date();S.from=iso(t);t.setDate(t.getDate()+p[2]);S.to=iso(t)}else{S.from=p[1];S.to=p[2]}}
 else if(b.id=="pny")S.ny=!S.ny;else if(b.id=="pfr")S.free=!S.free;else if(b.dataset.r!=null){NR.r=+b.dataset.r;saveNR()}else if(b.dataset.ns!=null){NR.sort=b.dataset.ns=="1";saveNR()}else return;go();panel()};
 /* Sökrutor med förslag (skriv för att söka): stad i filtret och utgångsstad för Nära mig */
-const SGL=(items,v)=>{v=v.trim().toLowerCase();if(!v)return[];const st=c=>c.toLowerCase().startsWith(v);return items.filter(c=>c.toLowerCase().includes(v)).sort((a,b)=>st(b)-st(a)).slice(0,8)};
-const cbItems=id=>id=="pci"?K.cities():ORIG;
-function cbApply(id,v){if(id=="pci"){S.ci=v}else{if(!NR.o)NR.sort=true;NR.o={n:v,p:POS[v]};saveNR()}go();panel()}
-function cbClear(id){if(id=="pci")S.ci="";else{NR.o=null;NR.r=0;saveNR()}go();panel()}
-$("pb").onfocusin=ev=>{const t=ev.target;if(t.id=="pci"||t.id=="pno")setTimeout(()=>t.scrollIntoView({block:"start",behavior:"smooth"}),50)};
-$("pb").oninput=ev=>{const t=ev.target;if(t.id!="pci"&&t.id!="pno")return;$(t.id+"s").innerHTML=SGL(cbItems(t.id),t.value).map(c=>'<button type="button" class="sg1" data-cb="'+t.id+'" data-v="'+e(c)+'">'+e(c)+'</button>').join("")};
-$("pb").onkeydown=ev=>{const t=ev.target;if(ev.key!="Enter"||(t.id!="pci"&&t.id!="pno"))return;ev.preventDefault();const m=SGL(cbItems(t.id),t.value);if(m.length)cbApply(t.id,m[0]);else if(!t.value.trim())cbClear(t.id)};
-$("pb").onchange=ev=>{const t=ev.target;if(t.id=="pci"||t.id=="pno"){const v=t.value.trim(),hit=cbItems(t.id).find(c=>c.toLowerCase()==v.toLowerCase());if(hit&&!(t.id=="pci"?S.ci==hit:NR.o&&NR.o.n==hit))cbApply(t.id,hit);else if(!v&&(t.id=="pci"?S.ci:NR.o&&!NR.o.me))cbClear(t.id);return}
+const SGL=(items,v,all)=>{v=v.trim().toLowerCase();if(!v)return all?items:[];const st=c=>c.toLowerCase().startsWith(v);return items.filter(c=>c.toLowerCase().includes(v)).sort((a,b)=>st(b)-st(a)).slice(0,8)};
+const cbItems=id=>id=="pci"?K.cities():id=="pge"?K.genres():ORIG;
+function cbApply(id,v){if(id=="pci"){S.ci=v}else if(id=="pge"){S.ge=v}else{if(!NR.o)NR.sort=true;NR.o={n:v,p:POS[v]};saveNR()}go();panel()}
+function cbClear(id){if(id=="pci")S.ci="";else if(id=="pge")S.ge="";else{NR.o=null;NR.r=0;saveNR()}go();panel()}
+const showGe=()=>{$("pges").innerHTML=SGL(K.genres(),$("pge").value,1).map(c=>'<button type="button" class="sg1" data-cb="pge" data-v="'+e(c)+'">'+e(c)+'</button>').join("")};
+$("pb").onfocusin=ev=>{const t=ev.target;if(t.id=="pge")showGe();if(t.id=="pci"||t.id=="pno"||t.id=="pge")setTimeout(()=>t.scrollIntoView({block:"start",behavior:"smooth"}),50)};
+$("pb").oninput=ev=>{const t=ev.target;if(t.id!="pci"&&t.id!="pno"&&t.id!="pge")return;$(t.id+"s").innerHTML=SGL(cbItems(t.id),t.value,t.id=="pge").map(c=>'<button type="button" class="sg1" data-cb="'+t.id+'" data-v="'+e(c)+'">'+e(c)+'</button>').join("")};
+$("pb").onkeydown=ev=>{const t=ev.target;if(ev.key!="Enter"||(t.id!="pci"&&t.id!="pno"&&t.id!="pge"))return;ev.preventDefault();const m=SGL(cbItems(t.id),t.value,t.id=="pge");if(m.length)cbApply(t.id,m[0]);else if(!t.value.trim())cbClear(t.id)};
+$("pb").onchange=ev=>{const t=ev.target;if(t.id=="pci"||t.id=="pno"||t.id=="pge"){const v=t.value.trim(),cur=t.id=="pci"?S.ci:t.id=="pge"?S.ge:NR.o&&NR.o.n,hit=cbItems(t.id).find(c=>c.toLowerCase()==v.toLowerCase());if(hit&&cur!=hit)cbApply(t.id,hit);else if(!v&&(t.id=="pci"?S.ci:t.id=="pge"?S.ge:NR.o&&!NR.o.me))cbClear(t.id);return}
 if(ev.target.id=="pdf")S.from=ev.target.value;else if(ev.target.id=="pdt")S.to=ev.target.value;go();panel()};
 function clean(nt){return String(nt||"").replace(/NY i kalendern(, delvis lista)?\./g,"").replace(/Hämtad automatiskt från spelning\.se\./,"").replace(/Line-up ej släppt\./,"").trim()}
 /* Wikidatabeskrivningen döljs när den bara upprepar genre och land ("Tyskt power metal-band") */
