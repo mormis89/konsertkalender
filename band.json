@@ -1444,7 +1444,11 @@
   "spotify": "3bLPyQrEBC1SClEcf6kZ3n",
   "deezer_fans": 409,
   "deezer_id": 15232545,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "lyssnare": 5003,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Killswitch Engage": {
   "spotify": "37394IP6uhnjIpsawpMu4l",
@@ -1610,7 +1614,14 @@
  "Angus": {
   "deezer_fans": 511,
   "deezer_id": 391191,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "52LHGA3KxEU5BIATA5DdRY",
+  "lyssnare": 297203,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_kalla": "deezer"
  },
  "Andreas Hellkvist": {
   "deezer_fans": 31,
@@ -1620,17 +1631,35 @@
  "Peo Thyrén": {
   "deezer_fans": 0,
   "deezer_id": 4510124,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1ajgBCLUGcVBl6OIcrqxRZ",
+  "lyssnare": 1734,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Trailerpark Casanovas": {
   "deezer_fans": 10,
   "deezer_id": 103264,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5N9R0HrfvU4QMEpDLj5XY2",
+  "lyssnare": 84,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Shitkid": {
   "deezer_fans": 1437,
   "deezer_id": 9948654,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6TnRsbEEAkxaOYJLcEWd5m",
+  "lyssnare": 148222,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "wikidata": "Q47506210",
+  "mbid": "067dfe5e-2b6b-443d-b92f-0c9af3ebc8d1",
+  "genre_kalla": "deezer"
  },
  "Impurity": {
   "deezer_fans": 7,
@@ -1640,7 +1669,12 @@
  "With Love": {
   "deezer_fans": 49,
   "deezer_id": 3639211,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6kTRRz2nLag6ZWaCanqpLn",
+  "lyssnare": 35,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Maiden Sweden": {
   "deezer_fans": 0,
@@ -1655,12 +1689,22 @@
  "Nicole Sabouné": {
   "deezer_fans": 674,
   "deezer_id": 1670367,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2lPG3ptKlBdxvQ8XlH8nEk",
+  "lyssnare": 37246,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "NYNNINGEN": {
   "deezer_fans": 71,
   "deezer_id": 554411,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0kTuisYrZ62gFRHX3bOpHT",
+  "lyssnare": 4225,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Bowhead": {
   "deezer_fans": 4,
@@ -1685,7 +1729,12 @@
  "Sabïre": {
   "deezer_fans": 345,
   "deezer_id": 55976892,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4COLhFdYT2n4Y0kZxnEXFe",
+  "lyssnare": 12413,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Kent Wennman": {
   "deezer_fans": 1,
@@ -1777,12 +1826,22 @@
  "Standard Issue": {
   "deezer_fans": 53,
   "deezer_id": 1086664,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6emuRgjLinQYE7bG5PrDuu",
+  "lyssnare": 42,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Caboose": {
   "deezer_fans": 228,
   "deezer_id": 4232699,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2eOzv2OTrEz6sNeXkvjrvx",
+  "lyssnare": 547,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Paatos": {
   "deezer_fans": 1212,
@@ -1792,12 +1851,22 @@
  "Svederna": {
   "deezer_fans": 77,
   "deezer_id": 14588139,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5JqYJuCK8RDEZvJ3KOKKkR",
+  "lyssnare": 224,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Eternal Evil": {
   "deezer_fans": 169,
   "deezer_id": 89541162,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4s0ex1bOgIeJnwN4Yf7FJb",
+  "lyssnare": 2946,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Artillery": {
   "deezer_fans": 6553,
@@ -1817,12 +1886,22 @@
  "Alpaca Haze": {
   "deezer_fans": 4,
   "deezer_id": 58297712,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5VE64J0kBx7KghioiE4Dw7",
+  "lyssnare": 85,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Köttgrottorna": {
   "deezer_fans": 111,
   "deezer_id": 1664877,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0EiobxY3kj3acd0HaoS9xY",
+  "lyssnare": 22284,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Fem Förkrympta Förhudar": {
   "deezer_fans": 0,
@@ -1832,22 +1911,43 @@
  "BoH and the Närmast Sörjande": {
   "deezer_fans": 0,
   "deezer_id": 430443111,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6MMMKb0M7v9kRRKcrcP6rM",
+  "lyssnare": 15,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Svart Ridå": {
   "deezer_fans": 115,
   "deezer_id": 150576902,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2RDTmgr7EdHCN0hmw8XoJM",
+  "lyssnare": 41172,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "PIPEX": {
   "deezer_fans": 258,
   "deezer_id": 6914751,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7fRCCOWZeBLEtfSIRpNEby",
+  "lyssnare": 241246,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "genre_kalla": "deezer"
  },
  "Geoff Tate": {
   "deezer_fans": 1396,
   "deezer_id": 1165325,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4YGXSFiOaglXLDO92EDVeU",
+  "lyssnare": 41174,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Lechery": {
   "deezer_fans": 121,
@@ -1880,22 +1980,42 @@
  "Gösta Berlings Saga": {
   "deezer_fans": 593,
   "deezer_id": 1158824,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0eOnPXNWKCMQbte9qaLvce",
+  "lyssnare": 13742,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Kongh": {
   "deezer_fans": 741,
   "deezer_id": 469656,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2YuA9BgwAAI3AMhWMvLjxH",
+  "lyssnare": 1599,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Hostilia": {
   "deezer_fans": 46,
   "deezer_id": 155944902,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5IV92WPQOj8IPukzAzdx5c",
+  "lyssnare": 3059,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "KNOGJÄRN": {
   "deezer_fans": 340,
   "deezer_id": 7307098,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0sR0sGTiOykFU1JVXeHPJw",
+  "lyssnare": 31330,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Hotet": {
   "deezer_fans": 3,
@@ -1905,12 +2025,22 @@
  "Hellbound": {
   "deezer_fans": 174,
   "deezer_id": 63481062,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0DQAJuTkOK5o9ClvoX7xxy",
+  "lyssnare": 12850,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Methane": {
   "deezer_fans": 479,
   "deezer_id": 5796784,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2F5991oNfIR8cjD63Nbak2",
+  "lyssnare": 4240,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Hetfieldz": {
   "deezer_fans": 0,
@@ -1925,7 +2055,12 @@
  "Debase": {
   "deezer_fans": 12,
   "deezer_id": 145207,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3xiZS9VscbCw6iQdJShSI3",
+  "lyssnare": 3281,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "The Midnight Special": {
   "deezer_fans": 124,
@@ -1945,7 +2080,12 @@
  "Primitive Ring": {
   "deezer_fans": 247,
   "deezer_id": 298127861,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2Ow3SJTQCfcRC7CxXlOoEm",
+  "lyssnare": 3648,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Taake": {
   "deezer_fans": 14594,
@@ -2044,7 +2184,12 @@
  "Tingsek": {
   "deezer_fans": 1190,
   "deezer_id": 75309,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7ld5C8ya3nwAnCTHG923VE",
+  "lyssnare": 37248,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Young Gun Silver Fox": {
   "deezer_fans": 5360,
@@ -2059,12 +2204,22 @@
  "Silversonic": {
   "deezer_fans": 20,
   "deezer_id": 10064,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5vNhtfe15ElT0K6WVUqlQI",
+  "lyssnare": 19,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Mefisto": {
   "deezer_fans": 642,
   "deezer_id": 1685430,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2mnWO6kPipvpGqwW8Nu21X",
+  "lyssnare": 1222,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Tiny Lizard": {
   "deezer_fans": 0,
@@ -2079,7 +2234,14 @@
  "Portrait": {
   "deezer_fans": 15,
   "deezer_id": 422467302,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "08fM8wx6uuEwagFsUvQp35",
+  "lyssnare": 150008,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_kalla": "deezer"
  },
  "Per Persson": {
   "deezer_fans": 24,
@@ -2089,12 +2251,22 @@
  "St. Jimi Sebastian Cricket Club": {
   "deezer_fans": 128,
   "deezer_id": 654539,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4PTviObwM6qmFlvncZhlUr",
+  "lyssnare": 9944,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Palle Bull & Förlorarna": {
   "deezer_fans": 4,
   "deezer_id": 125891362,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3eEKyqLbd264tWsEAaNGwy",
+  "lyssnare": 25511,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Saint Just": {
   "deezer_fans": 42,
@@ -2109,12 +2281,22 @@
  "The Headlines": {
   "deezer_fans": 1029,
   "deezer_id": 389591,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4UEJ1BN9aU7QKDyI05yEPE",
+  "lyssnare": 24099,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "The Dahmers": {
   "deezer_fans": 403,
   "deezer_id": 8766820,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "46fmict1UwKlYOmR0huWaG",
+  "lyssnare": 8567,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Slow Train Coming": {
   "deezer_fans": 0,
@@ -2124,7 +2306,12 @@
  "Giftorm": {
   "deezer_fans": 2,
   "deezer_id": 95494582,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0zEtdNBnkdtz4NcuPNha1i",
+  "lyssnare": 398,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Spiders": {
   "deezer_fans": 1687,
@@ -2143,7 +2330,12 @@
  "Ozzie Luz": {
   "deezer_fans": 0,
   "deezer_id": 278815981,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0tLCOUKgqWd7Yae2SJ7TyS",
+  "lyssnare": 37,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Prebens Drängar": {
   "deezer_fans": 0,
@@ -2153,7 +2345,12 @@
  "Dropkick": {
   "deezer_fans": 236,
   "deezer_id": 469454,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "03PGcrx7tRbp7oIfTGFsK3",
+  "lyssnare": 2607,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Rock Sensation": {
   "deezer_fans": 0,
@@ -2177,7 +2374,12 @@
  "Dead Kosmonaut": {
   "deezer_fans": 94,
   "deezer_id": 11795451,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6XTqxqvhEFiQQt2OKOl11o",
+  "lyssnare": 599,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Vanir": {
   "deezer_fans": 2200,
@@ -2215,7 +2417,12 @@
  "Saknad": {
   "deezer_fans": 0,
   "deezer_id": 332578091,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7kpJ7BhpJzMV0Luert668L",
+  "lyssnare": 43,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "YONAKA": {
   "deezer_fans": 13982,
@@ -2279,12 +2486,22 @@
  "The Sonic Overlords": {
   "deezer_fans": 27,
   "deezer_id": 116002762,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "291RzMXoLM33aVwg85lk0B",
+  "lyssnare": 270,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Janne Schaffer": {
   "deezer_fans": 214,
   "deezer_id": 424894,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1FdRWg2tqR4I7jjA29vWYU",
+  "lyssnare": 25747,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "MØL": {
   "deezer_fans": 2951,
@@ -2302,7 +2519,12 @@
  "Evil Conspiracy": {
   "deezer_fans": 33,
   "deezer_id": 6020786,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3cseJGnZjJzPc2MAO1kzzi",
+  "lyssnare": 52,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "The Australian Pink Floyd Show": {
   "deezer_fans": 22372,
@@ -2312,22 +2534,47 @@
  "Occrasy": {
   "deezer_fans": 31,
   "deezer_id": 280142561,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2aXHsRS2aWr0PhWJI2HYSD",
+  "lyssnare": 4665,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Eclipse": {
   "deezer_fans": 484,
   "deezer_id": 399209141,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "23ajwxFk5RBpPERZrcjHUr",
+  "lyssnare": 244845,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "wikidata": "Q3718605",
+  "land": "Sverige",
+  "land_datum": "2026-12-16",
+  "land_kalla": "wikidata",
+  "genre_kalla": "wikidata"
  },
  "This Gift Is A Curse": {
   "deezer_fans": 1062,
   "deezer_id": 1005843,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7MoipbqoshfYNfckhzRtYC",
+  "lyssnare": 1364,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Kardborrebandet": {
   "deezer_fans": 40,
   "deezer_id": 7569668,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6CaozjJFhs3wLYvch7B0At",
+  "lyssnare": 9627,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Oowe Oola Hurriganes Tribute": {
   "deezer_fans": 0,
@@ -2406,12 +2653,27 @@
  "EYES OF THE OAK": {
   "deezer_fans": 30,
   "deezer_id": 221316795,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3d5LkyGuSpp7lGAKArT9MZ",
+  "lyssnare": 169,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "2 Blyga Läppar": {
   "deezer_fans": 810,
   "deezer_id": 1650512,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "04UWvFdSYUV4wv6UJ0mARE",
+  "lyssnare": 169499,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "97d85043-67fe-4430-943d-3dc1276a8d01",
+  "land": "Sverige",
+  "land_datum": "2026-12-16",
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "deezer"
  },
  "Kebnekajse": {
   "deezer_fans": 261,
@@ -2460,7 +2722,12 @@
  "Sofie svensson & Dom där": {
   "deezer_fans": 641,
   "deezer_id": 12505330,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7LBwVPl8kIn3I949KmBVim",
+  "lyssnare": 398317,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Dead Poet Society": {
   "deezer_fans": 14865,
@@ -2478,7 +2745,12 @@
  "Tim \"Ripper\" Owens": {
   "deezer_fans": 778,
   "deezer_id": 423851,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1kcDiFxJ4pv9tVARvStqTN",
+  "lyssnare": 30176,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Internal Bleeding": {
   "deezer_fans": 1511,
@@ -2526,12 +2798,22 @@
  "Attentat": {
   "deezer_fans": 116,
   "deezer_id": 466227,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "78GFaTPk9W1HfaWvmoRO8n",
+  "lyssnare": 11742,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "MWW Band": {
   "deezer_fans": 0,
   "deezer_id": 356227032,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5lDD62jvfp2YeuHxyU142b",
+  "lyssnare": 61,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Big Fat Mama": {
   "deezer_fans": 755,
@@ -2541,22 +2823,42 @@
  "M.ILL.ION": {
   "deezer_fans": 22,
   "deezer_id": 140403512,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3ZlvDpEUHt0FLWgJk5FBYF",
+  "lyssnare": 851,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Omnicidal": {
   "deezer_fans": 34,
   "deezer_id": 130030362,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4nxSBCmXjifHdZJXNFr5FM",
+  "lyssnare": 62,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Hexis": {
   "deezer_fans": 973,
   "deezer_id": 3708181,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1gA55xnafhPiBIM07ZlXHA",
+  "lyssnare": 2722,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Smoking Snakes": {
   "deezer_fans": 131,
   "deezer_id": 166599877,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4QanEE5Wrkq1JhWMpWKz4f",
+  "lyssnare": 2202,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Frantic Amber": {
   "deezer_fans": 3674,
@@ -2579,7 +2881,12 @@
  "Sator": {
   "deezer_fans": 537,
   "deezer_id": 66187,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "26CyTSxh9EXrpWtGYxs5z8",
+  "lyssnare": 1410,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Min pappa Errol": {
   "deezer_fans": 0,
@@ -2589,7 +2896,12 @@
  "Mattias Alkberg": {
   "deezer_fans": 249,
   "deezer_id": 253059,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5p8AjcGi5g19fWNvC2zhqE",
+  "lyssnare": 26582,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Kula Shaker": {
   "deezer_fans": 21045,
@@ -2649,7 +2961,12 @@
  "Jamie Perrett": {
   "deezer_fans": 22,
   "deezer_id": 12213596,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0SB1lWd5ljMK1KQuO0pAXl",
+  "lyssnare": 1296,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Millas Mirakel": {
   "deezer_fans": 84,
@@ -2664,7 +2981,12 @@
  "Avantgardet": {
   "deezer_fans": 146,
   "deezer_id": 9905442,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7eX1F6FIRszrebMLdM1BpQ",
+  "lyssnare": 32252,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Luke Elliot": {
   "deezer_fans": 374,
@@ -2674,37 +2996,77 @@
  "Fat Brain": {
   "deezer_fans": 10,
   "deezer_id": 290187861,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7c7YWkpHLUQgtq7Vtc4Std",
+  "lyssnare": 2589,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Charta 77": {
   "deezer_fans": 427,
   "deezer_id": 1587882,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4l3QLs54bIREe8aDr8o3Iq",
+  "lyssnare": 35225,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "THOSE WITHOUT": {
   "deezer_fans": 336,
   "deezer_id": 13951869,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1HTnNmldrSruFvjSz4zhFy",
+  "lyssnare": 60891,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Noice": {
   "deezer_fans": 37,
   "deezer_id": 10292722,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1TVoFA7SMYs6AG3u83FP69",
+  "lyssnare": 234450,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "wikidata": "Q7047585",
+  "land": "Sverige",
+  "land_datum": "2026-12-16",
+  "land_kalla": "wikidata",
+  "genre_kalla": "deezer"
  },
  "The Good The Bad and The Zugly": {
   "deezer_fans": 1071,
   "deezer_id": 1672016,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3YQf0KGXHQ5dSaSPPmUGxT",
+  "lyssnare": 35016,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Ebba & The Flat Tire Band": {
   "deezer_fans": 1,
   "deezer_id": 420386792,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3qjsf5a83716il9IvkHodB",
+  "lyssnare": 312,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Året Var": {
   "deezer_fans": 21,
   "deezer_id": 387943741,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1IuIAS0zkKRpITz8IMNa3i",
+  "lyssnare": 14504,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Thorbjørn Risager & The Black Tornado": {
   "deezer_fans": 1538,
@@ -2749,7 +3111,12 @@
  "Horndal": {
   "deezer_fans": 228,
   "deezer_id": 12521916,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5Ak7EgxfqEdSwsUstb8I0t",
+  "lyssnare": 9678,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Mustasch": {
   "deezer_fans": 8698,
@@ -2772,12 +3139,27 @@
  "Peter Johansson": {
   "deezer_fans": 356,
   "deezer_id": 440174,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0Cx7L8N00xTUv17cVN5XRZ",
+  "lyssnare": 68496,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Black River Delta": {
   "deezer_fans": 803,
   "deezer_id": 7918156,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6wuLyOna5Zjh2OYb0ZtLey",
+  "lyssnare": 93593,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "b1e3eeaa-d5b4-49bc-b2ee-54c40669bd5c",
+  "land": "Sverige",
+  "land_datum": "2026-12-16",
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "deezer"
  },
  "Gasbox": {
   "deezer_fans": 9,
@@ -2787,7 +3169,12 @@
  "Wormwood": {
   "deezer_fans": 1318,
   "deezer_id": 1169213,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2CltEmcrT4ypj6WxaBej5c",
+  "lyssnare": 9349,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Christer Nerfont": {
   "deezer_fans": 0,
@@ -2830,7 +3217,12 @@
  "VACUUM BORÅS": {
   "deezer_fans": 0,
   "deezer_id": 374584481,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "221l4cByc10hy3PKuQ6BKf",
+  "lyssnare": 122,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Samson Mirro": {
   "deezer_fans": 0,
@@ -2866,7 +3258,12 @@
  "Wild Roses": {
   "deezer_fans": 551,
   "deezer_id": 416789,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1sNJojH2SMcZdZi80J4m5P",
+  "lyssnare": 38,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Eivør": {
   "deezer_fans": 40266,
@@ -2926,7 +3323,12 @@
  "King Falcon": {
   "deezer_fans": 108,
   "deezer_id": 86192592,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "65CoIqXCFvKUzD0WfKhyq2",
+  "lyssnare": 29044,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "From A Jack To A King": {
   "deezer_fans": 0,
@@ -2960,7 +3362,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 11709731,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -3006,7 +3408,17 @@
  "Korslagda": {
   "deezer_fans": 80,
   "deezer_id": 346446451,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7uW0TRg4ie6mixKsuLEuAv",
+  "lyssnare": 325623,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "d9c95ec3-22be-4727-9ecf-72e8778b8b77",
+  "land": "Sverige",
+  "land_datum": "2026-12-16",
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "wikidata-namn"
  },
  "GNAGS": {
   "deezer_fans": 3424,
@@ -3021,12 +3433,22 @@
  "Kvaen": {
   "deezer_fans": 1191,
   "deezer_id": 14212043,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4G2t2vFfJk5Ud4GxwV9ooA",
+  "lyssnare": 5587,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "DREAM DROP": {
   "deezer_fans": 759,
   "deezer_id": 9413220,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "42YYzTegwBmUQhoKkGuZeG",
+  "lyssnare": 27752,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "RAMMSTEIN SYMPHONIC TRIBUTE - HERZFEUER": {
   "deezer_fans": 0,
@@ -3046,7 +3468,12 @@
  "Duo Jatekok": {
   "deezer_fans": 803,
   "deezer_id": 8358526,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0BU9fmAgwGGRKDxGIOEeAj",
+  "lyssnare": 5518,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "KILLER QUEEN": {
   "deezer_fans": 5801,
@@ -3056,7 +3483,13 @@
  "Bonafide": {
   "deezer_fans": 264,
   "deezer_id": 1579801,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3Gtok2fWD0FxgheDPYZ6Mw",
+  "lyssnare": 84485,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "genre_kalla": "wikidata-namn"
  },
  "One of These Nights": {
   "deezer_fans": 0,
@@ -3081,12 +3514,22 @@
  "A.K & the Brotherhood": {
   "deezer_fans": 8,
   "deezer_id": 13013389,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "087h8zFHyqnkiZOos7AJEM",
+  "lyssnare": 1133,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Huggorm": {
   "deezer_fans": 29,
   "deezer_id": 94271122,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3bRb0ntPEwB48iFPYiqhZA",
+  "lyssnare": 19349,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Revocation": {
   "deezer_fans": 16787,
@@ -3129,7 +3572,12 @@
  "ROSALIE CUNNINGHAM": {
   "deezer_fans": 993,
   "deezer_id": 4832232,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2DvBNcZ05NC2AOuQa7oyqH",
+  "lyssnare": 9693,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Göran Blomgren": {
   "deezer_fans": 1,
@@ -3157,12 +3605,22 @@
  "Stone of Duna": {
   "deezer_fans": 88,
   "deezer_id": 201927077,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3f9lWdhOVckjz3qBA444I8",
+  "lyssnare": 527,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Conny Nimmersjö": {
   "deezer_fans": 9,
   "deezer_id": 4021100,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6n1En3cLtCjeCGvA8nPat9",
+  "lyssnare": 244,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "HFMC": {
   "deezer_fans": 0,
@@ -3172,7 +3630,12 @@
  "Haket": {
   "deezer_fans": 10,
   "deezer_id": 61300082,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1Sq0r1DTDQoRbnWQ5SxnG2",
+  "lyssnare": 234,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Katatonia": {
   "deezer_fans": 95924,
@@ -3226,7 +3689,12 @@
  "LUNA KILLS": {
   "deezer_fans": 667,
   "deezer_id": 68770512,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5OMIs8tNddcCXVDMN8LLyQ",
+  "lyssnare": 68392,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Kalle Moraeus": {
   "deezer_fans": 195,
@@ -3264,7 +3732,12 @@
  "Det Stora Monstret": {
   "deezer_fans": 191,
   "deezer_id": 3156661,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4o3FkdIzYihFvxfCUkyw4A",
+  "lyssnare": 3295,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "David Carbe": {
   "deezer_fans": 3,
@@ -3300,17 +3773,32 @@
  "Psyched Up Janis": {
   "deezer_fans": 397,
   "deezer_id": 1403779,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5z7YsOupMZNLXGkwoT7dY8",
+  "lyssnare": 4086,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "23Till": {
   "deezer_fans": 57,
   "deezer_id": 1705906,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5tvMlDFl5M1AnDDHhMFdfp",
+  "lyssnare": 10646,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Electric Banana Band": {
   "deezer_fans": 806,
   "deezer_id": 64843,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "263gQqFvf1IUdtROCgrQQ9",
+  "lyssnare": 63190,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Lars Demian": {
   "deezer_fans": 454,
@@ -3320,7 +3808,12 @@
  "Makthaverskan": {
   "deezer_fans": 1303,
   "deezer_id": 1862741,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "57MIstrTi3Sw9J9yJybN0E",
+  "lyssnare": 19881,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Memphis May Fire x Dead By April": {
   "deezer_fans": 0,
@@ -3343,7 +3836,12 @@
  "Paul Collins Beat": {
   "deezer_fans": 92,
   "deezer_id": 5721981,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6fW8NRC1UOz5iXvjy4lqh9",
+  "lyssnare": 1580,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Violet Green": {
   "deezer_fans": 0,
@@ -3423,7 +3921,12 @@
  "NECKBREAKKER": {
   "deezer_fans": 1302,
   "deezer_id": 278114331,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4bEKeZm7yf8aOqam6RI4cJ",
+  "lyssnare": 11347,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Sadness": {
   "deezer_fans": 2775,
@@ -3541,7 +4044,17 @@
  "Love": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3Q6OOkfssqoMSTtl11J5Uk",
+  "lyssnare": 744775,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "wikidata": "Q664248",
+  "land": "USA",
+  "land_datum": "2026-12-16",
+  "land_kalla": "wikidata",
+  "genre_kalla": "wikidata"
  },
  "The Minds Of 99": {
   "deezer_fans": 11476,
@@ -3551,7 +4064,12 @@
  "Sylvie's Head": {
   "deezer_fans": 118,
   "deezer_id": 268693672,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6Re2HYnIxbLkNiAY5QqPDa",
+  "lyssnare": 19970,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Rod Stewart": {
   "deezer_fans": 1471756,
@@ -3595,12 +4113,27 @@
  "250kg Kärlek": {
   "deezer_fans": 387,
   "deezer_id": 75461,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4zLti6k7kpm9jwOVJv7wtT",
+  "lyssnare": 252190,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "443a5074-4fa2-4a93-9053-e8b8a0b63f51",
+  "land": null,
+  "land_datum": "2026-12-16",
+  "genre_kalla": "wikidata"
  },
  "The Grogans": {
   "deezer_fans": 1160,
   "deezer_id": 49908462,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3LiQA7CeDBEpoWI0TNBJgv",
+  "lyssnare": 533942,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "genre_kalla": "deezer"
  },
  "Simple Plan": {
   "deezer_fans": 1709741,
@@ -3678,7 +4211,16 @@
  "Viktor Norén": {
   "deezer_fans": 19,
   "deezer_id": 8634106,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "16iB35jaW8fuKzq3iTIYQe",
+  "lyssnare": 223723,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "0e188e66-a83c-4e7d-9b1a-4e7eba5fd754",
+  "land": null,
+  "land_datum": "2026-12-16",
+  "genre_kalla": "deezer"
  },
  "Per Persson & Sigge Hill": {
   "deezer_fans": 0,
@@ -3740,7 +4282,12 @@
  "Adolphson & Falk": {
   "deezer_fans": 417,
   "deezer_id": 251505,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "2PGhx95sJF2XfZyOyrDFo0",
+  "lyssnare": 845952,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Nick Cave": {
   "deezer_fans": 154194,
@@ -3800,7 +4347,12 @@
  "Kenneth & The Knutters": {
   "deezer_fans": 275,
   "deezer_id": 320019,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0s6lE2jjOn56dMsSeQodsZ",
+  "lyssnare": 99810,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "HENGE": {
   "deezer_fans": 2916,
@@ -3876,17 +4428,32 @@
  "Mandalai Lamas": {
   "deezer_fans": 29,
   "deezer_id": 60600762,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3DER0oR048LzDqX2a395BG",
+  "lyssnare": 557,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Proletarian Poetry": {
   "deezer_fans": 2,
   "deezer_id": 255394442,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "0IHuDYTOqlSf6hjadW83Nv",
+  "lyssnare": 328,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "TOMMA INTET": {
   "deezer_fans": 74,
   "deezer_id": 10453681,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4KcHQowIO5C9D5WMLxkaBl",
+  "lyssnare": 30603,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Prince Daddy": {
   "deezer_fans": 2,
@@ -3934,7 +4501,17 @@
  "Beaks": {
   "deezer_fans": 607,
   "deezer_id": 5483662,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "5kO3K7cwt3Jq24Pb0km9PC",
+  "lyssnare": 213635,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "106069bf-f73f-412e-a102-94a7a62db4ed",
+  "land": "Österrike",
+  "land_datum": "2026-12-16",
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "deezer"
  },
  "Clap Your Hands Say Yeah": {
   "deezer_fans": 27161,
@@ -3995,12 +4572,27 @@
  "ROMES": {
   "deezer_fans": 1344,
   "deezer_id": 1648210,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4b3MzzOReTrle64Pxc1r9g",
+  "lyssnare": 122992,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "41c21728-09aa-45dd-8597-d8aa07c2b73a",
+  "land": "Kanada",
+  "land_datum": "2026-12-16",
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "wikidata"
  },
  "Rhododendron": {
   "deezer_fans": 469,
   "deezer_id": 1703229,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "576wY2HLrzkNb4faMfAASt",
+  "lyssnare": 20437,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Paris Jackson": {
   "deezer_fans": 3759,
@@ -4074,7 +4666,12 @@
  "The William Blakes": {
   "deezer_fans": 366,
   "deezer_id": 582548,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4IQvmf2jENQNGAdtIZBfSy",
+  "lyssnare": 5572,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "DIIV": {
   "deezer_fans": 38938,
@@ -4110,7 +4707,12 @@
  "The Savage Rose": {
   "deezer_fans": 1284,
   "deezer_id": 174283,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6pB3VONh1Qw6G63r9WYFlI",
+  "lyssnare": 33496,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Mass Of The Fermenting Dregs": {
   "deezer_fans": 8470,
@@ -4148,14 +4750,19 @@
   "land_kalla": "wikidata",
   "lyssnare": 3248988,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
  "COMASTATIC": {
   "deezer_fans": 265,
   "deezer_id": 212252347,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "4KValadymb1TlvrjeHYLXF",
+  "lyssnare": 58089,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Ane Brun": {
   "deezer_fans": 48701,
@@ -4171,14 +4778,24 @@
   "land_kalla": "wikidata",
   "lyssnare": 1858335,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
  "Uniklubi": {
   "deezer_fans": 1497,
   "deezer_id": 17153,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6CFUvBnAcbb5MvaDE8bwou",
+  "lyssnare": 113095,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "wikidata": "Q1467528",
+  "land": "Finland",
+  "land_datum": "2026-12-16",
+  "land_kalla": "wikidata",
+  "genre_kalla": "wikidata"
  },
  "Baby Lasagna": {
   "deezer_fans": 5846,
@@ -4192,7 +4809,7 @@
   "land_kalla": "musicbrainz",
   "lyssnare": 726989,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "mb_land_kod": "HR",
   "mb_omrade": "20ac01ae-3690-410a-863e-ab226325b7b3",
@@ -4213,14 +4830,21 @@
   "land_kalla": "wikidata",
   "lyssnare": 8860392,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
  "In Color": {
   "deezer_fans": 571,
   "deezer_id": 329842521,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "7zNEP2UROEGrRn43h46zTk",
+  "lyssnare": 1318930,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16",
+  "mbid": "9ce01abd-5301-4104-8368-660fbbcd93a5",
+  "genre_kalla": "deezer"
  },
  "Tarja Turunen": {
   "deezer_fans": 177111,
@@ -4254,7 +4878,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 624823,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4271,7 +4895,7 @@
   "land_kalla": "musicbrainz",
   "lyssnare": 220100,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4288,7 +4912,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 685235,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4306,14 +4930,19 @@
   "land_kalla": "wikidata",
   "lyssnare": 10684685,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
  "The Kairos": {
   "deezer_fans": 239,
   "deezer_id": 14612223,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "6zEu8fRL48KCcp63YVG3qR",
+  "lyssnare": 51800,
+  "datum": "2026-12-16",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-16"
  },
  "Dead By April & Memphis May Fire": {
   "deezer_fans": 0,
@@ -4422,7 +5051,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 4685403,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4439,7 +5068,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 28205961,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4505,7 +5134,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 35620352,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4522,7 +5151,7 @@
   "land_kalla": "wikidata",
   "lyssnare": 358772,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
  },
@@ -4538,8 +5167,39 @@
   "spotify": "2VYQTNDsvvKN9wmU5W7xpj",
   "lyssnare": 7160531,
   "datum": "2026-12-16",
-  "kalla": "streamclout",
+  "kalla": "spotapi",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata"
+ },
+ "Adolphson": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null
+ },
+ "Kenneth": {
+  "deezer_fans": 584,
+  "deezer_id": 320016,
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "land": null,
+  "land_datum": "2026-12-16",
+  "genre_kalla": "deezer"
+ },
+ "Sofie svensson": {
+  "deezer_fans": 241,
+  "deezer_id": 8217644,
+  "deezer_datum": "2026-12-16",
+  "mbid": "912c201d-7767-4891-a7ae-ee650f0e6eaf",
+  "mb_spotify": "1HCyaDHRTPjT121LtHkxvI",
+  "spotify": "1HCyaDHRTPjT121LtHkxvI",
+  "lyssnare": 55328,
+  "datum": "2026-12-16",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-16",
+  "mb_land_kod": null,
+  "mb_omrade": null,
+  "mb_deezer": 8217644,
+  "genre_kalla": "deezer"
  }
 }

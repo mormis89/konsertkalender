@@ -2464,6 +2464,27 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Shitkid",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Pustervik",
+   "d": "8 jan 2027",
+   "i": "2027-01-08",
+   "u": "https://secure.tickster.com/w7brwze3bjrc9ca"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Nöjesfabriken",
+   "d": "8 jan 2027",
+   "i": "2027-01-08",
+   "u": "https://www.ticketmaster.se/event/tribute-to-the-monsters-of-rock-hetfieldz--angus--made-in-iron-biljetter/1797796742",
+   "s": "Hetfieldz, MADE IN IRON"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Iceage",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -2471,6 +2492,17 @@
    "d": "9 jan 2027",
    "i": "2027-01-09",
    "u": "https://www.billetlugen.dk/event/21722407/?affiliate=VGA"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "9 jan 2027",
+   "i": "2027-01-09",
+   "u": "https://secure.tickster.com/5w5ktf24zvu2702",
+   "s": "Hetfieldz, MADE IN IRON"
   },
   {
    "a": "Orden Ogan",
@@ -2584,6 +2616,16 @@
    "i": "2027-01-29",
    "u": "https://www.nortic.se/ticket/show/359657",
    "s": "Methane"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "PIPEX",
+   "co": "Sverige",
+   "c": "Motala",
+   "v": "Saluhallen",
+   "d": "29 jan 2027",
+   "i": "2027-01-29",
+   "u": "https://nortic.se/ticket/event/89287"
   },
   {
    "a": "Bullet for My Valentine",
@@ -2735,6 +2777,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Beaks",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Ideal Bar, VEGA",
+   "d": "4 feb 2027",
+   "i": "2027-02-04",
+   "u": "https://www.ticketmaster.dk/event/1337177831?language=da-dk&camefrom=vegadk&brand=dk_vega"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Sabaton",
    "co": "Sverige",
    "c": "Östersund",
@@ -2808,6 +2860,16 @@
    "u": "https://www.lippu.fi/eventseries/ane-brun-4269162/"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Turku",
+   "v": "Apollo Live Club Turku",
+   "d": "5 feb 2027",
+   "i": "2027-02-05",
+   "u": "https://apolloturku.fi/keikat/162/uniklubi"
+  },
+  {
    "a": "Aktiv Dödshjelp",
    "co": "Sverige",
    "c": "Växjö",
@@ -2869,6 +2931,37 @@
    "i": "2027-02-06",
    "u": "https://secure.tickster.com/84u4n03nr78n2pl",
    "s": "Svartkonst"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Tampere",
+   "v": "Ilona Tampere",
+   "d": "6 feb 2027",
+   "i": "2027-02-06",
+   "u": "https://www.lippu.fi/event/uniklubi-viihdemaailma-ilona-tampere-22402512/"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Portrait",
+   "co": "Sverige",
+   "c": "Motala",
+   "v": "Bomber Bar",
+   "d": "6 feb 2027",
+   "i": "2027-02-06",
+   "u": "https://secure.tickster.com/1cnyfd5dxuth0nd",
+   "s": "Voodus"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Alingsås",
+   "v": "Grand Hotel",
+   "d": "6 feb 2027",
+   "i": "2027-02-06",
+   "u": "https://nortic.se/ticket/event/87614"
   },
   {
    "a": "Enslaved",
@@ -3196,6 +3289,16 @@
    "u": "https://www.ticketmaster.de/artist/934225?venueId=21053&brand=de_livenation"
   },
   {
+   "ad": "2026-12-16",
+   "a": "In Color",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Kantine am Berghain",
+   "d": "12 feb 2027",
+   "i": "2027-02-12",
+   "u": "https://www.ticketmaster.de/artist/1374244?venueId=20463&subchannel_id=11911&brand=de_livenation"
+  },
+  {
    "a": "Hollywood Undead",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3257,6 +3360,26 @@
    "i": "2027-02-13",
    "u": "https://www.ticketmaster.no/event/956646444?brand=no_livenation",
    "s": "Arankai, Call Me Amour"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Oulu",
+   "v": "Toppilan Klubi",
+   "d": "13 feb 2027",
+   "i": "2027-02-13",
+   "u": "https://liput.toppilaklubi.com/events/uniklubi-2027-02-13"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "In Color",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "Yuca",
+   "d": "13 feb 2027",
+   "i": "2027-02-13",
+   "u": "https://www.ticketmaster.de/artist/1374244?venueId=20459&subchannel_id=11911&brand=de_livenation"
   },
   {
    "a": "Hollywood Undead",
@@ -3596,6 +3719,16 @@
    "s": "Lamb of God, Bleed From Within"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Vantaa",
+   "v": "Tulisuudelma",
+   "d": "19 feb 2027",
+   "i": "2027-02-19",
+   "u": "https://tulisuudelma.fi"
+  },
+  {
    "a": "Uncle Acid & the Deadbeats",
    "s": "Earth Tongue",
    "co": "Sverige",
@@ -3667,6 +3800,26 @@
    "i": "2027-02-20",
    "u": "https://secure.tickster.com/64mlhz0y62bnbbp",
    "s": "Charles Berthoud, Mike Dawes, Ola Englund"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Salo",
+   "v": "Ravintola Musine",
+   "d": "20 feb 2027",
+   "i": "2027-02-20",
+   "u": "https://www.lippu.fi/event/uniklubi-musine-22079134/"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Eclipse",
+   "co": "Sverige",
+   "c": "Sundsvall",
+   "v": "Club Deströyer",
+   "d": "20 feb 2027",
+   "i": "2027-02-20",
+   "u": "https://secure.tickster.com/bgpcvyl7w4bfl32"
   },
   {
    "a": "Whitechapel",
@@ -3823,6 +3976,17 @@
    "u": "https://www.lippu.fi/artist/tarja-turunen/tarja-turunen-frisson-live-2027-4165396/"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Frozen Soul",
+   "co": "Norge",
+   "c": "Oslo",
+   "v": "John Dee",
+   "d": "24 feb 2027",
+   "i": "2027-02-24",
+   "u": "https://www.ticketmaster.no/event/1375993342?brand=no_livenation",
+   "s": "Darkest Hour, Denial Of Life, Dethroned"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Sabaton",
    "co": "Sverige",
@@ -3896,6 +4060,27 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Värnamo",
+   "v": "Valsverket",
+   "d": "26 feb 2027",
+   "i": "2027-02-26",
+   "u": "https://nortic.se/ticket/event/88754"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "2 Blyga Läppar",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Nöjesfabriken",
+   "d": "26 feb 2027",
+   "i": "2027-02-26",
+   "u": "https://biljetter.nojesfabriken.se/w7l5dr5c850yp9g",
+   "s": "RUNA"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Jethro Tull",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3946,6 +4131,37 @@
    "d": "27 feb 2027",
    "i": "2027-02-27",
    "u": "https://www.ticketmaster.no/event/551960807?brand=no_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Kouvola",
+   "v": "Pato Klubi",
+   "d": "27 feb 2027",
+   "i": "2027-02-27",
+   "u": "https://kauppa.patoklubi.fi/fi_FI/keikat/uniklubi-encore-levyjulkkarikiertue-la-7"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "PIPEX",
+   "co": "Sverige",
+   "c": "Södra Vi",
+   "v": "Pumpen",
+   "d": "27 feb 2027",
+   "i": "2027-02-27",
+   "u": "https://secure.tickster.com/zreucnfz83nu0l8",
+   "s": "RUNA"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Sofie svensson & Dom där",
+   "co": "Sverige",
+   "c": "Linköping",
+   "v": "Platens Bar",
+   "d": "27 feb 2027",
+   "i": "2027-02-27",
+   "u": "https://secure.tickster.com/6v1bwzyuhuan44e"
   },
   {
    "ad": "2026-12-16",
@@ -4137,6 +4353,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "2 Blyga Läppar",
+   "co": "Sverige",
+   "c": "Varberg",
+   "v": "Societén Varberg",
+   "d": "5 mars 2027",
+   "i": "2027-03-05",
+   "u": "https://secure.tickster.com/zddtea9xkmr1etv"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
    "c": "Strömsund",
@@ -4271,6 +4497,16 @@
    "u": "https://www.ticketmaster.de/artist/956190?venueId=18965&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-16",
+   "a": "ROMES",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Lille VEGA",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://www.billetlugen.dk/event/22380612/?affiliate=VGA"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -4330,6 +4566,27 @@
    "d": "13 mars 2027",
    "i": "2027-03-13",
    "u": "https://secure.tickster.com/3jlzctuz8dwp9ba"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Karkkila",
+   "v": "Konepajahalli",
+   "d": "13 mars 2027",
+   "i": "2027-03-13",
+   "u": "https://karkkila.fi/tapahtumapaikka/konepajahalli/"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Noice",
+   "co": "Sverige",
+   "c": "Halmstad",
+   "v": "Halmstads Teater",
+   "d": "13 mars 2027",
+   "i": "2027-03-13",
+   "u": "https://www.ticketmaster.se/event/greatest-80s-the-party-biljetter/1675964466",
+   "s": "Dan Hylander, Lili & Susie"
   },
   {
    "ad": "2026-12-16",
@@ -4411,6 +4668,16 @@
    "d": "19 mars 2027",
    "i": "2027-03-19",
    "u": "https://secure.tickster.com/e14lathhbk66v77"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Black River Delta",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Hängmattan",
+   "d": "19 mars 2027",
+   "i": "2027-03-19",
+   "u": "https://secure.tickster.com/ab68nnjvw6r9wf8"
   },
   {
    "a": "The Halo Effect",
@@ -4587,6 +4854,16 @@
    "u": "https://billetto.se/en/e/kmfdm-biljetter-1652346"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Eclipse",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Trädgår'n",
+   "d": "26 mars 2027",
+   "i": "2027-03-26",
+   "u": "https://nortic.se/ticket/event/89807"
+  },
+  {
    "a": "Megadeth",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -4599,6 +4876,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "2 Blyga Läppar",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Biblioteket Live",
+   "d": "27 mars 2027",
+   "i": "2027-03-27",
+   "u": "https://nortic.se/ticket/event/90124"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Mgła",
    "co": "Sverige",
    "c": "Göteborg",
@@ -4607,6 +4894,16 @@
    "i": "2027-03-28",
    "u": "https://www.monument031.com/event/mgla-kampfar-in-slaughter-natives-28-3/",
    "s": "Kampfar, In Slaughter Natives"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "2 Blyga Läppar",
+   "co": "Sverige",
+   "c": "Södra Vi",
+   "v": "Pumpen",
+   "d": "28 mars 2027",
+   "i": "2027-03-28",
+   "u": "https://secure.tickster.com/d4kdea5xtxcfhjb"
   },
   {
    "ad": "2026-12-16",
@@ -4755,6 +5052,26 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Kvänum",
+   "v": "Lumber & Karle",
+   "d": "2 apr 2027",
+   "i": "2027-04-02",
+   "u": "https://nortic.se/ticket/event/89073"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Katalin",
+   "d": "2 apr 2027",
+   "i": "2027-04-02",
+   "u": "https://secure.tickster.com/4jnrkydbradgz7u"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Thundermother",
    "co": "Sverige",
    "c": "Stockholm",
@@ -4783,6 +5100,16 @@
    "d": "3 apr 2027",
    "i": "2027-04-03",
    "u": "https://www.billetlugen.dk/event/22471636/?affiliate=VXS"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "PIPEX",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Biblioteket Live",
+   "d": "3 apr 2027",
+   "i": "2027-04-03",
+   "u": "https://nortic.se/ticket/event/90111"
   },
   {
    "a": "Rush: Fifty Something",
@@ -4852,6 +5179,46 @@
    "i": "2027-04-09",
    "u": "https://www.livenation.de/event/northlane-anemoia-europe-and-uk-tour-2027-stuttgart-tickets-edp1732311",
    "s": "Vana, Cenobia, Reliqa"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Bonafide",
+   "co": "Sverige",
+   "c": "Linköping",
+   "v": "Palatset",
+   "d": "9 apr 2027",
+   "i": "2027-04-09",
+   "u": "https://secure.tickster.com/javjrl3tcwn6c0h"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Uniklubi",
+   "co": "Finland",
+   "c": "Kurikka",
+   "v": "Makasiinin Baari",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://makasiininbaari.fi/tapahtumat/"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Bonafide",
+   "co": "Sverige",
+   "c": "Helsingborg",
+   "v": "The Tivoli",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://secure.tickster.com/97w4632xkd91h28"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Lund",
+   "v": "Mejeriet",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://secure.tickster.com/zyelmbgtz2k2cy1"
   },
   {
    "ad": "2026-12-15",
@@ -5793,6 +6160,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Angus",
+   "co": "Sverige",
+   "c": "Jönköping",
+   "v": "Jönköpings Teater",
+   "d": "21 maj 2027",
+   "i": "2027-05-21",
+   "u": "https://nortic.se/ticket/event/89137"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "The Pineapple Thief",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -5977,6 +6354,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Love",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Stora Hjortstorps gård",
+   "d": "4 juni 2027",
+   "i": "2027-06-04",
+   "u": "https://biljett.kulturaktiebolaget.se/5ep5njh1tcvxak6"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -6131,6 +6518,17 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "250kg Kärlek",
+   "co": "Sverige",
+   "c": "Vansbro",
+   "v": "Värdshuset Flottaren",
+   "d": "12 juni 2027",
+   "i": "2027-06-12",
+   "u": "https://secure.tickster.com/632mvxxrdyj4ek6",
+   "s": "Louise Andersson Bodin"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Norge",
    "c": "Trondheim",
@@ -6218,6 +6616,16 @@
    "d": "16 juni 2027",
    "i": "2027-06-16",
    "u": "https://www.ticketmaster.de/artist/1613?venueId=36215&subchannel_id=11945&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "The Grogans",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Hus 7",
+   "d": "17 juni 2027",
+   "i": "2027-06-17",
+   "u": "https://www.ticketmaster.se/event/james-marriott-biljetter/1900964643"
   },
   {
    "ad": "2026-12-16",
@@ -6524,6 +6932,16 @@
    "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697253"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Sollidenscenen",
+   "d": "2 juli 2027",
+   "i": "2027-07-02",
+   "u": "https://nortic.se/ticket/event/89691"
+  },
+  {
    "ad": "2026-12-15",
    "a": "ZZ Top",
    "co": "Danmark",
@@ -6542,6 +6960,16 @@
    "d": "3 juli 2027",
    "i": "2027-07-03",
    "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697255"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Sofie svensson & Dom där",
+   "co": "Sverige",
+   "c": "Vansbro",
+   "v": "Värdshuset Flottaren",
+   "d": "3 juli 2027",
+   "i": "2027-07-03",
+   "u": "https://secure.tickster.com/lt983fh97nnyre2"
   },
   {
    "ad": "2026-12-16",
@@ -6605,6 +7033,36 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Leksand",
+   "v": "Sammilsdal – Gropen",
+   "d": "21 juli 2027",
+   "i": "2027-07-21",
+   "u": "https://nortic.se/ticket/event/89697"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Rottneros",
+   "v": "Rottneros Park",
+   "d": "22 juli 2027",
+   "i": "2027-07-22",
+   "u": "https://nortic.se/ticket/event/89705"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Sandviken",
+   "v": "Högbo bruk",
+   "d": "23 juli 2027",
+   "i": "2027-07-23",
+   "u": "https://nortic.se/ticket/event/89706"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
    "c": "Hannover",
@@ -6612,6 +7070,16 @@
    "d": "24 juli 2027",
    "i": "2027-07-24",
    "u": "https://www.ticketmaster.de/artist/2714?venueId=36881&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Tänndalen",
+   "v": "Hamrafjället",
+   "d": "24 juli 2027",
+   "i": "2027-07-24",
+   "u": "https://nortic.se/ticket/event/89175"
   },
   {
    "ad": "2026-12-16",
@@ -6625,6 +7093,26 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Järvsö",
+   "v": "Stenegård",
+   "d": "25 juli 2027",
+   "i": "2027-07-25",
+   "u": "https://nortic.se/ticket/event/89707"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Vadstena",
+   "v": "Ladugård 206",
+   "d": "26 juli 2027",
+   "i": "2027-07-26",
+   "u": "https://nortic.se/ticket/event/89708"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "The Sisters of Mercy",
    "co": "Sverige",
    "c": "Uppsala",
@@ -6632,6 +7120,16 @@
    "d": "27 juli 2027",
    "i": "2027-07-27",
    "u": "https://secure.tickster.com/dgz5r876eaeh5um"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Gibberyd",
+   "v": "Katthult",
+   "d": "27 juli 2027",
+   "i": "2027-07-27",
+   "u": "https://nortic.se/ticket/event/89709"
   },
   {
    "ad": "2026-12-16",
@@ -6652,6 +7150,16 @@
    "d": "30 juli 2027",
    "i": "2027-07-30",
    "u": "https://www.livenation.de/event/five-finger-death-punch-20th-anniversary-world-tour-leipzig-tickets-edp1720331"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Viktor Norén",
+   "co": "Sverige",
+   "c": "Kalix",
+   "v": "Vassholmen",
+   "d": "30 juli 2027",
+   "i": "2027-07-30",
+   "u": "https://nortic.se/ticket/event/89710"
   },
   {
    "ad": "2026-12-16",
@@ -6722,6 +7230,17 @@
    "d": "14 aug 2027",
    "i": "2027-08-14",
    "u": "https://www.ticketmaster.de/artist/1629?venueId=39641&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Adolphson & Falk",
+   "co": "Sverige",
+   "c": "Ljungsbro",
+   "v": "Vreta kloster bryggeri",
+   "d": "14 aug 2027",
+   "i": "2027-08-14",
+   "u": "https://billetto.se/e/festum-vretensis-biljetter-2104164",
+   "s": "Johan Johansson, Ellinor Brolin, Cirkus Prütz, Agnes Matsdotter"
   },
   {
    "ad": "2026-12-16",
@@ -7011,6 +7530,17 @@
    "u": "https://www.ticketmaster.no/event/136650554?brand=no_livenation"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Noice",
+   "co": "Sverige",
+   "c": "Växjö",
+   "v": "Växjö Konserthus",
+   "d": "15 okt 2027",
+   "i": "2027-10-15",
+   "u": "https://secure.tickster.com/atg0jtpur5lvm3e",
+   "s": "Dan Hylander, Lili & Susie, Ankie Bagger"
+  },
+  {
    "a": "Within Temptation",
    "co": "Sverige",
    "c": "Stockholm",
@@ -7065,6 +7595,48 @@
    "d": "27 okt 2027",
    "i": "2027-10-27",
    "u": "https://secure.tickster.com/6k6twr91jx6tduk"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Noice",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Stora salen",
+   "d": "5 nov 2027",
+   "i": "2027-11-05",
+   "u": "https://secure.tickster.com/8x8jd2ebp4n17dk",
+   "s": "Tommy Ekman, Dan Hylander, Lili & Susie, Ankie Bagger, Sha-Boom, Millas Mirakel, Secret Service"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Kenneth & The Knutters",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Makeriet",
+   "d": "5 nov 2027",
+   "i": "2027-11-05",
+   "u": "https://secure.tickster.com/7lln9r5f4f1bkrg"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Kenneth & The Knutters",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Makeriet",
+   "d": "6 nov 2027",
+   "i": "2027-11-06",
+   "u": "https://secure.tickster.com/azxgm7nhzzbfhax"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Noice",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Karlstad CCC",
+   "d": "6 nov 2027",
+   "i": "2027-11-06",
+   "u": "https://www.ticketmaster.se/event/greatest-80s-the-party-biljetter/979957710",
+   "s": "Dan Hylander, Lili & Susie"
   },
   {
    "a": "Good Charlotte",
@@ -7130,6 +7702,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Kenneth & The Knutters",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Makeriet",
+   "d": "12 nov 2027",
+   "i": "2027-11-12",
+   "u": "https://secure.tickster.com/m5mghrl9fwuxvtc"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "HENGE",
    "co": "Sverige",
    "c": "Stockholm",
@@ -7137,6 +7719,16 @@
    "d": "13 nov 2027",
    "i": "2027-11-13",
    "u": "https://www.ticketmaster.se/event/holly-humberstone-biljetter/1015682661"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Kenneth & The Knutters",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Makeriet",
+   "d": "13 nov 2027",
+   "i": "2027-11-13",
+   "u": "https://secure.tickster.com/c1k9au3d96ydjac"
   },
   {
    "a": "Bruce Dickinson",
@@ -7768,7 +8360,42 @@
   "Karnivool": "6rX8AFY10dsJkJsv23Z9Um",
   "Kings of Leon": "2qk9voo8llSGYcZ6xrBzKx",
   "Northlane": "3qyg72RGnGdF521zMU02u9",
-  "Marilyn Manson": "2VYQTNDsvvKN9wmU5W7xpj"
+  "Marilyn Manson": "2VYQTNDsvvKN9wmU5W7xpj",
+  "Shitkid": "6TnRsbEEAkxaOYJLcEWd5m",
+  "Angus": "3aKqfirY20mk2xgPwtgGhH",
+  "PIPEX": "7fRCCOWZeBLEtfSIRpNEby",
+  "Beaks": "5kO3K7cwt3Jq24Pb0km9PC",
+  "Uniklubi": "6CFUvBnAcbb5MvaDE8bwou",
+  "Portrait": "0MOOOnSocsEC6kFmCFz7cO",
+  "Voodus": "5rCupBcWxHiuNTTmtincgF",
+  "In Color": "7zNEP2UROEGrRn43h46zTk",
+  "Eclipse": "23ajwxFk5RBpPERZrcjHUr",
+  "2 Blyga Läppar": "04UWvFdSYUV4wv6UJ0mARE",
+  "RUNA": "1aJLo4blLIrzjT9VmTW9qn",
+  "Sofie svensson & Dom där": "7LBwVPl8kIn3I949KmBVim",
+  "ROMES": "4b3MzzOReTrle64Pxc1r9g",
+  "Noice": "1TVoFA7SMYs6AG3u83FP69",
+  "Dan Hylander": "289TBUkYJ1eHzMubXChPNt",
+  "Lili & Susie": "3oXpnVT7kg367PfwhfwSvK",
+  "Black River Delta": "6wuLyOna5Zjh2OYb0ZtLey",
+  "Korslagda": "7uW0TRg4ie6mixKsuLEuAv",
+  "Bonafide": "3Gtok2fWD0FxgheDPYZ6Mw",
+  "Love": "3Q6OOkfssqoMSTtl11J5Uk",
+  "250kg Kärlek": "4zLti6k7kpm9jwOVJv7wtT",
+  "Louise Andersson Bodin": "23z00NPQmiYxmpZSiDlQAE",
+  "The Grogans": "3LiQA7CeDBEpoWI0TNBJgv",
+  "Viktor Norén": "16iB35jaW8fuKzq3iTIYQe",
+  "Adolphson & Falk": "2PGhx95sJF2XfZyOyrDFo0",
+  "Johan Johansson": "0DTAm43eCu2SQJ6W7fGLrf",
+  "Ellinor Brolin": "1rKbRbOYZA7NS9o5QafLGj",
+  "Cirkus Prütz": "3ZEKApExbcjnYUEcC8n5PD",
+  "Agnes Matsdotter": "6C0HjwmlFfHqrpxeQctQWi",
+  "Ankie Bagger": "6xpVEc9BKu6kBEr2KOUEFm",
+  "Tommy Ekman": "5uxxwSaSZkzPKz3xHP4pjk",
+  "Sha-Boom": "4cZ1J6zQR8jT4wtn9u7s4e",
+  "Secret Service": "3xmyGL7g6crcLsRy1TNOQU",
+  "Kenneth & The Knutters": "0s6lE2jjOn56dMsSeQodsZ",
+  "Sofie svensson": "1HCyaDHRTPjT121LtHkxvI"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -7973,7 +8600,27 @@
   "Stand Atlantic": "Pop-punk",
   "Christone 'Kingfish' Ingram": "Blues",
   "Baby Lasagna": "Heavy metal music",
-  "Silica Gel": "Indierock"
+  "Silica Gel": "Indierock",
+  "Uniklubi": "Alternativ rock",
+  "Love": "Rock music",
+  "Eclipse": "Heavy metal music",
+  "250kg Kärlek": "Nu metal",
+  "ROMES": "Alternativ rock",
+  "Bonafide": "Hårdrock",
+  "Korslagda": "Rock music",
+  "2 Blyga Läppar": "Pop",
+  "Angus": "Pop",
+  "Beaks": "Alternativ rock",
+  "Black River Delta": "Rock",
+  "In Color": "Alternativ rock",
+  "Kenneth": "Rock",
+  "Noice": "Rap/Hip Hop",
+  "PIPEX": "Folk",
+  "Portrait": "Dance",
+  "Shitkid": "Rock",
+  "Sofie svensson": "Rock",
+  "The Grogans": "Alternativ rock",
+  "Viktor Norén": "Pop"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -8837,14 +9484,14 @@
    "I Forgot to Take My Meds Today"
   ],
   "Ane Brun": [
-   "Eat the Fruit",
+   "To Let Myself Go",
    "All My Tears",
-   "My Name (feat. Ane Brun)"
+   "Eat the Fruit"
   ],
   "Baby Lasagna": [
-   "Rim Tim Tagi Dim",
    "MEOW",
-   "Cha Cha Cha / Rim Tim Tagi Dim (Battle Mashup)"
+   "Rim Tim Tagi Dim",
+   "#eurodab"
   ],
   "Bon Jovi": [
    "Livin' On A Prayer",
@@ -8862,19 +9509,19 @@
    "Sugar, We're Goin Down"
   ],
   "Karnivool": [
-   "Ghost",
    "Themata",
-   "C.O.T.E."
+   "New Day",
+   "Goliath"
   ],
   "Kings of Leon": [
    "Sex on Fire",
-   "Use Somebody",
-   "Wait for Me"
+   "Wait for Me",
+   "Use Somebody"
   ],
   "Marilyn Manson": [
    "The Beautiful People",
    "Sweet Dreams (Are Made Of This)",
-   "Tainted Love"
+   "This Is The New S**t"
   ],
   "Metal Church": [
    "Metal Church",
@@ -8887,9 +9534,9 @@
    "Home Sweet Home"
   ],
   "Northlane": [
-   "Deathwish",
+   "Crucified",
    "NEED2FEEL",
-   "Evian"
+   "CUT_it"
   ],
   "Oasis": [
    "Wonderwall",
@@ -8902,8 +9549,8 @@
    "A Match Into Water"
   ],
   "ROLE MODEL": [
-   "death wish",
    "Sally, When The Wine Runs Out",
+   "High Hopes 3000",
    "Writing's On The Wall"
   ],
   "Royal Blood": [
@@ -8912,13 +9559,13 @@
    "Trouble’s Coming"
   ],
   "She Wants Revenge": [
-   "Tear You Apart",
    "A Little Bit Harder Now",
-   "Animal Attraction"
+   "Tear You Apart",
+   "Your Love"
   ],
   "Silica Gel": [
    "NO PAIN",
-   "Molecular Gastronomy",
+   "Tik Tak Tok (feat. So!YoON!)",
    "Desert Eagle"
   ],
   "Staind": [
@@ -8927,9 +9574,9 @@
    "Warm Safe Place"
   ],
   "Stand Atlantic": [
-   "Lavender Bones",
-   "Velcro",
-   "deathwish (feat. nothing,nowhere.)"
+   "deathwish (feat. nothing,nowhere.)",
+   "SO COOL",
+   "LUCID"
   ],
   "Tarja Turunen": [
    "Paradise (What About Us?) (feat. Tarja)",
@@ -8937,19 +9584,104 @@
    "Until My Last Breath"
   ],
   "The Animals": [
-   "House of the Rising Sun (Remastered)",
+   "House Of The Rising Sun",
    "Don't Let Me Be Misunderstood",
-   "The House of the Rising Sun (Rerecorded)"
+   "We Gotta Get Out Of This Place - UK Single Version"
   ],
   "Thirty Seconds To Mars": [
    "The Kill",
-   "A Beautiful Lie",
+   "This Is War",
    "Attack"
   ],
   "Wolf Parade": [
    "I'll Believe in Anything",
-   "Modern World",
-   "Fancy Claps"
+   "Shine a Light",
+   "Dear Sons and Daughters of Hungry Ghosts"
+  ],
+  "2 Blyga Läppar": [
+   "Världens bästa tjej",
+   "Om Du Ber Mig",
+   "Luften är fri"
+  ],
+  "250kg Kärlek": [
+   "Varför kommer tomten bara en gång om året",
+   "Naken",
+   "I Love Beer"
+  ],
+  "Beaks": [
+   "I dropped the bottle",
+   "Crosswalk",
+   "Du Erinnerst Mich An Mich"
+  ],
+  "Black River Delta": [
+   "Gun for You",
+   "Follow You Down",
+   "Velvet Clouds"
+  ],
+  "Bonafide": [
+   "Bottle of Jack",
+   "Dirt Bound",
+   "Bad As Clint"
+  ],
+  "Eclipse": [
+   "Viva La Victoria",
+   "Runaways",
+   "Roses on Your Grave"
+  ],
+  "In Color": [
+   "Headlights",
+   "Never Let Go",
+   "High"
+  ],
+  "Kenneth": [
+   "Si Te Paso a Buscar",
+   "Oh Mama",
+   "La Isla"
+  ],
+  "Korslagda": [
+   "Är det här det är party",
+   "King Of Rock ’n’ Roll",
+   "Holmgren refererar"
+  ],
+  "Love": [
+   "Everybody's Gotta Live",
+   "Always See Your Face",
+   "Alone Again Or"
+  ],
+  "Noice": [
+   "Du lever bara en gång",
+   "Dolce vita (Det ljuva livet)",
+   "En kväll i tunnelbanan"
+  ],
+  "PIPEX": [
+   "Fest i Holma",
+   "Plitigt Plyte",
+   "FIRMAN"
+  ],
+  "ROMES": [
+   "Chillthefuckout.",
+   "Raining the Fire",
+   "Alittle."
+  ],
+  "Shitkid": [
+   "Sugar Town",
+   "High Way",
+   "Tropics - Studio version"
+  ],
+  "The Grogans": [
+   "Money Will Chase You",
+   "Washed Out",
+   "How Would You Know"
+  ],
+  "Uniklubi": [
+   "Rakkautta ja piikkilankaa",
+   "Huomenna",
+   "Kukka"
+  ],
+  "Viktor Norén": [
+   "Stjärnorna lyser för oss",
+   "Det är dig jag väntat på",
+   "Hem till Dalarna"
   ]
  },
  "CO": {
@@ -9192,6 +9924,54 @@
   "Stuttgart": [
    48.77,
    9.25
+  ],
+  "Turku": [
+   60.45,
+   22.26
+  ],
+  "Alingsås": [
+   57.93,
+   12.53
+  ],
+  "Värnamo": [
+   57.19,
+   14.04
+  ],
+  "Södra Vi": [
+   57.74,
+   15.79
+  ],
+  "Varberg": [
+   57.11,
+   12.24
+  ],
+  "Kvänum": [
+   58.3,
+   13.18
+  ],
+  "Vansbro": [
+   60.51,
+   14.25
+  ],
+  "Rottneros": [
+   59.8,
+   13.13
+  ],
+  "Järvsö": [
+   61.71,
+   16.19
+  ],
+  "Vadstena": [
+   58.44,
+   14.93
+  ],
+  "Gibberyd": [
+   57.69,
+   15.55
+  ],
+  "Ljungsbro": [
+   58.49,
+   15.5
   ]
  },
  "FC": {
@@ -9639,7 +10419,29 @@
   "Tarja Turunen": "cirka 474 000",
   "The Animals": "cirka 11,7 miljoner",
   "Thirty Seconds To Mars": "cirka 10,7 miljoner",
-  "Wolf Parade": "cirka 4,7 miljoner"
+  "Wolf Parade": "cirka 4,7 miljoner",
+  "Shitkid": "cirka 148 000",
+  "Angus": "cirka 297 000",
+  "PIPEX": "cirka 241 000",
+  "Beaks": "cirka 214 000",
+  "Uniklubi": "cirka 113 000",
+  "Portrait": "cirka 150 000",
+  "In Color": "cirka 1,3 miljoner",
+  "Eclipse": "cirka 245 000",
+  "2 Blyga Läppar": "cirka 169 000",
+  "Sofie svensson & Dom där": "cirka 398 000",
+  "ROMES": "cirka 123 000",
+  "Noice": "cirka 234 000",
+  "Black River Delta": "cirka 94 000",
+  "Korslagda": "cirka 326 000",
+  "Bonafide": "cirka 84 000",
+  "Love": "cirka 745 000",
+  "250kg Kärlek": "cirka 252 000",
+  "The Grogans": "cirka 534 000",
+  "Viktor Norén": "cirka 224 000",
+  "Adolphson & Falk": "cirka 846 000",
+  "Kenneth & The Knutters": "cirka 100 000",
+  "Sofie svensson": "cirka 55 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -9902,7 +10704,25 @@
   "Tarja Turunen": "bilder/tarjaturunen.webp",
   "The Animals": "bilder/animals.webp",
   "Thirty Seconds To Mars": "bilder/thirtysecondstomars.webp",
-  "Wolf Parade": "bilder/wolfparade.webp"
+  "Wolf Parade": "bilder/wolfparade.webp",
+  "2 Blyga Läppar": "bilder/2blygalappar.webp",
+  "250kg Kärlek": "bilder/250kgkarlek.webp",
+  "Beaks": "bilder/beaks.webp",
+  "Black River Delta": "bilder/blackriverdelta.webp",
+  "Bonafide": "bilder/bonafide.webp",
+  "Eclipse": "bilder/eclipse.webp",
+  "In Color": "bilder/incolor.webp",
+  "Kenneth": "bilder/kenneth.webp",
+  "Korslagda": "bilder/korslagda.webp",
+  "Love": "bilder/love.webp",
+  "Noice": "bilder/noice.webp",
+  "PIPEX": "bilder/pipex.webp",
+  "ROMES": "bilder/romes.webp",
+  "Shitkid": "bilder/shitkid.webp",
+  "Sofie svensson": "bilder/sofiesvensson.webp",
+  "The Grogans": "bilder/grogans.webp",
+  "Uniklubi": "bilder/uniklubi.webp",
+  "Viktor Norén": "bilder/viktornoren.webp"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -9952,7 +10772,7 @@
   "Floor Jansen|2027-02-05": "Slutsålt",
   "Judas Priest|2027-07-01": "Slutsålt",
   "Sabaton|2027-02-07": "Slutsålt",
-  "Sabaton|2027-02-06": "Få biljetter kvar",
+  "Sabaton|2027-02-06": "Slutsålt",
   "Five Finger Death Punch|2027-02-22": "Slutsålt",
   "Kaleo|2027-02-27": "Slutsålt",
   "Kaleo|2027-03-01": "Slutsålt",
@@ -10349,7 +11169,16 @@
   "Tarja Turunen": "Finland",
   "The Animals": "Storbritannien",
   "Thirty Seconds To Mars": "USA",
-  "Wolf Parade": "Kanada"
+  "Wolf Parade": "Kanada",
+  "2 Blyga Läppar": "Sverige",
+  "Beaks": "Österrike",
+  "Black River Delta": "Sverige",
+  "Eclipse": "Sverige",
+  "Korslagda": "Sverige",
+  "Love": "USA",
+  "Noice": "Sverige",
+  "ROMES": "Kanada",
+  "Uniklubi": "Finland"
  },
  "RA": {
   "Afsky": [
@@ -11295,20 +12124,20 @@
   "ZZ Top": [],
   "Zeke": [],
   "Ane Brun": [
-   "Antony & The Johnsons",
-   "Alela Diane",
-   "Anna Ternheim",
-   "Julia Stone",
-   "Emilíana Torrini",
-   "Fink"
+   "Agnes Obel",
+   "First Aid Kit",
+   "Amason",
+   "Michael Kiwanuka",
+   "Katie Melua",
+   "Susanne Sundfør"
   ],
   "Baby Lasagna": [
-   "Lavina",
-   "Jonathan Young",
-   "Joker Out",
+   "Käärijä",
+   "Tommy Cash",
+   "JJ",
+   "Nemo",
    "Alexandra Căpitănescu",
-   "Lyric Noel",
-   "Dyya"
+   "KAJ"
   ],
   "Bon Jovi": [
    "Aerosmith",
@@ -11333,6 +12162,289 @@
    "The All-American Rejects",
    "Paramore",
    "Green Day"
+  ],
+  "2 Blyga Läppar": [
+   "Drängarna",
+   "Emil Assergård",
+   "Sofie Svensson",
+   "Snowstorm",
+   "Stiftelsen",
+   "Kenneth & The Knutters"
+  ],
+  "250kg Kärlek": [
+   "Hasse Andersson",
+   "Danzbanderz",
+   "Pidde P",
+   "StudioMode",
+   "Erika Jonsson",
+   "Bonna Bengt"
+  ],
+  "Adolphson": [],
+  "Angus": [],
+  "Beaks": [
+   "Billylildove",
+   "Sex Mask",
+   "Nuclear Cowboy",
+   "Reymour",
+   "Cousines like Shit",
+   "Agatha is Dead!"
+  ],
+  "Black River Delta": [
+   "The Fumes",
+   "John The Conqueror",
+   "The Blackwater Fever",
+   "The Bonnevilles",
+   "Quaker City Night Hawks",
+   "The Deadbeat Cousins"
+  ],
+  "Bonafide": [
+   "Koritni",
+   "Worry Blast",
+   "Screaming Eagles",
+   "HARDBONE",
+   "77",
+   "Razzmattazz"
+  ],
+  "Eclipse": [
+   "Dynazty",
+   "H.E.A.T",
+   "Kissin' Dynamite",
+   "Follow The Cipher",
+   "Cyhra",
+   "Metalite"
+  ],
+  "In Color": [
+   "Nightly",
+   "thebandfriday",
+   "The Wldlfe",
+   "Landon Barker",
+   "KERSTY",
+   "livingthing"
+  ],
+  "Karnivool": [
+   "Wheel",
+   "TesseracT",
+   "The Butterfly Effect",
+   "Cog",
+   "Caligula's Horse",
+   "Rishloo"
+  ],
+  "Kenneth": [
+   "Aida Redru",
+   "Briella",
+   "Venesti",
+   "CIOS",
+   "Miguel Bueno",
+   "Reggi El Autentico"
+  ],
+  "Kings of Leon": [
+   "The Killers",
+   "Sam Fender",
+   "Fleetwood Mac",
+   "The Temper Trap",
+   "Pearl Jam",
+   "Snow Patrol"
+  ],
+  "Korslagda": [
+   "Erik Meduza",
+   "Pipex",
+   "Joddla Med Siv",
+   "Rivstart",
+   "Runa",
+   "Cognacstigen"
+  ],
+  "Love": [
+   "Donovan",
+   "The West Coast Pop Art Experimental Band",
+   "The Velvet Underground",
+   "Nico",
+   "Jonathan Richman",
+   "Rodríguez"
+  ],
+  "Marilyn Manson": [
+   "Korn",
+   "Rob Zombie",
+   "Drowning Pool",
+   "Limp Bizkit",
+   "Disturbed",
+   "Slipknot"
+  ],
+  "Metal Church": [
+   "King Diamond",
+   "Mercyful Fate",
+   "Anvil",
+   "Armored Saint",
+   "Savatage",
+   "Halford"
+  ],
+  "Mötley Crüe": [
+   "KISS",
+   "Skid Row",
+   "Def Leppard",
+   "Ozzy Osbourne",
+   "Whitesnake",
+   "Alice Cooper"
+  ],
+  "Noice": [
+   "Gyllene Tider",
+   "Nationalteatern",
+   "Magnus Uggla",
+   "Imperiet",
+   "Freestyle",
+   "Ebba Grön"
+  ],
+  "Northlane": [
+   "Kingdom Of Giants",
+   "Silent Planet",
+   "Resolve",
+   "Windwaker",
+   "thrown",
+   "Mirrors"
+  ],
+  "Oasis": [
+   "The Verve",
+   "Red Hot Chili Peppers",
+   "The Goo Goo Dolls",
+   "The Cranberries",
+   "Blur",
+   "Green Day"
+  ],
+  "PIPEX": [
+   "Joddla Med Siv",
+   "Eddie Meduza",
+   "Billy Opel",
+   "Raggarligan",
+   "Prilla Generalen",
+   "BR0D3R"
+  ],
+  "Pierce The Veil": [
+   "Sleeping With Sirens",
+   "Get Scared",
+   "Frank Iero",
+   "My Chemical Romance",
+   "The Used",
+   "Paramore"
+  ],
+  "Portrait": [],
+  "ROLE MODEL": [
+   "Audrey Hobert",
+   "Noah Kahan",
+   "Del Water Gap",
+   "Gracie Abrams",
+   "Lizzy McAlpine",
+   "Royel Otis"
+  ],
+  "ROMES": [
+   "Electric Enemy",
+   "Halo Boy",
+   "GLU",
+   "Battle Tapes",
+   "WHO SHOT SCOTT",
+   "SLOE JACK"
+  ],
+  "Royal Blood": [
+   "Foo Fighters",
+   "Queens of the Stone Age",
+   "Nothing But Thieves",
+   "Kasabian",
+   "Tigercub",
+   "Triggerfinger"
+  ],
+  "She Wants Revenge": [
+   "KMFDM",
+   "Mindless Self Indulgence",
+   "And One",
+   "Type O Negative",
+   "Miss Construction",
+   "London After Midnight"
+  ],
+  "Shitkid": [
+   "Sneaks",
+   "Soft Palms",
+   "Habibi",
+   "Surfbort",
+   "Twelve Point Buck",
+   "Automatic"
+  ],
+  "Signs of the Swarm": [
+   "Angelmaker",
+   "Enterprise Earth",
+   "To The Grave",
+   "Aversions Crown",
+   "Ov Sulfur",
+   "Chelsea Grin"
+  ],
+  "Silica Gel": [
+   "THORNAPPLE",
+   "Sultan of the Disco",
+   "jisokuryClub",
+   "bongjeingan",
+   "The Volunteers",
+   "Shin In Ryu"
+  ],
+  "Simple Minds": [
+   "Tears for Fears",
+   "INXS",
+   "Duran Duran",
+   "Ultravox",
+   "Talk Talk",
+   "Eurythmics"
+  ],
+  "Simple Plan": [
+   "Good Charlotte",
+   "Sum 41",
+   "All Time Low",
+   "blink-182",
+   "Yellowcard",
+   "Plain White T's"
+  ],
+  "Slash": [
+   "Guns N' Roses",
+   "Aerosmith",
+   "Metallica",
+   "Richie Kotzen",
+   "AC/DC",
+   "Ozzy Osbourne"
+  ],
+  "Slomosa": [
+   "Truckfighters",
+   "Gaupa",
+   "1000mods",
+   "MARS RED SKY",
+   "Elder",
+   "Red Fang"
+  ],
+  "Smash Into Pieces": [
+   "No Resolve",
+   "Citizen Soldier",
+   "Solence",
+   "Adelitas Way",
+   "Onlap",
+   "All Good Things"
+  ],
+  "Sofie svensson": [
+   "Drängarna",
+   "Björn Rosenström",
+   "Stiftelsen",
+   "2 Blyga Läppar",
+   "Emil Assergård",
+   "Kuselofte"
+  ],
+  "Staind": [
+   "Seether",
+   "Cold",
+   "Stone Sour",
+   "Shinedown",
+   "Sevendust",
+   "Fuel"
+  ],
+  "Stand Atlantic": [
+   "Hot Milk",
+   "Honey Revenge",
+   "Yours Truly",
+   "Broadside",
+   "In Her Own Words",
+   "Kellin Quinn"
   ]
  },
  "RA_datum": {
@@ -11470,7 +12582,45 @@
   "Baby Lasagna": "2026-12-16",
   "Bon Jovi": "2026-12-16",
   "Christone 'Kingfish' Ingram": "2026-12-16",
-  "Fall Out Boy": "2026-12-16"
+  "Fall Out Boy": "2026-12-16",
+  "2 Blyga Läppar": "2026-12-16",
+  "250kg Kärlek": "2026-12-16",
+  "Adolphson": "2026-12-16",
+  "Angus": "2026-12-16",
+  "Beaks": "2026-12-16",
+  "Black River Delta": "2026-12-16",
+  "Bonafide": "2026-12-16",
+  "Eclipse": "2026-12-16",
+  "In Color": "2026-12-16",
+  "Karnivool": "2026-12-16",
+  "Kenneth": "2026-12-16",
+  "Kings of Leon": "2026-12-16",
+  "Korslagda": "2026-12-16",
+  "Love": "2026-12-16",
+  "Marilyn Manson": "2026-12-16",
+  "Metal Church": "2026-12-16",
+  "Mötley Crüe": "2026-12-16",
+  "Noice": "2026-12-16",
+  "Northlane": "2026-12-16",
+  "Oasis": "2026-12-16",
+  "PIPEX": "2026-12-16",
+  "Pierce The Veil": "2026-12-16",
+  "Portrait": "2026-12-16",
+  "ROLE MODEL": "2026-12-16",
+  "ROMES": "2026-12-16",
+  "Royal Blood": "2026-12-16",
+  "She Wants Revenge": "2026-12-16",
+  "Shitkid": "2026-12-16",
+  "Signs of the Swarm": "2026-12-16",
+  "Silica Gel": "2026-12-16",
+  "Simple Minds": "2026-12-16",
+  "Simple Plan": "2026-12-16",
+  "Slash": "2026-12-16",
+  "Slomosa": "2026-12-16",
+  "Smash Into Pieces": "2026-12-16",
+  "Sofie svensson": "2026-12-16",
+  "Staind": "2026-12-16",
+  "Stand Atlantic": "2026-12-16"
  },
  "WP": {
   "Afsky": {
@@ -13212,6 +14362,132 @@
    "q": "Q607581",
    "sv": true,
    "t": "2026-12-16"
+  },
+  "2 Blyga Läppar": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "250kg Kärlek": {
+   "d": "Svensk musikgrupp",
+   "y": 1996,
+   "w": "https://sv.wikipedia.org/wiki/250_kg_k%C3%A4rlek",
+   "q": "Q10397242",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Angus": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Beaks": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Black River Delta": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Bonafide": {
+   "d": "Svenskt rockband",
+   "y": 2007,
+   "o": "Malmö",
+   "w": "https://sv.wikipedia.org/wiki/Bonafide",
+   "q": "Q4941086",
+   "sv": true,
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Eclipse": {
+   "d": "Svensk musikgrupp",
+   "y": 1999,
+   "o": "Stockholm",
+   "w": "https://sv.wikipedia.org/wiki/Eclipse_(musikgrupp)",
+   "q": "Q3718605",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "In Color": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Korslagda": {
+   "d": "Svenskt rockband",
+   "y": 2019,
+   "w": "https://sv.wikipedia.org/wiki/Korslagda",
+   "q": "Q136350367",
+   "sv": true,
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Love": {
+   "d": "Amerikanskt rockband",
+   "y": 1965,
+   "o": "Los Angeles",
+   "w": "https://sv.wikipedia.org/wiki/Love_(musikgrupp)",
+   "q": "Q664248",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Noice": {
+   "d": "Svenskt rockband",
+   "y": 1977,
+   "w": "https://sv.wikipedia.org/wiki/Noice",
+   "q": "Q7047585",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "PIPEX": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Portrait": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "ROMES": {
+   "d": "Canadian alternative rock duo",
+   "w": "https://en.wikipedia.org/wiki/Romes",
+   "q": "Q25352157",
+   "t": "2026-12-16"
+  },
+  "Shitkid": {
+   "d": "Swedish musical duo",
+   "w": "https://sv.wikipedia.org/wiki/Shitkid",
+   "q": "Q47506210",
+   "t": "2026-12-16"
+  },
+  "Sofie svensson": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "The Grogans": {
+   "d": "Australian garage rock band",
+   "w": "https://en.wikipedia.org/wiki/The_Grogans",
+   "q": "Q124661046",
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Uniklubi": {
+   "d": "Finnish band",
+   "y": 1999,
+   "w": "https://en.wikipedia.org/wiki/Uniklubi",
+   "q": "Q1467528",
+   "t": "2026-12-16"
+  },
+  "Viktor Norén": {
+   "d": "Svensk sångare, musiker och låtskrivare",
+   "w": "https://sv.wikipedia.org/wiki/Viktor_Nor%C3%A9n",
+   "q": "Q6016577",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Adolphson": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
+  },
+  "Kenneth": {
+   "t": "2026-12-16",
+   "n": "2026-12-16"
   }
  },
  "SP": {
