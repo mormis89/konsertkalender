@@ -886,6 +886,9 @@ FESTIVALORD = re.compile(r"festival|\bfest\b|open air|openair|fest$", re.I)
 
 
 AVISERING = os.path.join(DATA, "nya-i-sverige.md")
+AVISERING_JSON = os.path.join(DATA, "nya-i-sverige.json")
+AVISERING_HTML = os.path.join(DATA, "nya-i-sverige.html")
+SAJT = "https://mormis89.github.io/konsertkalender/"
 LARM = os.path.join(DATA, "larm.md")
 
 
@@ -914,8 +917,9 @@ def favoriter():
 
 def skriv_avisering(kand, med, nya_f):
     """Text till mejlet om nya konserter och festivaler i Sverige. Ingen fil om inget är nytt."""
-    if os.path.exists(AVISERING):
-        os.remove(AVISERING)
+    for fil in (AVISERING, AVISERING_JSON, AVISERING_HTML):
+        if os.path.exists(fil):
+            os.remove(fil)
     sv = [c for c in kand if c["id"] in med and c["land"] == "Sverige"]
     fav = favoriter()
     favnya = [c for c in kand if c["id"] in med and any(norm(b) in fav for b in c["band"])]
@@ -941,12 +945,131 @@ def skriv_avisering(kand, med, nya_f):
     with open(AVISERING, "w", encoding="utf-8") as f:
         f.write("\n".join(rader) + "\n")
 
+    def post(c, band=None):
+        return {"datum": c["datum"], "band": band or c["band"][:1], "alla": c["band"], "stad": c["stad"],
+                "arena": c["arena"], "land": c["land"], "status": c["status"], "pris": c.get("pris"),
+                "lank": c.get("biljett") or c["lank"]}
+    skriv(AVISERING_JSON, {
+        "fav": [post(c, [b for b in c["band"] if norm(b) in fav]) for c in sorted(favnya, key=lambda c: c["datum"])],
+        "sv": [post(c) for c in sorted(sv, key=lambda c: c["datum"])],
+        "fest": list(nya_f)})
+
+
+VECKODAG = ["MÅNDAG", "TISDAG", "ONSDAG", "TORSDAG", "FREDAG", "LÖRDAG", "SÖNDAG"]
+MANAD_LANG = ["JANUARI", "FEBRUARI", "MARS", "APRIL", "MAJ", "JUNI", "JULI", "AUGUSTI", "SEPTEMBER",
+              "OKTOBER", "NOVEMBER", "DECEMBER"]
+
+
+def _h(t):
+    return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def bandbild_url(kal, band):
+    """Absolut bildadress till mejlet: Spotify 640 px i första hand, annars bilden på sajten."""
+    hb = huvudband(band)
+    for namn in (band, hb):
+        if kal["IMG"].get(namn):
+            return "https://i.scdn.co/image/" + kal["IMG"][namn].replace("ab6761610000f178", "ab6761610000e5eb")
+    for namn in (band, hb):
+        ib = kal["IB"].get(namn)
+        if ib:
+            return ib if ib.startswith("http") else SAJT + ib
+    return None
+
+
+def biljettkort(kal, c, favorit=False):
+    d = dt.date.fromisoformat(c["datum"])
+    namn = ", ".join(c["band"])
+    bild = bandbild_url(kal, c["band"][0])
+    support = [b for b in c["alla"] if b not in c["band"]]
+    rad2 = _h(f"{c['arena']}, {c['stad']}") + ("" if c["land"] == "Sverige" else _h(f", {c['land']}"))
+    status = c["status"]
+    bricka = ""
+    if status == "Slutsålt":
+        bricka = '<span style="background:#1d1b1a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">SLUTSÅLT</span> '
+    elif favorit:
+        bricka = '<span style="background:#ffe9a8;color:#1d1b1a;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">&#9733; FAVORIT</span> '
+    bildcell = (f'<td width="88" valign="middle" style="padding:12px 0 12px 14px"><img src="{_h(bild)}" width="76" height="76" alt="" '
+                f'style="display:block;width:76px;height:76px;border-radius:10px;object-fit:cover;background:#f0ebe6"></td>') if bild else ""
+    return f"""
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #ddd6cf;border-radius:14px;border-collapse:separate;margin:0 0 12px">
+<tr>
+<td width="86" valign="middle" align="center" style="background:#b3261e;color:#ffffff;border-radius:13px 0 0 13px;border-right:2px dashed #ffffff;padding:12px 6px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+<div style="font-size:10px;font-weight:700;letter-spacing:.06em">{VECKODAG[d.weekday()]}</div>
+<div style="font-size:30px;font-weight:800;line-height:1.1">{d.day}</div>
+<div style="font-size:10px;font-weight:700;letter-spacing:.04em">{MANAD_LANG[d.month - 1]} {d.year}</div>
+</td>
+{bildcell}
+<td valign="middle" style="padding:12px 14px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1d1b1a">
+<div style="margin:0 0 3px">{bricka}</div>
+<div style="font-size:18px;font-weight:800;line-height:1.25">{_h(namn)}</div>
+<div style="font-size:13px;color:#6b6560;margin-top:2px">{rad2}</div>
+{f'<div style="font-size:12px;color:#6b6560;margin-top:2px">Support: {_h(", ".join(support))}</div>' if support else ""}
+{f'<div style="font-size:12px;color:#6b6560;margin-top:2px">Från {_h(c["pris"])}</div>' if c.get("pris") else ""}
+<div style="margin-top:10px"><a href="{_h(c['lank'])}" style="display:inline-block;background:#b3261e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px">Till biljetter &rsaquo;</a></div>
+</td>
+</tr>
+</table>"""
+
+
+def rubrik(text, under=""):
+    return (f'<h2 style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:19px;color:#1d1b1a;margin:26px 0 4px">{text}</h2>'
+            + (f'<p style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:13px;color:#6b6560;margin:0 0 12px">{under}</p>' if under else ""))
+
+
+def skriv_mejl_html():
+    """Nyhetsbrevet som HTML (tabeller och inline-stil, så att det ser likadant ut i Gmail, Outlook och mobilen)."""
+    if not os.path.exists(AVISERING_JSON):
+        return None
+    d = las(AVISERING_JSON)
+    kal = las(KAL)
+    antal = len(d["sv"]) + len(d["fav"])
+    delar = []
+    if d["fav"]:
+        delar.append(rubrik("&#9733; Dina favoritband", "Nya spelningar med band du lyssnar mest på."))
+        delar += [biljettkort(kal, c, True) for c in d["fav"]]
+    if d["sv"]:
+        n = len(d["sv"])
+        delar.append(rubrik(f"{n} {'ny konsert' if n == 1 else 'nya konserter'} i Sverige", "Sorterat på datum."))
+        delar += [biljettkort(kal, c) for c in d["sv"]]
+    if d["fest"]:
+        delar.append(rubrik("Nya festivaler"))
+        delar.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px dashed #b3261e;border-radius:12px"><tr><td style="padding:12px 16px;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:15px;color:#1d1b1a;line-height:1.7">'
+                     + "<br>".join(f"&#127914; {_h(f)}" for f in d["fest"]) + "</td></tr></table>")
+    datum = svdatum(IDAG.isoformat())
+    ingress = []
+    if d["fav"]:
+        ingress.append(f"{len(d['fav'])} med dina favoritband")
+    if d["sv"]:
+        ingress.append(f"{len(d['sv'])} nya i Sverige")
+    if d["fest"]:
+        ingress.append(f"{len(d['fest'])} nya festivaler")
+    html = f"""<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Nytt i konsertkalendern</title></head>
+<body style="margin:0;padding:0;background:#f4f1ee">
+<div style="display:none;max-height:0;overflow:hidden">{_h(", ".join(ingress))}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ee"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">
+<tr><td style="background:#b3261e;border-radius:16px;padding:22px 24px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#ffffff">
+<div style="font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.85">METAL- OCH ROCKKALENDERN</div>
+<div style="font-size:26px;font-weight:800;line-height:1.2;margin-top:4px">Nytt i kalendern</div>
+<div style="font-size:14px;margin-top:6px;opacity:.92">{_h(datum)} &middot; {_h(", ".join(ingress))}</div>
+</td></tr>
+<tr><td style="padding:0 2px">{"".join(delar)}</td></tr>
+<tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#1d1b1a;color:#ffffff;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
+<tr><td align="center" style="padding:8px 0 0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#6b6560">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
+</table></td></tr></table></body></html>"""
+    with open(AVISERING_HTML, "w", encoding="utf-8") as f:
+        f.write(html)
+    return antal
+
 
 def cmd_auto(args):
     """Hela uppdateringen utan att fråga: hämta, status, rapport, lägg in alla kandidater
     (gränsfall också), hoppa över festivalspelningar, berika och bygg. Körs av GitHub Actions."""
-    if os.path.exists(AVISERING):
-        os.remove(AVISERING)
+    for fil in (AVISERING, AVISERING_JSON, AVISERING_HTML):
+        if os.path.exists(fil):
+            os.remove(fil)
     cmd_hamta(args)
     k = las(KALLOR)
     skriv_larm(k["fel"])
@@ -975,6 +1098,7 @@ def cmd_auto(args):
     cmd_berika(args)
     cmd_bygg(args)
     skriv(NYA_BILDER, [])
+    skriv_mejl_html()
 
 
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,

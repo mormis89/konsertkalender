@@ -35,21 +35,40 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: python3 verktyg/konsert.py auto
-      - name: Mejla om nya konserter i Sverige
-        # Ett ärende (issue) i repot gör att GitHub skickar ett mejl till repoägaren.
+      - name: Skicka nyhetsbrev om nya konserter
+        # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
+        # Utan dem skickas i stället ett ärende (issue), så att GitHub mejlar en enkel lista.
         if: hashFiles('nya-i-sverige.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_TILL: ${{ secrets.MAIL_TILL }}
         run: |
-          {
-            echo "@${{ github.repository_owner }}"
-            echo
-            cat nya-i-sverige.md
-          } > avisering.md
-          gh issue create --repo "${{ github.repository }}" \
-            --title "Nya konserter i kalendern $(date -u +%Y-%m-%d)" \
-            --body-file avisering.md
-          rm avisering.md
+          RUBRIK="Nytt i kalendern $(date -u +%Y-%m-%d)"
+          skickat=""
+          if [ -n "$RESEND_API_KEY" ] && [ -n "$MAIL_TILL" ] && [ -f nya-i-sverige.html ]; then
+            python3 - "$RUBRIK" > mejl.json <<'PY'
+          import json, sys, os
+          print(json.dumps({"from": "Konsertkalendern <onboarding@resend.dev>",
+                            "to": [os.environ["MAIL_TILL"]], "subject": sys.argv[1],
+                            "html": open("nya-i-sverige.html", encoding="utf-8").read(),
+                            "text": open("nya-i-sverige.md", encoding="utf-8").read()}))
+          PY
+            kod=$(curl -s -o svar.txt -w '%{http_code}' https://api.resend.com/emails \
+              -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" \
+              -d @mejl.json)
+            if [ "$kod" = "200" ]; then skickat=ja; else echo "Resend svarade $kod:"; cat svar.txt; fi
+            rm -f mejl.json svar.txt
+          fi
+          if [ -z "$skickat" ]; then
+            {
+              echo "@${{ github.repository_owner }}"
+              echo
+              cat nya-i-sverige.md
+            } > avisering.md
+            gh issue create --repo "${{ github.repository }}" --title "$RUBRIK" --body-file avisering.md
+            rm avisering.md
+          fi
       - name: Larma om en källa slutat fungera
         if: hashFiles('larm.md') != ''
         env:
