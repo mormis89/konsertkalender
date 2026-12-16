@@ -61,7 +61,8 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       kolla(gr === 0, "dator: inga jätteikoner eller jättebilder i detaljvyn");
       await pg.click("#mf"); const kop = await pg.evaluate(() => [...document.querySelectorAll("#out .x a.go")].filter(a => a.textContent.includes("Köp biljett") && /^https:/.test(a.href)).length);
       kolla(kop >= 5, `dator: festivaler har knappen Köp biljett med direktlänk (${kop})`); await pg.click("#mc");
-      await pg.click("#mf"); kolla(/Se priser hos Ticketmaster/.test(await pg.evaluate(() => [...document.querySelectorAll("#out .x")].map(x => x.innerHTML).join(" "))) && !/Pris syns hos Ticketmaster/.test(await pg.locator("#dt").innerText()), "dator: festivaler med pris hos Ticketmaster får en länkknapp"); await pg.click("#mc");
+      await pg.click("#mf"); const fk = await pg.evaluate(() => [...document.querySelectorAll("#out .x")].map(x => ({ go: x.querySelectorAll("a.go").length, pris: !!x.querySelector(".tkp"), tillg: /illgänglighet|Slutsålt|Biljetter|kvar/i.test(x.textContent), dub: /Se priser hos|Webbplats/.test(x.textContent) })));
+      kolla(fk.length > 0 && fk.every(f => f.go === 1 && f.pris && f.tillg && !f.dub), `dator: alla ${fk.length} festivaler har samma biljettblock med en huvudknapp`); await pg.click("#mc");
       await pg.click("#fb"); const pop = await pg.locator("#sh.pop .pn").boundingBox(), fb = await pg.locator("#fb").boundingBox();
       kolla(pop && fb && pop.y >= fb.y + fb.height && pop.y < 200 && pop.width < 600, "dator: Filter öppnas som ruta under knappen, inte som flik längst ner");
       await pg.fill("#pci", "gö"); const f1 = await pg.locator("#pcis .sg1").count();
