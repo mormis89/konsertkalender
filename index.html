@@ -310,6 +310,7 @@ small.av{color:var(--mu)}small.av.no{font-style:italic}
 @media(min-width:1500px){.info .purp{padding-right:.9rem;border-right:1px solid color-mix(in srgb,var(--acx) 35%,transparent)}.info .intro:empty+.upd{margin-left:0}}
 .info .upd{opacity:.85}
 @media(min-width:700px){.info .intro:not(:empty)+.upd{padding-left:.9rem;border-left:1px solid color-mix(in srgb,var(--acx) 35%,transparent)}}
+@media(min-width:1200px){.srch #fb,.srch #nb{padding:calc(.5rem - 1px) calc(.95rem - 1px);min-height:0;border-radius:.6rem;font-size:.92rem;gap:.45rem;border-color:transparent;color:#a3acb6}.srch #fb svg,.srch #nb svg{width:1.15rem;height:1.15rem}.srch #fb:hover,.srch #nb:hover{color:#fff;border-color:transparent;transform:none;box-shadow:none}.srch #fb.on,.srch #nb.on{border-color:#e0652f}}
 </style></head><body>
 <main>
 <header>
@@ -640,7 +641,7 @@ if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":
 else if(b.dataset.s!=null)shareX(x,b)
 else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands(x,k,b.dataset.open!="1")}};
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
-function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.insertBefore(n,$("cntw")||null)}else if(n.parentNode===b)document.querySelector("header").appendChild(n)}
+function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.insertBefore(n,$("cntw")||null);n.after($("fb"),$("nb"))}else if(n.parentNode===b){document.querySelector("header").appendChild(n);document.querySelector("#srchb label").after($("fb"),$("nb"))}}
 function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(d){if(c.parentNode!==b)b.appendChild(c)}else if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
 $("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
