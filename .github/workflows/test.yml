@@ -1,0 +1,36 @@
+name: Röktest av sajten
+
+on:
+  pull_request:
+    paths: ["index.html", "data.js", "bilder/**", "tests/**", ".github/workflows/test.yml"]
+  push:
+    branches: [main]
+    paths: ["index.html", "tests/**", ".github/workflows/test.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rok-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Installera Playwright och Chromium
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1.49 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Röktest
+        run: node tests/smoke.js
+        env:
+          NODE_PATH: ${{ runner.temp }}/node_modules

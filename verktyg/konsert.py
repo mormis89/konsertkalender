@@ -574,7 +574,7 @@ def geokoda_stader(kal, max_antal=25):
                      and not re.search(r"flera|se orten|från ", c["c"], re.I)})
     for stad in saknas[:max_antal]:
         land = next((c["co"] for c in kal["C"] if c["c"] == stad), "")
-        kod = {"Sverige": "se", "Danmark": "dk", "Norge": "no", "Finland": "fi"}.get(land, "")
+        kod = next((k.lower() for k, v in ISOLAND.items() if v == land), "")
         q = urllib.parse.urlencode({"q": stad, "format": "json", "limit": 1, "countrycodes": kod})
         try:
             svar = hamta_json(f"https://nominatim.openstreetmap.org/search?{q}", forsok=1)
@@ -1377,6 +1377,102 @@ def band_lyssnare(db, band, sid):
         post["lyssnare_provad"] = IDAG.isoformat()
     return post.get("lyssnare"), True
 
+SLAPP_MAX_PER_KORNING = 60  # Spotify-anrop (ett per band) per körning
+
+
+def spotify_slapp(kal, db, band, token):
+    """Senaste album/singel per band (SL) från Spotifys artist-album (/artists/{id}/albums, fungerar med appnyckeln).
+    Sparar bara titel, datum och länk till Spotify (metadata). Nytt anrop efter 14 dagar; fel avbryter
+    (resten tas nästa körning)."""
+    sl = kal.setdefault("SL", {})
+    anrop = 0
+
+    def dag(a):
+        d = a.get("release_date") or ""
+        return d + "-01-01"[len(d) - 4:] if len(d) in (4, 7) else d
+
+    for hb in band:
+        sid, post = kal["SID"].get(hb), db.setdefault(hb, {})
+        if not token or not sid:
+            continue
+        if post.get("sp_datum") and not gammal(post["sp_datum"], 14):
+            if post.get("sp_slapp"):
+                sl[hb] = post["sp_slapp"]
+            continue
+        if anrop >= SLAPP_MAX_PER_KORNING:
+            continue
+        try:
+            q = urllib.parse.urlencode({"include_groups": "album,single", "market": "SE", "limit": 10})
+            time.sleep(0.3)
+            svar = spotify_get(token, f"https://api.spotify.com/v1/artists/{sid}/albums?{q}")
+            anrop += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"Spotify-släpp: avbryter ({e})", file=sys.stderr)
+            break
+        alb = [a for a in svar.get("items", []) if dag(a) <= IDAG.isoformat()
+               and re.fullmatch(r"[0-9A-Za-z]{22}", a.get("id") or "")]
+        post["sp_datum"] = IDAG.isoformat()
+        if alb:
+            n = max(alb, key=dag)
+            post["sp_slapp"] = sl[hb] = {"t": n["name"], "d": dag(n), "u": "https://open.spotify.com/album/" + n["id"]}
+    print(f"Senaste släpp (Spotify): {sum(1 for hb in band if sl.get(hb))} av {len(band)} band, {anrop} anrop.")
+
+
+ITUNES_MAX_PER_KORNING = 20  # band per körning (2 anrop var); Apple tillåter ca 20 anrop/min
+ITUNES_GENRER = {"metal", "rock", "hårdrock", "hard rock", "heavy metal", "alternative", "alternativ", "punk", "hardcore",
+                 "hard rock/metal", "pop/rock", "gothic", "goth", "industrial", "progressive rock", "metalcore",
+                 "alternativt", "indie rock", "heavy metal/hård rock", "rock/pop"}
+
+
+def itunes_slapp(kal, db, band):
+    """Senaste album/singel per band (SL) från iTunes Search API (apple.com/search-api, gratis, ingen nyckel,
+    ca 20 anrop/min). Artisten hittas med exakt namn och en rockgenre och sparas som "itunes_id" i band.json;
+    sedan hämtas albumen via lookup. Bara titel, datum och länk till Apple Music sparas (ingen förhandslyssning
+    eller omslag, se Apples villkor). Nytt anrop efter 14 dagar; ett fel avbryter så att resten tas nästa körning."""
+    sl = kal.setdefault("SL", {})
+    anrop = 0
+    for hb in band:
+        post = db.setdefault(hb, {})
+        if str(sl.get(hb, {}).get("u", "")).startswith("https://open.spotify.com/"):
+            continue  # Spotify först, iTunes bara som reserv
+        if post.get("itunes_datum") and not gammal(post["itunes_datum"], 14):
+            if post.get("itunes_slapp") and hb not in sl:
+                sl[hb] = post["itunes_slapp"]
+            continue
+        if anrop >= ITUNES_MAX_PER_KORNING:
+            continue
+        try:
+            if not post.get("itunes_id"):
+                if not gammal(post.get("itunes_provad"), 30):
+                    continue
+                q = urllib.parse.urlencode({"term": hb, "entity": "musicArtist", "limit": 10, "country": "SE"})
+                time.sleep(3.2)
+                svar = hamta_json("https://itunes.apple.com/search?" + q, forsok=1)
+                anrop += 1
+                traff = [a for a in svar.get("results", []) if norm(a.get("artistName", "")) == norm(hb)
+                         and (a.get("primaryGenreName") or "").lower() in ITUNES_GENRER]
+                if not traff:
+                    post["itunes_provad"] = IDAG.isoformat()
+                    continue
+                post["itunes_id"] = traff[0]["artistId"]
+            time.sleep(3.2)
+            q = urllib.parse.urlencode({"id": post["itunes_id"], "entity": "album", "limit": 200, "country": "SE"})
+            svar = hamta_json("https://itunes.apple.com/lookup?" + q, forsok=1)
+            anrop += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"iTunes: avbryter ({e})", file=sys.stderr)
+            break
+        alb = [a for a in svar.get("results", []) if a.get("wrapperType") == "collection"
+               and (a.get("releaseDate") or "")[:10] <= IDAG.isoformat()
+               and str(a.get("collectionViewUrl", "")).startswith("https://music.apple.com/")]
+        post["itunes_datum"] = IDAG.isoformat()
+        if alb:
+            n = max(alb, key=lambda a: a["releaseDate"])
+            post["itunes_slapp"] = sl[hb] = {"t": re.sub(r"\s+-\s+(Single|EP)$", "", n["collectionName"]),
+                                            "d": n["releaseDate"][:10], "u": n["collectionViewUrl"]}
+    print(f"Senaste släpp: {sum(1 for hb in band if sl.get(hb))} av {len(band)} band, {anrop} iTunes-anrop.")
+
+
 def land_och_lyssnare(kal, db, band):
     """Fyller i land (LB) och månadslyssnare (LS) för banden. Wikidata först i ett samlat anrop,
     sedan MusicBrainz och Music Metrics Vault band för band."""
@@ -1931,6 +2027,8 @@ def cmd_berika(_args):
         genre_och_reserv(kal, db, hb_lista)
     # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
     parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal, token), fakta])
+    spotify_slapp(kal, db, hb_lista, token)
+    itunes_slapp(kal, db, hb_lista)
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -2230,6 +2328,7 @@ def cmd_bygg(_args):
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
     kal.setdefault("RA", {})
     kal.setdefault("SP", {})
+    kal.setdefault("SL", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
     # Reservknappen "Skapa spellista" loggar in besökaren hos Spotify (PKCE, ingen hemlighet behövs) och
@@ -2238,7 +2337,7 @@ def cmd_bygg(_args):
     if cid:
         kal["SPC_ID"] = cid
     kal["SPC"] = cid if las(REGLER).get("skapa_spellista") else ""
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC", "WP"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC", "WP", "SL"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):

@@ -4,7 +4,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Metal- och rockkalender 2027–2028</title>
 <meta name="description" content="Metal och rockspelningar i Sverige/Europa: konserter och festivaler med biljettstatus och länkar.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Pirata+One&family=Metal+Mania&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Metal+Mania&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Metal+Mania&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#121212);--ink:light-dark(#171514,#efeae5);--mu:light-dark(#6f6862,#a29a93);--ac:light-dark(#c4231a,#ff6a5c);--red:#b3261e;--bd:light-dark(#e8e3dd,#2c2927);--soft:light-dark(#f2eee9,#1d1b1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -16,7 +18,7 @@ main{max-width:720px;margin:0 auto}
 header{padding:calc(.9rem + env(safe-area-inset-top)) 1rem .3rem}
 .brand{display:flex;gap:.75rem;align-items:center}
 .logo{flex:none;width:3.4rem;height:3.4rem}
-h1{font:400 1.9rem/1 "Metal Mania","Pirata One",Georgia,serif;margin:0;letter-spacing:.01em}
+h1{font:400 1.9rem/1 "Metal Mania",Georgia,serif;margin:0;letter-spacing:.01em}
 .tag{margin:.15rem 0 0;color:var(--mu);font-size:.88rem;line-height:1.25}
 .intro{margin:.7rem 0 0;color:var(--mu);font-size:.9rem}
 .intro button{border:0;background:none;padding:0;color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -38,6 +40,7 @@ h3 span{font:500 .85rem Inter;color:var(--mu)}
 .d{text-align:center;line-height:1}.d b{display:block;font:800 1.55rem Fraunces,Georgia,serif}.d i{display:block;font-style:normal;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--ac);margin-top:.2rem}
 .d.w b{font-size:1.1rem}
 .th{width:3.5rem;height:3.5rem;border-radius:.7rem;background:hsl(var(--h) 40% 36%) center/cover;color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .nm{font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl{font-size:.9rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.25rem}
 .ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
@@ -216,6 +219,7 @@ Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details
 <div class="act" id="act"></div>
 <div class="cntw" id="cntw"><div class="cnt" id="cnt"></div><div class="vw" role="group" aria-label="Visa som"><button id="vl" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lista</button><button id="vm" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Karta</button></div></div>
 <div id="map" aria-label="Karta över spelningar"></div>
+<div id="spimp"></div>
 <div id="out"></div>
 </main>
 <nav>
@@ -243,6 +247,8 @@ function daysTo(i){return Math.round((dt(i)-today())/864e5)}
 function base(a){return String(a).replace(/\s*\(.*\)\s*$/,"").split(/ & | – |: /)[0]}
 function img(a){var u=IB[a]||IB[base(a)]||"";return/^bilder\//.test(u)?u:""}
 function fimg(x){for(var i=0;i<(x.b||[]).length;i++){var u=img(x.b[i]);if(u)return u}return ""}
+function tmb(u){return u.replace(/^bilder\//,"bilder/t/")}
+function thi(u,n){return'<img src="'+esc(tmb(u))+'" alt="" width="63" height="63" decoding="async"'+(n?' loading="lazy"':"")+' onerror="this.onerror=null;this.src=\''+esc(u)+'\'">'}
 function pic(x){return x.n?fimg(x):img(x.a)}
 function sp(b){return SID[b]?"https://open.spotify.com/artist/"+SID[b]:"https://open.spotify.com/search/"+encodeURIComponent(b)+"/artists"}
 function song(a,t){return"https://open.spotify.com/search/"+encodeURIComponent(base(a)+" "+t)}
@@ -279,7 +285,7 @@ var done=function(m){bt.textContent=m;setTimeout(function(){bt.textContent=old},
 if(navigator.share){navigator.share({title:txt,text:txt,url:url}).catch(function(){})}else{try{navigator.clipboard.writeText(txt+"\n"+url).then(function(){done("Kopierat!")},function(){done("Gick inte")})}catch(e){done("Gick inte")}}}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function ini(s){return String(s).replace(/^the\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w[0]||""}).join("").toUpperCase()}
-return{nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
+return{thi:thi,nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
 })();
 
 </script>
@@ -331,7 +337,7 @@ function shareX(x,bt){const s=shareInfo(x),full=s.txt+"\n"+s.url,en=encodeURICom
 /* På mobil används telefonens egen delningsruta (där finns Messenger, Instagram m.fl.) */
 if(mob&&navigator.share){SX=null;nativeShare(x).catch(()=>{});return}
 SX=x;const im=K.pic(x);
-$("dpv").innerHTML='<div class="th" style="--h:'+K.hue(K.name(x))+(im?';background-image:url('+im+')':'')+'">'+(im?'':e(K.ini(K.name(x))))+'</div><div><b>'+e(K.name(x))+'</b><span>'+e(s.txt.split(" · ").slice(1).join(" · "))+'</span></div>';
+$("dpv").innerHTML='<div class="th" style="--h:'+K.hue(K.name(x))+'">'+(im?K.thi(im):e(K.ini(K.name(x))))+'</div><div><b>'+e(K.name(x))+'</b><span>'+e(s.txt.split(" · ").slice(1).join(" · "))+'</span></div>';
 const B=[];
 B.push(['<a class="dsb" href="https://wa.me/?text='+en(full)+'" target="_blank" rel="noopener">',SI("#25d366",'<path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm5.3 13.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/>'),"WhatsApp"]);
 B.push(mob?['<a class="dsb" href="fb-messenger://share/?link='+en(s.url)+'">',SI(MSGBG,MSG),"Messenger"]:['<button class="dsb" id="dms" type="button">',SI(MSGBG,MSG),"Messenger"]);
@@ -401,6 +407,8 @@ function clean(nt){return String(nt||"").replace(/NY i kalendern(, delvis lista)
 const NATW="american|british|english|swedish|danish|norwegian|finnish|german|dutch|french|italian|spanish|polish|icelandic|estonian|australian|canadian|japanese|irish|scottish|welsh|belgian|austrian|swiss|greek|czech|hungarian|brazilian|russian|ukrainian|portuguese|svensk|dansk|norsk|finsk|finländsk|tysk|nederländsk|holländsk|fransk|italiensk|spansk|polsk|isländsk|brittisk|engelsk|amerikansk|australisk|kanadensk|kanadensisk|japansk|irländsk|skotsk|belgisk|österrikisk|schweizisk|grekisk|tjeckisk|ungersk|brasiliansk|rysk|ukrainsk|portugisisk|estnisk|walesisk|musik|us|uk|musikgrupp|musikgrupper|rockgrupp|metalgrupp|punkgrupp|grupp|band|duo|trio|musical|music|group|and|och|from|of|the|en|ett|som|musiker|artist|singer|songwriter|sångare|låtskrivare";
 function redund(d,gn,lb){if(!d)return false;const stems=(gn+" "+(lb||"")).toLowerCase().split(/[^a-zåäöé]+/).filter(t=>t.length>2).map(t=>t.slice(0,4)),stop=new RegExp("^("+NATW+")(t|a|e|s|n)?$");
 return d.toLowerCase().split(/[^a-zåäöéü]+/).filter(Boolean).every(t0=>{const t=t0.replace(/(band|bandet|grupp|gruppen)$/,"")||"band";return stop.test(t)||stems.some(q=>t.startsWith(q))||t=="metal"||t=="rock"||t=="punk"||t=="core"||t=="hardcore"||t=="hårdrock"||t=="pop"||t=="folk"||t=="hard"||t=="heavy"||t=="progressive"||t=="progressiv"||t=="traditional"||t=="melodic"||t=="death"||t=="black"||t=="thrash"||t=="power"||t=="alternative"||t=="indie"||t=="garage"||t=="pop"})}
+function slRow(a){const v=typeof SL!="undefined"&&pick(SL,a),spo=!!v&&/^https:\/\/open\.spotify\.com\//.test(v.u||"");if(!v||!(spo||/^https:\/\/music\.apple\.com\//.test(v.u||""))||!/^\d{4}-\d\d/.test(v.d||""))return"";
+return'<div>'+IC.note+'<span>Senaste släpp: '+e(v.t)+' ('+K.MOL[+v.d.slice(5,7)-1]+' '+v.d.slice(0,4)+')<small class="spn"><a href="'+K.safe(v.u)+'" target="_blank" rel="noopener">'+(spo?'Lyssna på Spotify</a>':'Lyssna på Apple Music</a> · uppgifter via iTunes')+'</small></span></div>'}
 function wpRow(n,f,gn,lb){const w=(typeof WP!="undefined"&&pick(WP,n))||{},m=[],h=[gn,lb,redund(w.d,gn,lb)?"":w.d].filter(Boolean).map(e);if(w.y)m.push((f?"Sedan ":"Bildat ")+w.y);if(w.o)m.push(e(w.o));if(w.w&&/^https:\/\/(sv|en)\.wikipedia\.org\//.test(w.w))m.push('<a href="'+K.safe(w.w)+'" target="_blank" rel="noopener">Wikipedia</a>');
 return h.length||m.length?'<div>'+IC.info+'<span>'+h.join(" · ")+(m.length?'<small>'+m.join(" · ")+'</small>':'')+'</span></div>':''}
 function facts(k,inner){return inner?'<div class="fx">'+inner+'</div>':''}
@@ -429,18 +437,32 @@ const spRedir=()=>location.origin+location.pathname;
 async function spApi(tok,path,opt){const r=await fetch("https://api.spotify.com/v1"+path,Object.assign({headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"}},opt||{}));
 if(r.status==429){await new Promise(z=>setTimeout(z,1000*(+r.headers.get("Retry-After")||2)));return spApi(tok,path,opt)}
 if(!r.ok){const er=new Error("Spotify svarade "+r.status);er.status=r.status;throw er}return r.status==204?{}:r.json()}
-async function makeList(x,b){let t=null;try{t=JSON.parse(sessionStorage.getItem("spt")||"null")}catch(er){}
-if(t&&t.exp>Date.now()+6e4)return buildList(x,t.tok,b);
-const v=b64u(crypto.getRandomValues(new Uint8Array(48))),c=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
-sessionStorage.setItem("spv",v);sessionStorage.setItem("spf",fkey(x));
-location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:SPC0,response_type:"code",redirect_uri:spRedir(),code_challenge_method:"S256",code_challenge:c,scope:"playlist-modify-private"})}
+const SC_PL="playlist-modify-private",SC_IMP="user-follow-read user-top-read";
+function spTok(sc){let t=null;try{t=JSON.parse(sessionStorage.getItem("spt")||"null")}catch(er){}
+return t&&t.exp>Date.now()+6e4&&(t.sc||SC_PL).split(" ").includes(sc.split(" ")[0])?t.tok:null}
+async function spAuth(sc,key){const v=b64u(crypto.getRandomValues(new Uint8Array(48))),c=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+sessionStorage.setItem("spv",v);sessionStorage.setItem("spf",key);sessionStorage.setItem("sps",sc);
+location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:SPC0,response_type:"code",redirect_uri:spRedir(),code_challenge_method:"S256",code_challenge:c,scope:sc})}
+async function makeList(x,b){const t=spTok(SC_PL);if(t)return buildList(x,t,b);spAuth(SC_PL,fkey(x))}
+async function impMine(tok){const bt=$("impb");if(bt){bt.disabled=true;bt.lastChild.textContent="Hämtar…"}
+try{const A=new Map();const add=a=>{if(a&&a.name)A.set(a.name.toLowerCase(),a.name)};
+let u="/me/following?type=artist&limit=50";for(let i=0;u&&i<10;i++){const d=await spApi(tok,u),o=d.artists||{};(o.items||[]).forEach(add);u=o.cursors&&o.cursors.after?"/me/following?type=artist&limit=50&after="+o.cursors.after:null}
+for(const tr of["long_term","medium_term","short_term"]){try{((await spApi(tok,"/me/top/artists?limit=50&time_range="+tr)).items||[]).forEach(add)}catch(er){if(er.status==401||er.status==403)throw er}}
+const cal=new Map();C.forEach(x=>x.a&&cal.set(x.a.toLowerCase(),x.a));F.forEach(x=>(x.b||[]).forEach(q=>cal.set(q.toLowerCase(),q)));
+let n=0;A.forEach((_,lc)=>{const q=cal.get(lc);if(q&&!K.fav(q)){K.togFav(q);n++}});
+toast(n?n+" band från ditt Spotify lades till i Mina band.":"Inga nya band från ditt Spotify finns i kalendern.");S.mode="c";S.fav=true;go()}
+catch(er){if(er.status==401)sessionStorage.removeItem("spt");
+toast(er.status==403?"Spotify släpper inte in ditt konto än: appen är i testläge och kontot måste läggas till av ägaren.":"Det gick inte att hämta dina band. Försök igen om en stund.")}
+finally{impBar()}}
+function impBar(){const el=$("spimp");if(!el)return;el.innerHTML=S.fav&&SPC0?'<div class="empty" style="padding:.8rem 1rem"><button class="spl" id="impb" style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;border:1px solid #1DB954;background:#fff;font:inherit;font-weight:600;cursor:pointer">'+SPOT+'Hämta mina band från Spotify</button><div style="font-size:.8rem;margin-top:.4rem">Läser vilka artister du följer och lyssnar mest på. Inget sparas hos oss.</div></div>':"";
+if($("impb"))$("impb").onclick=()=>{const t=spTok(SC_IMP);t?impMine(t):spAuth(SC_IMP,"__imp")}}
 async function spReturn(){const q=new URLSearchParams(location.search);if(!q.get("code")&&!q.get("error"))return;
-const key=sessionStorage.getItem("spf")||"",v=sessionStorage.getItem("spv");sessionStorage.removeItem("spv");
-const x=F.find(y=>fkey(y)==key);history.replaceState(null,"",spRedir()+(x?"#"+slug(x):""));if(x)openLink();
-if(q.get("error")||!v||!x){toast(q.get("error")=="access_denied"?"Spotify-inloggningen avbröts.":"Spotify-inloggningen gick inte. Försök igen.");return}
+const key=sessionStorage.getItem("spf")||"",v=sessionStorage.getItem("spv"),sc=sessionStorage.getItem("sps")||SC_PL;sessionStorage.removeItem("spv");
+const imp=key=="__imp",x=imp?null:F.find(y=>fkey(y)==key);if(imp)history.replaceState(null,"",spRedir());history.replaceState(null,"",spRedir()+(x?"#"+slug(x):""));if(x)openLink();
+if(q.get("error")||!v||(!x&&!imp)){toast(q.get("error")=="access_denied"?"Spotify-inloggningen avbröts.":"Spotify-inloggningen gick inte. Försök igen.");return}
 try{const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"authorization_code",code:q.get("code"),redirect_uri:spRedir(),client_id:SPC0,code_verifier:v})});
-if(!r.ok)throw new Error("token "+r.status);const d=await r.json();sessionStorage.setItem("spt",JSON.stringify({tok:d.access_token,exp:Date.now()+d.expires_in*1000}));
-buildList(x,d.access_token,document.querySelector('[data-mk="'+cur.indexOf(x)+'"]'))}catch(er){toast("Spotify-inloggningen gick inte. Försök igen.")}}
+if(!r.ok)throw new Error("token "+r.status);const d=await r.json();sessionStorage.setItem("spt",JSON.stringify({tok:d.access_token,exp:Date.now()+d.expires_in*1000,sc:sc}));
+if(imp){S.mode="c";S.fav=true;go();impMine(d.access_token)}else buildList(x,d.access_token,document.querySelector('[data-mk="'+cur.indexOf(x)+'"]'))}catch(er){toast("Spotify-inloggningen gick inte. Försök igen.")}}
 async function buildList(x,tok,b){if(b){b.disabled=true;b.lastChild.textContent="Skapar…"}
 try{const uris=[],ar=x.i.slice(0,4);
 for(let i=0;i<x.b.length;i+=4){await Promise.all(x.b.slice(i,i+4).map(async band=>{const n=band.toLowerCase();
@@ -465,11 +487,11 @@ if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div
 (x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=pick(TT,x.a)||[],ls=K.listeners(x),gn=pick(GN,x.a),lb=K.land(x);
 info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T&&(st||pr)?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
-wpRow(x.a,false,gn,lb)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
+wpRow(x.a,false,gn,lb)+slRow(x.a)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+t.slice(0,3).map(n=>'<a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener" class="spa" title="Spela '+e(n)+' på Spotify">'+SPOT+e(n)+'</a>').join("")+'</span></span></div>':'')+similar(x)+'</div>'}
-return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
-'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
-function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
+return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
+'<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(!f&&/^[0-9A-Za-z]{22}$/.test(SID[x.a]||"")?'<button data-pl="'+SID[x.a]+'">'+SPOT+'Lyssna här</button>':'')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
+function draw(){impBar();cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");drawMap();if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()}}
 
@@ -524,6 +546,8 @@ const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
 if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden)limitOpen(x,b)}
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Följer":"☆ Följ"}
+else if(b.dataset.pl!=null){const bx=b.closest(".x"),old=bx.querySelector(".plr");if(old){old.remove();return}
+const w=document.createElement("div");w.className="plr";w.style.cssText="margin:.6rem 0 0";w.innerHTML='<iframe title="Spotify" style="border:0;border-radius:12px;width:100%;height:152px" loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/artist/'+b.dataset.pl+'"></iframe>';bx.appendChild(w)}
 else if(b.dataset.s!=null)shareX(cur[+b.dataset.s],b)
 else if(b.dataset.mk!=null)makeList(cur[+b.dataset.mk],b)
 else if(b.dataset.all!=null){const k=+b.dataset.all;$("sg"+k).innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
