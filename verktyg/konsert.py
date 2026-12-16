@@ -1520,6 +1520,127 @@ def liknande_artister(kal, db, band, max_antal=120):
         print(f"Liknande artister: {klara} band uppdaterade")
 
 
+# ---------- fakta från Wikidata/Wikipedia (WP) ----------
+
+WP_PROVA_IGEN_DAGAR = 60  # poster utan träff provas om efter så här många dagar
+WP_MAX_PER_KORNING = 150  # nya poster per körning; resten tas nästa gång (allt sparas, så det går fort sedan)
+WD_SPARQL = "https://query.wikidata.org/sparql"
+
+
+def wd_sparql(q):
+    req = urllib.request.Request(WD_SPARQL, data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
+                                 headers={"User-Agent": UA_BOT, "Accept": "application/sparql-results+json"})
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)["results"]["bindings"]
+        except Exception as e:  # noqa: BLE001
+            if n == 2:
+                raise
+            time.sleep(10 * (n + 1))
+
+
+def wd_post(b):
+    """En rad ur SPARQL-svaret som en liten post: d (beskrivning), y (år), o (plats), w (Wikipedia-länk)."""
+    v = lambda k: (b.get(k) or {}).get("value")  # noqa: E731
+    y = re.match(r"-?(\d{4})", v("inc") or "")
+    d = v("dsv") or v("den")
+    ut = {"d": d[:1].upper() + d[1:] if d else None, "y": int(y.group(1)) if y else None,
+          "o": v("plats"), "w": v("svw") or v("enw"), "q": v("item").rsplit("/", 1)[-1],
+          "sv": bool(v("dsv"))}
+    return {k: x for k, x in ut.items() if x}
+
+
+WD_FALT = (" OPTIONAL { ?item wdt:P571 ?inc } OPTIONAL { ?item wdt:P740 ?pl . ?pl rdfs:label ?plats FILTER(LANG(?plats)='en') }"
+           " OPTIONAL { ?item wdt:P276 ?pl2 . ?pl2 rdfs:label ?plats FILTER(LANG(?plats)='en') }"
+           " OPTIONAL { ?item schema:description ?dsv FILTER(LANG(?dsv)='sv') }"
+           " OPTIONAL { ?item schema:description ?den FILTER(LANG(?den)='en') }"
+           " OPTIONAL { ?svw schema:about ?item ; schema:isPartOf <https://sv.wikipedia.org/> }"
+           " OPTIONAL { ?enw schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }")
+
+
+def wd_band(nycklar):
+    """{nyckel: post} för band via Spotify-ID (P1902) eller MusicBrainz-ID (P434). nycklar: [(namn, egenskap, id)]."""
+    ut = {}
+    for prop in ("P1902", "P434"):
+        ids = {i: n for n, p, i in nycklar if p == prop}
+        for a in range(0, len(ids), 80):
+            delar = list(ids)[a:a + 80]
+            q = ("SELECT ?key ?item ?inc ?plats ?dsv ?den ?svw ?enw WHERE { VALUES ?key { "
+                 + " ".join(f'"{i}"' for i in delar) + f" }} ?item wdt:{prop} ?key ." + WD_FALT + " }")
+            for b in wd_sparql(q):
+                n = ids.get(b["key"]["value"])
+                if n and n not in ut:
+                    ut[n] = wd_post(b)
+            time.sleep(2)
+    return ut
+
+
+def wd_festivaler(namn):
+    """{festivalnamn: post} i ett enda SPARQL-anrop: festivaler (och undertyper) vars engelska etikett eller
+    alias är samma som namnet."""
+    egna = las(REGLER).get("wikidata_etikett", {})  # festival i kalendern -> etikett i Wikidata
+    kort = {n: egna.get(n) or re.sub(r"\s*/.*$|\s+(19|20)\d\d$", "", n).strip() for n in namn}
+    etiketter = sorted({k for k in kort.values() if k} | {re.sub(r"\s+(Metal )?(Open Air|Festival)$", "", k) for k in kort.values()})
+    q = ("SELECT ?lab ?item ?inc ?plats ?dsv ?den ?svw ?enw WHERE { VALUES ?lab { "
+         + " ".join('"' + k.replace('"', "") + '"@en' for k in etiketter) + " } "
+         "{ ?item rdfs:label ?lab } UNION { ?item skos:altLabel ?lab } "
+         "?item wdt:P31/wdt:P279* wd:Q868557 ." + WD_FALT + " }")
+    per = {}
+    for b in wd_sparql(q):
+        per.setdefault(b["lab"]["value"].lower(), {}).setdefault(b["item"]["value"], b)
+    ut = {}
+    rockig_ = re.compile(r"metal|rock|hårdrock|hard rock", re.I)
+
+    def valj(kandidater):
+        """Entydig träff. Flera med samma namn ('Hellfest' finns också som amerikansk festival): ta den
+        som beskrivs som rock/metal om bara en gör det, annars ingen alls (hellre ingen fakta än fel fakta)."""
+        fel_plats = re.compile(r"Ohio|Seoul|Korea|Japan|American|United States|Australia|Canada|Christian|cancelled", re.I)
+        k = [x for x in kandidater.values()
+             if not fel_plats.search(((x.get("den") or {}).get("value") or "") + " " + ((x.get("dsv") or {}).get("value") or ""))]
+        if len(k) > 1:
+            k = [x for x in k if rockig_.search(((x.get("dsv") or {}).get("value") or "") + " " + ((x.get("den") or {}).get("value") or ""))]
+        return k[0] if len(k) == 1 else None
+    for n, k in kort.items():
+        b = valj(per.get(k.lower(), {})) or valj(per.get(re.sub(r"\s+(Metal )?(Open Air|Festival)$", "", k).lower(), {}))
+        ut[n] = wd_post(b) if b else {}
+    return ut
+
+
+def wikipedia_fakta(kal, db, band):
+    """Kort fakta (WP) per band och festival ur Wikidata: beskrivning, bildat år, plats och Wikipedia-länk.
+    Hämtas en enda gång per post och sparas i kalender.json. Poster utan träff provas om efter 60 dagar.
+    Fel stoppar inget: kalendern behåller det som redan finns."""
+    wp = kal.setdefault("WP", {})
+    idag = IDAG.isoformat()
+
+    def behov(n):
+        p = wp.get(n)
+        return p is None or (not p.get("d") and not p.get("w") and gammal(p.get("t"), WP_PROVA_IGEN_DAGAR))
+    try:
+        att = [b for b in band if behov(b)][:WP_MAX_PER_KORNING]
+        nyck = []
+        for b in att:
+            sid, mb = kal["SID"].get(b) or db.get(b, {}).get("spotify"), db.get(b, {}).get("mbid")
+            if sid:
+                nyck.append((b, "P1902", sid))
+            if mb:
+                nyck.append((b, "P434", mb))
+        svar = wd_band(nyck) if nyck else {}
+        for b in att:
+            if not any(n == b for n, _, _ in nyck):
+                continue  # inget ID att slå upp med ännu
+            wp[b] = dict(svar.get(b, {}), t=idag)
+        fester = [f["n"] for f in kal["F"] if behov(f["n"])][:WP_MAX_PER_KORNING]
+        if fester:
+            for n, post in wd_festivaler(fester).items():
+                wp[n] = dict(post, t=idag)
+        fakta = sum(1 for n in list(band) + [f["n"] for f in kal["F"]] if wp.get(n, {}).get("d") or wp.get(n, {}).get("w"))
+        print(f"Wikidata-fakta: {len(att)} band och {len(fester)} festivaler hämtades nu, {fakta} poster har fakta.")
+    except Exception as e:  # noqa: BLE001
+        print(f"Wikidata-fakta hoppades över: {e}", file=sys.stderr)
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -1576,6 +1697,7 @@ def cmd_berika(_args):
     land_och_lyssnare(kal, db, sorted({huvudband(b) for b in band}))
     liknande_artister(kal, db, sorted({huvudband(b) for b in band}))
     festival_spellistor(kal, token)
+    wikipedia_fakta(kal, db, sorted({huvudband(b) for b in band}))
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
@@ -1869,13 +1991,15 @@ def cmd_bygg(_args):
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
     kal.setdefault("RA", {})
     kal.setdefault("SP", {})
+    kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
+                 for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
     # Reservknappen "Skapa spellista" loggar in besökaren hos Spotify (PKCE, ingen hemlighet behövs) och
     # kräver att sajtens adress finns som Redirect URI i Spotify-appen. Slås på med "skapa_spellista" i regler.json.
     cid = os.environ.get("SPOTIFY_CLIENT_ID") or kal.get("SPC_ID", "")
     if cid:
         kal["SPC_ID"] = cid
     kal["SPC"] = cid if las(REGLER).get("skapa_spellista") else ""
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC", "WP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
