@@ -509,13 +509,19 @@ function go(){shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").cla
 const top=()=>scrollTo(0,0);
 $("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
+/* högst 3 öppna kort: det äldsta fälls ihop, och kortet man tryckte på ligger kvar på samma plats */
+let OT=0;
+function limitOpen(x,b){x.dataset.ot=++OT;const op=[...document.querySelectorAll(".x:not([hidden])")];if(op.length<=3)return;
+const old=op.filter(y=>y!=x).sort((p,q)=>(+p.dataset.ot||0)-(+q.dataset.ot||0))[0],top=b.getBoundingClientRect().top;
+old.hidden=true;const r=document.querySelector('.r[data-o="'+old.id.slice(1)+'"]');if(r){r.classList.remove("open");r.setAttribute("aria-expanded","false")}
+const d=b.getBoundingClientRect().top-top;if(d)scrollBy(0,d)}
 function fold(x){const k=x.id.slice(1),r=document.querySelector('.r[data-o="'+k+'"]');x.hidden=true;if(r){r.classList.remove("open");r.setAttribute("aria-expanded","false");if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"center"})}}
 $("out").onclick=ev=>{const xx=ev.target.closest(".x");
 /* tryck på tom yta i ett öppet kort fäller ihop det (länkar, knappar och textmarkering påverkas inte) */
 if(xx&&!String(getSelection()).trim()){if(!ev.target.closest("a,button,input,select,textarea,label,summary,svg,img")&&![...ev.target.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())){fold(xx);return}}
 const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
-if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden))}
+if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden)limitOpen(x,b)}
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Följer":"☆ Följ"}
 else if(b.dataset.s!=null)shareX(cur[+b.dataset.s],b)
 else if(b.dataset.mk!=null)makeList(cur[+b.dataset.mk],b)
