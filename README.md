@@ -8,8 +8,9 @@ Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Action
 1. hämtar konserter från Live Nation (SE/DK) och spelning.se,
 2. uppdaterar biljettstatus, pris och direktlänkar,
 3. lägger in nya rock- och metalkonserter (populära band och gränsfall enligt Deezer),
-4. hämtar topplåtar och bandbilder (Deezer, och Spotify om nycklarna finns),
-5. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
+4. uppdaterar line-up för svenska festivaler och lägger till nya rock- och metalfestivaler från spelning.se,
+5. hämtar topplåtar och bandbilder (Spotify och Deezer; MusicBrainz ser till att rätt band väljs när flera heter likadant),
+6. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
 6. bygger `data.js` och publicerar sajten.
 
 Vad som lades till syns i `rapport.md`. Regler (länder, gränser, uteslutna band) finns i
