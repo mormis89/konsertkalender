@@ -797,9 +797,36 @@ def cmd_allt(args):
 FESTIVALORD = re.compile(r"festival|\bfest\b|open air|openair|fest$", re.I)
 
 
+AVISERING = os.path.join(DATA, "nya-i-sverige.md")
+
+
+def skriv_avisering(kand, med, nya_f):
+    """Text till mejlet om nya konserter och festivaler i Sverige. Ingen fil om inget är nytt."""
+    if os.path.exists(AVISERING):
+        os.remove(AVISERING)
+    sv = [c for c in kand if c["id"] in med and c["land"] == "Sverige"]
+    if not sv and not nya_f:
+        return
+    rader = []
+    if sv:
+        rader += [f"**{len(sv)} {'ny konsert' if len(sv) == 1 else 'nya konserter'} i Sverige**", ""]
+        for c in sorted(sv, key=lambda c: c["datum"]):
+            lank = c.get("biljett") or c["lank"]
+            rader.append(f"- {svdatum(c['datum'])}: [{c['band'][0]}]({lank}), {c['stad']} ({c['arena']})"
+                         + (f", {c['status'].lower()}" if c["status"] == "Slutsålt" else ""))
+        rader.append("")
+    if nya_f:
+        rader += ["**Nya festivaler**", ""] + [f"- {f}" for f in nya_f] + [""]
+    rader.append("Hela kalendern: https://mormis89.github.io/konsertkalender/")
+    with open(AVISERING, "w", encoding="utf-8") as f:
+        f.write("\n".join(rader) + "\n")
+
+
 def cmd_auto(args):
     """Hela uppdateringen utan att fråga: hämta, status, rapport, lägg in alla kandidater
     (gränsfall också), hoppa över festivalspelningar, berika och bygg. Körs av GitHub Actions."""
+    if os.path.exists(AVISERING):
+        os.remove(AVISERING)
     cmd_hamta(args)
     k = las(KALLOR)
     if len(k["fel"]) >= 2 or not k["evenemang"]:
@@ -823,6 +850,7 @@ def cmd_auto(args):
         nya_f, uppd_f = cmd_festivaler(args)
         with open(RAPPORT, "a", encoding="utf-8") as f:
             f.write(f"Nya festivaler: {', '.join(nya_f) or 'inga'}. Utökad line-up: {', '.join(uppd_f) or 'ingen'}.\n")
+        skriv_avisering(kand, med, nya_f)
     cmd_berika(args)
     cmd_bygg(args)
     skriv(NYA_BILDER, [])
