@@ -54,6 +54,10 @@ h3 span{font:500 .85rem Inter;color:var(--mu)}
 .btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
 .btns a,.btns button{min-height:2.6rem;padding:0 1rem;display:inline-flex;align-items:center;gap:.4rem;border-radius:.7rem;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid var(--bd);background:var(--bg);cursor:pointer;color:inherit}
 .btns a.go{background:var(--red);color:#fff;border-color:var(--red)}
+.nm{display:flex;align-items:center}.nm>span:first-child{overflow:hidden;text-overflow:ellipsis}.nm .ny{flex:none;margin-left:.4rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:var(--red);color:#fff;border-radius:.3rem;padding:.08rem .35rem;vertical-align:.15em}
+.sg .sm{font-size:.82rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;border:1px solid var(--ac);color:var(--ac);background:none;cursor:pointer}
+.src{margin:.5rem 0 0;font-size:.85rem;color:var(--mu)}.src summary{cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;font-weight:600;list-style:none}.src summary::-webkit-details-marker{display:none}
+.src div{margin-top:.5rem;padding:.7rem .85rem;border-radius:.7rem;background:var(--soft);color:var(--ink);line-height:1.45}.src ul{margin:.3rem 0 0;padding-left:1.1rem}.src li{margin:.15rem 0}.src a{color:inherit}
 .fv.on{color:#c98f00}
 .more{display:block;margin:1rem auto;border:1px solid var(--bd);background:none;border-radius:.7rem;padding:.8rem 1.3rem;font-weight:700;cursor:pointer}
 .empty{text-align:center;color:var(--mu);padding:2.5rem 1rem}
@@ -82,6 +86,16 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 <div><h1>Rockkalendern</h1><p class="tag">Metal och rockspelningar i Sverige/Europa</p></div>
 </div>
 <p class="intro" id="intro"></p>
+<details class="src"><summary><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Var kommer informationen ifrån?</summary><div>
+Kalendern uppdateras automatiskt måndag, onsdag och fredag morgon.
+<ul>
+<li><b>Konserter och biljetter:</b> Live Nation (Sverige och Danmark), spelning.se, VEGA i Köpenhamn och Kafé de Luxe.</li>
+<li><b>Festivaler:</b> spelning.se och festivalernas egna sidor.</li>
+<li><b>Lyssnare per månad:</b> Spotify-siffror via streamclout.io. När de saknas visas antal fans på Deezer.</li>
+<li><b>Topplåtar och bandbilder:</b> Spotify och Deezer.</li>
+<li><b>Bandens land:</b> MusicBrainz.</li>
+</ul>
+Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details>
 </header>
 <div class="srch"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Sök band eller stad" aria-label="Sök"></label>
 <button class="fb" id="fb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fn" hidden></b></button></div>
@@ -180,16 +194,17 @@ else if(b.id=="pny")S.ny=!S.ny;else if(b.id=="pfr")S.free=!S.free;else return;go
 $("pb").onchange=ev=>{if(ev.target.id=="pci")S.ci=ev.target.value;else if(ev.target.id=="pdf")S.from=ev.target.value;else if(ev.target.id=="pdt")S.to=ev.target.value;go();panel()};
 function clean(nt){return String(nt||"").replace(/NY i kalendern(, delvis lista)?\./g,"").replace(/Hämtad automatiskt från spelning\.se\./,"").replace(/Line-up ej släppt\./,"").trim()}
 function fdesc(x){const t=x.ds||clean(x.nt);return t?'<p class="desc">'+e(t)+'</p>':''}
+function bands(x,k,all){const L=all?x.b:x.b.slice(0,12);return L.map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener"'+(K.fav(q)?' class="f"':'')+'>'+e(q)+'</a>').join("")+(x.b.length>12?'<button class="sm" data-all="'+k+'" data-open="'+(all?1:0)+'">'+(all?'Visa färre':'+'+(x.b.length-12)+' till')+'</button>':'')}
 function row(x,k){const f=!!x.n,img=K.pic(x),nm=K.name(x),d=K.dt(x.i),day=K.dayTxt(x),st=K.status(x),pr=K.price(x),so=K.soldOut(x);
-const line=so?'<span class="st">'+e(st)+'</span>':(K.isNew(x)?'<span class="st">Ny'+(st||pr||f?' · ':'')+'</span>':'')+(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':st?'<span class="st g">'+e(st)+'</span>':pr?'<span class="st g">'+e(pr)+'</span>':'');
+const line=so?'<span class="st">'+e(st)+'</span>':(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':st?'<span class="st g">'+e(st)+'</span>':pr?'<span class="st g">'+e(pr)+'</span>':'');
 let info="";
 if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+(pr?'<div>'+IC.tk+'<span>'+e(pr)+'</span></div>':'')+'</div>'+
-(x.b.length?'<div class="sg" id="sg'+k+'">'+x.b.slice(0,12).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener"'+(K.fav(b)?' class="f"':'')+'>'+e(b)+'</a>').join("")+'</div>'+(x.b.length>12?'<button class="more" style="margin:.4rem 0 0" data-all="'+k+'" data-n="'+x.b.length+'">Visa alla '+x.b.length+' band</button>':''):'')}
+(x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=TT[x.a]||[],ls=K.listeners(x),gn=GN[x.a],lb=K.land(x);
 info='<div class="xi"><div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>'+(x.s?'<div>'+IC.users+'<span>Med '+e(x.s)+'</span></div>':'')+(st||pr?'<div>'+IC.tk+'<span>'+e([st,pr].filter(Boolean).join(" · "))+'</span></div>':'')+
 (lb?'<div>'+IC.globe+'<span>Kommer från '+e(lb)+'</span></div>':'')+(gn?'<div>'+IC.tag+'<span>'+e(gn)+'</span></div>':'')+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar<ol class="top3">'+t.slice(0,3).map(n=>'<li><a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener">'+e(n)+'</a></li>').join("")+'</ol></span></div>':'')+'</div>'}
-return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm">'+e(nm)+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(K.place(x))+'</span></div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
+return'<button class="r" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+K.WD[d.getDay()]+'</i></div><div class="th" style="--h:'+K.hue(nm)+(img?';background-image:url('+img+')':'')+'">'+(img?'':e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(K.place(x))+'</span></div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></button>'+
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns"><a class="go" href="'+K.safe(f?(W[x.n]||x.u):x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?"Till festivalen":"Biljetter")+'</a>'+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+'<button data-s="'+k+'">Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+(K.fav(x.a)?"★ Följer":"☆ Följ")+'</button>')+'</div></div>'}
 function draw(){cur=K.list();$("cnt").textContent=cur.length+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av band du följer":"");if(!cur.length){$("out").innerHTML='<div class="empty">'+(S.fav?"Du följer inga band med spelningar ännu. Tryck på Följ i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;K.groupMonth(cur.slice(0,shown)).forEach(g=>{h+='<h3>'+K.MOL[+g.k.slice(5)-1]+' '+g.y+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
@@ -201,7 +216,7 @@ $("out").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden))}
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.textContent=on?"★ Följer":"☆ Följ"}
 else if(b.dataset.s!=null)K.share(cur[+b.dataset.s],b)
-else if(b.dataset.all!=null){const k=+b.dataset.all,x=cur[k],g=$("sg"+k),open=b.dataset.open=="1";g.innerHTML=(open?x.b.slice(0,12):x.b).map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener"'+(K.fav(q)?' class="f"':'')+'>'+e(q)+'</a>').join("");b.dataset.open=open?"0":"1";b.textContent=open?"Visa alla "+b.dataset.n+" band":"Visa färre"}};
+else if(b.dataset.all!=null){const k=+b.dataset.all;$("sg"+k).innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
 go();
 }
 </script></body></html>
