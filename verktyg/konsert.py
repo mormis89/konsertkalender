@@ -13,8 +13,8 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py hoppa K2 K3 ...              Kandidater som inte ska med (visas inte igen)
   python3 konsert.py status           Uppdaterar biljettstatus (TS) för konserter som redan finns
   python3 konsert.py festivaler      Line-up och nya rock-/metalfestivaler från spelning.se
-  python3 konsert.py spellistor      Färdiga Spotify-spellistor för festivalerna (Spotify-API)
-  python3 konsert.py berika          Topplåtar, bild och Spotify-ID för nya band (Deezer + Spotify-API)
+  python3 konsert.py spellistor      Färdiga Spotify-spellistor för festivalerna (via SpotAPI-data)
+  python3 konsert.py berika          Topplåtar, bild och Spotify-ID för nya band (SpotAPI-data, Deezer som reserv)
   python3 konsert.py land-lyssnare   Land (Wikidata/MusicBrainz) och månadslyssnare (Music Metrics Vault)
   python3 konsert.py bygg             Skriver data.js från kalender.json och kontrollerar den
   python3 konsert.py allt             hamta + status + rapport
@@ -1004,46 +1004,35 @@ def cmd_hoppa(args):
     print(f"Hoppar över {len(args)} kandidater framöver.")
 
 
-def spotify_token():
-    """Token från Tims Spotify-app (SPOTIFY_CLIENT_ID/SECRET), annars None."""
-    cid, sec = os.environ.get("SPOTIFY_CLIENT_ID"), os.environ.get("SPOTIFY_CLIENT_SECRET")
-    if not cid or not sec:
+SPOTAPI_FIL = os.environ.get("SPOTAPI_FIL") or os.path.join(DATA, "spotapi.json")
+_SPOTAPI = {}
+
+
+def spotapi():
+    """Data från spotapi_hamta.py (eget jobb utan hemligheter). Tom {} om filen saknas eller hämtningen föll;
+    då används Deezer, streamclout och Music Metrics Vault som förut."""
+    if not _SPOTAPI:
+        try:
+            with open(SPOTAPI_FIL, encoding="utf-8") as f:
+                d = json.load(f)
+            _SPOTAPI.update(d if isinstance(d, dict) and d.get("band") is not None else {"tom": True})
+        except (OSError, ValueError):
+            _SPOTAPI["tom"] = True
+    return _SPOTAPI
+
+
+def spotapi_band(sid):
+    """SpotAPI-posten för ett Spotify-ID: lyssnare, foljare, top, lika, bild. Annars None."""
+    return (spotapi().get("band") or {}).get(sid) if sid else None
+
+
+def spotify_artist(band, sid=None):
+    """Artist-ID och bild via SpotAPI-data. Genrer ges inte; de kommer från Wikidata/MusicBrainz/Deezer."""
+    sid = sid or (spotapi().get("sok") or {}).get(band)
+    d = spotapi_band(sid)
+    if not sid:
         return None
-    import base64
-    req = urllib.request.Request("https://accounts.spotify.com/api/token", data=b"grant_type=client_credentials",
-                                 headers={"Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode(),
-                                          "Content-Type": "application/x-www-form-urlencoded"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)["access_token"]
-    except Exception as e:  # noqa: BLE001
-        print(f"Spotify-inloggning misslyckades: {e}", file=sys.stderr)
-        return None
-
-
-def spotify_get(token, url):
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
-
-
-def spotify_artist(token, band, sid=None):
-    """Artist-ID, genrer och bild. Popularitet och topplåtar ges inte längre av Spotify (feb 2026)."""
-    try:
-        if sid:
-            a = spotify_get(token, f"https://api.spotify.com/v1/artists/{sid}")
-        else:
-            q = urllib.parse.urlencode({"q": band, "type": "artist", "limit": 10})
-            hits = spotify_get(token, f"https://api.spotify.com/v1/search?{q}")["artists"]["items"]
-            a = next((h for h in hits if norm(h["name"]) == norm(band)), None)
-        if not a:
-            return None
-        bilder = a.get("images", [])
-        bild = (min((i for i in bilder if i.get("width", 0) >= 600), key=lambda i: i["width"], default=None)
-                or max(bilder, key=lambda i: i.get("width", 0), default=None))
-        return {"id": a["id"], "genrer": a.get("genres", []), "bild": bild and bild["url"]}
-    except Exception:  # noqa: BLE001
-        return None
+    return {"id": sid, "genrer": [], "bild": d.get("bild") if d else None}
 
 
 MB_SENAST = [0.0]
@@ -1363,13 +1352,18 @@ def mmv_lyssnare(sid):
 
 
 def band_lyssnare(db, band, sid):
-    """Månadslyssnare på Spotify, sparade i band.json ("lyssnare", "datum", "kalla"). Hämtas på nytt när
-    siffran är äldre än LYSSNARE_MAX_ALDER dagar. Källor: streamclout-API:t (om nyckel finns), annars
+    """Månadslyssnare på Spotify, sparade i band.json ("lyssnare", "datum", "kalla"). Källor i ordning: SpotAPI
+    (alltid färskast), streamclout-API:t (om nyckel finns, hämtas när siffran är äldre än LYSSNARE_MAX_ALDER dagar),
     Music Metrics Vault. "datum" är källans datum för siffran, "hamtad" när den senast hämtades.
     Ger (antal, hämtad) där hämtad är True om ett anrop gjordes."""
     post = db.setdefault(band, {})
     if not sid:
         return post.get("lyssnare"), False
+    sp = spotapi_band(sid)
+    if sp and sp.get("lyssnare"):  # SpotAPI först, utan anrop härifrån (hämtades i ett eget jobb)
+        post.update({"lyssnare": sp["lyssnare"], "datum": spotapi().get("datum") or IDAG.isoformat(),
+                     "kalla": "spotapi", "hamtad": IDAG.isoformat()})
+        return post["lyssnare"], True
     if post.get("lyssnare") and not gammal(post.get("hamtad") or post.get("datum"), LYSSNARE_MAX_ALDER):
         return post["lyssnare"], False
     if not post.get("lyssnare") and not gammal(post.get("lyssnare_provad"), 7):
@@ -1409,7 +1403,7 @@ def land_och_lyssnare(kal, db, band):
             continue
         fore = db.get(hb, {}).get("lyssnare")
         n, hamtad = band_lyssnare(db, hb, kal["SID"].get(hb))
-        anrop += hamtad
+        anrop += hamtad and db.get(hb, {}).get("kalla") != "spotapi"  # SpotAPI-siffror kostar inget anrop här
         if n and (hamtad and n != fore or not kal["LS"].get(hb)):
             nya_ls += not kal["LS"].get(hb)
             kal["LS"][hb] = lyssnare_text(n)
@@ -1505,7 +1499,7 @@ def webp_bilder(kal):
         print(f"WebP: {antal} bilder, {fore // 1024} kB -> {efter // 1024} kB")
 
 
-def uppgradera_bilder(kal, db, token, max_antal=80):
+def uppgradera_bilder(kal, db, max_antal=80):
     """Byter små bilder mot 640 px från Spotify (via Spotify-ID) eller 500 px från Deezer."""
     bytta = []
     for band, sokv in list(kal["IB"].items()):
@@ -1519,8 +1513,8 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
         sid = kal["SID"].get(band) or kal["SID"].get(hb)
         if kal["IMG"].get(band):
             url = "https://i.scdn.co/image/" + kal["IMG"][band].replace("ab6761610000f178", "ab6761610000e5eb")
-        elif token and sid:
-            sp = spotify_artist(token, hb, sid)
+        elif sid:
+            sp = spotify_artist(hb, sid)
             url = sp and sp["bild"]
         if not url:
             info = db.get(hb, {})
@@ -1546,7 +1540,7 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
 
 
 def liknande_artister(kal, db, band, max_antal=40):
-    """Liknande artister (RA) från Deezers öppna /artist/{id}/related, högst sex per band.
+    """Liknande artister (RA), högst sex per band: Spotifys egna via SpotAPI, annars Deezers öppna /artist/{id}/related.
 
     Deezer-ID tas från MusicBrainz när bandet har Spotify-ID (undviker namnkrockar), annars
     från Deezers namnsökning. Band utan träff får en tom lista så att de inte frågas igen;
@@ -1556,6 +1550,13 @@ def liknande_artister(kal, db, band, max_antal=40):
     gammal = (IDAG - dt.timedelta(days=180)).isoformat()
     klara = 0
     for hb in band:
+        spd = spotapi_band(kal["SID"].get(hb))
+        if spd and spd.get("lika"):  # Spotifys egna liknande artister går först och förnyas varje körning
+            ny = [n for n in spd["lika"] if norm(n) != norm(hb)][:6]
+            if ra.get(hb) != ny or datum.get(hb) != IDAG.isoformat():
+                ra[hb], datum[hb] = ny, IDAG.isoformat()
+                klara += 1
+            continue
         if hb in ra and datum.get(hb, "") >= gammal:
             continue
         if klara >= max_antal:
@@ -1903,11 +1904,22 @@ def parallellt(jobb, trådar=None):
             f.result()
 
 
+def topplatar_fran_spotapi(kal):
+    """Byter topplåtar (TT) mot Spotifys egna för alla band som SpotAPI gav data för (annars stannar Deezers)."""
+    nya = 0
+    for hb, sid in kal["SID"].items():
+        spd = spotapi_band(sid)
+        if spd and len(spd.get("top") or []) >= 1 and hb in kal["TT"] and kal["TT"][hb] != spd["top"][:3]:
+            kal["TT"][hb] = spd["top"][:3]
+            nya += 1
+    if nya:
+        print(f"Topplåtar från SpotAPI: {nya} band uppdaterade")
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
     tillampa_overrides(kal, db)
-    token = spotify_token()
     nya_bilder, klara = las(NYA_BILDER, []), []
     band = sorted({c["a"] for c in kal["C"] if c["i"] >= IDAG.isoformat()})
     for b in band:
@@ -1926,13 +1938,17 @@ def cmd_berika(_args):
             if info.get("deezer_id") is None:
                 deezer_fans(db, hb)
             did = info.get("deezer_id")
-        sp = spotify_artist(token, hb, sid) if token else None
+        sp = spotify_artist(hb, sid)
         if sp and sp["id"] == info.get("spotify_fel"):
             sp = None  # känt fel band med samma namn (se "spotify_fel" i band.json)
         if sp:
             kal["SID"].setdefault(hb, sp["id"])
             if sp["genrer"] and hb not in kal["GN"]:
                 kal["GN"][hb] = sp["genrer"][0].capitalize()
+        spd = spotapi_band(kal["SID"].get(hb))
+        if behov_tt and spd and spd.get("top"):
+            kal["TT"][hb] = spd["top"][:3]
+            behov_tt = False
         if behov_tt and did:
             try:
                 top = hamta_json(f"https://api.deezer.com/artist/{did}/top?limit=3")["data"]
@@ -1956,7 +1972,8 @@ def cmd_berika(_args):
                 except Exception:  # noqa: BLE001
                     pass
         klara.append(hb)
-    uppgradera_bilder(kal, db, token)
+    uppgradera_bilder(kal, db)
+    topplatar_fran_spotapi(kal)
     hb_lista = sorted({huvudband(b) for b in band})
     for hb in hb_lista:
         db.setdefault(hb, {})  # alla poster finns innan trådarna startar
@@ -1966,11 +1983,11 @@ def cmd_berika(_args):
         wikipedia_fakta(kal, db, hb_lista)
         genre_och_reserv(kal, db, hb_lista)
     # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
-    parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal, token), fakta])
+    parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal), fakta])
     skriv(KAL, kal)
     skriv(BAND, db)
     skriv(NYA_BILDER, sorted(set(nya_bilder)))
-    print(f"Berikade {len(klara)} band" + (" (med Spotify-API)" if token else " (Deezer, Spotify-nycklar saknas)")
+    print(f"Berikade {len(klara)} band" + (" (SpotAPI)" if not spotapi().get("tom") else " (SpotAPI saknades, reservkällor)")
           + f". Nya bilder att publicera: {len(set(nya_bilder))}")
 
 
@@ -2029,42 +2046,22 @@ def spellista_poang(f, p, ar):
     return {"officiell": officiell, "hel": hel, "ren": not over, "latar": latar}
 
 
-def spellista_senast(token, pid, latar):
-    """Datum då senaste låten lades till (bland de 50 sista), eller "" om det inte går att läsa."""
-    try:
-        q = urllib.parse.urlencode({"limit": 50, "offset": max(0, latar - 50), "fields": "items(added_at)"})
-        d = spotify_get(token, f"https://api.spotify.com/v1/playlists/{pid}/items?{q}")
-        return max((i.get("added_at") or "" for i in d.get("items", [])), default="")[:10]
-    except Exception:  # noqa: BLE001
-        return ""
-
-
-def sok_spellista(token, f):
+def sok_spellista(f):
     """Bästa färdiga Spotify-spellista för festivalen: festivalens eget konto först, sedan listor med hela
-    festivalnamnet, sedan listor där namnet bara är festival + år, sedan aktuella listor (låt tillagd senaste 60 dagarna), sist flest låtar."""
+    festivalnamnet, sedan listor där namnet bara är festival + år, sedan aktuella listor (låt tillagd senaste 60 dagarna), sist flest låtar.
+    Kandidaterna kommer från SpotAPI-jobbet (spotapi.json)."""
     ar = f["i"][:4]
-    traffar = {}
-    karn = festival_karnord(f["n"])
-    kort = re.sub(r"\s+(festivalen|festival|open air|metal festival)$", "", karn, flags=re.I)
-    fragor = [f"{karn} {ar}"] + ([f"{kort} {ar}"] if kort != karn and len(norm(kort)) >= 6 else [])
-    for q in fragor:  # Spotifys sökning ger ibland olika svar, så två formuleringar ger säkrare träff
-        url = "https://api.spotify.com/v1/search?" + urllib.parse.urlencode({"q": q, "type": "playlist", "limit": 10})
-        for p in spotify_get(token, url)["playlists"]["items"]:
-            if p and p.get("id"):
-                traffar[p["id"]] = p
     kand = []
-    for p in traffar.values():
+    for p in (spotapi().get("spellistor") or {}).get(f["n"], []):
         po = spellista_poang(f, p, ar)
         if po:
+            po["senast"] = p.get("senast") or ""
             kand.append((p, po))
     if not kand:
         return None
-    # kolla aktualitet bara för de bästa, så att det blir få anrop
-    kand.sort(key=lambda x: (x[1]["officiell"], x[1]["hel"], x[1]["ren"], x[1]["latar"]), reverse=True)
     grans = (IDAG - dt.timedelta(days=60)).isoformat()
     bast = None
-    for p, po in kand[:6]:
-        po["senast"] = spellista_senast(token, p["id"], po["latar"])
+    for p, po in kand:
         nyckel_ = (po["officiell"], po["hel"], po["ren"], po["senast"] >= grans, po["latar"])
         if not bast or nyckel_ > bast[0]:
             bast = (nyckel_, p, po)
@@ -2073,24 +2070,22 @@ def sok_spellista(token, f):
             "latar": po["latar"], "officiell": po["officiell"], "senast": po["senast"], "kollad": IDAG.isoformat()}
 
 
-def festival_spellistor(kal, token):
+def festival_spellistor(kal):
     """Letar färdiga Spotify-spellistor för festivalerna och sparar dem i kal["SP"] (festivalnamn -> lista)."""
     sp = kal.setdefault("SP", {})
     namn = {f["n"] for f in kal["F"]}
     for n in [n for n in sp if n not in namn]:
         del sp[n]  # festivalen är borta eller arkiverad
-    if not token:
-        return
+    if not (spotapi().get("spellistor")):
+        return  # ingen SpotAPI-data den här körningen: behåll de gamla listorna
     hittade = 0
     for f in kal["F"]:
         gammal_ = sp.get(f["n"])
         if gammal_ and gammal_.get("kollad", "") > (IDAG - dt.timedelta(days=SPELLISTA_MAX_ALDER)).isoformat():
             continue
-        try:
-            ny = sok_spellista(token, f)
-        except Exception as e:  # noqa: BLE001
-            print(f"Spellista för {f['n']} gick inte att söka: {e}", file=sys.stderr)
-            continue  # behåll den gamla listan
+        if f["n"] not in spotapi()["spellistor"]:
+            continue  # inte sökt den här körningen: behåll den gamla listan
+        ny = sok_spellista(f)
         if ny:
             sp[f["n"]] = ny
             hittade += 1
@@ -2100,9 +2095,9 @@ def festival_spellistor(kal, token):
 
 
 def cmd_spellistor(_args):
-    """Bara festivalernas spellistor (kräver SPOTIFY_CLIENT_ID/SECRET)."""
+    """Bara festivalernas spellistor (kräver spotapi.json från spotapi_hamta.py)."""
     kal = las(KAL)
-    festival_spellistor(kal, spotify_token())
+    festival_spellistor(kal)
     skriv(KAL, kal)
     for f in kal["F"]:
         s = kal["SP"].get(f["n"])
@@ -2268,13 +2263,7 @@ def cmd_bygg(_args):
     kal.setdefault("SP", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
-    # Reservknappen "Skapa spellista" loggar in besökaren hos Spotify (PKCE, ingen hemlighet behövs) och
-    # kräver att sajtens adress finns som Redirect URI i Spotify-appen. Slås på med "skapa_spellista" i regler.json.
-    cid = os.environ.get("SPOTIFY_CLIENT_ID") or kal.get("SPC_ID", "")
-    if cid:
-        kal["SPC_ID"] = cid
-    kal["SPC"] = cid if las(REGLER).get("skapa_spellista") else ""
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "SPC", "WP"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TS", "CP", "RA", "SP", "WP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
