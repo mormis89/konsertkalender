@@ -1572,17 +1572,21 @@ def uppgradera_bilder(kal, db, max_antal=80):
     return bytta
 
 
-def liknande_artister(kal, db, band, max_antal=40):
+def liknande_artister(kal, db, band, max_antal=150):
     """Liknande artister (RA), högst sex per band: Spotifys egna via SpotAPI, annars Deezers öppna /artist/{id}/related.
 
-    Deezer-ID tas från MusicBrainz när bandet har Spotify-ID (undviker namnkrockar), annars
-    från Deezers namnsökning. Band utan träff får en tom lista så att de inte frågas igen;
-    listorna förnyas efter 180 dagar."""
+    Deezer-ID tas från MusicBrainz när bandet har Spotify-ID (undviker namnkrockar); saknar MusicBrainz
+    Deezer-länken eller bandet Spotify-ID används Deezers namnsökning (exakt namnträff). Band som aldrig
+    fått någon lista tas först, så att inget band hamnar sist i alfabetet och svälts på plats. Festivalband
+    får inga liknande artister. Tomma listor provas om efter 14 dagar, fyllda förnyas efter 180 dagar."""
     ra = kal.setdefault("RA", {})
     datum = kal.setdefault("RA_datum", {})
     gammal = (IDAG - dt.timedelta(days=180)).isoformat()
+    gammal_tom = (IDAG - dt.timedelta(days=14)).isoformat()
+    konsertband = {huvudband(c.get("a", "")) for c in kal.get("C", [])}
     klara = 0
-    for hb in band:
+
+    for hb in sorted((b for b in band if b in konsertband), key=lambda b: (bool(ra.get(b)), b)):  # bara konsertband
         spd = spotapi_band(kal["SID"].get(hb))
         if spd and spd.get("lika"):  # Spotifys egna liknande artister går först och förnyas varje körning
             ny = [n for n in spd["lika"] if norm(n) != norm(hb)][:6]
@@ -1590,16 +1594,17 @@ def liknande_artister(kal, db, band, max_antal=40):
                 ra[hb], datum[hb] = ny, IDAG.isoformat()
                 klara += 1
             continue
-        if hb in ra and datum.get(hb, "") >= gammal:
+        if hb in ra and datum.get(hb, "") >= (gammal if ra[hb] else gammal_tom):
             continue
         if klara >= max_antal:
-            break
-        info = db.get(hb) or {}
+            continue  # Spotify-listor ovan ska fortfarande hinna uppdateras
         sid = kal["SID"].get(hb)
         did = deezer_via_musicbrainz(db, hb, sid) if sid else None
-        if not did and not sid:
-            if info.get("deezer_id") is None:
-                deezer_fans(db, hb)
+        if not did:
+            if (db.get(hb) or {}).get("deezer_id") is None:
+                if deezer_fans(db, hb) is None:
+                    continue  # sökningen föll (t.ex. Deezers hastighetsgräns): spara ingen tom lista, försök igen
+                time.sleep(0.3)
             did = (db.get(hb) or {}).get("deezer_id")
         namn = []
         if did:
