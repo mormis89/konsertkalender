@@ -11749,7 +11749,6 @@
    "My Dying Bride",
    "Opeth"
   ],
-  "Kee Marcello": [],
   "Killswitch Engage": [
    "All That Remains",
    "Trivium",
@@ -11902,7 +11901,6 @@
    "Cradle of Filth",
    "The Vision Bleak"
   ],
-  "Mork": [],
   "Motorpsycho": [
    "The Lemonheads",
    "...And You Will Know Us by the Trail of Dead",
@@ -12007,7 +12005,6 @@
    "Sorority Noise",
    "Jank"
   ],
-  "Quicksand": [],
   "Revocation": [
    "Decapitated",
    "Obscura",
@@ -12016,7 +12013,6 @@
    "Bloodbath",
    "Psycroptic"
   ],
-  "Riddarna": [],
   "Robert Plant": [
    "Neil Young",
    "Tom Petty and the Heartbreakers",
@@ -12113,16 +12109,6 @@
    "X-Ray Spex",
    "Sleater-Kinney"
   ],
-  "Siamese": [],
-  "Sivert Høyem": [],
-  "Sparzanza": [],
-  "Spiders": [],
-  "Tarja": [],
-  "The Dead Daisies": [],
-  "The Mission": [],
-  "Vanir": [],
-  "ZZ Top": [],
-  "Zeke": [],
   "Ane Brun": [
    "Agnes Obel",
    "First Aid Kit",
@@ -12179,8 +12165,6 @@
    "Erika Jonsson",
    "Bonna Bengt"
   ],
-  "Adolphson": [],
-  "Angus": [],
   "Beaks": [
    "Billylildove",
    "Sex Mask",
@@ -12325,7 +12309,6 @@
    "The Used",
    "Paramore"
   ],
-  "Portrait": [],
   "ROLE MODEL": [
    "Audrey Hobert",
    "Noah Kahan",
@@ -12445,6 +12428,406 @@
    "Broadside",
    "In Her Own Words",
    "Kellin Quinn"
+  ],
+  "Stratovarius": [
+   "Helloween",
+   "Edguy",
+   "Avantasia",
+   "Gamma Ray",
+   "Sonata Arctica",
+   "Rhapsody of Fire"
+  ],
+  "TX2": [
+   "Set It Off",
+   "As December Falls",
+   "Magnolia Park",
+   "The Haunt",
+   "RØRY",
+   "Our Last Night"
+  ],
+  "Taake": [
+   "Darkthrone",
+   "Carpathian Forest",
+   "Nargaroth",
+   "Watain",
+   "Tsjuder",
+   "Craft"
+  ],
+  "Takida": [
+   "Moon Shot",
+   "Kissin' Dynamite",
+   "A Life Divided",
+   "Those Damn Crows",
+   "Nomy",
+   "Emil Bulls"
+  ],
+  "Tarja Turunen": [
+   "Epica",
+   "Nightwish",
+   "Xandria",
+   "Sirenia",
+   "Leaves' Eyes",
+   "Delain"
+  ],
+  "The Animals": [
+   "Eric Burdon",
+   "The Rolling Stones",
+   "The Yardbirds",
+   "The Who",
+   "Them",
+   "The Troggs"
+  ],
+  "The Black Dahlia Murder": [
+   "Archspire",
+   "Cattle Decapitation",
+   "Aborted",
+   "Job for a Cowboy",
+   "Allegaeon",
+   "Psycroptic"
+  ],
+  "The Chameleons": [
+   "The Sound",
+   "The Chameleons UK",
+   "Siouxsie and The Banshees",
+   "Joy Division",
+   "Bauhaus",
+   "Love and Rockets"
+  ],
+  "The Chats": [
+   "Amyl and The Sniffers",
+   "Stiff Richards",
+   "FIDLAR",
+   "Drunk Mums",
+   "Jay Reatard",
+   "Wine Lips"
+  ],
+  "The Flower Kings": [
+   "The Neal Morse Band",
+   "Big Big Train",
+   "Spock's Beard",
+   "Pattern-Seeking Animals",
+   "Karmakanic",
+   "IQ"
+  ],
+  "The Grogans": [
+   "Vanilla Gorilla",
+   "Great Gable",
+   "NO CIGAR",
+   "Surf Trash",
+   "The Terrys",
+   "Peach Fur"
+  ],
+  "The Halo Effect": [
+   "Dark Tranquillity",
+   "Mors Principium Est",
+   "Bloodred Hourglass",
+   "Omnium Gatherum",
+   "Parasite Inc.",
+   "Hiraes"
+  ],
+  "The Haunted": [
+   "Soulfly",
+   "Lamb of God",
+   "Ektomorf",
+   "DevilDriver",
+   "Fear Factory",
+   "Cavalera Conspiracy"
+  ],
+  "The Hives": [
+   "Eagles of Death Metal",
+   "The White Stripes",
+   "The Vines",
+   "Jack White",
+   "Queens of the Stone Age",
+   "Skunk Anansie"
+  ],
+  "The Interrupters": [
+   "Rancid",
+   "The Mighty Mighty Bosstones",
+   "Tim Timebomb",
+   "NOFX",
+   "Transplants",
+   "Anti-Flag"
+  ],
+  "The Pineapple Thief": [
+   "Riverside",
+   "Porcupine Tree",
+   "Blackfield",
+   "Steven Wilson",
+   "Gazpacho",
+   "Airbag"
+  ],
+  "The Sisters of Mercy": [
+   "Fields of the Nephilim",
+   "The Mission",
+   "Christian Death",
+   "Clan of Xymox",
+   "Xmal Deutschland",
+   "Bauhaus"
+  ],
+  "The Velveteers": [
+   "Girl Tones",
+   "Slothrust",
+   "The Mysterines",
+   "HotWax",
+   "Vundabar",
+   "Be Your Own Pet"
+  ],
+  "Thirty Seconds To Mars": [
+   "Linkin Park",
+   "Hoobastank",
+   "Theory of a Deadman",
+   "Daughtry",
+   "Papa Roach",
+   "Good Charlotte"
+  ],
+  "Thundermother": [
+   "The New Roses",
+   "The Gems",
+   "The Lazys",
+   "Koritni",
+   "The Treatment",
+   "Airbourne"
+  ],
+  "Till Lindemann": [
+   "Lindemann",
+   "Rammstein",
+   "Eisbrecher",
+   "Emigrate",
+   "OOMPH!",
+   "Heldmaschine"
+  ],
+  "Toto": [
+   "Foreigner",
+   "Genesis",
+   "Phil Collins",
+   "Tina Turner",
+   "Rod Stewart",
+   "Bryan Adams"
+  ],
+  "Trivium": [
+   "Killswitch Engage",
+   "In Flames",
+   "Machine Head",
+   "Parkway Drive",
+   "Soilwork",
+   "All That Remains"
+  ],
+  "U.D.O.": [
+   "Accept",
+   "Saxon",
+   "Pretty Maids",
+   "Doro",
+   "Primal Fear",
+   "Manowar"
+  ],
+  "U2": [
+   "R.E.M.",
+   "The Cranberries",
+   "Simple Minds",
+   "Midnight Oil",
+   "INXS",
+   "The Police"
+  ],
+  "UK Subs": [
+   "The Vibrators",
+   "Angelic Upstarts",
+   "Sham 69",
+   "Cockney Rejects",
+   "Anti-Nowhere League",
+   "Peter & The Test Tube Babies"
+  ],
+  "Ugly Kid Joe": [
+   "Slash's Snakepit",
+   "Black Label Society",
+   "Slash",
+   "Velvet Revolver",
+   "Extreme",
+   "Duff McKagan"
+  ],
+  "Uncle Acid": [
+   "Truckfighters",
+   "Witchcraft",
+   "Sleep",
+   "Uncle Acid and The Deadbeats",
+   "Monolord",
+   "Elder"
+  ],
+  "Uniklubi": [
+   "Apulanta",
+   "Happoradio",
+   "Herra Ylppö",
+   "Toni Wirtanen",
+   "Haloo Helsinki!",
+   "Tehosekoitin"
+  ],
+  "Vintersorg": [
+   "Falkenbach",
+   "Moonsorrow",
+   "Månegarm",
+   "Ereb Altor",
+   "Suidakra",
+   "Finntroll"
+  ],
+  "Wargasm": [
+   "Calva Louise",
+   "Poppy",
+   "House of Protection",
+   "kim dracula",
+   "Lake Malice",
+   "Enter Shikari"
+  ],
+  "Weezer": [
+   "The Killers",
+   "The Smashing Pumpkins",
+   "Green Day",
+   "Foo Fighters",
+   "OK Go",
+   "Ash"
+  ],
+  "Whitechapel": [
+   "Thy Art Is Murder",
+   "Carnifex",
+   "Fit For An Autopsy",
+   "Brand of Sacrifice",
+   "Suicide Silence",
+   "Lorna Shore"
+  ],
+  "Winterfylleth": [
+   "Wolves In The Throne Room",
+   "Hulder",
+   "1914",
+   "Non Est Deus",
+   "Mourir",
+   "Thy Light"
+  ],
+  "Witch Club Satan": [
+   "Der Weg einer Freiheit",
+   "Gaerea",
+   "Grima",
+   "Blackbraid",
+   "PATRIARKH",
+   "Houle"
+  ],
+  "Within Temptation": [
+   "Delain",
+   "Nightwish",
+   "Tarja Turunen",
+   "Epica",
+   "Nemesea",
+   "Amaranthe"
+  ],
+  "Wolf Parade": [
+   "Spoon",
+   "Modest Mouse",
+   "The New Pornographers",
+   "Broken Social Scene",
+   "The Shins",
+   "Surfer Blood"
+  ],
+  "YONAKA": [
+   "PVRIS",
+   "The Haunt",
+   "BRKN LOVE",
+   "Barns Courtney",
+   "Starbenders",
+   "Nothing But Thieves"
+  ],
+  "Adolphson": [],
+  "Angus": [],
+  "Kee Marcello": [],
+  "Mork": [],
+  "Portrait": [],
+  "Quicksand": [
+   "Failure",
+   "Cave In",
+   "Mother's Cake",
+   "Turnstile",
+   "Coilguns",
+   "Paerish"
+  ],
+  "Riddarna": [],
+  "Siamese": [
+   "Dark Divine",
+   "Catch Your Breath",
+   "Of Virtue",
+   "Windwaker",
+   "Until I Wake",
+   "Caskets"
+  ],
+  "Sivert Høyem": [
+   "Madrugada",
+   "Glen Hansard",
+   "Natalie Merchant",
+   "Anna Ternheim",
+   "The Walkabouts",
+   "Sarah Blasko"
+  ],
+  "Sparzanza": [
+   "The Unguided",
+   "Mustasch",
+   "PAIN",
+   "Lordi",
+   "Apocalyptica",
+   "Machinae Supremacy"
+  ],
+  "Spiders": [
+   "Blues Pills",
+   "The Answer",
+   "The Hellacopters",
+   "Crobot",
+   "Fireball Ministry",
+   "Zodiac"
+  ],
+  "Tarja": [
+   "Epica",
+   "Nightwish",
+   "Xandria",
+   "Sirenia",
+   "Leaves' Eyes",
+   "Delain"
+  ],
+  "The Brian Jonestown Massacre": [],
+  "The Dead Daisies": [
+   "Ugly Kid Joe",
+   "HARDBONE",
+   "Thunder",
+   "Chickenfoot",
+   "Koritni",
+   "Rhino Bucket"
+  ],
+  "The Mission": [
+   "Peter Murphy",
+   "Gene Loves Jezebel",
+   "The Bolshoi",
+   "The Sisters of Mercy",
+   "Killing Joke",
+   "The Church"
+  ],
+  "Vanir": [
+   "Finsterforst",
+   "Equilibrium",
+   "Månegarm",
+   "Vintersorg",
+   "Finntroll",
+   "Brymir"
+  ],
+  "Viktor Norén": [],
+  "ZZ Top": [
+   "Rory Gallagher",
+   "George Thorogood & The Destroyers",
+   "Deep Purple",
+   "Lynyrd Skynyrd",
+   "AC/DC",
+   "The Rolling Stones"
+  ],
+  "Zeke": [
+   "Turbonegro",
+   "Dwarves",
+   "Jello Biafra",
+   "The Bronx",
+   "The Good The Bad and The Zugly",
+   "Poison Idea"
   ]
  },
  "RA_datum": {
@@ -12519,7 +12902,6 @@
   "Kamelot": "2026-12-16",
   "Kanonenfieber": "2026-12-16",
   "Katatonia": "2026-12-16",
-  "Kee Marcello": "2026-12-16",
   "Killswitch Engage": "2026-12-16",
   "King Buffalo": "2026-12-16",
   "Kreator": "2026-12-16",
@@ -12539,7 +12921,6 @@
   "Mgła": "2026-12-16",
   "Ministry": "2026-12-16",
   "Moonspell": "2026-12-16",
-  "Mork": "2026-12-16",
   "Motorpsycho": "2026-12-16",
   "Mustasch": "2026-12-16",
   "MØL": "2026-12-16",
@@ -12553,9 +12934,7 @@
   "Party Cannon": "2026-12-16",
   "Powerwolf": "2026-12-16",
   "Prince Daddy": "2026-12-16",
-  "Quicksand": "2026-12-16",
   "Revocation": "2026-12-16",
-  "Riddarna": "2026-12-16",
   "Robert Plant": "2026-12-16",
   "Rod Stewart": "2026-12-16",
   "Royal Republic": "2026-12-16",
@@ -12568,16 +12947,6 @@
   "Scorpions": "2026-12-16",
   "Septicflesh": "2026-12-16",
   "Shonen Knife": "2026-12-16",
-  "Siamese": "2026-12-16",
-  "Sivert Høyem": "2026-12-16",
-  "Sparzanza": "2026-12-16",
-  "Spiders": "2026-12-16",
-  "Tarja": "2026-12-16",
-  "The Dead Daisies": "2026-12-16",
-  "The Mission": "2026-12-16",
-  "Vanir": "2026-12-16",
-  "ZZ Top": "2026-12-16",
-  "Zeke": "2026-12-16",
   "Ane Brun": "2026-12-16",
   "Baby Lasagna": "2026-12-16",
   "Bon Jovi": "2026-12-16",
@@ -12585,8 +12954,6 @@
   "Fall Out Boy": "2026-12-16",
   "2 Blyga Läppar": "2026-12-16",
   "250kg Kärlek": "2026-12-16",
-  "Adolphson": "2026-12-16",
-  "Angus": "2026-12-16",
   "Beaks": "2026-12-16",
   "Black River Delta": "2026-12-16",
   "Bonafide": "2026-12-16",
@@ -12605,7 +12972,6 @@
   "Oasis": "2026-12-16",
   "PIPEX": "2026-12-16",
   "Pierce The Veil": "2026-12-16",
-  "Portrait": "2026-12-16",
   "ROLE MODEL": "2026-12-16",
   "ROMES": "2026-12-16",
   "Royal Blood": "2026-12-16",
@@ -12620,7 +12986,64 @@
   "Smash Into Pieces": "2026-12-16",
   "Sofie svensson": "2026-12-16",
   "Staind": "2026-12-16",
-  "Stand Atlantic": "2026-12-16"
+  "Stand Atlantic": "2026-12-16",
+  "Stratovarius": "2026-12-16",
+  "TX2": "2026-12-16",
+  "Taake": "2026-12-16",
+  "Takida": "2026-12-16",
+  "Tarja Turunen": "2026-12-16",
+  "The Animals": "2026-12-16",
+  "The Black Dahlia Murder": "2026-12-16",
+  "The Chameleons": "2026-12-16",
+  "The Chats": "2026-12-16",
+  "The Flower Kings": "2026-12-16",
+  "The Grogans": "2026-12-16",
+  "The Halo Effect": "2026-12-16",
+  "The Haunted": "2026-12-16",
+  "The Hives": "2026-12-16",
+  "The Interrupters": "2026-12-16",
+  "The Pineapple Thief": "2026-12-16",
+  "The Sisters of Mercy": "2026-12-16",
+  "The Velveteers": "2026-12-16",
+  "Thirty Seconds To Mars": "2026-12-16",
+  "Thundermother": "2026-12-16",
+  "Till Lindemann": "2026-12-16",
+  "Toto": "2026-12-16",
+  "Trivium": "2026-12-16",
+  "U.D.O.": "2026-12-16",
+  "U2": "2026-12-16",
+  "UK Subs": "2026-12-16",
+  "Ugly Kid Joe": "2026-12-16",
+  "Uncle Acid": "2026-12-16",
+  "Uniklubi": "2026-12-16",
+  "Vintersorg": "2026-12-16",
+  "Wargasm": "2026-12-16",
+  "Weezer": "2026-12-16",
+  "Whitechapel": "2026-12-16",
+  "Winterfylleth": "2026-12-16",
+  "Witch Club Satan": "2026-12-16",
+  "Within Temptation": "2026-12-16",
+  "Wolf Parade": "2026-12-16",
+  "YONAKA": "2026-12-16",
+  "Adolphson": "2026-12-16",
+  "Angus": "2026-12-16",
+  "Kee Marcello": "2026-12-16",
+  "Mork": "2026-12-16",
+  "Portrait": "2026-12-16",
+  "Quicksand": "2026-12-16",
+  "Riddarna": "2026-12-16",
+  "Siamese": "2026-12-16",
+  "Sivert Høyem": "2026-12-16",
+  "Sparzanza": "2026-12-16",
+  "Spiders": "2026-12-16",
+  "Tarja": "2026-12-16",
+  "The Brian Jonestown Massacre": "2026-12-16",
+  "The Dead Daisies": "2026-12-16",
+  "The Mission": "2026-12-16",
+  "Vanir": "2026-12-16",
+  "Viktor Norén": "2026-12-16",
+  "ZZ Top": "2026-12-16",
+  "Zeke": "2026-12-16"
  },
  "WP": {
   "Afsky": {

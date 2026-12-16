@@ -177,7 +177,10 @@
   "land": "Finland",
   "land_datum": "2026-12-16",
   "land_kalla": "wikidata",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_land_kod": "FI",
+  "mb_omrade": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
+  "mb_deezer": 110592
  },
  "Cannibal Corpse": {
   "lyssnare": 603211,
@@ -575,7 +578,10 @@
   "genre": "Blues / hårdrock",
   "mbid": "a81259a0-a2f5-464b-866e-71220f2739f1",
   "land": "USA",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_land_kod": "US",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 2703
  },
  "Good Charlotte": {
   "lyssnare": 6855846,
@@ -738,7 +744,10 @@
   "land_datum": "2026-12-16",
   "land_kalla": "wikidata",
   "mb_deezer": null,
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "deezer_fans": 22012,
+  "deezer_id": 4790763,
+  "deezer_datum": "2026-12-16"
  },
  "Killswitch Engage & Arch Enemy": {
   "lyssnare": 3700000,
@@ -772,7 +781,10 @@
   "mbid": "a154c8d8-f3b5-4af3-ba61-c4943ca7ec07",
   "land": "Sverige",
   "mb_deezer": null,
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "deezer_fans": 450,
+  "deezer_id": 991515,
+  "deezer_datum": "2026-12-16"
  },
  "U2": {
   "lyssnare": 24832411,
@@ -4133,7 +4145,11 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "hamtad": "2026-12-16",
-  "genre_kalla": "deezer"
+  "genre_kalla": "deezer",
+  "mbid": "07c7e786-9ab7-4371-bd11-78a129f379f0",
+  "mb_land_kod": "AU",
+  "mb_omrade": "106e0bec-b638-3b37-b731-f53d507dc00e",
+  "mb_deezer": 49908462
  },
  "Simple Plan": {
   "deezer_fans": 1709741,
@@ -4220,7 +4236,10 @@
   "mbid": "0e188e66-a83c-4e7d-9b1a-4e7eba5fd754",
   "land": null,
   "land_datum": "2026-12-16",
-  "genre_kalla": "deezer"
+  "genre_kalla": "deezer",
+  "mb_land_kod": null,
+  "mb_omrade": null,
+  "mb_deezer": null
  },
  "Per Persson & Sigge Hill": {
   "deezer_fans": 0,
@@ -4332,7 +4351,10 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "hamtad": "2026-12-16",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "mb_land_kod": "NO",
+  "mb_omrade": "6743d351-6f37-3049-9724-5041161fff4d",
+  "mb_deezer": 8656
  },
  "Brit Floyd": {
   "deezer_fans": 0,
@@ -4795,7 +4817,11 @@
   "land": "Finland",
   "land_datum": "2026-12-16",
   "land_kalla": "wikidata",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "mbid": "496c2c0a-839e-45fd-8bbc-83e94e961727",
+  "mb_land_kod": "FI",
+  "mb_omrade": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
+  "mb_deezer": 17153
  },
  "Baby Lasagna": {
   "deezer_fans": 5846,
