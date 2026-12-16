@@ -73,11 +73,11 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       await pg.fill("#pci", "gö"); const f1 = await pg.locator("#pcis .sg1").count();
       kolla(f1 > 0 && f1 <= 8, `dator: skriv i Stad ger förslag (${f1})`);
       const stad = await pg.locator("#pcis .sg1").first().innerText(); await pg.locator("#pcis .sg1").first().click();
-      kolla(await pg.locator("#act .pill").first().innerText().then(t => t.includes(stad)) && await pg.inputValue("#pci") === stad, `dator: val av ${stad} filtrerar och visas i rutan`);
+      kolla(await pg.locator("#act .pill").first().innerText().then(t => t.includes(stad)) && await pg.locator("#pcic .pill").first().innerText().then(t => t.includes(stad)), `dator: val av ${stad} filtrerar och visas som pill under rutan`);
+      await pg.fill("#pci", "sto"); await pg.locator("#pcis .sg1").first().click(); kolla(await pg.locator("#pcic .pill").count() === 2, "dator: flera städer kan väljas samtidigt");
+      await pg.locator("#pcic .pill").first().click(); await pg.locator("#pcic .pill").first().click(); kolla(await pg.locator("#pcic .pill").count() === 0, "dator: valda städer tas bort med ×");
       await pg.fill("#pno", "sto"); kolla(await pg.locator("#pnos .sg1").count() > 0 && await pg.locator("#pno option, select#pno").count() === 0 && await pg.locator("#pgps").count() === 1, "dator: Nära mig har sökruta med förslag och GPS-knapp, ingen lång lista");
-      await pg.fill("#pci", ""); await pg.keyboard.press("Enter");
-      kolla(await pg.locator("#pci").inputValue() === "", "dator: tom Stad-ruta rensar filtret");
-      await pg.keyboard.press("Escape");
+            await pg.keyboard.press("Escape");
       kolla(/biljettillgänglighet/i.test(await pg.evaluate(() => { const c = document.createElement("div"); return [...document.querySelectorAll("#out .x")].map(x => x.textContent).join(" "); })), "dator: biljettillgänglighet står under biljettinfon (eller 'Ingen info')");
       kolla(await pg.locator("h3").first().evaluate(h => getComputedStyle(h).color !== getComputedStyle(document.body).color), "dator: månadsrubrikerna har egen färg");
       await pg.fill("#q", "zzzzqq"); kolla(await pg.locator("#dt").innerText().then(t => t.trim() === ""), "dator: tom sökning tömmer detaljvyn");
