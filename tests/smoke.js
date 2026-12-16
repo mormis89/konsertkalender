@@ -64,7 +64,7 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       await pg.click("#mf"); const fk = await pg.evaluate(() => [...document.querySelectorAll("#out .x")].map(x => ({ go: x.querySelectorAll("a.go").length, pris: !!x.querySelector(".tkp"), tillg: /illgänglighet|Slutsålt|Biljetter|kvar/i.test(x.textContent), dub: /Se priser hos|Webbplats/.test(x.textContent) })));
       kolla(fk.length > 0 && fk.every(f => f.go === 1 && f.pris && f.tillg && !f.dub), `dator: alla ${fk.length} festivaler har samma biljettblock med en huvudknapp`); await pg.click("#mc");
       await pg.click("#fb"); const pop = await pg.locator("#sh.pop .pn").boundingBox(), fb = await pg.locator("#fb").boundingBox();
-      kolla(pop && fb && pop.y >= fb.y + fb.height && pop.y < 200 && pop.width < 600, "dator: Filter öppnas som ruta under knappen, inte som flik längst ner");
+      kolla(pop && fb && pop.y >= fb.y + fb.height && pop.y < fb.y + fb.height + 60 && pop.width < 600, "dator: Filter öppnas som ruta under knappen, inte som flik längst ner");
       await pg.fill("#pci", "gö"); const f1 = await pg.locator("#pcis .sg1").count();
       kolla(f1 > 0 && f1 <= 8, `dator: skriv i Stad ger förslag (${f1})`);
       const stad = await pg.locator("#pcis .sg1").first().innerText(); await pg.locator("#pcis .sg1").first().click();
