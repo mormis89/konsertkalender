@@ -19,4 +19,7 @@ Vad som lades till syns i `rapport.md`. Regler (länder, gränser, uteslutna ban
 Spotify-nycklarna ligger som hemligheter i repots inställningar (Settings → Secrets and
 variables → Actions: `SPOTIFY_CLIENT_ID` och `SPOTIFY_CLIENT_SECRET`), aldrig i koden.
 
+Ticketmaster: lägg en gratis nyckel från developer.ticketmaster.com som hemligheten
+`TM_API_KEY`, så hämtas även Ticketmaster SE/DK. Utan nyckel hoppas den källan över.
+
 Köra direkt: fliken **Actions** → **Uppdatera kalendern** → **Run workflow**.

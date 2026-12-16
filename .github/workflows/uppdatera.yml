@@ -34,6 +34,7 @@ jobs:
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
         run: python3 verktyg/konsert.py auto
       - name: Mejla om nya konserter i Sverige
         # Ett ärende (issue) i repot gör att GitHub skickar ett mejl till repoägaren.

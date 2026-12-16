@@ -114,5 +114,15 @@
   "Tribute",
   "Julshow",
   "Allsång"
- ]
+ ],
+ "ticketmaster": {
+  "lander": [
+   "SE",
+   "DK"
+  ],
+  "klassning": [
+   "Metal",
+   "Rock"
+  ]
+ }
 }

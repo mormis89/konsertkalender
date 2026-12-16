@@ -248,14 +248,84 @@ def hamta_livenation(regler):
     return ut
 
 
+def hamta_ticketmaster(regler):
+    """Ticketmasters officiella Discovery API (gratis nyckel, 5000 anrop/dygn).
+
+    Täcker Ticketmaster SE/DK, alltså även danska scener som VEGA, Pumpehuset och
+    Amager Bio. Körs bara när miljövariabeln TM_API_KEY finns, annars hoppas den över."""
+    nyckel = os.environ.get("TM_API_KEY")
+    if not nyckel:
+        return None
+    tm = regler.get("ticketmaster", {"lander": ["SE", "DK"], "klassning": ["Metal", "Rock"]})
+    ut, sedda = [], set()
+    start = IDAG.isoformat() + "T00:00:00Z"
+    for land in tm["lander"]:
+        for klass in tm["klassning"]:
+            sida = 0
+            while True:
+                q = urllib.parse.urlencode({"apikey": nyckel, "countryCode": land, "classificationName": klass,
+                                            "segmentName": "Music", "startDateTime": start,
+                                            "size": 200, "page": sida, "sort": "date,asc"})
+                d = hamta_json(f"https://app.ticketmaster.com/discovery/v2/events.json?{q}")
+                time.sleep(0.3)  # max 5 anrop per sekund
+                for e in (d.get("_embedded") or {}).get("events") or []:
+                    if e["id"] in sedda or (e.get("dates", {}).get("status", {}).get("code") == "cancelled"):
+                        continue
+                    sedda.add(e["id"])
+                    datum = (e.get("dates", {}).get("start") or {}).get("localDate")
+                    if not datum:
+                        continue
+                    emb = e.get("_embedded") or {}
+                    attr = emb.get("attractions") or []
+                    ven = (emb.get("venues") or [{}])[0]
+                    spotify = {}
+                    for a in attr:
+                        for l in (a.get("externalLinks") or {}).get("spotify") or []:
+                            m = re.search(r"artist/([A-Za-z0-9]{22})", l.get("url", ""))
+                            if m:
+                                spotify[a["name"]] = m.group(1)
+                    kl = (e.get("classifications") or [{}])[0]
+                    genrer = [kl.get(k, {}).get("name") for k in ("genre", "subGenre")
+                              if kl.get(k, {}).get("name") not in (None, "Undefined", "Other")]
+                    pr = (e.get("priceRanges") or [{}])[0]
+                    loc = ven.get("location") or {}
+                    kod = (ven.get("country") or {}).get("countryCode")
+                    ut.append({
+                        "kalla": "ticketmaster", "kalla_id": e["id"],
+                        "datum": datum, "namn": e["name"],
+                        "band": unika([a["name"] for a in attr]) or [e["name"]],
+                        "spotify": spotify,
+                        "land": LANDNAMN.get(kod, kod),
+                        "stad": stad((ven.get("city") or {}).get("name")),
+                        "arena": ven.get("name") or e["name"],
+                        "lat": float(loc["latitude"]) if loc.get("latitude") else None,
+                        "lon": float(loc["longitude"]) if loc.get("longitude") else None,
+                        "genrer": genrer,
+                        "status": {"onsale": "Till salu", "offsale": "Slutsålt"}.get(
+                            e.get("dates", {}).get("status", {}).get("code"), "Okänd"),
+                        "pris": f"{pr['min']:.0f} {pr.get('currency', '')}".strip() if pr.get("min") else None,
+                        "biljett": e.get("url"),
+                        "lank": e.get("url"),
+                    })
+                sidor = (d.get("page") or {}).get("totalPages", 0)
+                sida += 1
+                if sida >= sidor or sida * 200 >= 1000:  # API:t ger max 1000 träffar per sökning
+                    break
+    return ut
+
+
 # ---------- kommandon ----------
 
 def cmd_hamta(_args):
     regler = las(REGLER)
     alla, fel = [], []
-    for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning)):
+    for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning),
+                    ("Ticketmaster", hamta_ticketmaster)):
         try:
             r = f(regler)
+            if r is None:
+                print(f"{namn}: hoppas över (ingen API-nyckel)")
+                continue
             print(f"{namn}: {len(r)} evenemang")
             if not r:
                 fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
