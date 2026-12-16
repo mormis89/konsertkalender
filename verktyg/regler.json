@@ -1,7 +1,10 @@
 {
  "lander": [
   "Sverige",
-  "Danmark"
+  "Danmark",
+  "Norge",
+  "Finland",
+  "Tyskland"
  ],
  "fran": "2027-01-01",
  "till": "2028-12-31",
@@ -83,6 +86,36 @@
    "domän": "livenation.dk",
    "culture": "da-dk",
    "genre": "hard-rock-and-metal"
+  },
+  {
+   "domän": "livenation.no",
+   "culture": "nb-no",
+   "genre": "hard-rock-and-metal"
+  },
+  {
+   "domän": "livenation.no",
+   "culture": "nb-no",
+   "genre": "rock"
+  },
+  {
+   "domän": "livenation.fi",
+   "culture": "fi-fi",
+   "genre": "hard-rock-and-metal"
+  },
+  {
+   "domän": "livenation.fi",
+   "culture": "fi-fi",
+   "genre": "rock"
+  },
+  {
+   "domän": "livenation.de",
+   "culture": "de-de",
+   "genre": "hard-rock-and-metal"
+  },
+  {
+   "domän": "livenation.de",
+   "culture": "de-de",
+   "genre": "rock"
   }
  ],
  "ny_markering_dagar": 21,
@@ -243,6 +276,26 @@
    "url": "https://www.wacken.com/fileadmin/Json/bandlist-concert.json",
    "typ": "wacken",
    "ar": 2027
+  },
+  {
+   "festival": "Inferno Metal Festival",
+   "url": "https://www.infernofestival.no/",
+   "val": {
+    "tagg": "a",
+    "klass": "lineup-name"
+   }
+  },
+  {
+   "festival": "Mystic Festival",
+   "url": "https://mysticfestival.pl/en",
+   "typ": "regex",
+   "monster": "/en/artist/[^\"/]+/\">([^<]+)</a>"
+  },
+  {
+   "festival": "Masters of Rock",
+   "url": "https://www.mastersofrock.cz/en/line-up/",
+   "typ": "regex",
+   "monster": "data-mor-band>([^<]+)<"
   }
  ],
  "wikidata_etikett": {
