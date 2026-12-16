@@ -257,7 +257,8 @@ function draw(){cur=L();$("cnt").textContent=cur.length+(S.mode=="f"?" festivale
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{h+='<h3>'+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'<span>'+g.L.length+' st</span></h3>';g.L.forEach(x=>{h+=row(x,k++)})});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()}}
 function go(){shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").className=S.mode=="f"?"on":"";$("mfav").className=S.fav?"on":"";actives();draw()}
-$("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go()};
+const top=()=>scrollTo(0,0);
+$("mc").onclick=()=>{S.mode="c";S.fav=false;S.co=S.ci="";go();top()};$("mf").onclick=()=>{S.mode="f";S.fav=false;S.co=S.ci="";go();top()};$("mfav").onclick=()=>{S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw()};
 $("out").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.o!=null){const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden))}
