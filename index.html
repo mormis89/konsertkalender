@@ -89,6 +89,8 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .sg a .on{font-size:.72rem;font-weight:800;color:var(--ac);margin-left:.3rem}
 .km{flex:none;color:var(--ink);font-weight:600}
 .hint{margin:.45rem 0 0;font-size:.85rem;color:var(--mu)}.hint.err{color:var(--ac)}
+.tp{position:fixed;right:.9rem;bottom:calc(4.6rem + env(safe-area-inset-bottom));z-index:19;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}.tp.on{opacity:1;transform:none;pointer-events:auto}.tp svg{width:1.3rem;height:1.3rem}.tp[hidden]{display:none}.mapon .tp{display:none}
+@media(prefers-reduced-motion:reduce){.tp{transition:none}}
 .toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));translate:-50% 0;z-index:60;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:.8rem;font-weight:600;font-size:.92rem;max-width:calc(100% - 2rem);box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}.toast.on{opacity:1}
 
 /* Nära mig-knapp och karta */
@@ -220,6 +222,7 @@ Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details
 <div class="sh" id="sh" hidden><div class="pn" role="dialog" aria-label="Filter"><div class="ph"><h2>Filter</h2><button id="px" aria-label="Stäng">×</button></div>
 <div class="pb" id="pb"></div><div class="pf"><button id="pr">Rensa</button><button class="ok" id="po">Visa</button></div></div></div>
 <div class="sh dsh" id="dsh" hidden><div class="pn dpn" id="dpn" role="dialog" aria-label="Dela"><div class="ph"><h2>Dela</h2><button id="dx" aria-label="Stäng">×</button></div><div class="pb"><div class="dpv" id="dpv"></div><div class="dgr" id="dgr"></div><p class="dnote" id="dnote" hidden></p></div></div></div>
+<button class="tp" id="tp" type="button" aria-label="Hoppa längst upp" title="Hoppa längst upp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script>
@@ -348,6 +351,7 @@ if(navigator.share&&ig){nativeShare(SX).catch(()=>{});shutShare();return}
 copy(full);toast("Länken är kopierad. Klistra in den i "+(ig?"Instagram":"Messenger")+".");window.open(url,"_blank","noopener");shutShare()}
 else setTimeout(shutShare,300)};
 addEventListener("resize",shutShare);addEventListener("scroll",()=>{if(!$("dsh").hidden&&Math.abs(scrollY-SY)>60)shutShare()},{passive:true,capture:true});
+{const tp=$("tp");tp.hidden=false;addEventListener("scroll",()=>tp.classList.toggle("on",scrollY>800),{passive:true});tp.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 addEventListener("keydown",ev=>{if(ev.key=="Escape"){shutShare();shut()}});
 function openLink(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(er){}if(!h)return;
 let x=F.find(y=>slug(y)==h),m="f";if(!x){x=C.find(y=>slug(y)==h);m="c"}
