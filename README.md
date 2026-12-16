@@ -5,7 +5,7 @@ Metal- och rockkalender för festivaler och konserter i Sverige och Danmark 2027
 Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Actions
 (`.github/workflows/uppdatera.yml`). Skriptet `verktyg/konsert.py auto`:
 
-1. hämtar konserter från Live Nation (SE/DK) och spelning.se,
+1. hämtar konserter från Live Nation (SE/DK), spelning.se och VEGA i Köpenhamn (öppet API),
 2. uppdaterar biljettstatus, pris och direktlänkar,
 3. lägger in nya rock- och metalkonserter (populära band och gränsfall enligt Deezer),
 4. uppdaterar line-up för svenska festivaler och lägger till nya rock- och metalfestivaler från spelning.se,
