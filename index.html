@@ -145,6 +145,7 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 
 /* putsning: hover, Spotify-märkning, spelningsbadge */
 .top3 .spa svg{width:.95em;height:.95em;color:#1DB954;margin:0 .4rem -.12em 0}.top3 li::marker{color:var(--mu)}
+a.spa svg{width:.95em;height:.95em;flex:none;color:#1DB954;margin:0 .35rem -.12em 0;vertical-align:baseline}
 .sg .spa svg{width:.95em;height:.95em;color:#1DB954;margin:0 .35rem -.12em 0;vertical-align:baseline}
 .xi small.spn{display:block;margin-top:.1rem;color:var(--mu);font-size:.78rem}
 .sg a.f{display:inline-flex;align-items:center;gap:.1rem;padding:.2rem .35rem .2rem .7rem;background:var(--bg);border:1.5px solid var(--ac);color:inherit}
@@ -400,7 +401,7 @@ function tourList(T){return'<div class="tl"><div class="tlh">Turnén · '+T.leng
 return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,st||pr].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
 /* Spellistor: färdig lista från Spotify (SP, hittas av uppdateringsskriptet), annars "Skapa spellista" som
    loggar in besökaren hos Spotify (PKCE) och gör en privat lista med 3 låtar per band på besökarens konto. */
-const SPOT='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
+const SPOT='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
 const SPC0=typeof SPC!="undefined"?SPC:"",SPL0=typeof SP!="undefined"?SP:{};
 function fkey(x){return x.n+"|"+x.i}
 function myLists(){try{return JSON.parse(localStorage.getItem("spl")||"{}")}catch(er){return{}}}
