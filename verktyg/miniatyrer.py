@@ -12,7 +12,7 @@ dst.mkdir(exist_ok=True)
 n = 0
 for f in sorted(src.glob("*.webp")):
     t = dst / f.name
-    if t.exists() and t.stat().st_mtime >= f.stat().st_mtime:
+    if t.exists() and t.stat().st_mtime + 120 >= f.stat().st_mtime:  # marginal: git-utcheckning ger alla filer ungefär samma tid
         continue
     im = Image.open(f).convert("RGB")
     im.thumbnail((128, 128), Image.LANCZOS)
