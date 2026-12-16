@@ -630,6 +630,15 @@ else if(b.dataset.all!=null){const k=+b.dataset.all;b.parentNode.innerHTML=bands
 $("out").onkeydown=ev=>{if((ev.key=="Enter"||ev.key==" ")&&ev.target.classList.contains("r")){ev.preventDefault();ev.target.click()}};
 if(matchMedia("(max-width:420px)").matches)$("q").placeholder="Sök";
 const setSh=()=>{const s=document.documentElement.style;s.setProperty("--sh",$("srchb").offsetHeight+"px");s.setProperty("--sh2",$("srchb").offsetHeight+$("cntw").offsetHeight+"px")};setSh();addEventListener("resize",setSh);if(document.fonts)document.fonts.ready.then(setSh);
+/* Spotify-länkar: på dator försöker vi öppna appen (spotify:-adress) och faller tillbaka på webben. På mobil sköter telefonen det via vanliga länkar. */
+function spUri(h){const m=String(h).match(/^https:\/\/open\.spotify\.com\/(artist|album|track|playlist|show|episode)\/([0-9A-Za-z]{22})(?:[?#].*)?$/);if(m)return"spotify:"+m[1]+":"+m[2];
+const q=String(h).match(/^https:\/\/open\.spotify\.com\/search\/([^/?#]+)/);return q?"spotify:search:"+q[1]:""}
+window.spUri=spUri;
+document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="https://open.spotify.com/"]');
+if(!a||ev.defaultPrevented||ev.button||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||matchMedia("(pointer:coarse)").matches)return;
+const u=spUri(a.href);if(!u)return;ev.preventDefault();let left=false;const gone=()=>{left=true};
+addEventListener("blur",gone,{once:true});document.addEventListener("visibilitychange",gone,{once:true});
+location.href=u;setTimeout(()=>{removeEventListener("blur",gone);document.removeEventListener("visibilitychange",gone);if(!left)window.open(a.href,"_blank","noopener")},1500)});
 go();openLink();addEventListener("hashchange",openLink);
 }
 </script></body></html>
