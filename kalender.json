@@ -2639,6 +2639,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "She Wants Revenge",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Astra Kulturhaus",
+   "d": "1 feb 2027",
+   "i": "2027-02-01",
+   "u": "https://www.ticketmaster.de/artist/31020?venueId=20951&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Sabaton",
    "co": "Sverige",
    "c": "Sundsvall",
@@ -2669,6 +2679,16 @@
    "i": "2027-02-03",
    "u": "https://secure.tickster.com/5bfhr76vagcdgx3",
    "s": "Hulkoff"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "She Wants Revenge",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "Carlswerk Victoria",
+   "d": "3 feb 2027",
+   "i": "2027-02-03",
+   "u": "https://www.ticketmaster.de/artist/31020?venueId=21241&subchannel_id=11911&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -2776,6 +2796,16 @@
    "d": "5 feb 2027",
    "i": "2027-02-05",
    "u": "https://secure.tickster.com/xpj4mp6fl2z2rct"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Ane Brun",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Kulttuuritalo",
+   "d": "5 feb 2027",
+   "i": "2027-02-05",
+   "u": "https://www.lippu.fi/eventseries/ane-brun-4269162/"
   },
   {
    "a": "Aktiv Dödshjelp",
@@ -3010,6 +3040,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Baby Lasagna",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Kulttuuritalo",
+   "d": "10 feb 2027",
+   "i": "2027-02-10",
+   "u": "https://www.lippu.fi/eventseries/name-4230140"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Catch Your Breath",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3060,6 +3100,17 @@
    "i": "2027-02-11",
    "u": "https://www.ticketmaster.de/artist/1388803?venueId=20773",
    "s": "Arankai, Call Me Amour"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "ROLE MODEL",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Tempodrom",
+   "d": "11 feb 2027",
+   "i": "2027-02-11",
+   "u": "https://www.ticketmaster.de/artist/1011340?venueId=20553&subchannel_id=11911&brand=de_livenation",
+   "s": "Keni Titus"
   },
   {
    "a": "Elder",
@@ -3389,6 +3440,17 @@
    "u": "https://secure.tickster.com/5z9e1zak8hnugz5"
   },
   {
+   "ad": "2026-12-16",
+   "a": "ROLE MODEL",
+   "co": "Tyskland",
+   "c": "Düsseldorf",
+   "v": "Mitsubishi Electric Halle",
+   "d": "17 feb 2027",
+   "i": "2027-02-17",
+   "u": "https://www.ticketmaster.de/artist/1011340?venueId=38149&subchannel_id=11911&brand=de_livenation",
+   "s": "Keni Titus"
+  },
+  {
    "a": "Ugly Kid Joe",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3660,6 +3722,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Tarja Turunen",
+   "co": "Finland",
+   "c": "Oulu",
+   "v": "Tullisali",
+   "d": "22 feb 2027",
+   "i": "2027-02-22",
+   "u": "https://www.ticketmaster.fi/event/957891670"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Sabaton",
    "co": "Sverige",
    "c": "Varberg",
@@ -3701,6 +3773,16 @@
    "u": "https://www.ticketmaster.de/artist/934225?venueId=30767&brand=de_livenation"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Tarja Turunen",
+   "co": "Finland",
+   "c": "Tampere",
+   "v": "Tullikamarin Pakkahuone",
+   "d": "23 feb 2027",
+   "i": "2027-02-23",
+   "u": "https://www.tiketti.fi/tapahtuma/118655"
+  },
+  {
    "a": "Uncle Acid & the Deadbeats",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3729,6 +3811,16 @@
    "d": "24 feb 2027",
    "i": "2027-02-24",
    "u": "https://www.ticketmaster.de/artist/934225?venueId=21211&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Tarja Turunen",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Kulttuuritalo",
+   "d": "24 feb 2027",
+   "i": "2027-02-24",
+   "u": "https://www.lippu.fi/artist/tarja-turunen/tarja-turunen-frisson-live-2027-4165396/"
   },
   {
    "ad": "2026-12-15",
@@ -3889,6 +3981,17 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Stand Atlantic",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Columbia Theater",
+   "d": "1 mars 2027",
+   "i": "2027-03-01",
+   "u": "https://www.ticketmaster.de/artist/998893?venueId=32137&subchannel_id=11911",
+   "s": "Scene Queen, Banks Arcade"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Kaleo",
    "co": "Norge",
    "c": "Oslo",
@@ -3918,6 +4021,17 @@
    "i": "2027-03-02",
    "u": "https://www.ticketmaster.de/artist/1388803?venueId=21053&brand=de_livenation",
    "s": "Arankai, Call Me Amour"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Stand Atlantic",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "Live Music Hall",
+   "d": "2 mars 2027",
+   "i": "2027-03-02",
+   "u": "https://www.ticketmaster.de/artist/998893?venueId=19325&subchannel_id=11911&brand=de_livenation",
+   "s": "Scene Queen, Banks Arcade"
   },
   {
    "ad": "2026-12-16",
@@ -4248,6 +4362,16 @@
    "u": "https://www.eventim.se/en/event/manowar-partille-arena-21192224/"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Silica Gel",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Frannz Club",
+   "d": "18 mars 2027",
+   "i": "2027-03-18",
+   "u": "https://www.ticketmaster.de/artist/1476564?venueId=21015&subchannel_id=11945&brand=de_livenation"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kalandra",
    "co": "Danmark",
@@ -4310,6 +4434,16 @@
    "s": "Spirit Mother"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Silica Gel",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "Luxor",
+   "d": "20 mars 2027",
+   "i": "2027-03-20",
+   "u": "https://www.ticketmaster.de/artist/1476564?venueId=19725&subchannel_id=11945&brand=de_livenation"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Palaye Royale",
    "co": "Danmark",
@@ -4360,6 +4494,16 @@
    "d": "22 mars 2027",
    "i": "2027-03-22",
    "u": "https://www.ticketmaster.de/artist/956190?venueId=19843&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Silica Gel",
+   "co": "Tyskland",
+   "c": "Frankfurt",
+   "v": "Batschkapp",
+   "d": "22 mars 2027",
+   "i": "2027-03-22",
+   "u": "https://www.ticketmaster.de/artist/1476564?venueId=18969&subchannel_id=11945&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -4671,6 +4815,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "The Animals",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Lisebergsteatern",
+   "d": "6 apr 2027",
+   "i": "2027-04-06",
+   "u": "https://secure.tickster.com/exk86ytppjexkzd"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Witch Club Satan",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -4687,6 +4841,17 @@
    "d": "8 apr 2027",
    "i": "2027-04-08",
    "u": "https://www.axs.com/se/events/1343294/rush-fifty-something-tickets?skin=aviciiarena"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Northlane",
+   "co": "Tyskland",
+   "c": "Stuttgart",
+   "v": "LKA Longhorn",
+   "d": "9 apr 2027",
+   "i": "2027-04-09",
+   "u": "https://www.livenation.de/event/northlane-anemoia-europe-and-uk-tour-2027-stuttgart-tickets-edp1732311",
+   "s": "Vana, Cenobia, Reliqa"
   },
   {
    "ad": "2026-12-15",
@@ -4709,6 +4874,16 @@
    "i": "2027-04-12",
    "u": "https://www.monument031.com/event/revocation-defeatedsanity-gorod-carnosus/",
    "s": "Carnosus"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Olympiahalle",
+   "d": "12 apr 2027",
+   "i": "2027-04-12",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=18919&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -4787,6 +4962,17 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Northlane",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Huxleys Neue Welt",
+   "d": "16 apr 2027",
+   "i": "2027-04-16",
+   "u": "https://www.livenation.de/event/northlane-anemoia-europe-and-uk-tour-2027-berlin-tickets-edp1732315",
+   "s": "Vana, Cenobia, Reliqa"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Katatonia",
    "co": "Sverige",
    "c": "Lund",
@@ -4807,6 +4993,27 @@
    "u": "https://secure.tickster.com/4dmprgxmx8atnyx"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Northlane",
+   "co": "Tyskland",
+   "c": "Hamburg",
+   "v": "Große Freiheit 36",
+   "d": "17 apr 2027",
+   "i": "2027-04-17",
+   "u": "https://www.livenation.de/event/northlane-anemoia-europe-and-uk-tour-2027-hamburg-tickets-edp1732319",
+   "s": "Vana, Cenobia, Reliqa"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Frankfurt",
+   "v": "Festhalle",
+   "d": "17 apr 2027",
+   "i": "2027-04-17",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=18925&brand=de_livenation"
+  },
+  {
    "a": "Mastodon",
    "s": "Monolord",
    "co": "Sverige",
@@ -4816,6 +5023,27 @@
    "i": "2027-04-18",
    "u": "https://stadsevent.se/nyheter/mastodon-kommer-till-stockholm-och-g%C3%B6teborg-v%C3%A5ren-2027/3480",
    "l": "Biljetter via LiveNation.se, länken går till nyhetsartikeln"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Northlane",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "Carlswerk Victoria",
+   "d": "18 apr 2027",
+   "i": "2027-04-18",
+   "u": "https://www.livenation.de/event/northlane-anemoia-europe-and-uk-tour-2027-köln-tickets-edp1732324",
+   "s": "Vana, Cenobia, Reliqa"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Velodrom Berlin",
+   "d": "18 apr 2027",
+   "i": "2027-04-18",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=22503&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -4879,6 +5107,16 @@
    "u": "https://secure.tickster.com/3v9lmc902g25em9"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Hannover",
+   "v": "ZAG Arena",
+   "d": "20 apr 2027",
+   "i": "2027-04-20",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=36881&brand=de_livenation"
+  },
+  {
    "ad": "2026-12-15",
    "a": "DragonForce",
    "co": "Sverige",
@@ -4908,6 +5146,16 @@
    "d": "21 apr 2027",
    "i": "2027-04-21",
    "u": "https://tickets.nortic.se/ticket/event/87593"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "LANXESS arena",
+   "d": "21 apr 2027",
+   "i": "2027-04-21",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=19003&brand=de_livenation"
   },
   {
    "a": "Mastodon",
@@ -5310,6 +5558,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Nürnberg",
+   "v": "PSD Bank Nürnberg ARENA (ehem. Arena Nürnberger Versicherung)",
+   "d": "5 maj 2027",
+   "i": "2027-05-05",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=37729&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Bokassa",
    "co": "Sverige",
    "c": "Göteborg",
@@ -5318,6 +5576,16 @@
    "i": "2027-05-06",
    "u": "https://www.monument031.com/event/bokassa-the-crypt-6-5/",
    "s": "The Crypt"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Tyskland",
+   "c": "Stuttgart",
+   "v": "Hanns Martin Schleyer Halle",
+   "d": "6 maj 2027",
+   "i": "2027-05-06",
+   "u": "https://www.ticketmaster.de/artist/18794?venueId=21765&subchannel_id=11911&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -5372,6 +5640,16 @@
    "i": "2027-05-09",
    "u": "https://www.spelning.se/konsert/chelsea-uk-dead-pollys-uddevalla-folkets-hus-9-maj",
    "s": "Dead Pollys"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Christone 'Kingfish' Ingram",
+   "co": "Norge",
+   "c": "Oslo",
+   "v": "Rockefeller",
+   "d": "9 maj 2027",
+   "i": "2027-05-09",
+   "u": "https://www.ticketmaster.no/event/953952495?brand=no_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -5553,6 +5831,16 @@
    "d": "23 maj 2027",
    "i": "2027-05-23",
    "u": "https://secure.tickster.com/bgd9wgbhkprcmjl"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Thirty Seconds To Mars",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Veikkaus Arena",
+   "d": "24 maj 2027",
+   "i": "2027-05-24",
+   "u": "https://www.ticketmaster.fi/artist/thirty-seconds-to-mars-lippuja/18794?venueId=425"
   },
   {
    "ad": "2026-12-16",
@@ -5749,6 +6037,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Marilyn Manson",
+   "co": "Danmark",
+   "c": "Frederiksberg",
+   "v": "K.B. Hallen",
+   "d": "8 juni 2027",
+   "i": "2027-06-08",
+   "u": "https://www.livenation.dk/event/marilyn-manson-2027-world-tour-frederiksberg-tickets-edp1732620"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Dweezil Zappa",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -5820,6 +6118,16 @@
    "i": "2027-06-12",
    "u": "https://www.ticketmaster.de/artist/22798?venueId=20539&brand=de_livenation",
    "s": "A Day To Remember, Neck Deep"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Wolf Parade",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Tavastia",
+   "d": "12 juni 2027",
+   "i": "2027-06-12",
+   "u": "https://www.tiketti.fi/tapahtuma/122299"
   },
   {
    "ad": "2026-12-16",
@@ -5920,6 +6228,16 @@
    "d": "18 juni 2027",
    "i": "2027-06-18",
    "u": "https://www.ticketmaster.de/artist/1613?venueId=36215&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Kings of Leon",
+   "co": "Tyskland",
+   "c": "Hamburg",
+   "v": "Barclays Arena",
+   "d": "18 juni 2027",
+   "i": "2027-06-18",
+   "u": "https://www.ticketmaster.de/artist/22932?venueId=19611&subchannel_id=11911&brand=de_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -6196,6 +6514,16 @@
    "u": "https://www.ticketmaster.de/artist/1629?venueId=39197&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-16",
+   "a": "Oasis",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Allianz Arena",
+   "d": "2 juli 2027",
+   "i": "2027-07-02",
+   "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697253"
+  },
+  {
    "ad": "2026-12-15",
    "a": "ZZ Top",
    "co": "Danmark",
@@ -6207,6 +6535,16 @@
   },
   {
    "ad": "2026-12-16",
+   "a": "Oasis",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Allianz Arena",
+   "d": "3 juli 2027",
+   "i": "2027-07-03",
+   "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697255"
+  },
+  {
+   "ad": "2026-12-16",
    "a": "Bryan Adams",
    "co": "Tyskland",
    "c": "Bonn",
@@ -6214,6 +6552,16 @@
    "d": "6 juli 2027",
    "i": "2027-07-06",
    "u": "https://www.ticketmaster.de/artist/1629?venueId=27731&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Oasis",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Allianz Arena",
+   "d": "6 juli 2027",
+   "i": "2027-07-06",
+   "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1699571"
   },
   {
    "ad": "2026-12-16",
@@ -6449,6 +6797,28 @@
    "i": "2027-08-28",
    "u": "https://hurbra.se/konserter-sverige-2027/",
    "l": "Länken går till en sammanställning, direkt biljettlänk saknas."
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Karnivool",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Apollo Live Club Helsinki",
+   "d": "31 aug 2027",
+   "i": "2027-08-31",
+   "u": "https://www.lippu.fi/event/name-22531581",
+   "s": "Wheel"
+  },
+  {
+   "ad": "2026-12-16",
+   "a": "Karnivool",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Apollo Live Club Helsinki",
+   "d": "1 sep 2027",
+   "i": "2027-09-01",
+   "u": "https://www.lippu.fi/eventseries/name-4296848",
+   "s": "Wheel"
   },
   {
    "ad": "2026-12-16",
@@ -7382,7 +7752,23 @@
   "Bon Jovi": "58lV9VcRSjABbAbfWS6skp",
   "Boundaries": "7a29ko2je7GUMrbmwn4t3I",
   "Metal Church": "0exvkfkATkqWOJgugTjJhP",
-  "Shonen Knife": "4ukJlDdlvuQOHZdD2NVsFD"
+  "Shonen Knife": "4ukJlDdlvuQOHZdD2NVsFD",
+  "She Wants Revenge": "2zRt0sfxNnqI8gLR7d8gWt",
+  "Ane Brun": "2L3kwZFd16zjHz9a5kEPAm",
+  "ROLE MODEL": "1dy5WNgIKQU6ezkpZs4y8z",
+  "Keni Titus": "3TCkIp7RQLM4MzP5q9iyzj",
+  "Stand Atlantic": "1W2Fv4YUnjC8hx2qQd6fGh",
+  "Silica Gel": "2kxVxKOgoefmgkwoHipHsn",
+  "The Animals": "3ICflSq6ZgYAIrm2CTkfVP",
+  "Thirty Seconds To Mars": "0RqtSIYZmd4fiBKVFqyIqD",
+  "Wolf Parade": "0XSqX2PB3C5dTMv7SZaxSm",
+  "Oasis": "2DaxqgrOhkeH0fpeiQq2f4",
+  "Baby Lasagna": "1ncWEkB4AQh1rxC8ObpBoH",
+  "Christone 'Kingfish' Ingram": "0EJQA7nLnGsdIQvUZjBh1p",
+  "Karnivool": "6rX8AFY10dsJkJsv23Z9Um",
+  "Kings of Leon": "2qk9voo8llSGYcZ6xrBzKx",
+  "Northlane": "3qyg72RGnGdF521zMU02u9",
+  "Marilyn Manson": "2VYQTNDsvvKN9wmU5W7xpj"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -7571,7 +7957,23 @@
   "Metal Church": "Heavy metal music",
   "Staind": "Heavy metal music",
   "Mötley Crüe": "Heavy metal music",
-  "Royal Blood": "Bluesrock"
+  "Royal Blood": "Bluesrock",
+  "Tarja Turunen": "Traditional heavy metal",
+  "Thirty Seconds To Mars": "Alternativ rock",
+  "Kings of Leon": "Alternativ rock",
+  "Oasis": "Alternativ rock",
+  "She Wants Revenge": "Postpunk revival",
+  "Karnivool": "Alternativ metal",
+  "Northlane": "Hardcore punk",
+  "Marilyn Manson": "Alternativ metal",
+  "ROLE MODEL": "Pop music",
+  "The Animals": "Rhythm and blues",
+  "Ane Brun": "Folk music",
+  "Wolf Parade": "Indierock",
+  "Stand Atlantic": "Pop-punk",
+  "Christone 'Kingfish' Ingram": "Blues",
+  "Baby Lasagna": "Heavy metal music",
+  "Silica Gel": "Indierock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -7587,17 +7989,17 @@
   "Uncle Acid & the Deadbeats": [
    "I'll Cut You Down",
    "Death's Door",
-   "Over and Over Again"
+   "Over and over Again"
   ],
   "Kamelot": [
    "When the Lights Are Down",
-   "The Haunting (Somewhere in Time)",
-   "Sanctuary"
+   "The Haunting (Somewhere in Time) [feat. Simone Simons]",
+   "Sanctuary (feat. Clémentine Delauney, Ignacia Fernández)"
   ],
   "The Halo Effect": [
    "Shadowminds",
-   "Feel What I Believe",
-   "Days Of The Lost"
+   "Gateways",
+   "Mechanism Of Loss"
   ],
   "Mastodon": [
    "Blood and Thunder",
@@ -7626,13 +8028,13 @@
   ],
   "Orden Ogan": [
    "Gunman",
-   "The Things We Believe In",
-   "F.E.V.E.R"
+   "Come with Me to the Other Side",
+   "The Things We Believe In"
   ],
   "Tarja": [
+   "Paradise (What About Us?) (feat. Tarja)",
    "I Walk Alone",
-   "Until My Last Breath",
-   "Poison"
+   "Until My Last Breath"
   ],
   "DragonForce": [
    "Through The Fire And Flames",
@@ -7641,18 +8043,18 @@
   ],
   "Weezer": [
    "Island In The Sun",
-   "Say It Ain't So",
-   "Buddy Holly"
+   "Go Away",
+   "Say It Ain't So"
   ],
   "Foo Fighters": [
    "Everlong",
    "The Pretender",
-   "Best of You"
+   "My Hero"
   ],
   "Scorpions": [
    "Wind Of Change",
-   "Rock You Like a Hurricane",
-   "Still Loving You"
+   "Still Loving You",
+   "Rock You Like A Hurricane"
   ],
   "Nickelback": [
    "How You Remind Me",
@@ -7667,12 +8069,12 @@
   "Dream Theater": [
    "Pull Me Under",
    "Panic Attack",
-   "Another Day"
+   "As I Am"
   ],
   "Powerwolf": [
    "Army of the Night",
-   "We Drink Your Blood",
-   "Demons Are a Girl's Best Friend"
+   "Demons Are a Girl's Best Friend",
+   "We Drink Your Blood"
   ],
   "Kreator": [
    "Satan Is Real",
@@ -7680,23 +8082,23 @@
    "Enemy of God"
   ],
   "Moonspell": [
+   "Vampiria",
    "Alma Mater",
-   "Opium",
-   "Vampiria"
+   "Opium"
   ],
   "Elder": [
    "Gemini",
-   "Illusory Motion",
-   "Sanctuary"
+   "Sigil To Ruin",
+   "Capture/Release"
   ],
   "Bullet for My Valentine": [
    "Tears Don't Fall",
    "Your Betrayal",
-   "All These Things I Hate"
+   "All These Things I Hate (Revolve Around Me)"
   ],
   "Megadeth": [
    "Symphony Of Destruction",
-   "Holy Wars… The Punishment Due",
+   "Holy Wars...The Punishment Due",
    "A Tout Le Monde"
   ],
   "In Flames & Trivium": [
@@ -7721,13 +8123,13 @@
   ],
   "Signs of the Swarm": [
    "Amongst the Low & Empty",
-   "Cesspool of Ignorance",
-   "Pernicious"
+   "IWONTLETYOUDIE",
+   "Helheim (feat. Signs of the Swarm)"
   ],
   "Dirty Honey": [
    "When I'm Gone",
    "Rolling 7s",
-   "California Dreamin'"
+   "When I'm Gone (\"A Minecraft Movie\" Version)"
   ],
   "Catch Your Breath": [
    "Dial Tone",
@@ -7736,93 +8138,93 @@
   ],
   "Editors": [
    "Munich",
-   "Papillon",
-   "Ocean of Night"
+   "The Rush",
+   "Papillon"
   ],
   "Slomosa": [
    "In My Mind's Desert",
-   "Horses",
-   "Kevin"
+   "Cabin Fever",
+   "Horses"
   ],
   "TX2": [
-   "Vampire By Rumor",
    "I Would Hate Me Too",
-   "Heaven Was Full (I'm Headed Straight to Hell)"
+   "Vampire By Rumor",
+   "Confession"
   ],
   "Bernth": [
    "Farewell",
-   "Waterworks",
-   "Flow"
+   "Horizons",
+   "Waterworks"
   ],
   "Ocean Grove": [
-   "JUNKIE$",
-   "ASK FOR THE ANTHEM",
-   "THOUSAND GOLDEN PEOPLE"
+   "LAST DANCE",
+   "FLY AWAY",
+   "JUNKIE$"
   ],
   "Kalandra": [
-   "Brave New World",
    "Helvegen",
-   "Mørke Skoger"
+   "Brave New World",
+   "Mørke Skoger - Extended"
   ],
   "Mallory Knox": [
-   "Better Off Without You",
    "Lighthouse",
+   "Better To Die",
    "Ghost in the Mirror"
   ],
   "King Buffalo": [
    "Centurion",
-   "Burning",
-   "Orion"
+   "The Slick and the Dead",
+   "Battling the Mystagogues"
   ],
   "Wargasm": [
-   "Spit.",
-   "The Void Stares Back",
-   "Do It So Good"
+   "HEDONIST (RECHARGED)",
+   "Do It So Good",
+   "Violence"
   ],
   "Harakiri for the Sky": [
-   "Fire, Walk with Me",
+   "Street Spirit (Fade Out)",
    "Song to Say Goodbye",
-   "The Traces We Leave"
+   "Sing for the Damage We've Done"
   ],
   "Bruce Dickinson": [
    "Tears of the Dragon",
-   "Man of Sorrows",
-   "Navigate the Seas of the Sun"
+   "Speaking In Tongues",
+   "Darkside of Aquarius"
   ],
   "Within Temptation": [
    "Faster",
-   "The Reckoning",
-   "Angels"
+   "Angels",
+   "Shot in the Dark"
   ],
   "I Prevail": [
    "Hurricane",
-   "Blank Space",
-   "Gasoline"
+   "Paradise",
+   "Violent Nature"
   ],
   "Carcass": [
-   "1985",
+   "Black Star",
    "Heartwork",
-   "Black Star"
+   "Corporal Jigsore Quandary"
   ],
   "Daughtry": [
-   "Over You",
    "It's Not Over",
+   "Over You",
    "Home"
   ],
   "Sabaton": [
-   "To Hell and Back",
    "The Last Stand",
-   "Primo Victoria"
+   "To Hell and Back",
+   "Soldier of Heaven"
   ],
   "Sabaton – Den Stora Sverigeturnén III": [
-   "To Hell and Back",
    "The Last Stand",
-   "Primo Victoria"
+   "To Hell and Back",
+   "Soldier of Heaven"
   ],
   "Lamb of God": [
    "Laid to Rest",
    "Redneck",
-   "Walk with Me In Hell"
+   "Memento Mori"
   ],
   "Rush: Fifty Something": [
    "Tom Sawyer",
@@ -7830,7 +8232,9 @@
    "The Spirit Of Radio"
   ],
   "ZZ Top": [
-   "La Grange"
+   "La Grange (2005 Remaster)",
+   "Sharp Dressed Man (2008 Remaster)",
+   "Gimme All Your Lovin'"
   ],
   "Good Charlotte": [
    "The Anthem",
@@ -7838,23 +8242,23 @@
    "I Don't Wanna Be In Love (Dance Floor Anthem)"
   ],
   "Manowar": [
-   "Kings of Metal",
    "Warriors of the World United",
-   "Fighting the World"
+   "Kings of Metal",
+   "Hail and Kill"
   ],
   "Memphis May Fire": [
-   "Misery",
    "Make Believe",
-   "Blood & Water"
+   "Misery",
+   "The Fight Within"
   ],
   "Stratovarius": [
    "Black Diamond",
    "Hunting High And Low",
-   "Unbreakable"
+   "Eagleheart"
   ],
   "Kanonenfieber": [
    "Menschenmühle",
-   "Der Maulwurf",
+   "Z-Vor!",
    "Panzerhenker"
   ],
   "Greta Van Fleet": [
@@ -7864,13 +8268,13 @@
   ],
   "Palaye Royale": [
    "Lonely",
-   "Mr. Doctor Man",
+   "Lost In Translation",
    "No Love In LA"
   ],
   "Heilung": [
+   "Seidh",
    "Norupo",
-   "Krigsgaldr",
-   "Hakkerskaldyr"
+   "Anoana"
   ],
   "Graveyard & Blues Pills": [
    "Graveyard – The Siren",
@@ -7878,38 +8282,39 @@
    "Blues Pills – Little Sun"
   ],
   "Enslaved": [
-   "What Else Is There",
-   "Havenless",
-   "Storm Son"
+   "What Else Is There - Bonus Version",
+   "I Am Ice",
+   "Tales of Trees"
   ],
   "Ugly Kid Joe": [
    "Cats In The Cradle",
    "Everything About You",
-   "Neighbor"
+   "Cat's in the Cradle (Acoustic)"
   ],
   "Saxon": [
    "Princess of the Night",
-   "Wheels of Steel"
+   "Crusader",
+   "Ride Like the Wind"
   ],
   "Ministry": [
+   "N.W.O.",
    "Jesus Built My Hotrod",
-   "Just One Fix",
-   "N.W.O."
+   "Just One Fix"
   ],
   "The Dead Daisies": [
    "Fortunate Son",
-   "Unspoken",
-   "Lock 'N' Load"
+   "Lift Me Up",
+   "Can I Count On You"
   ],
   "Aktiv Dödshjelp": [
-   "Voi And Destroy",
    "Evig Penger",
-   "Trimma Lighter"
+   "Hun som sitter fast",
+   "Jakter en Løve"
   ],
   "Riddarna": [
    "Simma hem",
-   "Kolla kolla",
-   "Så hårt"
+   "Så hårt",
+   "Kolla kolla"
   ],
   "U2": [
    "With Or Without You",
@@ -7922,8 +8327,8 @@
    "Rosanna"
   ],
   "Bryan Adams": [
-   "Summer Of '69",
    "Heaven",
+   "Summer Of '69",
    "(Everything I Do) I Do It For You"
   ],
   "The Hives": [
@@ -7932,199 +8337,199 @@
    "Walk Idiot Walk"
   ],
   "The Mission": [
-   "Butterfly On A Wheel",
    "Wasteland",
-   "Tower Of Strength"
+   "Butterfly On A Wheel",
+   "Severina"
   ],
   "The Interrupters": [
    "She's Kerosene",
-   "Bad Guy",
-   "Take Back The Power"
+   "Take Back The Power",
+   "Gave You Everything"
   ],
   "Kaleo": [
-   "Way Down We Go",
+   "Way down We Go",
    "All the Pretty Girls",
-   "No Good"
+   "Broken Bones"
   ],
   "Bloodstain": [
    "Disdained",
    "Something Sinister",
-   "Banner Of Supremacy"
+   "I Am Death"
   ],
   "Dead By April": [
    "Losing You",
-   "Dreamlike",
-   "My Light"
+   "I Can't Breathe",
+   "Crying Over You"
   ],
   "Hammerfall": [
    "Hearts on Fire",
    "Last Man Standing",
-   "Dreamland (Remastered 2018)"
+   "Any Means Necessary"
   ],
   "In Flames": [
    "Only for the Weak",
-   "Take This Life",
+   "I Am Above",
    "Meet Your Maker"
   ],
   "Jethro Tull": [
-   "Aqualung",
+   "Aqualung - Steven Wilson Stereo Remix",
    "Locomotive Breath",
-   "Cross-Eyed Mary"
+   "We Used to Know"
   ],
   "Judas Priest": [
    "Breaking the Law",
-   "You've Got Another Thing Comin'",
-   "Painkiller"
+   "Painkiller",
+   "You've Got Another Thing Comin'"
   ],
   "Katatonia": [
-   "Deliberation",
    "My Twin",
-   "Murder"
+   "Old Heart Falls",
+   "July"
   ],
   "Nick Cave": [
-   "Fire in the Blood / Snake Song (feat. Emmylou Harris & Ralph Stanley)",
-   "Song for Bob",
-   "Cosmonaut (feat. Emmylou Harris)"
+   "Where the Wild Roses Grow",
+   "Cosmic Dancer",
+   "Train Dreams"
   ],
   "Robert Plant": [
-   "Big Log (2006 Remaster)",
-   "In the Mood (2006 Remaster)",
-   "29 Palms (2006 Remaster)"
+   "Big Log",
+   "29 Palms",
+   "In the Mood"
   ],
   "Rod Stewart": [
    "Da Ya Think I'm Sexy?",
-   "Maggie May",
+   "Winter Wonderland",
    "Maggie May"
   ],
   "Simple Minds": [
-   "Our Secrets Are the Same",
+   "Don't You (Forget About Me)",
    "Alive And Kicking",
-   "New Gold Dream (81/82/83/84)"
+   "Someone Somewhere (In Summertime)"
   ],
   "Simple Plan": [
    "I'm Just a Kid",
-   "Welcome to My Life",
-   "Perfect"
+   "Perfect",
+   "Welcome to My Life"
   ],
   "Slash": [
    "Anastasia",
-   "Beautiful Dangerous",
-   "World On Fire"
+   "Sweet Child O' Mine - Acoustic",
+   "Flying Blind"
   ],
   "The Chats": [
    "Smoko",
-   "Stinker",
-   "6L GTR"
+   "6L GTR",
+   "Off It"
   ],
   "The Pineapple Thief": [
-   "Hold the Ashes",
-   "New World Order",
-   "God Knows"
+   "The Final Thing on My Mind",
+   "God Knows",
+   "In Exile"
   ],
   "The Sisters of Mercy": [
-   "Lucretia My Reflection (Vinyl Version)",
-   "Black Planet",
-   "Marian (Version)"
+   "Lucretia My Reflection - Vinyl Version",
+   "Temple of Love - 1992",
+   "Marian - Version"
   ],
   "Allt": [
-   "Remnant",
-   "High Hopes",
-   "Omertà"
+   "Aquila",
+   "Echoes",
+   "Snowblind"
   ],
   "Artillery": [
-   "Bombfood",
-   "Into The Universe",
+   "By Inheritance",
+   "Khomaniac",
    "Don't Believe"
   ],
   "Beherit": [
    "Pagan Moon",
-   "Lord Of Shadows And Golden Wood",
-   "Salomon's Gate"
+   "Salomon's Gate",
+   "The Gate Of Nanna"
   ],
   "Big Country": [
    "In A Big Country",
-   "In a Big Country",
-   "Fields of Fire"
+   "Look Away",
+   "Chance"
   ],
   "Bloodred Hourglass": [
-   "Dance Of The Dandelions",
-   "Heartstrings",
-   "The Crown Is Permanent"
+   "Shun The Limelight",
+   "We Should Be Buried Like this",
+   "Drag Me the Rain"
   ],
   "Bokassa": [
-   "Bradford Death Squadron",
-   "Blunt Force Karma",
-   "Mouthbreathers Inc."
+   "Mouthbreathers Inc.",
+   "Vultures",
+   "One Day My Head Is Gonna Win"
   ],
   "Cockney Rejects": [
+   "Oi! Oi! Oi!",
    "Bad Man",
-   "I'm Not a Fool",
-   "Oi! Oi! Oi!"
+   "Fighting In The Street"
   ],
   "Cult Of Luna": [
    "Sadness Will Reign",
-   "The Rift (Single Version)",
-   "The Wreck of S.S. Needle"
+   "In the Shadow of Your Shadow",
+   "A Way Back"
   ],
   "D-A-D": [
-   "Sleeping My Day Away (2009 - Remaster)",
-   "Jihad (2009 - Remaster)",
-   "Bad Craziness (2009 - Remaster)"
+   "Sleeping My Day Away - 2009",
+   "Laugh 'n' a 1/2 - 2009",
+   "Grow or Pay - 2009"
   ],
   "De Staat": [
-   "THE UNDERDOG",
-   "THE KING",
-   "Peace, Love & Profit"
+   "Witch Doctor",
+   "GLORY",
+   "Who’s Gonna Be The GOAT?"
   ],
   "Dead Poet Society": [
-   ".SALT.",
-   "HURT",
-   "I hope you hate me."
+   "Running In Circles",
+   "Cold",
+   "HURT (feat. The Warning)"
   ],
   "Dragged Into Sunlight": [
    "Boiled Angel",
    "Buried With Leeches",
-   "Volcanic Birth"
+   "To Hieron"
   ],
   "Dweezil Zappa": [
-   "The Torture Never Stops (Live)",
-   "The Deathless Horsie (Live)",
-   "Stayin' Alive"
+   "Highway Star",
+   "When a Blind Man Cries",
+   "Lazy"
   ],
   "Floor Jansen": [
+   "Phantom Of The Opera",
    "Everything Is Moving On",
-   "Reversed Polarity",
-   "Run"
+   "Reversed Polarity"
   ],
   "Frantic Amber": [
-   "Death Becomes Her",
    "Lagertha",
-   "Joshitai"
+   "Black Widow",
+   "Scorched Earth"
   ],
   "Frozen Soul": [
    "Invoke War (feat. Machine Head)",
-   "Dreadnought (feat. Sanguisugabogg)",
-   "No Place of Warmth (feat. Gerard Way)"
+   "No Place of Warmth (feat. Gerard Way)",
+   "Dreadnought (feat. Sanguisugabogg)"
   ],
   "Funeral": [
-   "drained to my core",
-   "Supernova",
-   "none (feat. midwxst)"
+   "The Will to Die",
+   "Materie",
+   "The Architecture Of Loss"
   ],
   "General Surgery": [
-   "Restrained remains",
-   "Virulent corpus dispersement",
-   "Exotoxic septicity"
+   "Slithering Maceration of Ulcerous Facial Tissue",
+   "Grotesque Laceration of Mortified Flesh",
+   "Ominous Lamentation"
   ],
   "Grade 2": [
-   "Better Today",
-   "Only Ones I Trust",
+   "Hanging Onto You",
+   "Under the Streetlight",
    "Hearts of Gold"
   ],
   "Graveyard": [
-   "Twice",
-   "Ain't Fit to Live Here",
-   "Back From The Grave"
+   "The Siren",
+   "Back From The Grave",
+   "Uncomfortably Numb"
   ],
   "Gutalax": [
    "Robocock",
@@ -8132,57 +8537,57 @@
    "Nosim misto ponozky kousek svoji predkozky"
   ],
   "HENGE": [
+   "Slingshot",
    "Mushroom One",
-   "DNA",
    "Brains"
   ],
   "Hardcore Superstar": [
-   "Bring the House Down",
-   "Electric Rider",
-   "We Don't Need a Cure"
+   "We Don't Celebrate Sundays",
+   "Halo",
+   "Last Call for Alcohol"
   ],
   "Hellripper": [
-   "Warlocks Grim & Withered Hags",
-   "Hell's Rock 'N' Roll",
-   "The Affair of the Poisons"
+   "Bastard of Hades",
+   "All Hail the Goat",
+   "Hunderprest"
   ],
   "Hällas": [
-   "Star Rider (Single Version)",
-   "The Emissary",
-   "Star Rider"
+   "Star Rider",
+   "Face of an Angel",
+   "Carry On"
   ],
   "Imminence": [
    "God Fearing Man",
    "Crestfallen",
-   "Death by a Thousand Cuts"
+   "The Sword That Never Bends"
   ],
   "Internal Bleeding": [
+   "Anointed in Servitude",
    "Driven to Conquer",
-   "Reflection of Ignorance",
-   "Anointed in Servitude"
+   "Languish in Despair"
   ],
   "Iron Savior": [
-   "Together as One",
-   "Mask, Cloak and Sword",
-   "Deathbringer"
+   "Deathbringer",
+   "Light In The Dark",
+   "The Creature's Tale"
   ],
   "KMFDM": [
    "Megalomaniac",
-   "I (Heart) You",
-   "Bait & Switch"
+   "Bait & Switch",
+   "I (Heart) You"
   ],
   "Kula Shaker": [
    "Hush",
-   "Govinda",
-   "Drop In The Sea (Reinkarnate)"
+   "Hey Dude",
+   "Tattva"
   ],
   "Lambrini Girls": [
    "Cuntology 101",
-   "Don't Talk to Me Until I've Had My Abortion",
-   "Big Dick Energy"
+   "Love",
+   "Don't Talk to Me Until I've Had My Abortion"
   ],
   "Melrose Avenue": [
-   "Taste",
+   "Fool and The Beggar",
    "Suffering",
    "Through Hell"
   ],
@@ -8193,148 +8598,148 @@
   ],
   "Mork": [
    "På Tvers Av Tidene",
-   "Forført Av Kulden",
-   "Svartmalt"
+   "Under Vekten Av Verden",
+   "Ferdamann"
   ],
   "Motorpsycho": [
-   "Psychotzar",
-   "The Other Fool",
-   "The Slow Phase Out"
+   "Feel",
+   "Vortex Surfer",
+   "The Sickle Girls"
   ],
   "Mustasch": [
-   "Thank You for the Demon",
-   "Someone Has to Pay",
-   "Double Nature"
+   "Double Nature",
+   "Bring Me Everyone",
+   "Änglahund"
   ],
   "MØL": [
    "Bruma",
-   "Jord",
-   "Serf"
+   "Storm",
+   "Garland"
   ],
   "Neurosis": [
+   "Mirror Deep",
    "First Red Rays",
-   "Blind",
-   "Mirror Deep"
+   "We Are Torn Wide Open"
   ],
   "Quicksand": [
-   "Days You Run To",
-   "Supercollider",
-   "In Full Color"
+   "Fazer",
+   "Dine Alone",
+   "Get To It"
   ],
   "Revocation": [
-   "Arbiters of the Apocalypse",
    "The Grip Tightens",
-   "Diabolical Majesty"
+   "Dyer's Eve",
+   "Of Unworldly Origin"
   ],
   "Royal Republic": [
-   "Stayin' Alive",
+   "Getting Along",
    "Tommy-Gun",
-   "Getting Along"
+   "Baby"
   ],
   "Saga": [
    "On the Loose",
-   "The Flyer (Remastered)",
-   "Wind Him Up"
+   "Wind Him Up",
+   "Don't Be Late"
   ],
   "Scar Symmetry": [
-   "Prism and Gate",
-   "Ghost Prototype I - Measurement of Thought",
-   "Illuminoid Dream Sequence"
+   "Morphogenesis",
+   "The Anomaly",
+   "The Illusionist"
   ],
   "Septicflesh": [
-   "The Vampire from Nazareth",
    "Anubis",
-   "The Collector"
+   "Neuromancer",
+   "The Vampire from Nazareth"
   ],
   "Siamese": [
-   "Hurricane",
-   "On Fire",
-   "Deep End"
+   "reveries feat. Caskets",
+   "alone",
+   "dark"
   ],
   "Smash Into Pieces": [
+   "Heroes Are Calling",
    "Bad Vibe",
-   "All Eyes on You",
-   "Let Me Be Your Superhero"
+   "All Eyes on You"
   ],
   "Sparzanza": [
-   "Vindication",
-   "Vindication (Zardonic Remix)",
-   "Temple of the Red-Eyed Pigs"
+   "Temple of the Red-Eyed Pigs",
+   "My World of Sin",
+   "Follow Me"
   ],
   "Spiders": [
-   "Fun in the Sun",
-   "Moonage Daydream",
-   "Hard Times"
+   "Shake Electric",
+   "Why Don't You",
+   "Burning For You"
   ],
   "Takida": [
+   "You Learn",
    "What About Me?",
-   "Everything's wasted",
-   "Better This Time"
+   "Curly Sue"
   ],
   "The Brian Jonestown Massacre": [
    "Anenome",
-   "Tombes Oubliées",
-   "Memory Camp"
+   "Fingertips",
+   "Pish"
   ],
   "The Chameleons": [
-   "Monkeyland",
+   "Swamp Thing",
    "Don't Fall",
-   "Second Skin"
+   "Up the Down Escalator"
   ],
   "The Flower Kings": [
-   "City of Angels",
-   "The Rainmaker",
-   "Atomic Prince / Kaleidoscope"
+   "World Spinning - The Final Curtain, Pt. 2 & 3",
+   "World Spinning - The Final Curtain, Pt. 1",
+   "In a World of Fools"
   ],
   "The Haunted": [
-   "No Compromise",
-   "The Fallout",
-   "The Fall"
+   "99",
+   "Preachers of Death",
+   "All Against All"
   ],
   "The Velveteers": [
    "Death Hex",
-   "All These Little Things",
-   "Father Of Lies"
+   "Take It From The Top",
+   "All These Little Things"
   ],
   "Thundermother": [
-   "Bimbo Boost",
-   "Time Is Never Wasted (When You're Wasted All The Time)",
-   "Driving In Style"
+   "Driving In Style",
+   "Whatever",
+   "Dog from Hell"
   ],
   "U.D.O.": [
-   "They Want War",
-   "Dancing with an Angel",
+   "I Give as Good as I Get",
+   "Where the Angels Fly",
    "The Sky Is The Limit"
   ],
   "UK Subs": [
-   "Hey Santa Claus!",
-   "Auld Lang Syne",
-   "Warhead"
+   "Riot",
+   "Warhead",
+   "Stranglehold"
   ],
   "Vanir": [
-   "Onwards Into Battle",
-   "Drottens Fald",
-   "Boudica"
+   "Sons of the North",
+   "Raise Your Horns",
+   "Drottens Fald"
   ],
   "Vintersorg": [
-   "Rainbow Demon",
-   "Efter Dis Kommer Dimma",
-   "En blixt från klar himmel"
+   "Till Fjalls",
+   "Jökelväktaren",
+   "Vildmarkens Fortrollande Stammer"
   ],
   "Winterfylleth": [
-   "On-Cýdig",
-   "Upon This Shore",
-   "Echoes In The After"
+   "Ensigns Of Victory",
+   "Heroes of a Hundred Fields",
+   "The Unyielding Season"
   ],
   "YONAKA": [
-   "Lane Girl",
    "Seize the Power",
+   "PREDATOR",
    "Teach Me To Fight"
   ],
   "Zeke": [
+   "Ride Hard Ride Free",
    "Long Train Runnin'",
-   "302 Cubic Inch V-8 Powered Blues",
-   "Action"
+   "Telepath Boy"
   ],
   "Chelsea": [
    "Make a New Day",
@@ -8342,94 +8747,209 @@
    "Years Away"
   ],
   "Sadness": [
-   "whenever i look at you, i fall in love for the first time",
-   "summer love",
-   "Kiss In October"
+   "I Want to Be with You",
+   "In the Distant Travels",
+   "The Spring Sun on Summer Rain"
   ],
   "Taake": [
    "Myr",
-   "I",
-   "Du Ville Ville Vestland"
+   "Fra Vadested Til Vaandesmed",
+   "Hordalands Doedskvad, Pt. 1"
   ],
   "Afsky": [
+   "Altid Veltilfreds",
    "Tyende Sang",
-   "Imperia",
-   "Altid Veltilfreds"
+   "Bondeplage"
   ],
   "Boundaries": [
-   "Torn wide open",
+   "May this pain never leave",
    "Malconscience",
-   "Wasted angel"
+   "Only endless"
   ],
   "Clap Your Hands Say Yeah": [
    "The Skin of My Yellow Country Teeth",
-   "Better Off",
-   "Unfolding Above Celibate Moon (Los Angeles Nursery Rhyme)"
+   "Late Wish",
+   "Over and over Again (Lost and Found)"
   ],
   "DIIV": [
    "Dare Me",
-   "(Druun)",
-   "Home"
+   "Doused",
+   "Kid"
   ],
   "Eivør": [
    "Trøllabundin",
-   "Jarðartrá",
+   "Lívstræðrir",
    "Í Tokuni"
   ],
   "Getdown Services": [
    "Dog Dribble",
-   "The Radiator",
-   "I Can't Die Like That"
+   "Head Down For The Conversation",
+   "The Radiator"
   ],
   "Iceage": [
    "Star",
-   "No Fear",
-   "Tender Blades"
+   "Ember",
+   "No Fear"
   ],
   "Lars Winnerbäck": [
-   "Jag är hos dig igen",
-   "Över gränsen",
+   "Om du lämnade mig nu",
+   "Hälsningar",
    "Tror jag hittar hem"
   ],
   "MADSEN": [
-   "Weihnachtsparty Legende",
-   "Weihnachtslichter",
-   "Weihnachtslied zum Tanzen"
+   "Du schreibst Geschichte",
+   "Lass die Musik an",
+   "Macht euch laut"
   ],
   "Mass Of The Fermenting Dregs": [
    "Aoi, Koi, Daidaiiro No Hi",
-   "Dramatic",
-   "Kono Speed no Saki e"
+   "Kono Speed no Saki e",
+   "delusionalism"
   ],
   "Paris Jackson": [
-   "Low Key In Love",
-   "happiest day of my life",
-   "Running For So Long (House A Home)"
+   "Running For So Long (House A Home)",
+   "the breeze",
+   "zombies in love"
   ],
   "Party Cannon": [
-   "High Five Ghost",
    "Duct Taped to a Flag Pole",
-   "Tyrone, You Put That Sugar Down"
+   "High Five Ghost",
+   "High Tariff Behaviour"
   ],
   "Shonen Knife": [
-   "Buttercup (I'm a Super Girl) (Audiotree Live)",
-   "Twist Barbie",
-   "Making Plans For Bison"
+   "Top Of The World",
+   "マスコミュニケーション ブレイクダウン",
+   "Blitzkrieg Bop"
   ],
   "Sivert Høyem": [
-   "Deeper Blue",
-   "God’s Gonna Cut You Down (Cinematic Version)",
-   "My Thieving Heart (feat. Marie Munroe)"
+   "Prisoner of the Road",
+   "Sleepwalking Man",
+   "Blown Away"
   ],
   "Witch Club Satan": [
+   "Fresh Blood, Fresh Pussy",
    "The Kids Will Kill Us",
-   "Blod (Hedo Hydr8 Remix)",
-   "I Was Made by Fire"
+   "Black Metal is Krig"
   ],
   "Prince Daddy": [
-   "I Forgot to Take My Meds Today",
-   "I Thought You Didn't Even Like Leaving",
-   "El Dorado"
+   "***HIDDEN TRACK***",
+   "Really?",
+   "I Forgot to Take My Meds Today"
+  ],
+  "Ane Brun": [
+   "Eat the Fruit",
+   "All My Tears",
+   "My Name (feat. Ane Brun)"
+  ],
+  "Baby Lasagna": [
+   "Rim Tim Tagi Dim",
+   "MEOW",
+   "Cha Cha Cha / Rim Tim Tagi Dim (Battle Mashup)"
+  ],
+  "Bon Jovi": [
+   "Livin' On A Prayer",
+   "You Give Love A Bad Name",
+   "It's My Life"
+  ],
+  "Christone 'Kingfish' Ingram": [
+   "Been Here Before",
+   "Hard Times",
+   "Ghost From Christmas Past"
+  ],
+  "Fall Out Boy": [
+   "Centuries",
+   "Thnks fr th Mmrs",
+   "Sugar, We're Goin Down"
+  ],
+  "Karnivool": [
+   "Ghost",
+   "Themata",
+   "C.O.T.E."
+  ],
+  "Kings of Leon": [
+   "Sex on Fire",
+   "Use Somebody",
+   "Wait for Me"
+  ],
+  "Marilyn Manson": [
+   "The Beautiful People",
+   "Sweet Dreams (Are Made Of This)",
+   "Tainted Love"
+  ],
+  "Metal Church": [
+   "Metal Church",
+   "Beyond the Black",
+   "Watch the Children Pray"
+  ],
+  "Mötley Crüe": [
+   "Kickstart My Heart",
+   "Girls, Girls, Girls",
+   "Home Sweet Home"
+  ],
+  "Northlane": [
+   "Deathwish",
+   "NEED2FEEL",
+   "Evian"
+  ],
+  "Oasis": [
+   "Wonderwall",
+   "Don't Look Back In Anger",
+   "Champagne Supernova"
+  ],
+  "Pierce The Veil": [
+   "King For A Day",
+   "So Far So Fake",
+   "A Match Into Water"
+  ],
+  "ROLE MODEL": [
+   "death wish",
+   "Sally, When The Wine Runs Out",
+   "Writing's On The Wall"
+  ],
+  "Royal Blood": [
+   "Figure It Out",
+   "Out of the Black",
+   "Trouble’s Coming"
+  ],
+  "She Wants Revenge": [
+   "Tear You Apart",
+   "A Little Bit Harder Now",
+   "Animal Attraction"
+  ],
+  "Silica Gel": [
+   "NO PAIN",
+   "Molecular Gastronomy",
+   "Desert Eagle"
+  ],
+  "Staind": [
+   "It's Been Awhile",
+   "Outside",
+   "Warm Safe Place"
+  ],
+  "Stand Atlantic": [
+   "Lavender Bones",
+   "Velcro",
+   "deathwish (feat. nothing,nowhere.)"
+  ],
+  "Tarja Turunen": [
+   "Paradise (What About Us?) (feat. Tarja)",
+   "I Walk Alone",
+   "Until My Last Breath"
+  ],
+  "The Animals": [
+   "House of the Rising Sun (Remastered)",
+   "Don't Let Me Be Misunderstood",
+   "The House of the Rising Sun (Rerecorded)"
+  ],
+  "Thirty Seconds To Mars": [
+   "The Kill",
+   "A Beautiful Lie",
+   "Attack"
+  ],
+  "Wolf Parade": [
+   "I'll Believe in Anything",
+   "Modern World",
+   "Fancy Claps"
   ]
  },
  "CO": {
@@ -8664,6 +9184,14 @@
   "Hannover": [
    52.36,
    9.73
+  ],
+  "Frankfurt": [
+   50.14,
+   8.74
+  ],
+  "Stuttgart": [
+   48.77,
+   9.25
   ]
  },
  "FC": {
@@ -8909,184 +9437,209 @@
   ]
  },
  "LS": {
-  "The Black Dahlia Murder": "cirka 182 000",
+  "The Black Dahlia Murder": "cirka 181 000",
   "Five Finger Death Punch": "cirka 6,4 miljoner",
   "Kamelot": "cirka 353 000",
-  "The Halo Effect": "cirka 303 000",
+  "The Halo Effect": "cirka 307 000",
   "Mastodon": "cirka 1,6 miljoner",
   "In Flames & Trivium": "In Flames cirka 1,6 miljoner, Trivium cirka 2,2 miljoner",
   "Judas Priest & In Flames (Göteborg Brinner)": "Judas Priest cirka 4,1 miljoner, In Flames cirka 1,6 miljoner",
-  "Meshuggah": "cirka 698 000",
-  "Whitechapel": "cirka 578 000",
-  "Kreator": "cirka 544 000",
+  "Meshuggah": "cirka 699 000",
+  "Whitechapel": "cirka 579 000",
+  "Kreator": "cirka 545 000",
   "Moonspell": "cirka 157 000",
-  "Elder": "cirka 117 000 (nära gränsen)",
+  "Elder": "cirka 117 000",
   "Ensiferum": "cirka 201 000",
   "The Ocean": "cirka 119 000",
-  "Till Lindemann": "cirka 895 000",
+  "Till Lindemann": "cirka 899 000",
   "Orden Ogan": "cirka 286 000",
-  "Tarja": "cirka 472 000",
-  "Cannibal Corpse": "cirka 602 000",
+  "Tarja": "cirka 474 000",
+  "Cannibal Corpse": "cirka 603 000",
   "DragonForce": "cirka 1,9 miljoner",
   "Powerwolf": "cirka 1,1 miljoner",
   "Megadeth": "cirka 5,4 miljoner",
   "Dream Theater": "cirka 1,6 miljoner",
-  "Nickelback": "cirka 27,4 miljoner",
+  "Nickelback": "cirka 27,3 miljoner",
   "Foo Fighters": "cirka 23,5 miljoner",
-  "Weezer": "cirka 19,4 miljoner",
+  "Weezer": "cirka 19,3 miljoner",
   "Scorpions": "cirka 20,1 miljoner",
   "Hollywood Undead": "cirka 3,8 miljoner",
   "Within Temptation": "cirka 2,2 miljoner",
   "Uncle Acid & the Deadbeats": "cirka 133 000 (nära gränsen)",
   "Bullet for My Valentine": "cirka 6,2 miljoner",
   "Signs of the Swarm": "cirka 213 000",
-  "Dirty Honey": "cirka 290 000",
+  "Dirty Honey": "cirka 292 000",
   "Catch Your Breath": "cirka 2,1 miljoner",
   "Editors": "cirka 1,3 miljoner",
   "Slomosa": "cirka 193 000",
   "TX2": "cirka 706 000",
-  "Bernth": "cirka 110 000 (nära gränsen)",
+  "Bernth": "cirka 110 000",
   "Ocean Grove": "cirka 130 000",
-  "Kalandra": "cirka 565 000",
-  "Mallory Knox": "cirka 108 000 (nära gränsen)",
-  "King Buffalo": "cirka 266 000",
-  "Wargasm": "cirka 585 000",
-  "Harakiri for the Sky": "cirka 102 000 (nära gränsen)",
-  "Bruce Dickinson": "cirka 658 000",
+  "Kalandra": "cirka 564 000",
+  "Mallory Knox": "cirka 108 000",
+  "King Buffalo": "cirka 271 000",
+  "Wargasm": "cirka 591 000",
+  "Harakiri for the Sky": "cirka 102 000",
+  "Bruce Dickinson": "cirka 660 000",
   "I Prevail": "cirka 4,9 miljoner",
-  "Carcass": "cirka 326 000",
-  "Daughtry": "cirka 5,0 miljoner",
+  "Carcass": "cirka 325 000",
+  "Daughtry": "cirka 5 miljoner",
   "Sabaton": "cirka 3,1 miljoner",
   "Sabaton – Den Stora Sverigeturnén III": "cirka 3,1 miljoner",
-  "Lamb of God": "cirka 2,0 miljoner",
+  "Lamb of God": "cirka 2 miljoner",
   "Rush: Fifty Something": "cirka 3,8 miljoner",
   "ZZ Top": "cirka 10,4 miljoner",
   "Good Charlotte": "cirka 6,9 miljoner",
   "Manowar": "cirka 1,1 miljoner",
-  "Memphis May Fire": "cirka 1,8 miljoner",
-  "Stratovarius": "cirka 981 000",
+  "Memphis May Fire": "cirka 1,9 miljoner",
+  "Stratovarius": "cirka 976 000",
   "Kanonenfieber": "cirka 209 000",
-  "Greta Van Fleet": "cirka 4,9 miljoner",
+  "Greta Van Fleet": "cirka 4,8 miljoner",
   "Palaye Royale": "cirka 1,3 miljoner",
   "Heilung": "cirka 577 000",
   "Graveyard & Blues Pills": "Graveyard cirka 173 000, Blues Pills cirka 70 000",
-  "Enslaved": "cirka 162 000",
+  "Enslaved": "cirka 161 000",
   "Ugly Kid Joe": "cirka 1,2 miljoner",
-  "Saxon": "cirka 458 000",
-  "Ministry": "cirka 709 000",
-  "The Dead Daisies": "cirka 120 000 (nära gränsen)",
+  "Saxon": "cirka 457 000",
+  "Ministry": "cirka 708 000",
+  "The Dead Daisies": "cirka 120 000",
   "Killswitch Engage & Arch Enemy": "Killswitch Engage cirka 3,7 miljoner, Arch Enemy cirka 723 000",
   "Trivium & In Flames": "Trivium cirka 2,6 miljoner, In Flames cirka 1,7 miljoner",
-  "Aktiv Dödshjelp": "cirka 14 700",
-  "Riddarna": "cirka 12 100",
-  "U2": "cirka 24,9 miljoner",
-  "Toto": "cirka 26 miljoner",
-  "Bryan Adams": "cirka 34 miljoner",
+  "Aktiv Dödshjelp": "cirka 15 000",
+  "Riddarna": "cirka 12 000",
+  "U2": "cirka 24,8 miljoner",
+  "Toto": "cirka 26,1 miljoner",
+  "Bryan Adams": "cirka 34,3 miljoner",
   "Simple Minds": "cirka 9,5 miljoner",
   "The Pineapple Thief": "cirka 152 000",
-  "The Hives": "cirka 1,9 miljoner",
-  "The Mission": "cirka 238 000",
-  "The Interrupters": "cirka 861 000",
-  "Kaleo": "cirka 13 miljoner",
+  "The Hives": "cirka 1,8 miljoner",
+  "The Mission": "cirka 193 000",
+  "The Interrupters": "cirka 845 000",
+  "Kaleo": "cirka 11,6 miljoner",
   "Signs Of The Swarm": "cirka 213 000",
   "Uncle Acid & The Deadbeats": "cirka 133 000",
   "KALEO": "cirka 13 miljoner",
   "Afsky": "cirka 19 000",
-  "Allt": "cirka 152 000",
-  "Artillery": "cirka 41 000",
-  "Beherit": "cirka 20 000",
-  "Big Country": "cirka 629 000",
-  "Bloodred Hourglass": "cirka 102 000",
-  "Bokassa": "cirka 18 000",
-  "Cockney Rejects": "cirka 66 000",
-  "Cult Of Luna": "cirka 150 000",
-  "D-A-D": "cirka 409 000",
-  "De Staat": "cirka 116 000",
-  "Dead By April": "cirka 445 000",
+  "Allt": "cirka 155 000",
+  "Artillery": "cirka 45 000",
+  "Beherit": "cirka 24 000",
+  "Big Country": "cirka 587 000",
+  "Bloodred Hourglass": "cirka 149 000",
+  "Bokassa": "cirka 31 000",
+  "Cockney Rejects": "cirka 75 000",
+  "Cult Of Luna": "cirka 132 000",
+  "D-A-D": "cirka 423 000",
+  "De Staat": "cirka 115 000",
+  "Dead By April": "cirka 441 000",
   "Dead Poet Society": "cirka 1,4 miljoner",
   "Dweezil Zappa": "cirka 12 000",
-  "Floor Jansen": "cirka 276 000",
-  "Frantic Amber": "cirka 4 000",
-  "Frozen Soul": "cirka 27 000",
-  "Grade 2": "cirka 39 000",
-  "Graveyard": "cirka 221 000",
+  "Floor Jansen": "cirka 289 000",
+  "Frantic Amber": "cirka 3 000",
+  "Frozen Soul": "cirka 89 000",
+  "Grade 2": "cirka 37 000",
+  "Graveyard": "cirka 172 000",
   "Gutalax": "cirka 78 000",
-  "HENGE": "cirka 145 000",
+  "HENGE": "cirka 140 000",
   "Hammerfall": "cirka 887 000",
-  "Hellripper": "cirka 61 000",
+  "Hellripper": "cirka 57 000",
   "Hällas": "cirka 40 000",
   "Imminence": "cirka 1,2 miljoner",
   "In Flames": "cirka 1,7 miljoner",
-  "Internal Bleeding": "cirka 25 000",
-  "Iron Savior": "cirka 73 000",
+  "Internal Bleeding": "cirka 26 000",
+  "Iron Savior": "cirka 80 000",
   "Jethro Tull": "cirka 1,5 miljoner",
   "Judas Priest": "cirka 4 miljoner",
   "KMFDM": "cirka 2,1 miljoner",
-  "Katatonia": "cirka 298 000",
+  "Katatonia": "cirka 303 000",
   "Kee Marcello": "cirka 3 000",
-  "Killswitch Engage": "cirka 3,4 miljoner",
-  "Kula Shaker": "cirka 381 000",
-  "Lambrini Girls": "cirka 434 000",
-  "Motorpsycho": "cirka 24 000",
-  "Mustasch": "cirka 140 000",
-  "MØL": "cirka 80 000",
-  "Neurosis": "cirka 34 000",
-  "Nick Cave": "cirka 398 000",
+  "Killswitch Engage": "cirka 3,7 miljoner",
+  "Kula Shaker": "cirka 350 000",
+  "Lambrini Girls": "cirka 811 000",
+  "Motorpsycho": "cirka 26 000",
+  "Mustasch": "cirka 148 000",
+  "MØL": "cirka 87 000",
+  "Neurosis": "cirka 110 000",
+  "Nick Cave": "cirka 396 000",
   "Party Cannon": "cirka 37 000",
-  "Quicksand": "cirka 147 000",
-  "Revocation": "cirka 54 000",
-  "Robert Plant": "cirka 1,3 miljoner",
-  "Rod Stewart": "cirka 18,1 miljoner",
-  "Royal Republic": "cirka 615 000",
+  "Quicksand": "cirka 103 000",
+  "Revocation": "cirka 53 000",
+  "Robert Plant": "cirka 1,4 miljoner",
+  "Rod Stewart": "cirka 19 miljoner",
+  "Royal Republic": "cirka 584 000",
   "Rush": "cirka 3,8 miljoner",
-  "Sadness": "cirka 75 000",
-  "Saga": "cirka 196 000",
-  "Scar Symmetry": "cirka 142 000",
-  "Clap Your Hands Say Yeah": "cirka 194 000",
-  "Eivør": "cirka 524 000",
-  "Getdown Services": "cirka 949 000",
-  "MADSEN": "cirka 489 000",
+  "Sadness": "cirka 72 000",
+  "Saga": "cirka 174 000",
+  "Scar Symmetry": "cirka 149 000",
+  "Clap Your Hands Say Yeah": "cirka 318 000",
+  "Eivør": "cirka 498 000",
+  "Getdown Services": "cirka 1 miljoner",
+  "MADSEN": "cirka 555 000",
   "Mass Of The Fermenting Dregs": "cirka 1,6 miljoner",
-  "Paris Jackson": "cirka 158 000",
-  "Septicflesh": "cirka 127 000",
-  "Siamese": "cirka 290 000",
-  "Simple Plan": "cirka 10,4 miljoner",
+  "Paris Jackson": "cirka 176 000",
+  "Septicflesh": "cirka 129 000",
+  "Siamese": "cirka 291 000",
+  "Simple Plan": "cirka 10,3 miljoner",
   "Slash": "cirka 1,5 miljoner",
   "Smash Into Pieces": "cirka 1 miljoner",
-  "Sparzanza": "cirka 30 000",
-  "Takida": "cirka 513 000",
-  "The Brian Jonestown Massacre": "cirka 914 000",
-  "The Chameleons": "cirka 236 000",
-  "The Chats": "cirka 491 000",
-  "The Flower Kings": "cirka 42 000",
-  "The Haunted": "cirka 99 000",
-  "The Sisters of Mercy": "cirka 998 000",
-  "The Velveteers": "cirka 77 000",
-  "Thundermother": "cirka 248 000",
+  "Sparzanza": "cirka 33 000",
+  "Takida": "cirka 507 000",
+  "The Brian Jonestown Massacre": "cirka 936 000",
+  "The Chameleons": "cirka 213 000",
+  "The Chats": "cirka 405 000",
+  "The Flower Kings": "cirka 20 000",
+  "The Haunted": "cirka 89 000",
+  "The Sisters of Mercy": "cirka 1 miljoner",
+  "The Velveteers": "cirka 213 000",
+  "Thundermother": "cirka 256 000",
   "Trivium": "cirka 2,6 miljoner",
-  "U.D.O.": "cirka 245 000",
-  "UK Subs": "cirka 54 000",
-  "Vanir": "cirka 13 000",
-  "Vintersorg": "cirka 10 000",
-  "Winterfylleth": "cirka 15 000",
-  "YONAKA": "cirka 565 000",
-  "Zeke": "cirka 12 000",
-  "Iceage": "cirka 118 000",
-  "Lars Winnerbäck": "cirka 573 000",
-  "Prince Daddy": "cirka 121 000",
-  "Sivert Høyem": "cirka 240 000",
-  "Uncle Acid": "cirka 131 000",
+  "U.D.O.": "cirka 251 000",
+  "UK Subs": "cirka 64 000",
+  "Vanir": "cirka 20 000",
+  "Vintersorg": "cirka 11 000",
+  "Winterfylleth": "cirka 17 000",
+  "YONAKA": "cirka 578 000",
+  "Zeke": "cirka 17 000",
+  "Iceage": "cirka 107 000",
+  "Lars Winnerbäck": "cirka 536 000",
+  "Prince Daddy": "cirka 128 000",
+  "Sivert Høyem": "cirka 346 000",
+  "Uncle Acid": "cirka 133 000",
   "Witch Club Satan": "cirka 28 000",
-  "DIIV": "cirka 755 000",
+  "DIIV": "cirka 599 000",
   "Bon Jovi": "cirka 34,1 miljoner",
-  "Boundaries": "cirka 372 000",
-  "Fall Out Boy": "cirka 26,7 miljoner",
-  "Metal Church": "cirka 244 000",
-  "Mötley Crüe": "cirka 10,5 miljoner",
+  "Boundaries": "cirka 389 000",
+  "Fall Out Boy": "cirka 29,4 miljoner",
+  "Metal Church": "cirka 247 000",
+  "Mötley Crüe": "cirka 10,2 miljoner",
   "Pierce The Veil": "cirka 10,2 miljoner",
-  "Royal Blood": "cirka 3,1 miljoner",
-  "Shonen Knife": "cirka 55 000",
-  "Staind": "cirka 12,9 miljoner"
+  "Royal Blood": "cirka 3 miljoner",
+  "Shonen Knife": "cirka 51 000",
+  "Staind": "cirka 13 miljoner",
+  "Ane Brun": "cirka 1,9 miljoner",
+  "Baby Lasagna": "cirka 727 000",
+  "Bloodstain": "cirka 69 000",
+  "Christone 'Kingfish' Ingram": "cirka 1 000",
+  "Dragged Into Sunlight": "cirka 29 000",
+  "Funeral": "cirka 8 000",
+  "General Surgery": "cirka 5 000",
+  "Hardcore Superstar": "cirka 195 000",
+  "Karnivool": "cirka 359 000",
+  "Kings of Leon": "cirka 28,2 miljoner",
+  "Marilyn Manson": "cirka 7,2 miljoner",
+  "Melrose Avenue": "cirka 627 000",
+  "Mork": "cirka 9 000",
+  "Northlane": "cirka 685 000",
+  "Oasis": "cirka 35,6 miljoner",
+  "ROLE MODEL": "cirka 8,9 miljoner",
+  "She Wants Revenge": "cirka 3,2 miljoner",
+  "Silica Gel": "cirka 220 000",
+  "Spiders": "cirka 10 000",
+  "Stand Atlantic": "cirka 625 000",
+  "Taake": "cirka 26 000",
+  "Tarja Turunen": "cirka 474 000",
+  "The Animals": "cirka 11,7 miljoner",
+  "Thirty Seconds To Mars": "cirka 10,7 miljoner",
+  "Wolf Parade": "cirka 4,7 miljoner"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -9333,7 +9886,23 @@
   "Mötley Crüe": "bilder/motleycrue.webp",
   "Pierce The Veil": "bilder/piercetheveil.webp",
   "Royal Blood": "bilder/royalblood.webp",
-  "Staind": "bilder/staind.webp"
+  "Staind": "bilder/staind.webp",
+  "Ane Brun": "bilder/anebrun.webp",
+  "Baby Lasagna": "bilder/babylasagna.webp",
+  "Christone 'Kingfish' Ingram": "bilder/christonekingfishingram.webp",
+  "Karnivool": "bilder/karnivool.webp",
+  "Kings of Leon": "bilder/kingsofleon.webp",
+  "Marilyn Manson": "bilder/marilynmanson.webp",
+  "Northlane": "bilder/northlane.webp",
+  "Oasis": "bilder/oasis.webp",
+  "ROLE MODEL": "bilder/rolemodel.webp",
+  "She Wants Revenge": "bilder/shewantsrevenge.webp",
+  "Silica Gel": "bilder/silicagel.webp",
+  "Stand Atlantic": "bilder/standatlantic.webp",
+  "Tarja Turunen": "bilder/tarjaturunen.webp",
+  "The Animals": "bilder/animals.webp",
+  "Thirty Seconds To Mars": "bilder/thirtysecondstomars.webp",
+  "Wolf Parade": "bilder/wolfparade.webp"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -9390,7 +9959,9 @@
   "Kaleo|2027-03-02": "Slutsålt",
   "Mastodon|2027-04-19": "Slutsålt",
   "Ministry|2027-05-01": "Slutsålt",
-  "Bruce Dickinson|2027-11-12": "Slutsålt"
+  "Bruce Dickinson|2027-11-12": "Slutsålt",
+  "Rod Stewart|2027-06-15": "Slutsålt",
+  "Karnivool|2027-09-01": "Slutsålt"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -9762,137 +10333,160 @@
   "Mötley Crüe": "USA",
   "Pierce The Veil": "USA",
   "Royal Blood": "Storbritannien",
-  "Staind": "USA"
+  "Staind": "USA",
+  "Ane Brun": "Norge",
+  "Baby Lasagna": "Kroatien",
+  "Christone 'Kingfish' Ingram": "USA",
+  "Karnivool": "Australien",
+  "Kings of Leon": "USA",
+  "Marilyn Manson": "USA",
+  "Northlane": "Australien",
+  "Oasis": "Storbritannien",
+  "ROLE MODEL": "USA",
+  "She Wants Revenge": "USA",
+  "Silica Gel": "Sydkorea",
+  "Stand Atlantic": "Australien",
+  "Tarja Turunen": "Finland",
+  "The Animals": "Storbritannien",
+  "Thirty Seconds To Mars": "USA",
+  "Wolf Parade": "Kanada"
  },
  "RA": {
   "Afsky": [
-   "Urfaust",
-   "Blackbraid",
-   "Ghost Bath",
-   "Mork",
-   "Ellende",
-   "Ultar"
+   "Aara",
+   "Misþyrming",
+   "Sunken",
+   "Dödsrit",
+   "Akhlys",
+   "Djevel"
   ],
-  "Aktiv Dödshjelp": [],
+  "Aktiv Dödshjelp": [
+   "Fights",
+   "LÜT",
+   "Ondt Blod",
+   "The Good The Bad and The Zugly",
+   "Blomst",
+   "Pappasaft"
+  ],
   "Allt": [
-   "Unprocessed",
-   "Silent Planet",
+   "What Lies Below",
+   "Midwinter",
    "Half Me",
-   "VOLUMES",
-   "Invent, Animate",
-   "Crystal Lake"
+   "Aviana",
+   "Iridium",
+   "Grayscale Season"
   ],
   "Artillery": [
-   "Destruction",
-   "Kreator",
-   "Death Angel",
-   "Tankard",
-   "Sodom",
-   "Onslaught"
+   "Whiplash",
+   "Toxik",
+   "Mortal Sin",
+   "Laaz Rockit",
+   "Atrophy",
+   "Dark Angel"
   ],
   "Beherit": [
-   "Gorgoroth",
-   "Inquisition",
-   "Ancient",
-   "Absu",
-   "Urgehal",
-   "Taake"
+   "Archgoat",
+   "Armagedda",
+   "Behexen",
+   "Judas Iscariot",
+   "Sargeist",
+   "Blasphemy"
   ],
   "Bernth": [
-   "Nuclear Power Trio",
-   "Andy James",
-   "Nita Strauss",
-   "MOLYBARON",
    "Syncatto",
-   "Voyager"
+   "Tim Henson",
+   "Charles Berthoud",
+   "Manuel Gardner Fernandes",
+   "Marcin",
+   "Grapefruit Astronauts"
   ],
   "Big Country": [
    "The Alarm",
-   "Then Jerico",
-   "Transvision Vamp",
-   "Adam & The Ants",
-   "Adam Ant",
-   "Squeeze"
+   "Big Audio Dynamite",
+   "Squeeze",
+   "Haircut 100",
+   "The Icicle Works",
+   "Howard Jones"
   ],
   "Bloodred Hourglass": [
-   "Parasite Inc.",
-   "Brymir",
-   "The Halo Effect",
    "Horizon Ignited",
-   "Omnium Gatherum",
-   "Before the Dawn"
+   "Parasite Inc.",
+   "The Halo Effect",
+   "Eye of the Enemy",
+   "I Am Your God",
+   "Bloody Falls"
   ],
   "Bloodstain": [
-   "Insanity Alert",
-   "Wings of Steel",
-   "Killus",
-   "Uravena",
-   "Impureza",
-   "Black Tusk"
+   "Inception",
+   "IMPERIUM",
+   "Alkine",
+   "Spinne",
+   "Xion",
+   "GAME OVER"
   ],
   "Bokassa": [
-   "Prong",
    "Bombus",
-   "Freak Kitchen",
-   "Kvelertak",
-   "Life of Agony",
-   "Mutoid Man"
+   "Spidergawd",
+   "The Good The Bad and The Zugly",
+   "The Dogs",
+   "Ondt Blod",
+   "Fights"
   ],
   "Boundaries": [
-   "Varials",
-   "Mugshot",
    "156/Silence",
-   "Counterparts",
-   "Mouth For War",
-   "Orthodox"
+   "Like Moths To Flames",
+   "thrown",
+   "Half Me",
+   "Dealer",
+   "Varials"
   ],
   "Bruce Dickinson": [
-   "Iron Maiden",
-   "Judas Priest",
+   "Helloween",
+   "Jorn",
+   "Accept",
    "Savatage",
-   "Dio",
-   "Ozzy Osbourne",
-   "Saxon"
+   "Saxon",
+   "Manowar"
   ],
   "Bryan Adams": [
-   "Roxette",
-   "Foreigner",
    "Bon Jovi",
-   "Rod Stewart",
-   "Elton John",
-   "Meat Loaf"
+   "Roxette",
+   "Phil Collins",
+   "Foreigner",
+   "TOTO",
+   "Journey"
   ],
   "Bullet for My Valentine": [
-   "Atreyu",
-   "Avenged Sevenfold",
-   "All That Remains",
-   "Asking Alexandria",
    "Killswitch Engage",
+   "Asking Alexandria",
+   "Motionless In White",
+   "Escape the Fate",
+   "Bring Me The Horizon",
    "Breaking Benjamin"
   ],
   "Cannibal Corpse": [
+   "Dying Fetus",
    "Deicide",
    "Obituary",
    "Morbid Angel",
    "Death",
-   "Suffocation",
-   "Dying Fetus"
+   "Suffocation"
   ],
   "Carcass": [
-   "Obituary",
    "Morbid Angel",
-   "Vader",
-   "Deicide",
+   "Obituary",
    "Entombed",
-   "Pestilence"
+   "Deicide",
+   "Bolt Thrower",
+   "Dismember"
   ],
   "Catch Your Breath": [
    "Nevertel",
-   "Caskets",
+   "Rain City Drive",
+   "Sleep Theory",
    "Wind Walkers",
-   "If Not for Me",
-   "Awaken I Am",
-   "Archers"
+   "Dayseeker",
+   "From Ashes to New"
   ],
   "Chelsea": [
    "UK Subs",
@@ -9903,230 +10497,244 @@
    "999"
   ],
   "Clap Your Hands Say Yeah": [
-   "Grandaddy",
-   "The Raveonettes",
    "The Walkmen",
-   "Spoon",
-   "Belle and Sebastian",
-   "TV on the Radio"
+   "Destroyer",
+   "Grandaddy",
+   "The Beta Band",
+   "The Spinto Band",
+   "Okkervil River"
   ],
   "Cockney Rejects": [
    "The Business",
-   "Cock Sparrer",
+   "4 Skins",
+   "Sham 69",
    "Angelic Upstarts",
-   "Peter & The Test Tube Babies",
-   "The 4 Skins",
-   "Blitz"
+   "The Last Resort",
+   "U.K. Subs"
   ],
   "Cult Of Luna": [
-   "Amenra",
-   "Psychonaut",
-   "Neurosis",
-   "Russian Circles",
    "The Ocean",
-   "Dvne"
+   "Wayfarer",
+   "Wolves In The Throne Room",
+   "Rosetta",
+   "Dimscûa",
+   "Thy Catafalque"
   ],
   "D-A-D": [
-   "Thunder",
+   "Dizzy Mizz Lizzy",
+   "Magtens Korridorer",
    "Jesper Binzer",
-   "Ugly Kid Joe",
-   "Black Star Riders",
-   "Buckcherry",
-   "The Dead Daisies"
+   "Mustasch",
+   "The Sandmen",
+   "Pretty Maids"
   ],
   "DIIV": [
-   "Bdrmm",
-   "Sorry",
-   "Dry Cleaning",
-   "Ulrika Spacek",
-   "Just Mustard",
+   "Protomartyr",
+   "untitled (halo)",
+   "Chastity Belt",
+   "Wishy",
+   "Chalk",
    "Dummy"
   ],
-  "Daughtry": [],
+  "Daughtry": [
+   "Hinder",
+   "Lifehouse",
+   "3 Doors Down",
+   "Nickelback",
+   "Shinedown",
+   "Breaking Benjamin"
+  ],
   "De Staat": [
+   "Prins S. en De Geit",
    "Black Box Revelation",
-   "Blood Red Shoes",
-   "Triggerfinger",
-   "Bloc Party",
-   "Kula Shaker",
-   "Jack White"
+   "SONS",
+   "Wodan Boys",
+   "De Likt",
+   "Jett Rebel"
   ],
   "Dead By April": [
-   "From Ashes To New",
-   "Escape the Fate",
-   "Bad Wolves",
-   "Memphis May Fire",
-   "Asking Alexandria",
-   "OHKAYA"
+   "dEMOTIONAL",
+   "Escape The Day",
+   "Sonic Syndicate",
+   "Smash Into Pieces",
+   "THE DAY WE LEFT EARTH",
+   "Plan Three"
   ],
   "Dead Poet Society": [
+   "LEAP",
+   "Tigercub",
    "cleopatrick",
-   "HIMALAYAS",
-   "Highly Suspect",
+   "Royal Blood",
    "Nothing But Thieves",
-   "Badflower",
-   "BRKN LOVE"
+   "Sick Joy"
   ],
   "Dirty Honey": [
    "Goodbye June",
-   "Monster Truck",
+   "Mammoth",
    "Rival Sons",
-   "Silvertide",
-   "Richie Kotzen",
-   "Crown Lands"
+   "The Cold Stares",
+   "Ayron Jones",
+   "The Dead Daisies"
   ],
   "Dragged Into Sunlight": [
-   "Worm",
+   "Primitive Man",
+   "Portal",
+   "Hell",
    "Black Curse",
    "Mizmor",
-   "Regarde Les Hommes Tomber",
-   "Oranssi Pazuzu",
-   "Wiegedood"
+   "Spectral Voice"
   ],
   "DragonForce": [
-   "Powerwolf",
-   "Sabaton",
-   "HammerFall",
+   "Wind Rose",
+   "Rhapsody",
    "Gloryhammer",
-   "Sonata Arctica",
-   "Rhapsody of Fire"
+   "Sabaton",
+   "Powerwolf",
+   "Avenged Sevenfold"
   ],
   "Dream Theater": [
-   "Sons Of Apollo",
    "Symphony X",
-   "Bruce Dickinson",
-   "Vanden Plas",
-   "Iron Maiden",
-   "Pain of Salvation"
+   "Opeth",
+   "John Petrucci",
+   "Steve Vai",
+   "Porcupine Tree",
+   "Liquid Tension Experiment"
   ],
   "Dweezil Zappa": [
-   "George Lynch",
-   "Lemmy",
-   "Joe Lynn Turner",
-   "Gilby Clarke",
-   "Rock Heroes",
-   "Thunder"
+   "Steve Morse Band",
+   "Niacin",
+   "Dixie Dregs",
+   "Carl Palmer",
+   "John Paul Jones",
+   "Billy Sherwood"
   ],
   "Editors": [
-   "Bloc Party",
-   "Kasabian",
-   "Suede",
    "White Lies",
-   "The Veils",
-   "The Boxer Rebellion"
+   "Placebo",
+   "The War On Drugs",
+   "The Haunted Youth",
+   "The Boxer Rebellion",
+   "Nothing But Thieves"
   ],
   "Eivør": [
-   "Myrkur",
    "Kalandra",
-   "Wardruna",
+   "Myrkur",
    "Heilung",
-   "Theodor Bastard",
-   "Gealdýr"
+   "Wardruna",
+   "Kati Ran",
+   "Lindy-Fay Hella"
   ],
   "Elder": [
-   "Truckfighters",
-   "Stoned Jesus",
-   "MARS RED SKY",
-   "Monolord",
+   "SLIFT",
+   "REZN",
    "King Buffalo",
-   "Elephant Tree"
+   "Weedpecker",
+   "Russian Circles",
+   "Lowrider"
   ],
   "Enslaved": [
-   "Satyricon",
-   "Dimmu Borgir",
-   "Rotting Christ",
-   "Watain",
-   "Emperor",
-   "Borknagar"
+   "Wolves In The Throne Room",
+   "Mgła",
+   "Saor",
+   "Sworn",
+   "Yoth Iria",
+   "Vreid"
   ],
   "Five Finger Death Punch": [
-   "Disturbed",
-   "Godsmack",
    "Shinedown",
+   "Godsmack",
+   "Disturbed",
    "Bad Wolves",
-   "Stone Sour",
-   "Alter Bridge"
+   "Seether",
+   "Stone Sour"
   ],
   "Floor Jansen": [
-   "After Forever",
-   "Epica",
-   "Tarja Turunen",
-   "Sirenia",
+   "Delain",
    "Within Temptation",
-   "ReVamp"
+   "Charlotte Wessels",
+   "Tarja",
+   "After Forever",
+   "Epica"
   ],
   "Foo Fighters": [
    "Pearl Jam",
    "Red Hot Chili Peppers",
-   "The Smashing Pumpkins",
-   "Stone Temple Pilots",
-   "Incubus",
-   "Silverchair"
+   "Soundgarden",
+   "Audioslave",
+   "Nirvana",
+   "The Killers"
   ],
   "Frantic Amber": [
-   "The Agonist",
-   "Arch Enemy",
-   "Insomnium",
-   "Mors Principium Est",
-   "Omnium Gatherum",
-   "Rage Of Light"
+   "Okkultist",
+   "Lutharo",
+   "Defacing God",
+   "MIKAELA",
+   "Vintersea",
+   "Once Human"
   ],
   "Frozen Soul": [
-   "BAEST",
-   "Blood Red Throne",
-   "Immolation",
-   "Nile",
-   "Deicide",
-   "Bloodbath"
+   "Scorching Tomb",
+   "200 Stab Wounds",
+   "Fuming Mouth",
+   "Gatecreeper",
+   "Tribal Gaze",
+   "Immolation"
   ],
   "Funeral": [
-   "Yameii Online",
-   "twikipedia",
-   "Oaf1",
-   "Deko",
-   "Capoxxo",
-   "Sebii"
+   "Doom:VS",
+   "Shape Of Despair",
+   "Mournful Congregation",
+   "Before The Rain",
+   "October Tide",
+   "Isole"
   ],
   "General Surgery": [
-   "Cryptopsy",
-   "Baphomet",
-   "Iniquity",
-   "Asphyx",
-   "Pungent Stench",
-   "Morgoth"
+   "Haemorrhage",
+   "Blood",
+   "Dead Infection",
+   "Impaled",
+   "Galvanizer",
+   "Embalmer"
   ],
   "Getdown Services": [
+   "Fat Dog",
    "Yard Act",
-   "Dry Cleaning",
-   "Opus Kink",
    "Adult DVD",
-   "The Bug Club",
-   "BIG SPECIAL"
+   "Opus Kink",
+   "BIG SPECIAL",
+   "Gurriers"
   ],
-  "Good Charlotte": [],
+  "Good Charlotte": [
+   "blink-182",
+   "Yellowcard",
+   "The All-American Rejects",
+   "Jimmy Eat World",
+   "Sum 41",
+   "Bowling For Soup"
+  ],
   "Grade 2": [
-   "The Flatliners",
-   "Street Dogs",
-   "Anti-Flag",
-   "NOFX",
-   "The Unseen",
-   "Teenage Bottlerocket"
+   "The Drowns",
+   "Noi!se",
+   "The Meffs",
+   "Gimp Fist",
+   "The Briggs",
+   "Mobina Galore"
   ],
   "Graveyard": [
+   "Witchcraft",
+   "Greenleaf",
    "Kadavar",
-   "Blues Pills",
-   "The Heavy Eyes",
+   "Truckfighters",
    "Valley of the Sun",
-   "All Them Witches",
-   "Clutch"
+   "Asteroid"
   ],
   "Greta Van Fleet": [
-   "The Black Crowes",
-   "Tom Morello",
-   "The Temperance Movement",
-   "Dirty Honey",
-   "JAYLER",
-   "DOGSTAR"
+   "The Black Keys",
+   "Led Zeppelin",
+   "Royal Blood",
+   "Blue Öyster Cult",
+   "Rival Sons",
+   "Audioslave"
   ],
   "Gutalax": [
    "Brutal Sphincter",
@@ -10137,172 +10745,172 @@
    "Misery Index"
   ],
   "HENGE": [
-   "Goat",
-   "King Gizzard & The Lizard Wizard",
-   "Caleb Landry Jones",
-   "IDLES",
-   "Kenny Gray",
-   "Holiday Ghosts"
+   "Angine de Poitrine",
+   "The Claypool Lennon Delirium",
+   "Liminal",
+   "Opus Kink",
+   "Hollow Ship",
+   "MEULE"
   ],
   "Hammerfall": [
-   "Helloween",
    "Edguy",
-   "Gamma Ray",
-   "Blind Guardian",
-   "Primal Fear",
-   "Stratovarius"
+   "Avantasia",
+   "Manowar",
+   "Dream Evil",
+   "Bloodbound",
+   "Helloween"
   ],
   "Harakiri for the Sky": [
-   "Der Weg einer Freiheit",
-   "White Ward",
+   "Groza",
+   "Ellende",
    "Grima",
-   "Gaerea",
-   "Numenorean",
-   "Heretoir"
+   "Karg",
+   "Der Weg einer Freiheit",
+   "Numenorean"
   ],
   "Hardcore Superstar": [
-   "Steel Panther",
-   "Reckless Love",
-   "Shakra",
-   "Thundermother",
-   "Crashdiet",
-   "Sister Sin"
+   "Backyard Babies",
+   "Crashdïet",
+   "Mustasch",
+   "The Poodles",
+   "Danko Jones",
+   "Sator"
   ],
   "Heilung": [
    "Wardruna",
-   "Garmarna",
-   "Ivar Bjørnson & Einar Selvik",
-   "Nytt Land",
+   "Danheim",
+   "Eivør",
+   "Gealdýr",
    "SKÁLD",
-   "EIHWAR"
+   "A Tergo Lupi"
   ],
   "Hellripper": [
-   "Desaster",
-   "Bathory",
-   "Aura Noir",
-   "Archgoat",
-   "Goatwhore",
-   "Midnight"
+   "Midnight",
+   "Cruel Force",
+   "BÜTCHER",
+   "Wraith",
+   "Whiplash",
+   "Devastator"
   ],
   "Hollywood Undead": [
+   "My Darkest Days",
+   "SICK PUPPIES",
    "Deuce",
-   "Papa Roach",
-   "From Ashes To New",
-   "Three Days Grace",
-   "Escape the Fate",
-   "Falling In Reverse"
+   "Five Finger Death Punch",
+   "Falling In Reverse",
+   "Black Veil Brides"
   ],
   "Hällas": [
+   "Ashbury",
+   "Year Of The Goat",
    "The Devil's Blood",
-   "Green Lung",
-   "Villagers of Ioannina City",
+   "Night",
    "Witchcraft",
-   "Horisont",
-   "Corrosion of Conformity"
+   "Horisont"
   ],
   "I Prevail": [
-   "Asking Alexandria",
-   "Beartooth",
-   "Memphis May Fire",
    "Motionless In White",
    "We Came As Romans",
-   "Ice Nine Kills"
+   "Bad Omens",
+   "Beartooth",
+   "The Plot In You",
+   "Architects"
   ],
   "Iceage": [
+   "Cola",
    "Protomartyr",
-   "Dry Cleaning",
-   "BODEGA",
-   "Gilla Band",
-   "Ulrika Spacek",
-   "Yard Act"
+   "My New Band Believe",
+   "Friko",
+   "Man/Woman/Chainsaw",
+   "Kim Gordon"
   ],
   "Imminence": [
-   "Wage War",
-   "Of Mice & Men",
-   "We Came As Romans",
-   "The Amity Affliction",
+   "Currents",
    "Architects",
-   "Bury Tomorrow"
+   "The Plot In You",
+   "Make Them Suffer",
+   "Silent Planet",
+   "Wage War"
   ],
   "In Flames": [
    "Soilwork",
-   "Children of Bodom",
    "Dark Tranquillity",
-   "Arch Enemy",
+   "Children Of Bodom",
    "Trivium",
-   "PAIN"
+   "The Halo Effect",
+   "Arch Enemy"
   ],
   "Internal Bleeding": [
-   "Cryptopsy",
-   "Sanguisugabogg",
-   "200 Stab Wounds",
-   "Fulci",
-   "Gatecreeper",
-   "Undeath"
+   "Eternal Suffering",
+   "Dehumanized",
+   "Mortal Decay",
+   "Regurgitation",
+   "Inveracity",
+   "Prophecy"
   ],
   "Iron Savior": [
-   "HammerFall",
-   "AXXIS",
+   "Crystal Eyes",
+   "Brainstorm",
+   "Kai Hansen",
    "Primal Fear",
-   "Firewind",
-   "Masterplan",
-   "Gamma Ray"
+   "Grave Digger",
+   "Astral Doors"
   ],
   "Jethro Tull": [
-   "Wishbone Ash",
-   "Yes",
    "Emerson, Lake & Palmer",
-   "The Who",
-   "Manfred Mann's Earth Band",
-   "Kansas"
+   "Wishbone Ash",
+   "Focus",
+   "Traffic",
+   "Uriah Heep",
+   "Blind Faith"
   ],
   "Judas Priest": [
    "Dio",
-   "Accept",
-   "Saxon",
-   "Black Sabbath",
    "Iron Maiden",
-   "W.A.S.P."
+   "Motörhead",
+   "Accept",
+   "Megadeth",
+   "Rainbow"
   ],
   "KMFDM": [
-   "Chemlab",
-   "Genitorturers",
-   "MDFMK",
-   "Pigface",
-   "PIG",
-   "My Life With the Thrill Kill Kult"
+   "Miss Construction",
+   "And One",
+   "She Wants Revenge",
+   "Ashbury Heights",
+   "Devi McCallion",
+   "Caustic"
   ],
   "Kalandra": [
-   "eivør",
-   "Dzivia",
-   "Osi And The Jupiter",
-   "Wardruna",
-   "Peter Gundry",
-   "Myrkur"
+   "Eivør",
+   "Myrkur",
+   "Elinborg",
+   "CLANN",
+   "Lindy-Fay Hella",
+   "Heilung"
   ],
   "Kaleo": [
-   "Barns Courtney",
-   "AWOLNATION",
-   "JJ Wilde",
-   "The Lumineers",
-   "Manchester Orchestra",
-   "Billy Raffoul"
+   "X Ambassadors",
+   "Rag'n'Bone Man",
+   "Portugal. The Man",
+   "Vance Joy",
+   "Bishop Briggs",
+   "Hozier"
   ],
   "Kamelot": [
-   "Sonata Arctica",
    "Avantasia",
-   "Rhapsody of Fire",
+   "Delain",
    "Epica",
-   "Xandria",
-   "Delain"
+   "Sonata Arctica",
+   "Masterplan",
+   "Xandria"
   ],
   "Kanonenfieber": [
-   "Tryglav",
-   "Anaal Nathrakh",
-   "Versatile",
-   "Nekrogoblikon",
-   "AkiaveL",
-   "Behemoth"
+   "Non Est Deus",
+   "Leipa",
+   "1914",
+   "Amon Amarth",
+   "Orbit Culture",
+   "Groza"
   ],
   "Katatonia": [
    "Soen",
@@ -10685,7 +11293,47 @@
   "The Mission": [],
   "Vanir": [],
   "ZZ Top": [],
-  "Zeke": []
+  "Zeke": [],
+  "Ane Brun": [
+   "Antony & The Johnsons",
+   "Alela Diane",
+   "Anna Ternheim",
+   "Julia Stone",
+   "Emilíana Torrini",
+   "Fink"
+  ],
+  "Baby Lasagna": [
+   "Lavina",
+   "Jonathan Young",
+   "Joker Out",
+   "Alexandra Căpitănescu",
+   "Lyric Noel",
+   "Dyya"
+  ],
+  "Bon Jovi": [
+   "Aerosmith",
+   "Guns N' Roses",
+   "Bryan Adams",
+   "Journey",
+   "Queen",
+   "Scorpions"
+  ],
+  "Christone 'Kingfish' Ingram": [
+   "Buddy Guy",
+   "Walter Trout",
+   "Colin James",
+   "Robben Ford",
+   "Jonny Lang",
+   "Popa Chubby"
+  ],
+  "Fall Out Boy": [
+   "Panic! At The Disco",
+   "All Time Low",
+   "My Chemical Romance",
+   "The All-American Rejects",
+   "Paramore",
+   "Green Day"
+  ]
  },
  "RA_datum": {
   "Afsky": "2026-12-16",
@@ -10817,7 +11465,12 @@
   "The Mission": "2026-12-16",
   "Vanir": "2026-12-16",
   "ZZ Top": "2026-12-16",
-  "Zeke": "2026-12-16"
+  "Zeke": "2026-12-16",
+  "Ane Brun": "2026-12-16",
+  "Baby Lasagna": "2026-12-16",
+  "Bon Jovi": "2026-12-16",
+  "Christone 'Kingfish' Ingram": "2026-12-16",
+  "Fall Out Boy": "2026-12-16"
  },
  "WP": {
   "Afsky": {
@@ -12435,6 +13088,128 @@
    "o": "Massachusetts",
    "w": "https://sv.wikipedia.org/wiki/Staind",
    "q": "Q266496",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Ane Brun": {
+   "d": "Norsk sångerska och låtskrivare",
+   "w": "https://sv.wikipedia.org/wiki/Ane_Brun",
+   "q": "Q256783",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Baby Lasagna": {
+   "d": "Kroatisk sångare, låtskrivare och musikproducent",
+   "w": "https://sv.wikipedia.org/wiki/Baby_Lasagna",
+   "q": "Q124157590",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Christone 'Kingfish' Ingram": {
+   "d": "American blues guitarist and singer",
+   "w": "https://en.wikipedia.org/wiki/Christone_%22Kingfish%22_Ingram",
+   "q": "Q54861657",
+   "t": "2026-12-16"
+  },
+  "Karnivool": {
+   "d": "Australian rock band",
+   "y": 1997,
+   "o": "Perth",
+   "w": "https://en.wikipedia.org/wiki/Karnivool",
+   "q": "Q912678",
+   "t": "2026-12-16"
+  },
+  "Kings of Leon": {
+   "d": "American rock band",
+   "y": 1999,
+   "o": "Nashville",
+   "w": "https://sv.wikipedia.org/wiki/Kings_of_Leon",
+   "q": "Q192486",
+   "t": "2026-12-16"
+  },
+  "Marilyn Manson": {
+   "d": "Amerikansk sångare",
+   "w": "https://sv.wikipedia.org/wiki/Marilyn_Manson",
+   "q": "Q186327",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Northlane": {
+   "d": "Australian metalcore band",
+   "y": 2009,
+   "o": "Sydney",
+   "w": "https://en.wikipedia.org/wiki/Northlane",
+   "q": "Q7059558",
+   "t": "2026-12-16"
+  },
+  "Oasis": {
+   "d": "Brittiskt rockband",
+   "y": 1991,
+   "o": "Manchester",
+   "w": "https://sv.wikipedia.org/wiki/Oasis",
+   "q": "Q382890",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "ROLE MODEL": {
+   "d": "Amerikansk sångare och låtskrivare",
+   "w": "https://sv.wikipedia.org/wiki/Role_Model",
+   "q": "Q110732557",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "She Wants Revenge": {
+   "d": "American band",
+   "y": 2005,
+   "o": "Los Angeles",
+   "w": "https://en.wikipedia.org/wiki/She_Wants_Revenge",
+   "q": "Q782916",
+   "t": "2026-12-16"
+  },
+  "Silica Gel": {
+   "d": "South Korean indie rock band",
+   "w": "https://en.wikipedia.org/wiki/Silica_Gel_(band)",
+   "q": "Q122294833",
+   "t": "2026-12-16"
+  },
+  "Stand Atlantic": {
+   "d": "Australian pop punk band",
+   "y": 2012,
+   "w": "https://en.wikipedia.org/wiki/Stand_Atlantic",
+   "q": "Q46850299",
+   "t": "2026-12-16"
+  },
+  "Tarja Turunen": {
+   "d": "Finländsk sångerska",
+   "w": "https://sv.wikipedia.org/wiki/Tarja_Turunen",
+   "q": "Q484540",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "The Animals": {
+   "d": "Brittiskt rockband",
+   "y": 1962,
+   "o": "Newcastle upon Tyne",
+   "w": "https://sv.wikipedia.org/wiki/The_Animals",
+   "q": "Q131422",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Thirty Seconds To Mars": {
+   "d": "Amerikanskt rockband",
+   "y": 1998,
+   "o": "Los Angeles",
+   "w": "https://sv.wikipedia.org/wiki/Thirty_Seconds_to_Mars",
+   "q": "Q40585",
+   "sv": true,
+   "t": "2026-12-16"
+  },
+  "Wolf Parade": {
+   "d": "Kanadensisk musiker",
+   "y": 2003,
+   "o": "Montreal",
+   "w": "https://sv.wikipedia.org/wiki/Wolf_Parade",
+   "q": "Q607581",
    "sv": true,
    "t": "2026-12-16"
   }
