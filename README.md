@@ -10,6 +10,9 @@ Sajten uppdateras automatiskt måndag, onsdag och fredag morgon av GitHub Action
 3. lägger in nya rock- och metalkonserter (populära band och gränsfall enligt Deezer),
 4. uppdaterar line-up för svenska festivaler och lägger till nya rock- och metalfestivaler från spelning.se,
 5. hämtar topplåtar och bandbilder (Spotify och Deezer; MusicBrainz ser till att rätt band väljs när flera heter likadant),
+   samt bandens ursprungsland (Wikidata via Spotify-ID, annars MusicBrainz) och månadslyssnare på Spotify
+   (Music Metrics Vault, eller streamclout.io:s API om hemligheten `STREAMCLOUT_API_KEY` finns; gratisnyckel
+   på streamclout.io/api). Lyssnarsiffror hämtas om var 30:e dag, högst 60 band per körning,
 6. tar bort konserter och festivaler som redan har varit (de sparas i `arkiv.json`),
 7. bygger `data.js` och publicerar sajten.
 
