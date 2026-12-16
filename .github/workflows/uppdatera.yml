@@ -38,6 +38,10 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
         run: python3 verktyg/konsert.py auto
+      - name: Skapa miniatyrer för nya bandbilder
+        # Hoppar över miniatyrer som redan finns. Går det fel visas listan med de stora bilderna.
+        continue-on-error: true
+        run: python3 verktyg/miniatyrer.py
       - name: Skicka nyhetsbrev om nya konserter
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
         # Utan dem skickas i stället ett ärende (issue), så att GitHub mejlar en enkel lista.
