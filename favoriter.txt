@@ -1,0 +1,2 @@
+# Dina favoritband, ett per rad. Får de en ny spelning står de först i mejlet.
+# Rader som börjar med # räknas inte.
