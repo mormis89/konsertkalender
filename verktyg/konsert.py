@@ -556,7 +556,7 @@ def geokoda_stader(kal, max_antal=25):
                      and not re.search(r"flera|se orten|från ", c["c"], re.I)})
     for stad in saknas[:max_antal]:
         land = next((c["co"] for c in kal["C"] if c["c"] == stad), "")
-        kod = {"Sverige": "se", "Danmark": "dk", "Norge": "no", "Finland": "fi"}.get(land, "")
+        kod = next((k.lower() for k, v in ISOLAND.items() if v == land), "")
         q = urllib.parse.urlencode({"q": stad, "format": "json", "limit": 1, "countrycodes": kod})
         try:
             svar = hamta_json(f"https://nominatim.openstreetmap.org/search?{q}", forsok=1)
