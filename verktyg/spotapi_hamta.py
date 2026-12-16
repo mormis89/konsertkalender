@@ -4,6 +4,10 @@ skriver spotapi.json. Körs i ett EGET jobb utan hemligheter och utan skrivrätt
 SpotAPI är tredjepartskod. Uppdateringen (konsert.py) läser filen och faller tillbaka på Deezer,
 streamclout och Music Metrics Vault för det som saknas, så sajten går aldrig sönder om detta fallerar.
 
+Hämtar bara det som behövs: full artistinfo för NYA band (och kandidatband som inte är med än) samt för band
+vars siffror är äldre än UPPDATERA_EFTER dagar (högst MAX_UPPDATERA per körning, äldst först). Resten sparas
+redan i band.json/kalender.json och behöver inte hämtas om varje gång.
+
 Användning: python3 verktyg/spotapi_hamta.py [utfil]
 Innehåll: band (per Spotify-ID: lyssnare, följare, topplåtar, liknande, bild), sok (bandnamn -> ID för
 band utan ID) och spellistor (festival -> kandidater)."""
@@ -15,6 +19,9 @@ import konsert as K  # bara hjälpfunktioner (norm, huvudband); gör inga anrop 
 UT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(K.DATA, "spotapi.json")
 MAX_MIN = float(os.environ.get("SPOTAPI_MAX_MIN", "25"))
 MAX_I_RAD_FEL = 8
+UPPDATERA_EFTER = int(os.environ.get("SPOTAPI_UPPDATERA_EFTER", "25"))  # dagar; månadsgränsen i konsert.py är 30
+MAX_UPPDATERA = int(os.environ.get("SPOTAPI_MAX_UPPDATERA", "60"))  # per körning, så att en månads band sprids ut
+MAX_KANDIDATER = 250  # första körningen tar flest; funna band sparas i band.json och är sedan klara
 START = time.time()
 
 
@@ -78,13 +85,37 @@ async def band_data(kl, sid):
     return ut
 
 
-async def hamta_band(kl, kal, db, ut):
-    kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
-    sidar = {}
+def att_hamta(kommande, kal, db):
+    """Band som behöver full hämtning: nya (inga SpotAPI-data sparade) först, sedan de som är äldre än
+    UPPDATERA_EFTER dagar, äldst först och högst MAX_UPPDATERA. Ger (band->ID, antal nya, antal uppdateringar)."""
+    gräns = (K.IDAG - dt.timedelta(days=UPPDATERA_EFTER)).isoformat()
+    nya, gamla = [], []
     for b in kommande:
         sid = kal["SID"].get(b) or db.get(b, {}).get("spotify")
-        if sid:
-            sidar[b] = sid
+        if not sid:
+            continue
+        post = db.get(b, {})
+        senast = post.get("hamtad") if post.get("kalla") == "spotapi" and post.get("lyssnare") else None
+        if not senast:
+            nya.append((b, sid))
+        elif senast < gräns:
+            gamla.append((senast, b, sid))
+    gamla = sorted(gamla)[:MAX_UPPDATERA]
+    return dict(nya + [(b, sid) for _, b, sid in gamla]), len(nya), len(gamla)
+
+
+async def sok_artist(kl, namn):
+    """Spotify-ID för exakt namnträff i sökningen (första träffen), annars None."""
+    res = await (await kl()).search(namn, types="artist", limit=10)
+    for h in res.artists:
+        if K.norm(h.name) == K.norm(namn):
+            return h.uri.rsplit(":", 1)[-1]
+    return None
+
+
+async def hamta_band(kl, kal, db, ut):
+    kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
+    sidar, n_nya, n_gamla = att_hamta(kommande, kal, db)
     ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
     for b, sid in sidar.items():
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
@@ -100,26 +131,62 @@ async def hamta_band(kl, kal, db, ut):
             print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
             await asyncio.sleep(3)
         await asyncio.sleep(0.4)
-    ut["statistik"] = {"band_efterfragade": len(sidar), "band_klara": klara, "fel": fel}
-    print(f"Band: {klara} av {len(sidar)} hämtade, {fel} fel.")
+    ut["statistik"] = {"band_efterfragade": len(sidar), "band_klara": klara, "fel": fel,
+                       "nya": n_nya, "uppdateringar": n_gamla,
+                       "hoppade_over": len(kommande) - len(sidar)}
+    print(f"Band: {klara} av {len(sidar)} hämtade ({n_nya} nya, {n_gamla} månadsuppdateringar), "
+          f"{fel} fel. {len(kommande) - len(sidar)} band hoppades över, de är redan sparade.")
     # band utan Spotify-ID: exakt namnträff i sökningen (samma regel som förut)
     ut["sok"] = {}
-    saknas = [b for b in kommande if b not in sidar and not db.get(b, {}).get("spotify_fel")]
+    saknas = [b for b in kommande if not kal["SID"].get(b) and not db.get(b, {}).get("spotify")
+              and not db.get(b, {}).get("spotify_fel")]
     for b in saknas[:60]:
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
         try:
-            res = await (await kl()).search(b, types="artist", limit=10)
-            for h in res.artists:
-                if K.norm(h.name) == K.norm(b):
-                    ut["sok"][b] = h.uri.rsplit(":", 1)[-1]
-                    break
+            sid = await sok_artist(kl, b)
+            if sid:
+                ut["sok"][b] = sid
             fel_i_rad = 0
         except Exception as e:  # noqa: BLE001
             fel_i_rad += 1
             print(f"  sökning {b}: {type(e).__name__}")
             await kl.stang()
         await asyncio.sleep(0.4)
+
+
+async def hamta_kandidater(kl, kal, db, ut):
+    """Nya band från konsertkällorna (inte med i kalendern än): lyssnare från Spotify i stället för Deezer.
+    Bandlistan kommer från konsert.py rapport --samla. Resultat: sok (namn -> ID) och band (ID -> data)."""
+    try:
+        bandlista = sorted(K.cmd_rapport(["--samla"]) or [])
+    except Exception as e:  # noqa: BLE001  (inga kandidater betyder bara att Deezer används som förut)
+        print(f"Kandidatlistan kunde inte tas fram ({type(e).__name__}: {e}); Deezer används för nya band.")
+        return
+    bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel")][:MAX_KANDIDATER]
+    fel_i_rad, klara, hittade = 0, 0, 0
+    for b in bandlista:
+        if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
+            print("Avbryter kandidatkontrollen (tid eller för många fel i rad).")
+            break
+        sid = ut["sok"].get(b) or db.get(b, {}).get("spotify")
+        try:
+            if not sid:
+                sid = await sok_artist(kl, b)
+                await asyncio.sleep(0.4)
+            if sid:
+                if sid not in ut["band"]:
+                    ut["band"][sid] = await band_data(kl, sid)
+                    await asyncio.sleep(0.4)
+                ut["sok"][b] = sid
+                hittade += 1
+            fel_i_rad, klara = 0, klara + 1
+        except Exception as e:  # noqa: BLE001
+            fel_i_rad += 1
+            await kl.stang()
+            print(f"  kandidat {b}: {type(e).__name__}: {str(e)[:100]}")
+            await asyncio.sleep(3)
+    print(f"Kandidatband: {klara} av {len(bandlista)} kontrollerade mot Spotify, {hittade} hittades.")
 
 
 async def hamta_spellistor(kl, kal, ut):
@@ -182,6 +249,7 @@ async def main():
     kl = Klient(Catalogue)
     try:
         await hamta_band(kl, kal, db, ut)
+        await hamta_kandidater(kl, kal, db, ut)
         await hamta_spellistor(kl, kal, ut)
     finally:
         await kl.stang()

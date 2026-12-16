@@ -38,12 +38,20 @@ jobs:
           python-version: "3.12"
       - name: Installera SpotAPI (granskad, fastlåst version)
         run: pip install "git+https://github.com/Aran404/SpotAPI.git@f692e1adccd4212c96de8b7175f39d14f90dcf7a"
-      - name: Hämta lyssnare, topplåtar, liknande artister, bilder och spellistor
+      - name: Hämta konserter (nya band kontrolleras mot Spotify, och uppdateringen slipper hämta dem igen)
+        # Går det fel hämtar uppdateringen konserterna själv, och nya band kontrolleras mot Deezer.
+        continue-on-error: true
+        run: python3 verktyg/konsert.py hamta
+      - name: Hämta Spotify-data för nya band, månadens uppdateringar och spellistor
+        # Bara nya band och band vars siffror är över 25 dagar gamla hämtas; resten är redan sparat.
         run: python3 verktyg/spotapi_hamta.py spotapi.json
       - uses: actions/upload-artifact@v4
         with:
           name: spotapi
-          path: spotapi.json
+          path: |
+            spotapi.json
+            kallor.json
+            kallhalsa.json
           retention-days: 3
 
   uppdatera:
