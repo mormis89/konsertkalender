@@ -135,6 +135,32 @@ nav button svg{width:1.6rem;height:1.6rem}nav button.on{color:var(--ac)}
 .dgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.6rem,1fr));gap:.3rem}
 .dsb{display:flex;flex-direction:column;align-items:center;gap:.4rem;border:0;background:none;padding:.4rem 0;color:inherit;text-decoration:none;font-size:.74rem;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
 .dsi{width:3.1rem;height:3.1rem;border-radius:50%;display:grid;place-items:center;color:#fff}.dsi svg{width:1.6rem;height:1.6rem}
+
+/* putsning: hover, Spotify-märkning, spelningsbadge */
+.sg .spa svg{width:.95em;height:.95em;color:#1DB954;margin:0 .35rem -.12em 0;vertical-align:baseline}
+.xi small.spn{display:block;margin-top:.1rem;color:var(--mu);font-size:.78rem}
+.sg a.f{display:inline-flex;align-items:center;gap:.1rem;padding:.2rem .35rem .2rem .7rem;background:var(--bg);border:1.5px solid var(--ac);color:inherit}
+.sg a.f .on{display:inline-flex;align-items:center;gap:.25rem;margin:0 0 0 .45rem;padding:.12rem .5rem;border-radius:999px;background:var(--ac);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.01em}
+.sg a.f .on svg{width:.85em;height:.85em;margin:0;color:#fff}
+@media(hover:hover){
+.r{transition:background .15s}.r:hover{background:var(--soft)}
+.r .th{transition:transform .2s,box-shadow .2s}.r:hover .th{transform:scale(1.06) rotate(-1.5deg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.r:hover .ch{translate:3px 0;color:var(--ink)}.ch{transition:rotate .2s,translate .2s,color .15s}
+.fb,.op,.pill,.more,.btns a,.btns button,.vw button,.tdb,.dsb{transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+.fb:hover,.op:hover,.more:hover,.pill:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.fb.on:hover,.op.on:hover{background:var(--ink);color:var(--bg)}
+.btns a:hover,.btns button:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.15);border-color:var(--ink)}
+.btns a.go:hover{filter:brightness(1.1);border-color:var(--red)}
+.vw button:hover:not(.on){color:var(--ink)}
+.tdb:hover{filter:brightness(1.1);transform:translateY(-1px)}.td:hover{background:var(--soft)}
+.sg a{transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}.sg a:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.15);border-color:var(--ink)}
+.sg a.spa:hover{border-color:#1DB954}.sg a.f:hover{border-color:var(--ac);filter:brightness(1.05)}
+.top3 a:hover,.inl a:hover,.src a:hover,.intro button:hover{color:var(--ac);text-decoration:underline}
+.dsb:hover .dsi{transform:scale(1.1)}.dsi{transition:transform .15s}
+nav button:hover{color:var(--ink)}nav button.on:hover{color:var(--ac)}
+.kp-i:hover .kp-p{transform:scale(1.06)}.kp-p{transition:transform .15s}
+}
+.vw button:focus-visible,.sg a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style></head><body>
 <main>
 <header>
@@ -156,9 +182,9 @@ Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details
 </header>
 <div class="srch" id="srchb"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Sök band eller stad" aria-label="Sök"></label>
 <button class="fb" id="fb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter<b id="fn" hidden></b></button>
-<button class="fb nb" id="nb" title="Visa spelningar nära dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="nbt">Nära mig</span></button><button class="fb ic2" id="vt" aria-label="Visa karta" title="Visa karta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button></div>
+<button class="fb nb" id="nb" title="Visa spelningar nära dig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="nbt">Nära mig</span></button></div>
 <div class="act" id="act"></div>
-<div class="cntw" id="cntw"><div class="cnt" id="cnt"></div></div>
+<div class="cntw" id="cntw"><div class="cnt" id="cnt"></div><div class="vw" role="group" aria-label="Visa som"><button id="vl" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lista</button><button id="vm" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Karta</button></div></div>
 <div id="map" aria-label="Karta över spelningar"></div>
 <div id="out"></div>
 </main>
@@ -321,10 +347,10 @@ function clean(nt){return String(nt||"").replace(/NY i kalendern(, delvis lista)
 function fdesc(x){const t=x.ds||clean(x.nt);return t?'<p class="desc">'+e(t)+'</p>':''}
 function bands(x,k,all){const L=all?x.b:x.b.slice(0,12);return L.map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener"'+(K.fav(q)?' class="f"':'')+'>'+e(q)+'</a>').join("")+(x.b.length>12?'<button class="sm" data-all="'+k+'" data-open="'+(all?1:0)+'">'+(all?'Visa färre':'+'+(x.b.length-12)+' till')+'</button>':'')}
 function lisShort(x){const t=LS[x.a];if(t){const m=String(t).match(/(\d[\d ,]*)\s*(miljoner)?/);if(m)return m[1].trim()+(m[2]?" milj.":"")+" lyssnare"}const n=typeof DF!="undefined"&&(DF[x.a]||DF[x.a.replace(/\s*\(.*\)\s*$/,"")]);return n?(n>=1e6?String(Math.round(n/1e5)/10).replace(".",",")+" milj.":K.nf(n))+" fans på Deezer":""}
-function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).filter(Boolean).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener">'+e(b)+'</a>').join(", ")}
+function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).filter(Boolean).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>').join(", ")}
 const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
 function similar(x){const R=(typeof RA!="undefined"&&(RA[x.a]||RA[x.a.replace(/\s*\(.*\)\s*$/,"")]))||[];if(!R.length)return"";
-return'<div>'+IC.users+'<span>Liknande artister<span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Spelar '+e(c.d)+'">'+e(b)+'<span class="on">spelar</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener">'+e(b)+'</a>'}).join("")+'</span></span></div>'}
+return'<div>'+IC.users+'<span>Liknande artister<small class="spn">Länkarna öppnar Spotify</small><span class="sg" style="margin:.35rem 0 0">'+R.map(b=>{const c=INC[b.toLowerCase()];return c?'<a href="#'+slug(c)+'" class="f" title="Spelar '+e(c.d)+'">'+e(b)+'<span class="on">'+IC.cal+'Spelar '+e(c.d)+'</span></a>':'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>'}).join("")+'</span></span></div>'}
 function tourList(T){return'<div class="tl"><div class="tlh">Turnén · '+T.length+' datum</div>'+T.map(y=>{const d=K.dt(y.i),st=K.status(y),pr=K.price(y),so=K.soldOut(y),km=NR.o&&dist(y)!=null?kmTxt(dist(y)):"";
 return'<div class="td'+(so?' so':'')+'"><span class="tdd"><b>'+(+y.i.slice(8))+'</b><i>'+K.MO[d.getMonth()]+'</i></span><span class="tdt"><b>'+e(y.c)+(K.isNew(y)?' <span class="ny">Ny</span>':'')+'</b><small>'+e([y.v,K.WDL[d.getDay()],km,st||pr].filter(Boolean).join(" · "))+'</small></span><a class="tdb" href="'+K.safe(y.u)+'" target="_blank" rel="noopener">'+(so?'Slutsålt':'Biljetter')+'</a></div>'}).join("")+'</div>'}
 /* Spellistor: färdig lista från Spotify (SP, hittas av uppdateringsskriptet), annars "Skapa spellista" som
@@ -392,9 +418,9 @@ const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=="dark
 function tiles(){if(!MAP)return;$("map").classList.toggle("dk",dark());if(TL)return;TL=LL.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAP)}
 function loadLeaflet(cb){if(LL)return cb();const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);
 const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.onload=()=>{LL=window.L;cb()};s.onerror=()=>{toast("Kartan kunde inte laddas. Kolla nätet och försök igen.");setView(false)};document.head.appendChild(s)}
-function setView(m){mapOn=m;document.body.classList.toggle("mapon",m);$("map").classList.toggle("on",m);$("vt").innerHTML=m?VLI:VMI;$("vt").className="fb ic2"+(m?" on":"");$("vt").title=m?"Visa lista":"Visa karta";$("vt").setAttribute("aria-label",$("vt").title);
-if(m){const y=$("map").getBoundingClientRect().top+scrollY-$("srchb").offsetHeight-8;scrollTo({top:y,behavior:"smooth"});loadLeaflet(()=>{lastFit="";drawMap()})}}
-const VMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',VLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>';$("vt").onclick=()=>setView(!mapOn);
+function setView(m){mapOn=m;document.body.classList.toggle("mapon",m);$("map").classList.toggle("on",m);$("vl").classList.toggle("on",!m);$("vm").classList.toggle("on",m);$("vl").setAttribute("aria-pressed",!m);$("vm").setAttribute("aria-pressed",m);
+if(m){const y=$("cntw").getBoundingClientRect().top+scrollY-$("srchb").offsetHeight-6;scrollTo({top:y,behavior:"smooth"});loadLeaflet(()=>{lastFit="";drawMap()})}}
+$("vl").onclick=()=>setView(false);$("vm").onclick=()=>setView(true);
 function spots(x){if(x.n&&FC[x.n])return FC[x.n].map(p=>[p[0],p[1],p[2]||K.city(x)]);const p=where(x);return p?[[p[0],p[1],K.city(x)]]:[]}
 let GR=[];
 function popHtml(g,f){const n=g.L.length,km=NR.o?kmTxt(hav(NR.o.p,g.p))+" bort":"";
