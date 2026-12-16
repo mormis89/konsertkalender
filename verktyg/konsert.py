@@ -68,7 +68,18 @@ def skriv(p, d):
     os.replace(tmp, p)
 
 
-def hamta_json(url, forsok=3):
+VANTA = (3, 10, 30, 60)  # sekunder mellan försöken: tillfälliga fel brukar gå över inom en minut
+
+
+def tillfalligt(e):
+    """Sant för fel som brukar gå över av sig själva: nätverk, tidsgräns, 5xx och 'för många anrop'."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code in (403, 408, 425, 429)
+    return True
+
+
+def hamta_json(url, forsok=4):
+    """JSON från en adress. Tillfälliga fel provas igen med allt längre väntan (3, 10, 30 s)."""
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (konsertkalender)",
                                                "Accept": "application/json"})
     for n in range(forsok):
@@ -76,9 +87,10 @@ def hamta_json(url, forsok=3):
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except Exception as e:  # noqa: BLE001
-            if n == forsok - 1:
+            if n == forsok - 1 or not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(2 * (n + 1))
+            print(f"  nytt försök om {VANTA[n]} s ({e})", file=sys.stderr)
+            time.sleep(VANTA[n])
 
 
 def norm(s):
@@ -213,39 +225,46 @@ def spelning_biljett(url):
 def hamta_livenation(regler):
     ut = []
     for sajt in regler["livenation"]:
-        sida = 1
-        while True:
-            q = urllib.parse.urlencode({"culture": sajt["culture"], "genres": sajt["genre"], "page": sida})
-            d = hamta_json(f"https://www.{sajt['domän']}/__api/search/events?{q}")
-            docs = d.get("documents") or []
-            for e in docs:
-                if e.get("isDeleted"):
-                    continue
-                lineup = e.get("lineup") or []
-                ven = e.get("venue") or {}
-                tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
-                lank = next((t.get("ticketUrl") or t.get("url") for t in tickets
-                             if t.get("ticketUrl") or t.get("url")), None)
-                pris = next((f"{t['priceFrom']} {t.get('currencyCode', '')}".strip()
-                             for t in tickets if t.get("priceFrom")), None)
-                ut.append({
-                    "kalla": sajt["domän"], "kalla_id": e["id"],
-                    "datum": e["eventDate"][:10], "namn": e["name"],
-                    "band": unika([p["name"] for p in lineup]) or [e["name"]],
-                    "spotify": {p["name"]: p.get("spotifyId") for p in lineup if p.get("spotifyId")},
-                    "land": LANDNAMN.get(ven.get("country"), ven.get("country")),
-                    "stad": stad(ven.get("city")),
-                    "arena": ven.get("name"),
-                    "lat": ven.get("latitude"), "lon": ven.get("longitude"),
-                    "genrer": [g.get("key") for g in e.get("genres") or []],
-                    "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
-                    "pris": pris,
-                    "biljett": lank,
-                    "lank": f"https://www.{sajt['domän']}{e.get('url', '')}",
-                })
-            if sida * 20 >= d.get("total", 0) or not docs:
-                break
-            sida += 1
+        ut += hamta_livenation_sajt(sajt)
+    return ut
+
+
+def hamta_livenation_sajt(sajt):
+    """En Live Nation-sajt (livenation.se eller livenation.dk)."""
+    ut = []
+    sida = 1
+    while True:
+        q = urllib.parse.urlencode({"culture": sajt["culture"], "genres": sajt["genre"], "page": sida})
+        d = hamta_json(f"https://www.{sajt['domän']}/__api/search/events?{q}")
+        docs = d.get("documents") or []
+        for e in docs:
+            if e.get("isDeleted"):
+                continue
+            lineup = e.get("lineup") or []
+            ven = e.get("venue") or {}
+            tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
+            lank = next((t.get("ticketUrl") or t.get("url") for t in tickets
+                         if t.get("ticketUrl") or t.get("url")), None)
+            pris = next((f"{t['priceFrom']} {t.get('currencyCode', '')}".strip()
+                         for t in tickets if t.get("priceFrom")), None)
+            ut.append({
+                "kalla": sajt["domän"], "kalla_id": e["id"],
+                "datum": e["eventDate"][:10], "namn": e["name"],
+                "band": unika([p["name"] for p in lineup]) or [e["name"]],
+                "spotify": {p["name"]: p.get("spotifyId") for p in lineup if p.get("spotifyId")},
+                "land": LANDNAMN.get(ven.get("country"), ven.get("country")),
+                "stad": stad(ven.get("city")),
+                "arena": ven.get("name"),
+                "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+                "genrer": [g.get("key") for g in e.get("genres") or []],
+                "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
+                "pris": pris,
+                "biljett": lank,
+                "lank": f"https://www.{sajt['domän']}{e.get('url', '')}",
+            })
+        if sida * 20 >= d.get("total", 0) or not docs:
+            break
+        sida += 1
     return ut
 
 
@@ -375,23 +394,85 @@ def geokoda_stader(kal, max_antal=25):
 
 # ---------- kommandon ----------
 
+KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "spelning.se": "spelning.se",
+            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe"}
+OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
+
+
+def kallor_att_hamta(regler):
+    """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
+    så att ett fel på den ena inte tar bort den andra."""
+    doman = list(dict.fromkeys(s["domän"] for s in regler["livenation"]))
+    ut = [(KALLNAMN.get(d, d), lambda r, d=d: [e for s in r["livenation"] if s["domän"] == d
+                                                for e in hamta_livenation_sajt(s)])
+          for d in doman]
+    return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe)]
+
+
 def cmd_hamta(_args):
     regler = las(REGLER)
-    alla, fel = [], []
-    for namn, f in (("Live Nation", hamta_livenation), ("spelning.se", hamta_spelning),
-                    ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe)):
-        try:
-            r = f(regler)
-            print(f"{namn}: {len(r)} evenemang")
-            if not r:
-                fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
-            alla += r
-        except Exception as e:  # noqa: BLE001
-            fel.append(f"{namn}: {e}")
-            print(f"FEL {namn}: {e}", file=sys.stderr)
+    alla, fel, antal = [], [], {}
+    for namn, f in kallor_att_hamta(regler):
+        for forsok in (1, 2):
+            fest_fore = len(FESTIVALER_FRAN_SPELNING)
+            try:
+                r = f(regler)
+                break
+            except Exception as e:  # noqa: BLE001
+                del FESTIVALER_FRAN_SPELNING[fest_fore:]  # inga halva listor från ett avbrutet försök
+                if forsok == 1:
+                    print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
+                    time.sleep(OMFORSOK_KALLA)
+                    continue
+                r = None
+                fel.append(f"{namn}: {e}")
+                print(f"FEL {namn}: {e}", file=sys.stderr)
+        if r is None:
+            antal[namn] = None
+            continue
+        print(f"{namn}: {len(r)} evenemang")
+        antal[namn] = len(r)
+        if not r:
+            fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
+        alla += r
     print(f"Festivaler från spelning.se: {len(FESTIVALER_FRAN_SPELNING)}")
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
-                   "festivaler": FESTIVALER_FRAN_SPELNING})
+                   "festivaler": FESTIVALER_FRAN_SPELNING, "antal": antal})
+    spara_halsa(antal)
+
+
+KALLHALSA = os.path.join(DATA, "kallhalsa.json")
+
+
+def spara_halsa(antal):
+    """Antal evenemang per källa för de senaste körningarna (kallhalsa.json), så att en källa
+    som plötsligt ger mycket färre syns i nyhetsbrevet."""
+    h = las(KALLHALSA, [])
+    h.append({"datum": dt.datetime.now().isoformat(timespec="minutes"), "antal": antal})
+    skriv(KALLHALSA, h[-20:])
+
+
+def halsorad():
+    """[(källa, antal, varning)] för den senaste hämtningen. Varning när källan inte gick att läsa,
+    gav 0, eller gav under hälften av medianen för de tidigare körningarna."""
+    h = las(KALLHALSA, [])
+    if not h:
+        return []
+    nu, tidigare = h[-1]["antal"], h[:-1][-10:]
+    ut = []
+    for namn, n in nu.items():
+        hist = sorted(x["antal"][namn] for x in tidigare if x["antal"].get(namn))
+        median = hist[len(hist) // 2] if hist else None
+        if n is None:
+            varning = "gick inte att läsa"
+        elif n == 0:
+            varning = "gav inga evenemang"
+        elif median and median >= 10 and n < median / 2:
+            varning = f"ovanligt få (brukar vara cirka {median})"
+        else:
+            varning = None
+        ut.append((namn, n, varning))
+    return ut
 
 
 def band_db():
@@ -443,6 +524,83 @@ def nyckel(band, datum):
     return norm(huvudband(band)) + "|" + datum
 
 
+def bandnyckel(namn):
+    """Striktare än norm för jämförelse mellan källor: '&' och 'and' räknas som samma sak."""
+    namn = re.sub(r"\s*\(.*\)\s*$", "", str(namn))
+    return norm(re.sub(r"\s*&\s*|\s+and\s+|\s+och\s+", " ", namn, flags=re.I))
+
+
+def samma_band(a, b):
+    """Sant om två bandnamn är samma huvudakt, även med tillägg som 'featuring ...' eller 'with ...'
+    ('Slash' = 'SLASH featuring Myles Kennedy', 'Uncle Acid & The Deadbeats' = 'Uncle Acid and The Deadbeats')."""
+    if norm(huvudband(a)) and norm(huvudband(a)) == norm(huvudband(b)):
+        return True
+    x, y = bandnyckel(a), bandnyckel(b)
+    if not x or not y:
+        return False
+    if x == y:
+        return True
+    kort, lang = sorted((x, y), key=len)
+    return len(kort) >= 4 and lang.startswith(kort) and re.match(
+        r"(featuring|feat|ft|with|med|plus|support|special|live|tour|\d{4})", lang[len(kort):]) is not None
+
+
+KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "vega.dk": 1, "kafedeluxe.se": 2, "spelning.se": 3}
+STATUSRANG = {"Slutsålt": 0, "Få biljetter kvar": 1, "Till salu": 2, "Okänd": 3}
+
+
+def basta_biljett(grupp):
+    """Bästa biljettlänken i en grupp av samma konsert: en direktlänk till biljettsäljaren
+    (Live Nation/Ticketmaster först), annars None så att arrangörens sida används."""
+    for e in sorted(grupp, key=lambda e: KALLRANG.get(e["kalla"], 9)):
+        b = e.get("biljett")
+        if b and not any(x in b for x in SAMMANSTALLNING):
+            return b
+    return None
+
+
+def sla_ihop(evenemang):
+    """Slår ihop samma konsert från flera källor (samma dag, samma stad, samma huvudband).
+    Posten från den bästa källan behålls (Live Nation, VEGA, Kafé de luxe, spelning.se),
+    kompletterad med de andras genrer, Spotify-ID, pris, koordinater och känd biljettstatus.
+    Bästa biljettlänken väljs bland alla källorna. 'kallor' listar var konserten hittades."""
+    per_dag, sedda = {}, set()
+    for e in sorted(evenemang, key=lambda e: KALLRANG.get(e["kalla"], 9)):
+        if (e["kalla"], e["kalla_id"]) in sedda:  # samma post under två genrer på Live Nation
+            continue
+        sedda.add((e["kalla"], e["kalla_id"]))
+        lista = per_dag.setdefault((e["datum"], norm(e.get("stad"))), [])
+        for g in lista:
+            if g[0]["kalla"] != e["kalla"] and samma_band(g[0]["band"][0], e["band"][0]):
+                g.append(e)
+                break
+        else:
+            lista.append([e])
+    ut = []
+    for lista in per_dag.values():
+        for g in lista:
+            if len(g) == 1:
+                ut.append({**g[0], "kallor": [g[0]["kalla"]]})
+                continue
+            bas = dict(g[0])
+            bas["kallor"] = sorted({e["kalla"] for e in g}, key=lambda k: KALLRANG.get(k, 9))
+            bas["genrer"] = sorted({x for e in g for x in e.get("genrer") or [] if x})
+            bas["spotify"] = {k: v for e in reversed(g) for k, v in (e.get("spotify") or {}).items()}
+            bas["status"] = min((e["status"] for e in g), key=lambda x: STATUSRANG.get(x, 3))
+            for falt in ("pris", "lat", "lon"):
+                if bas.get(falt) is None:
+                    bas[falt] = next((e[falt] for e in g if e.get(falt) is not None), None)
+            bas["biljett"] = basta_biljett(g)
+            # kortaste namnet på huvudbandet ('Slash' i stället för 'SLASH featuring Myles Kennedy ...'),
+            # de andra sparas så att lyssnarsiffran hittas oavsett stavning
+            namn = list(dict.fromkeys(e["band"][0] for e in g))
+            stod = unika([b for e in g for b in e["band"][1:]])
+            bas["band"] = [min(namn, key=len)] + [b for b in stod if not samma_band(b, min(namn, key=len))]
+            bas["namnvarianter"] = namn
+            ut.append(bas)
+    return ut
+
+
 def cmd_rapport(_args):
     regler = las(REGLER)
     kal = las(KAL)
@@ -462,27 +620,28 @@ def cmd_rapport(_args):
     fran, till = regler["fran"], regler["till"]
     gräns, lag, hog = regler["lyssnargrans"], regler["lyssnare_min"], regler["lyssnare_markera_under"]
 
-    # slå ihop samma konsert från flera källor (Live Nation vinner, den har direktlänk)
-    grupper = {}
-    for e in sorted(k["evenemang"], key=lambda e: e["kalla"] != "spelning.se"):
-        if e["land"] not in regler["lander"] or not (fran <= e["datum"] <= till):
-            continue
+    # samma konsert från flera källor slås ihop (Live Nation vinner, bästa biljettlänken behålls)
+    grupper, sammanslagna = {}, 0
+    for e in sla_ihop(x for x in k["evenemang"]
+                      if x["land"] in regler["lander"] and fran <= x["datum"] <= till):
+        sammanslagna += len(e["kallor"]) - 1
         nk = nyckel(e["band"][0], e["datum"])
-        tidigare = grupper.get(nk)
-        if tidigare:
-            e = {**e, "genrer": sorted(set(e["genrer"]) | set(tidigare["genrer"])),
-                 "spotify": {**tidigare["spotify"], **e["spotify"]}}
-        grupper[nk] = e
+        if nk not in grupper or KALLRANG.get(e["kalla"], 9) < KALLRANG.get(grupper[nk]["kalla"], 9):
+            grupper[nk] = e
+    kal_per_dag = {}
+    for c in kal["C"]:
+        kal_per_dag.setdefault(c["i"], []).append(c)
 
     kand, saknar, under, dubbletter, smaband = [], {}, 0, 0, 0
     for key, e in sorted(grupper.items(), key=lambda kv: kv[1]["datum"]):
-        if key in i_kalendern:
+        if key in i_kalendern or any(samma_band(c["a"], e["band"][0]) and norm(stad(c["c"])) == norm(e["stad"])
+                                     for c in kal_per_dag.get(e["datum"], [])):
             dubbletter += 1
             continue
         if key in hoppade:
             continue
         hb = e["band"][0]
-        if norm(hb) in bort:
+        if any(norm(v) in bort for v in e.get("namnvarianter") or [hb]):
             continue
         genrer = " ".join(e["genrer"]).lower()
         if not any(g in genrer for g in regler["genre_ord"]):
@@ -492,7 +651,8 @@ def cmd_rapport(_args):
         if not hard and (re.search(r"\bpop\b", genrer) or any(g in genrer for g in regler["mjuka_genre_ord"])):
             continue
         arena_ok = any(a in norm(e["arena"]) for a in alltid)
-        info = slå_upp(db, hb) or {}
+        info = next((i for v in [hb] + (e.get("namnvarianter") or []) if (i := slå_upp(db, v))
+                     and i.get("lyssnare") is not None), None) or slå_upp(db, hb) or {}
         n = info.get("lyssnare")
         if n is None and not arena_ok:
             fans = deezer_fans(db, hb)
@@ -522,7 +682,7 @@ def cmd_rapport(_args):
 
     rader = [f"# Konsertrapport {IDAG.isoformat()}", "",
              f"Källor hämtade {k['hamtad']}. {len(grupper)} rock/metal-evenemang i {', '.join(regler['lander'])} "
-             f"{fran}–{till}. {dubbletter} finns redan i kalendern, {under} är under {lag:,} lyssnare och {smaband} är små band enligt Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
+             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} är under {lag:,} lyssnare och {smaband} är små band enligt Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
     if k["fel"]:
         rader += ["**Fel vid hämtning:** " + "; ".join(k["fel"]), ""]
     rader += [f"## Nya konserter som klarar gränsen ({len(kand)})", "",
@@ -536,7 +696,7 @@ def cmd_rapport(_args):
         else:
             ly = f"{c['lyssnare']:,}".replace(",", " ") + (" *" if c["under_grans"] else "")
         rader.append(f"| {c['id']} | {c['datum']} | {', '.join(c['band'][:3])} | {c['stad']} | {c['arena']} | "
-                     f"{ly} | {c['status']} | {c['kalla']} |")
+                     f"{ly} | {c['status']} | {' + '.join(c.get('kallor') or [c['kalla']])} |")
     rader += ["", "\\* under 120 000: skriv ut siffran på kortet.", "",
               f"## Band som saknar lyssnarsiffra ({len(saknar)})", "",
               "Banden hittades inte på Deezer. Ta med dem som verkar vara rock eller metal.", ""]
@@ -1027,7 +1187,75 @@ def ladda_bild(url, fil):
         f.write(data)
 
 
-LITEN_BILD = 30_000  # byte; äldre bilder var 160 px och syns suddiga som bakgrund
+LITEN_BILD = 30_000  # byte; reserv när Pillow saknas (äldre bilder var 160 px och syns suddiga)
+MIN_BREDD = 400  # px; smalare bilder byts mot 640 px när en bättre finns
+MAX_BREDD = 640  # px; större bilder skalas ner till detta
+WEBP_KVALITET = 85  # ingen synlig skillnad mot originalet, ungefär halva storleken
+
+
+def bild_bredd(fil):
+    """Bildens bredd i pixlar, eller None om Pillow saknas eller filen inte går att läsa."""
+    try:
+        from PIL import Image
+        with Image.open(fil) as im:
+            return im.width
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def for_liten(fil):
+    if not os.path.exists(fil):
+        return True
+    bredd = bild_bredd(fil)
+    return bredd < MIN_BREDD if bredd else os.path.getsize(fil) < LITEN_BILD
+
+
+def webp_bilder(kal):
+    """Gör om bandbilderna (jpg/png) till WebP, högst 640 px breda, och pekar om IB till de nya filerna.
+    Kräver Pillow; utan det lämnas bilderna som de är."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow saknas, bilderna lämnas som jpg.", file=sys.stderr)
+        return
+    if not os.path.isdir(BILDER):
+        return
+    fore = efter = antal = 0
+    pekade_om = False
+    for fil in sorted(os.listdir(BILDER)):
+        stam, ext = os.path.splitext(fil)
+        if ext.lower() not in (".jpg", ".jpeg", ".png"):
+            continue
+        kalla, mal = os.path.join(BILDER, fil), os.path.join(BILDER, stam + ".webp")
+        try:
+            with Image.open(kalla) as im:
+                im.load()
+                if im.width > MAX_BREDD:
+                    im = im.resize((MAX_BREDD, round(im.height * MAX_BREDD / im.width)), Image.LANCZOS)
+                if im.mode not in ("RGB", "RGBA"):
+                    im = im.convert("RGBA" if "transparency" in im.info else "RGB")
+                im.save(mal + ".tmp", "WEBP", quality=WEBP_KVALITET, method=6)
+            os.replace(mal + ".tmp", mal)
+        except Exception as e:  # noqa: BLE001
+            print(f"Kunde inte göra om {fil}: {e}", file=sys.stderr)
+            continue
+        fore += os.path.getsize(kalla)
+        efter += os.path.getsize(mal)
+        os.remove(kalla)
+        antal += 1
+        for band, sokv in kal["IB"].items():
+            if sokv == "bilder/" + fil:
+                kal["IB"][band] = "bilder/" + stam + ".webp"
+    for band, sokv in kal["IB"].items():  # gamla hänvisningar till jpg som redan gjorts om
+        stam, ext = os.path.splitext(sokv)
+        if sokv.startswith("bilder/") and ext != ".webp" and not os.path.exists(os.path.join(DATA, sokv)) \
+                and os.path.exists(os.path.join(DATA, stam + ".webp")):
+            kal["IB"][band] = stam + ".webp"
+            pekade_om = True
+    if antal or pekade_om:
+        skriv(KAL, kal)
+    if antal:
+        print(f"WebP: {antal} bilder, {fore // 1024} kB -> {efter // 1024} kB")
 
 
 def uppgradera_bilder(kal, db, token, max_antal=80):
@@ -1037,7 +1265,7 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
         if len(bytta) >= max_antal or not sokv.startswith("bilder/"):
             continue
         fil = os.path.join(DATA, sokv)
-        if os.path.exists(fil) and os.path.getsize(fil) >= LITEN_BILD:
+        if not for_liten(fil):
             continue
         url = None
         hb = huvudband(band)
@@ -1057,7 +1285,11 @@ def uppgradera_bilder(kal, db, token, max_antal=80):
                     url = None
         if url and "/artist//" not in url:
             try:
-                ladda_bild(url, os.path.basename(sokv))
+                ny = os.path.splitext(os.path.basename(sokv))[0] + ".jpg"  # blir WebP i bygg-steget
+                ladda_bild(url, ny)
+                if ny != os.path.basename(sokv) and os.path.exists(fil):
+                    os.remove(fil)
+                kal["IB"][band] = "bilder/" + ny
                 bytta.append(band)
             except Exception:  # noqa: BLE001
                 pass
@@ -1232,7 +1464,9 @@ def cmd_festivaler(_args):
 def cmd_status(_args):
     """Uppdaterar TS (biljettstatus) för konserter som redan finns i kalendern."""
     kal, k = las(KAL), las(KALLOR)
-    per = {nyckel(e["band"][0], e["datum"]): e for e in k["evenemang"]}
+    per = {}
+    for e in sorted(sla_ihop(k["evenemang"]), key=lambda e: -KALLRANG.get(e["kalla"], 9)):
+        per[nyckel(e["band"][0], e["datum"])] = e  # bästa källan skrivs sist och vinner
     andrat = []
     for c in kal["C"]:
         e = per.get(nyckel(c["a"], c["i"]))
@@ -1296,6 +1530,7 @@ def cmd_bygg(_args):
     kal = las(KAL)
     kal.setdefault("LB", {})
     rensa_passerade(kal)
+    webp_bilder(kal)
     geokoda_stader(kal)
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
@@ -1389,6 +1624,8 @@ def skriv_avisering(kand, med, nya_f):
     if nya_f:
         rader += ["**Nya festivaler**", ""] + [f"- {f}" for f in nya_f] + [""]
     rader.append("Hela kalendern: https://mormis89.github.io/konsertkalender/")
+    if halsorad():
+        rader += ["", "Källor den här gången: " + halsotext()]
     with open(AVISERING, "w", encoding="utf-8") as f:
         f.write("\n".join(rader) + "\n")
 
@@ -1459,6 +1696,29 @@ def biljettkort(kal, c, favorit=False):
 </table>"""
 
 
+def halsotext(html=False):
+    """'Live Nation SE 121 · spelning.se 1 455 · VEGA ⚠ gick inte att läsa ...'"""
+    delar = []
+    for namn, n, varning in halsorad():
+        tal = f"{n:,}".replace(",", " ") if n is not None else ""
+        if varning:
+            t = f"{namn} {tal} ⚠ {varning}".replace("  ", " ")
+            delar.append(f'<b style="color:#b3261e">{_h(t)}</b>' if html else t)
+        else:
+            delar.append(_h(f"{namn} {tal}") if html else f"{namn} {tal}")
+    return " &middot; ".join(delar) if html else " · ".join(delar)
+
+
+def halsoruta():
+    """Liten ruta längst ner i nyhetsbrevet: hur många evenemang varje källa gav."""
+    if not halsorad():
+        return ""
+    varnar = any(v for _, _, v in halsorad())
+    return (f'<tr><td style="padding:14px 4px 0;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;'
+            f'font-size:12px;color:#6b6560;line-height:1.6;text-align:center">'
+            f'<b>{"Kolla källorna" if varnar else "Alla källor svarade"}:</b> {halsotext(True)}</td></tr>')
+
+
 def rubrik(text, under=""):
     return (f'<h2 style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:19px;color:#1d1b1a;margin:26px 0 4px">{text}</h2>'
             + (f'<p style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:13px;color:#6b6560;margin:0 0 12px">{under}</p>' if under else ""))
@@ -1504,6 +1764,7 @@ def skriv_mejl_html():
 </td></tr>
 <tr><td style="padding:0 2px">{"".join(delar)}</td></tr>
 <tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#1d1b1a;color:#ffffff;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
+{halsoruta()}
 <tr><td align="center" style="padding:8px 0 0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#6b6560">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
 </table></td></tr></table></body></html>"""
     with open(AVISERING_HTML, "w", encoding="utf-8") as f:
