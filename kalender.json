@@ -2425,7 +2425,25 @@
    "p": "Pris syns hos Ticketmaster.dk.",
    "u": "https://www.ticketmaster.dk/musik/hard-rock-metal/200/events",
    "nt": "Line-up ej släppt. NY i kalendern.",
-   "b": []
+   "b": [
+    "Pretty Maids",
+    "Dark Tranquillity",
+    "Samael",
+    "Myrath",
+    "Burning Witches",
+    "Hellripper",
+    "Hatesphere",
+    "Murder Squad",
+    "An Abstract Illusion",
+    "Dead Head",
+    "F.K.Ü.",
+    "Trold",
+    "Horned Almighty",
+    "Terrorpy",
+    "Sarcator",
+    "Darkfall",
+    "Odd Palace"
+   ]
   },
   {
    "n": "Odense Rock City",
@@ -2473,7 +2491,17 @@
    "p": "Pris syns hos Ticketmaster.dk.",
    "u": "https://www.ticketmaster.dk/musik/hard-rock-metal/200/events",
    "nt": "Line-up ej släppt. NY i kalendern.",
-   "b": []
+   "b": [
+    "Saturnus",
+    "Katla",
+    "Maceration",
+    "Grava",
+    "Anthropoid Idol",
+    "Persecutor",
+    "Qaisor",
+    "Wrath Of Belial",
+    "Better Life"
+   ]
   },
   {
    "n": "House of Metal",
@@ -6382,6 +6410,16 @@
    "i": "2027-06-11",
    "u": "https://www.ticketmaster.no/event/405763289?brand=no_livenation",
    "s": "Armored Saint"
+  },
+  {
+   "ad": "2026-12-17",
+   "a": "Rod Stewart",
+   "co": "Sverige",
+   "c": "Rättvik",
+   "v": "Dalhalla",
+   "d": "11 juni 2027",
+   "i": "2027-06-11",
+   "u": "https://shop.dalhalla.se/u7burgbc051zj2d"
   },
   {
    "ad": "2026-12-16",
@@ -14575,6 +14613,12 @@
   "Kenneth": {
    "t": "2026-12-16",
    "n": "2026-12-16"
+  },
+  "Muskelrock": {
+   "t": "2026-12-17"
+  },
+  "Göteborg Brinner": {
+   "t": "2026-12-17"
   }
  },
  "SP": {
@@ -14856,6 +14900,24 @@
    "officiell": false,
    "senast": "",
    "kollad": "2026-12-16"
+  },
+  "Muskelrock": {
+   "id": "1z0uc00vVP8fhkQrzYxWqr",
+   "namn": "Muskelrock 2027",
+   "av": "Simon Samuelsson",
+   "latar": 81,
+   "officiell": false,
+   "senast": "2026-12-16",
+   "kollad": "2026-12-17"
+  },
+  "Göteborg Brinner": {
+   "id": "7hdjik0fY7hh54rTDuTaDc",
+   "namn": "Göteborg Brinner 2027 - Lineup",
+   "av": "Göteborg Brinner",
+   "latar": 61,
+   "officiell": true,
+   "senast": "2026-12-17",
+   "kollad": "2026-12-17"
   }
  }
 }
