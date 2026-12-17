@@ -381,7 +381,7 @@ nav button{position:relative}
 @media(max-height:900px){#dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 255px),340px)}}}
 @media(hover:hover){.ld-btn,.ld-cc,.bk,.tp,.ld-tiles div{transition:transform .15s,box-shadow .15s,border-color .15s,filter .15s}
 .ld-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.ld-btn.g:hover{border-color:#fff}
-.ld-cc:hover{transform:none;box-shadow:0 3px 10px rgba(0,0,0,.2);border-color:var(--ac)}
+.ld-cc:hover{transform:none;box-shadow:0 3px 10px rgba(0,0,0,.2);border-color:var(--ac);background:var(--soft)}.ld-cc .ld-ci{transition:filter .15s}.ld-cc:hover .ld-ci{filter:brightness(1.15)}.src summary{transition:color .15s,background .15s}.src summary:hover{color:var(--ac);text-decoration:underline}
 .bk:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.2)}}
 /* Platt rad för siffror, antal bort ur verktygsraden, Lista/Karta ovanför kalendern */
 .ld-tiles,#dt .ld.nw>.ld-tiles{display:flex;flex-wrap:wrap;gap:0;margin:.7rem 0;padding:.5rem 0;border-block:1px solid var(--bd);grid-template-columns:none}
@@ -391,3 +391,6 @@ nav button{position:relative}
 #dt .ld.nw>.ld-tiles{grid-column:2;grid-row:1;flex-direction:column;justify-content:center;border-block:0;border-left:1px solid var(--bd);padding:0 0 0 1.4rem;margin:0}#dt .ld.nw>.ld-tiles div{flex-direction:column;gap:.1rem;padding:.7rem 0;border-left:0}#dt .ld.nw>.ld-tiles div+div{border-top:1px solid var(--bd)}#dt .ld.nw>.ld-tiles b{font-size:2.4rem}
 #cnt:empty{display:none}
 @media(min-width:1000px){.cntw{justify-content:flex-start;padding:.35rem var(--gx)!important}}
+
+.bkd{font-family:Teko,sans-serif;font-weight:600;text-transform:uppercase;font-size:1.2rem;margin:.8rem 0 .3rem;color:var(--ink)}
+.src summary{cursor:pointer}
