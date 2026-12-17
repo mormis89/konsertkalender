@@ -180,7 +180,7 @@ const T=x._t,tb=T?'<span class="tur">Turné · '+T.length+' datum</span>':'';
 const line=T?tb+lsS:so?'<span class="st">'+e(st)+'</span>'+lsS:(f?'<span class="st g">'+(x.b.length?x.b.length+' band':'Line-up ej släppt')+(st?' · '+e(st):'')+'</span>':(st||pr)?'<span class="st g">'+e(st||pr)+'</span>'+lsS:lsS);
 let info="";
 if(f){info=fdesc(x)+'<div class="xi"><div>'+IC.cal+'<span>'+e(x.d)+'</span></div><div>'+IC.pin+'<span>'+e(x.pl)+', '+e(x.co)+'</span></div><div>'+IC.users+'<span>'+(x.b.length?x.b.length+' bokade band':'Line-up ej släppt än')+'</span></div>'+wpRow(x.n,true)+tkRow(st,pr,x)+'</div>'+
-(x.b.length?'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
+(x.b.length?(f?'<h3 class="bkd">Bokade band</h3>':'')+'<div class="sg" id="sg'+k+'">'+bands(x,k,false)+'</div>':'')}
 else{const t=pick(TT,x.a)||[],ls=K.listeners(x),gn=pick(GN,x.a),lb=K.land(x);
 info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T?tkRow(st,pr):'')+
 wpRow(x.a,false,gn,lb)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
@@ -275,7 +275,7 @@ if(rest.length)o+='<div class="ld-sec m1">Fler stora spelningar</div><div class=
 return o+landNew("c")+ldHint("spelning")+'</div>'}
 function landF(){const L=F.filter(f=>(f.b||[]).length).sort((p,q)=>q.b.length-p.b.length);if(!L.length)return EMPTY;const h=L.find(f=>f.co=="Sverige"&&K.pic(f))||L.find(f=>K.pic(f))||L[0];
 const sp=typeof SP!="undefined"&&SP[h.n]&&SP[h.n].id;
-let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.pic(h))+'><div><span class="ld-lab">'+(h.co=="Sverige"?"Största svenska festivalen":"Största festivalen")+'</span><h2>'+e(h.n)+'</h2><p>'+e(h.d+" · "+h.pl+" · "+h.b.length+" band")+'<br><b>'+e(h.b[0])+'</b>'+e(h.b.slice(1,4).map(x=>" · "+x).join(""))+'</p>'+
+let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.pic(h))+'><div><span class="ld-lab">'+(h.co=="Sverige"?"Största svenska festivalen":"Största festivalen")+'</span><h2>'+e(h.n)+'</h2><p>'+e(h.d+" · "+h.pl+" · "+h.b.length+" band")+'<br><b>'+e(h.b[0])+'</b>'+e(h.b.slice(1,4).map(x=>" · "+x).join(""))+(h.b.length>4?' och många fler':'')+'</p>'+
 '<button class="ld-btn" data-nq="f" data-q="'+e(h.n)+'">Se hela line-upen</button>'+(sp?'<a class="ld-btn g" href="https://open.spotify.com/playlist/'+e(sp)+'" target="_blank" rel="noopener">Spellista</a>':'')+'</div></div>';
 const rest=L.filter(f=>f!==h).slice(0,8);
 if(rest.length)o+='<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">'+rest.map(f=>ldCard(f.n,"f",K.pic(f),f.n,f.d+" · "+f.co,f.b.length+" band","",f.b[0])).join("")+'</div>';
