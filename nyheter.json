@@ -1,0 +1,480 @@
+[
+ {
+  "ar": 2026,
+  "v": 51,
+  "d": "2026-12-16",
+  "nk": 462,
+  "k": [
+   {
+    "a": "Oasis",
+    "n": 3,
+    "st": [
+     "München"
+    ],
+    "i": "2027-07-02",
+    "g": "Alternativ rock",
+    "l": "cirka 35,6 miljoner"
+   },
+   {
+    "a": "Bryan Adams",
+    "n": 17,
+    "st": [
+     "Malmö",
+     "Göteborg",
+     "Oslo",
+     "Stockholm",
+     "Helsinki",
+     "Wiesbaden",
+     "Mönchengladbach",
+     "Nürnberg",
+     "Hannover",
+     "Halle Westfalen",
+     "Bonn",
+     "Aarhus",
+     "Rostock",
+     "Baunatal",
+     "Magdeburg",
+     "Dresden",
+     "Salem"
+    ],
+    "i": "2027-04-30",
+    "g": "Rock / pop",
+    "l": "cirka 34,3 miljoner"
+   },
+   {
+    "a": "Bon Jovi",
+    "n": 3,
+    "st": [
+     "Düsseldorf",
+     "München"
+    ],
+    "i": "2027-06-08",
+    "g": "Glam metal",
+    "l": "cirka 34,1 miljoner"
+   },
+   {
+    "a": "Fall Out Boy",
+    "n": 2,
+    "st": [
+     "Mönchengladbach",
+     "Berlin"
+    ],
+    "i": "2027-05-28",
+    "g": "Pop-punk",
+    "l": "cirka 29,4 miljoner"
+   },
+   {
+    "a": "Kings of Leon",
+    "n": 1,
+    "st": [
+     "Hamburg"
+    ],
+    "i": "2027-06-18",
+    "g": "Alternativ rock",
+    "l": "cirka 28,2 miljoner"
+   },
+   {
+    "a": "Toto",
+    "n": 2,
+    "st": [
+     "Rättvik",
+     "Jönköping"
+    ],
+    "i": "2027-08-01",
+    "g": "Rock / pop",
+    "l": "cirka 26,1 miljoner"
+   },
+   {
+    "a": "U2",
+    "n": 5,
+    "st": [
+     "Solna",
+     "Berlin"
+    ],
+    "i": "2027-04-26",
+    "g": "Rock",
+    "l": "cirka 24,8 miljoner"
+   },
+   {
+    "a": "Foo Fighters",
+    "n": 1,
+    "st": [
+     "Helsinki"
+    ],
+    "i": "2027-06-12",
+    "g": "Alternativ rock",
+    "l": "cirka 23,5 miljoner"
+   },
+   {
+    "a": "Weezer",
+    "n": 2,
+    "st": [
+     "Oslo",
+     "Helsinki"
+    ],
+    "i": "2027-05-29",
+    "g": "Alternativ rock",
+    "l": "cirka 19,3 miljoner"
+   },
+   {
+    "a": "Rod Stewart",
+    "n": 9,
+    "st": [
+     "Berlin",
+     "Düsseldorf",
+     "Köpenhamn",
+     "Helsinki",
+     "Trondheim",
+     "Bergen",
+     "München",
+     "Hannover",
+     "Hamburg"
+    ],
+    "i": "2027-06-01",
+    "g": "Rhythm and blues",
+    "l": "cirka 19 miljoner"
+   },
+   {
+    "a": "Staind",
+    "n": 4,
+    "st": [
+     "Köln",
+     "München",
+     "Berlin",
+     "Hannover"
+    ],
+    "i": "2027-06-08",
+    "g": "Heavy metal music",
+    "l": "cirka 13 miljoner"
+   },
+   {
+    "a": "The Animals",
+    "n": 1,
+    "st": [
+     "Göteborg"
+    ],
+    "i": "2027-04-06",
+    "g": "Rhythm and blues",
+    "l": "cirka 11,7 miljoner"
+   },
+   {
+    "a": "Kaleo",
+    "n": 8,
+    "st": [
+     "Oslo",
+     "Stockholm",
+     "Frederiksberg",
+     "Köln",
+     "München",
+     "Berlin"
+    ],
+    "i": "2027-02-27",
+    "g": "Alternativ rock",
+    "l": "cirka 11,6 miljoner"
+   },
+   {
+    "a": "Thirty Seconds To Mars",
+    "n": 8,
+    "st": [
+     "München",
+     "Frankfurt",
+     "Berlin",
+     "Hannover",
+     "Köln",
+     "Nürnberg",
+     "Stuttgart",
+     "Helsinki"
+    ],
+    "i": "2027-04-12",
+    "g": "Alternativ rock",
+    "l": "cirka 10,7 miljoner"
+   },
+   {
+    "a": "ZZ Top",
+    "n": 2,
+    "st": [
+     "Tampere",
+     "Köpenhamn"
+    ],
+    "i": "2027-06-28",
+    "g": "Blues / hårdrock",
+    "l": "cirka 10,4 miljoner"
+   },
+   {
+    "a": "Simple Plan",
+    "n": 1,
+    "st": [
+     "Göteborg"
+    ],
+    "i": "2027-06-22",
+    "g": "Pop-punk",
+    "l": "cirka 10,3 miljoner"
+   },
+   {
+    "a": "Pierce The Veil",
+    "n": 2,
+    "st": [
+     "Köln",
+     "Berlin"
+    ],
+    "i": "2027-06-22",
+    "g": "Hardcore punk",
+    "l": "cirka 10,2 miljoner"
+   },
+   {
+    "a": "Mötley Crüe",
+    "n": 1,
+    "st": [
+     "Oslo"
+    ],
+    "i": "2027-06-23",
+    "g": "Heavy metal music",
+    "l": "cirka 10,2 miljoner"
+   },
+   {
+    "a": "Simple Minds",
+    "n": 2,
+    "st": [
+     "Köpenhamn",
+     "Stockholm"
+    ],
+    "i": "2027-04-24",
+    "g": "Rock / new wave",
+    "l": "cirka 9,5 miljoner"
+   },
+   {
+    "a": "Marilyn Manson",
+    "n": 1,
+    "st": [
+     "Frederiksberg"
+    ],
+    "i": "2027-06-08",
+    "g": "Alternativ metal",
+    "l": "cirka 7,2 miljoner"
+   },
+   {
+    "a": "Five Finger Death Punch",
+    "n": 8,
+    "st": [
+     "Düsseldorf",
+     "Hamburg",
+     "München",
+     "Stuttgart",
+     "Berlin",
+     "Oslo",
+     "Helsinki",
+     "Leipzig"
+    ],
+    "i": "2027-01-26",
+    "g": "Groove metal",
+    "l": "cirka 6,4 miljoner"
+   },
+   {
+    "a": "Megadeth",
+    "n": 4,
+    "st": [
+     "Düsseldorf",
+     "Hamburg",
+     "Berlin",
+     "München"
+    ],
+    "i": "2027-03-25",
+    "g": "Thrash metal",
+    "l": "cirka 5,4 miljoner"
+   },
+   {
+    "a": "Daughtry",
+    "n": 1,
+    "st": [
+     "Stockholm"
+    ],
+    "i": "2027-06-14",
+    "g": "Post-grunge / hårdrock",
+    "l": "cirka 5 miljoner"
+   },
+   {
+    "a": "I Prevail",
+    "n": 1,
+    "st": [
+     "Göteborg"
+    ],
+    "i": "2027-06-23",
+    "g": "Metalcore / post-hardcore",
+    "l": "cirka 4,9 miljoner"
+   },
+   {
+    "a": "Greta Van Fleet",
+    "n": 4,
+    "st": [
+     "München",
+     "Hamburg",
+     "Köpenhamn",
+     "Berlin"
+    ],
+    "i": "2027-05-15",
+    "g": "Hårdrock",
+    "l": "cirka 4,8 miljoner"
+   },
+   {
+    "a": "Wolf Parade",
+    "n": 1,
+    "st": [
+     "Helsinki"
+    ],
+    "i": "2027-06-12",
+    "g": "Indierock",
+    "l": "cirka 4,7 miljoner"
+   },
+   {
+    "a": "Judas Priest",
+    "n": 1,
+    "st": [
+     "Uppsala"
+    ],
+    "i": "2027-07-01",
+    "g": "Traditional heavy metal",
+    "l": "cirka 4 miljoner"
+   },
+   {
+    "a": "Hollywood Undead",
+    "n": 1,
+    "st": [
+     "Oslo"
+    ],
+    "i": "2027-02-16",
+    "g": "Rap rock",
+    "l": "cirka 3,8 miljoner"
+   },
+   {
+    "a": "She Wants Revenge",
+    "n": 2,
+    "st": [
+     "Berlin",
+     "Köln"
+    ],
+    "i": "2027-02-01",
+    "g": "Postpunk revival",
+    "l": "cirka 3,2 miljoner"
+   },
+   {
+    "a": "Sabaton",
+    "n": 19,
+    "st": [
+     "Boden",
+     "Umeå",
+     "Sundsvall",
+     "Sandviken",
+     "Östersund",
+     "Leksand",
+     "Eskilstuna",
+     "Visby",
+     "Skövde",
+     "Skoghall",
+     "Linköping",
+     "Karlskrona",
+     "Trollhättan",
+     "Örebro",
+     "Kosta",
+     "Varberg",
+     "Mölnlycke",
+     "Jönköping",
+     "Lund"
+    ],
+    "i": "2027-01-30",
+    "g": "Power metal",
+    "l": "cirka 3,1 miljoner"
+   }
+  ],
+  "b": [],
+  "nf": [
+   {
+    "n": "Arsenik Festival",
+    "d": "30 jan 2027",
+    "co": "Sverige",
+    "nb": 6
+   },
+   {
+    "n": "The Abyss Festival",
+    "d": "19–20 feb 2027",
+    "co": "Sverige",
+    "nb": 12
+   },
+   {
+    "n": "Mimfest",
+    "d": "12–14 mars 2027",
+    "co": "Sverige",
+    "nb": 17
+   },
+   {
+    "n": "Time To Rock Under Roof",
+    "d": "19–20 mars 2027",
+    "co": "Sverige",
+    "nb": 10
+   },
+   {
+    "n": "Klubb HADES Festival",
+    "d": "7–8 maj 2027",
+    "co": "Sverige",
+    "nb": 12
+   },
+   {
+    "n": "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel",
+    "d": "28–29 maj 2027",
+    "co": "Sverige",
+    "nb": 8
+   },
+   {
+    "n": "Alive Festival",
+    "d": "8–11 juli 2027",
+    "co": "Sverige",
+    "nb": 23
+   },
+   {
+    "n": "Rock The Night Festival",
+    "d": "10 juli–21 aug 2027",
+    "co": "Sverige",
+    "nb": 6
+   },
+   {
+    "n": "Malmö Melodic",
+    "d": "23–25 juli 2027",
+    "co": "Sverige",
+    "nb": 19
+   },
+   {
+    "n": "Skogsröjet Festival",
+    "d": "4–7 aug 2027",
+    "co": "Sverige",
+    "nb": 10
+   },
+   {
+    "n": "Orsa Rockfest",
+    "d": "28 aug 2027",
+    "co": "Sverige",
+    "nb": 6
+   },
+   {
+    "n": "House of Metal",
+    "d": "12–13 nov 2027",
+    "co": "Sverige",
+    "nb": 8
+   }
+  ]
+ },
+ {
+  "ar": 2026,
+  "v": 50,
+  "d": "2026-12-11",
+  "nk": 0,
+  "k": [],
+  "b": [
+   {
+    "f": "Brutal Assault",
+    "n": 34,
+    "tot": 98,
+    "nya": []
+   }
+  ],
+  "nf": []
+ }
+]
