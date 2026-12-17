@@ -1,0 +1,69 @@
+name: Publicera sajten
+
+# Publicerar sajten när sajtfilerna ändras på main, utan att hämta någon konsertdata.
+# Den schemalagda uppdateringen (uppdatera.yml) är orörd och publicerar fortfarande sin egen data.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "sajt.css"
+      - "sajt-logik.js"
+      - "sajt-app.js"
+      - "data.js"
+      - "favicon.svg"
+      - "bilder/**"
+      - "verktyg/delningssidor.js"
+      - ".github/workflows/sajt-publicera.yml"
+  workflow_dispatch: {}   # kör för hand när sidan behöver publiceras om utan ändring i filerna
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sajt-publicera
+  cancel-in-progress: false
+
+jobs:
+  publicera:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Samla sajtens filer
+        run: |
+          mkdir _site
+          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
+          if [ -d bilder ]; then cp -r bilder _site/; fi
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)
+        # Går det fel publiceras sajten ändå, bara utan förhandsvisningarna.
+        continue-on-error: true
+        run: node verktyg/delningssidor.js data.js _site "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      # Samma återförsök som i uppdatera.yml: GitHub hittar ibland inte den nyss uppladdade sidan.
+      - id: deploy1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Vänta en minut och försök igen
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Vänta tre minuter och försök en sista gång
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 180
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
