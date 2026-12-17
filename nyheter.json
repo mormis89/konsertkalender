@@ -3,7 +3,7 @@
   "ar": 2026,
   "v": 51,
   "d": "2026-12-17",
-  "nk": 468,
+  "nk": 469,
   "k": [
    {
     "a": "Oasis",
@@ -118,7 +118,7 @@
    },
    {
     "a": "Rod Stewart",
-    "n": 9,
+    "n": 10,
     "st": [
      "Berlin",
      "Düsseldorf",
@@ -128,7 +128,8 @@
      "Bergen",
      "München",
      "Hannover",
-     "Hamburg"
+     "Hamburg",
+     "Rättvik"
     ],
     "i": "2027-06-01",
     "g": "Rhythm and blues",
@@ -396,6 +397,36 @@
      "Carnivore A.D.",
      "Fleshcrawl",
      "Undercroft"
+    ]
+   },
+   {
+    "f": "Næstved Metalfest",
+    "n": 17,
+    "tot": 17,
+    "nya": [
+     "Pretty Maids",
+     "Dark Tranquillity",
+     "Samael",
+     "Myrath",
+     "Burning Witches",
+     "Hellripper",
+     "Hatesphere",
+     "Murder Squad"
+    ]
+   },
+   {
+    "f": "Copenhagen Metal Fest",
+    "n": 9,
+    "tot": 9,
+    "nya": [
+     "Saturnus",
+     "Katla",
+     "Maceration",
+     "Grava",
+     "Anthropoid Idol",
+     "Persecutor",
+     "Qaisor",
+     "Wrath Of Belial"
     ]
    }
   ],
