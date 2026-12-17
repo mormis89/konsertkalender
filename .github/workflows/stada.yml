@@ -7,7 +7,8 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
+  pull-requests: read
 
 jobs:
   stada:
@@ -31,4 +32,19 @@ jobs:
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
             --jq ".artifacts[] | select(.created_at < \"$grans\") | .id" | while read id; do
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" --silent && echo "borta: $id"
+          done
+      - name: Ta bort grenar vars PR redan är sammanslagen (och som inte fått nya commits efteråt)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for sida in 1 2 3 4 5; do
+            gh api "repos/$REPO/pulls?state=closed&per_page=100&page=$sida" \
+              --jq ".[] | select(.merged_at != null and .head.repo.full_name == \"$REPO\") | [.head.ref, .head.sha] | @tsv"
+          done | sort -u | while IFS=$'\t' read gren sha; do
+            [ "$gren" = "main" ] && continue
+            nu=$(gh api "repos/$REPO/git/ref/heads/$gren" --jq .object.sha 2>/dev/null) || continue
+            if [ "$nu" = "$sha" ]; then
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$gren" --silent && echo "borta: $gren"
+            fi
           done
