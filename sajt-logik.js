@@ -17,6 +17,8 @@ function pic(x){return x.n?fimg(x):img(x.a)}
 function sp(b){return SID[b]?"https://open.spotify.com/artist/"+SID[b]:"https://open.spotify.com/search/"+encodeURIComponent(b)+"/artists"}
 function song(a,t){return"https://open.spotify.com/search/"+encodeURIComponent(base(a)+" "+t)}
 function isNew(x){return!!x.ad&&(Date.now()-dt(x.ad).getTime())<7*864e5}
+/* Band som kommit till festivalens line-up under den senaste veckan (x.bad = {band: datum}) */
+function newBand(x,b){var d=x.bad&&x.bad[b];return!!d&&(Date.now()-dt(d).getTime())<7*864e5}
 function name(x){return x.n||x.a}
 function place(x){return x.n?x.pl:x.v+", "+x.c}
 function city(x){return x.n?String(x.pl).split(",").pop().trim():x.c}
@@ -54,6 +56,6 @@ var done=function(m){bt.textContent=m;setTimeout(function(){bt.textContent=old},
 if(navigator.share){navigator.share({title:txt,text:txt,url:url}).catch(function(){})}else{try{navigator.clipboard.writeText(txt+"\n"+url).then(function(){done("Kopierat!")},function(){done("Gick inte")})}catch(e){done("Gick inte")}}}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function ini(s){return String(s).replace(/^the\s+/i,"").split(/\s+/).slice(0,2).map(function(w){return w[0]||""}).join("").toUpperCase()}
-return{thi:thi,nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,genres:genreList,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
+return{thi:thi,nf:nf,fans:fans,listeners:listeners,land:land,esc:esc,safe:safe,dt:dt,daysTo:daysTo,img:img,pic:pic,sp:sp,song:song,isNew:isNew,newBand:newBand,name:name,place:place,city:city,status:status,soldOut:soldOut,price:price,dayTxt:dayTxt,km:km,when:when,fav:fav,togFav:togFav,S:S,list:list,countries:countries,cities:cities,genres:genreList,groupMonth:groupMonth,newWeek:newWeek,share:share,hue:hue,ini:ini,WD:WD,WDL:WDL,MO:MO,MOL:MOL,FAV:FAV}
 })();
 

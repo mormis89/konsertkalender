@@ -142,7 +142,7 @@ return h.length||m.length?'<div>'+IC.info+'<span>'+h.join(" · ")+(m.length?'<sm
 function facts(k,inner){return inner?'<div class="fx">'+inner+'</div>':''}
 function pick(D,a){const b=a.replace(/\s*\(.*\)\s*$/,"");return D[a]!=null?D[a]:D[b]!=null?D[b]:D[b.split(/ & | – |: | \+ /)[0].trim()]}
 function fdesc(x){const t=x.ds||clean(x.nt);return t?'<p class="desc">'+e(t)+'</p>':''}
-function bands(x,k,all){const L=all?x.b:x.b.slice(0,12);return L.map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener" class="fa'+(K.fav(q)?' f':'')+'" title="Öppna '+e(q)+' på Spotify">'+e(q)+'</a>').join("")+(x.b.length>12?'<button class="sm" data-all="'+k+'" data-open="'+(all?1:0)+'">'+(all?'Visa färre':'+'+(x.b.length-12)+' till')+'</button>':'')}
+function bands(x,k,all){const L=all?x.b:x.b.slice(0,12);return L.map(q=>'<a href="'+K.sp(q)+'" target="_blank" rel="noopener" class="fa'+(K.fav(q)?' f':'')+'" title="Öppna '+e(q)+' på Spotify">'+e(q)+(K.newBand(x,q)?'<i class="nbd" title="Nytt i line-upen"></i>':'')+'</a>').join("")+(x.b.length>12?'<button class="sm" data-all="'+k+'" data-open="'+(all?1:0)+'">'+(all?'Visa färre':'+'+(x.b.length-12)+' till')+'</button>':'')}
 function lisShort(x){const t=LS[x.a];if(t){const m=String(t).match(/(\d[\d ,]*)\s*(miljoner)?/);if(m)return m[1].trim()+(m[2]?" milj.":"")+" lyssnare"}const n=typeof DF!="undefined"&&(DF[x.a]||DF[x.a.replace(/\s*\(.*\)\s*$/,"")]);return n?(n>=1e6?String(Math.round(n/1e5)/10).replace(".",",")+" milj.":K.nf(n))+" fans på Deezer":""}
 function supLinks(s){return String(s).split(/\s*(?:,|\s&\s|\s\+\s|\soch\s)\s*/).filter(Boolean).map(b=>'<a href="'+K.sp(b)+'" target="_blank" rel="noopener" class="spa" title="Öppna '+e(b)+' på Spotify">'+SPOT+e(b)+'</a>').join(", ")}
 const INC={};C.forEach(y=>{const n=y.a.toLowerCase();if(!INC[n])INC[n]=y});
@@ -162,7 +162,7 @@ return''}
 const NOAV="Ingen info om biljettillgänglighet";
 /* Direktlänk till biljettköp för festivaler: handskriven TK (verktyg/biljettlankar.json), annars länken i datan om den ser ut som en biljettsida */
 function fbuy(x){if(!x||!x.n)return"";const t=typeof TK!="undefined"&&TK[x.n],u=K.safe(x.u);if(t)return K.safe(t);
-return u!="#"&&/ticket|billet|biljett|bilet|tickster|eventim/i.test(u)&&!/ticketmaster\.[a-z.]+\/musik\//.test(u)?u:""}
+return u!="#"&&/ticket|billet|biljett|bilet|tickster|eventim|spelning\.se\/konsert/i.test(u)&&!/ticketmaster\.[a-z.]+\/musik\//.test(u)?u:""}
 /* Samma biljettblock för alla festivaler: pris, biljettyper, tillgänglighet och en huvudknapp */
 function tkParse(x,pr){const o={price:"",types:"",tm:false};if(!x||!x.n)return o;const keep=[];
 String(pr||"").split(/(?<=\.)\s+/).filter(Boolean).forEach(q=>{const m=q.match(/^Biljettyper:\s*(.*?)\.?$/i);
