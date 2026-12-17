@@ -2645,27 +2645,27 @@ def biljettkort(kal, c, favorit=False):
     status = c["status"]
     bricka = ""
     if status == "Slutsålt":
-        bricka = '<span style="background:#1d1b1a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">SLUTSÅLT</span> '
+        bricka = '<span style="background:#3a424b;color:#f2f2f2;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">SLUTSÅLT</span> '
     elif favorit:
-        bricka = '<span style="background:#ffe9a8;color:#1d1b1a;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">&#9733; FAVORIT</span> '
+        bricka = '<span style="background:#ffe9a8;color:#111111;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px">&#9733; FAVORIT</span> '
     bildcell = (f'<td width="88" valign="middle" style="padding:12px 0 12px 14px"><img src="{_h(bild)}" width="76" height="76" alt="" '
-                f'style="display:block;width:76px;height:76px;border-radius:10px;object-fit:cover;background:#f0ebe6"></td>') if bild else ""
+                f'style="display:block;width:76px;height:76px;border-radius:10px;object-fit:cover;background:#2c323a"></td>') if bild else ""
     return f"""
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #ddd6cf;border-radius:14px;border-collapse:separate;margin:0 0 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#252a31;border:1px solid #3a424b;border-radius:14px;border-collapse:separate;margin:0 0 12px">
 <tr>
-<td width="86" valign="middle" align="center" style="background:#b3261e;color:#ffffff;border-radius:13px 0 0 13px;border-right:2px dashed #ffffff;padding:12px 6px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+<td width="86" valign="middle" align="center" style="background:#e0652f;color:#ffffff;border-radius:13px 0 0 13px;border-right:2px dashed #252a31;padding:12px 6px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
 <div style="font-size:10px;font-weight:700;letter-spacing:.06em">{VECKODAG[d.weekday()]}</div>
 <div style="font-size:30px;font-weight:800;line-height:1.1">{d.day}</div>
 <div style="font-size:10px;font-weight:700;letter-spacing:.04em">{MANAD_LANG[d.month - 1]} {d.year}</div>
 </td>
 {bildcell}
-<td valign="middle" style="padding:12px 14px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1d1b1a">
+<td valign="middle" style="padding:12px 14px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2f2f2">
 <div style="margin:0 0 3px">{bricka}</div>
 <div style="font-size:18px;font-weight:800;line-height:1.25">{_h(namn)}</div>
-<div style="font-size:13px;color:#6b6560;margin-top:2px">{rad2}</div>
-{f'<div style="font-size:12px;color:#6b6560;margin-top:2px">Support: {_h(", ".join(support))}</div>' if support else ""}
-{f'<div style="font-size:12px;color:#6b6560;margin-top:2px">Från {_h(c["pris"])}</div>' if c.get("pris") else ""}
-<div style="margin-top:10px"><a href="{_h(c['lank'])}" style="display:inline-block;background:#b3261e;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px">Till biljetter &rsaquo;</a></div>
+<div style="font-size:13px;color:#b4bcc6;margin-top:2px">{rad2}</div>
+{f'<div style="font-size:12px;color:#b4bcc6;margin-top:2px">Support: {_h(", ".join(support))}</div>' if support else ""}
+{f'<div style="font-size:12px;color:#b4bcc6;margin-top:2px">Från {_h(c["pris"])}</div>' if c.get("pris") else ""}
+<div style="margin-top:10px"><a href="{_h(c['lank'])}" style="display:inline-block;background:#e0652f;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px">Till biljetter &rsaquo;</a></div>
 </td>
 </tr>
 </table>"""
@@ -2678,7 +2678,7 @@ def halsotext(html=False):
         tal = f"{n:,}".replace(",", " ") if n is not None else ""
         if varning:
             t = f"{namn} {tal} ⚠ {varning}".replace("  ", " ")
-            delar.append(f'<b style="color:#b3261e">{_h(t)}</b>' if html else t)
+            delar.append(f'<b style="color:#f0a07c">{_h(t)}</b>' if html else t)
         else:
             delar.append(_h(f"{namn} {tal}") if html else f"{namn} {tal}")
     return " &middot; ".join(delar) if html else " · ".join(delar)
@@ -2690,13 +2690,13 @@ def halsoruta():
         return ""
     varnar = any(v for _, _, v in halsorad())
     return (f'<tr><td style="padding:14px 4px 0;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;'
-            f'font-size:12px;color:#6b6560;line-height:1.6;text-align:center">'
+            f'font-size:12px;color:#b4bcc6;line-height:1.6;text-align:center">'
             f'<b>{"Kolla källorna" if varnar else "Alla källor svarade"}:</b> {halsotext(True)}</td></tr>')
 
 
 def rubrik(text, under=""):
-    return (f'<h2 style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:19px;color:#1d1b1a;margin:26px 0 4px">{text}</h2>'
-            + (f'<p style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:13px;color:#6b6560;margin:0 0 12px">{under}</p>' if under else ""))
+    return (f'<h2 style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:22px;color:#f2f2f2;margin:26px 0 4px">{text}</h2>'
+            + (f'<p style="font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:13px;color:#b4bcc6;margin:0 0 12px">{under}</p>' if under else ""))
 
 
 def skriv_mejl_html():
@@ -2716,7 +2716,7 @@ def skriv_mejl_html():
         delar += [biljettkort(kal, c) for c in d["sv"]]
     if d["fest"]:
         delar.append(rubrik("Nya festivaler"))
-        delar.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px dashed #b3261e;border-radius:12px"><tr><td style="padding:12px 16px;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:15px;color:#1d1b1a;line-height:1.7">'
+        delar.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#252a31;border:1px dashed #e0652f;border-radius:12px"><tr><td style="padding:12px 16px;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:15px;color:#f2f2f2;line-height:1.7">'
                      + "<br>".join(f"&#127914; {_h(f)}" for f in d["fest"]) + "</td></tr></table>")
     datum = svdatum(IDAG.isoformat())
     ingress = []
@@ -2727,20 +2727,20 @@ def skriv_mejl_html():
     if d["fest"]:
         ingress.append(f"{len(d['fest'])} nya festivaler")
     html = f"""<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>Nytt i konsertkalendern</title></head>
-<body style="margin:0;padding:0;background:#f4f1ee">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&amp;family=Teko:wght@500;600&amp;display=swap" rel="stylesheet"><title>Nytt i konsertkalendern</title></head>
+<body bgcolor="#1a1d22" style="margin:0;padding:0;background:#1a1d22">
 <div style="display:none;max-height:0;overflow:hidden">{_h(", ".join(ingress))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ee"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1a1d22"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">
-<tr><td style="background:#b3261e;border-radius:16px;padding:22px 24px;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#ffffff">
-<div style="font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.85">METAL- OCH ROCKKALENDERN</div>
-<div style="font-size:26px;font-weight:800;line-height:1.2;margin-top:4px">Nytt i kalendern</div>
-<div style="font-size:14px;margin-top:6px;opacity:.92">{_h(datum)} &middot; {_h(", ".join(ingress))}</div>
+<tr><td style="background:#12141a;border:1px solid #3a424b;border-bottom:3px solid #e0652f;border-radius:16px;padding:22px 24px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2f2f2">
+<div style="font-family:Teko,'Arial Narrow',Impact,Arial,sans-serif;font-size:44px;font-weight:600;line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#f2f2f2">KONSERT<br><span style="color:#e0652f">KALENDERN</span></div>
+<div style="font-size:18px;font-weight:800;margin-top:12px">Nytt i kalendern</div>
+<div style="font-size:14px;margin-top:4px;color:#b4bcc6">{_h(datum)} &middot; {_h(", ".join(ingress))}</div>
 </td></tr>
 <tr><td style="padding:0 2px">{"".join(delar)}</td></tr>
-<tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#1d1b1a;color:#ffffff;text-decoration:none;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
+<tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#e0652f;color:#ffffff;text-decoration:none;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
 {halsoruta()}
-<tr><td align="center" style="padding:8px 0 0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#6b6560">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
+<tr><td align="center" style="padding:8px 0 0;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#b4bcc6">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
 </table></td></tr></table></body></html>"""
     with open(AVISERING_HTML, "w", encoding="utf-8") as f:
         f.write(html)
