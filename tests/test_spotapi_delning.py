@@ -1,0 +1,46 @@
+"""Kontrollerar att delningen av SpotAPI-hämtningen täcker allt utan överlapp och att ihopslagningen ger
+samma resultat som en enda körning. Körs: python3 tests/test_spotapi_delning.py (inga nätanrop)."""
+import asyncio, importlib, json, os, subprocess, sys, tempfile
+
+HAR = os.path.dirname(os.path.abspath(__file__))
+VERKTYG = os.path.join(os.path.dirname(HAR), "verktyg")
+sys.path.insert(0, VERKTYG)
+
+
+def kor(del_):
+    os.environ["SPOTAPI_DEL"] = del_
+    sys.modules.pop("spotapi_hamta", None)
+    sys.argv = ["x", "/dev/null"]
+    S = importlib.import_module("spotapi_hamta")
+    kal = {"C": [{"a": f"Band{i}", "i": "2999-01-01"} for i in range(23)],
+           "SID": {f"Band{i}": f"id{i}" for i in range(23)}, "IB": {}, "IMG": {}, "F": []}
+    kal["F"] = [{"n": f"Fest{i}", "i": "2999-01-01"} for i in range(7)]
+
+    async def hamta(kl, sid):
+        return {"namn": sid, "lyssnare": 1}
+    S.band_data = hamta
+    async def inget():
+        return None
+    S.asyncio.sleep = lambda *_: inget()
+    ut = {}
+    asyncio.run(S.hamta_band(object(), kal, {}, ut))
+    ut["spellistor"] = {f["n"]: [] for f in S.min_del(kal["F"])}
+    ut["datum"] = "2999-01-01"
+    return ut
+
+
+hel = kor("0/1")
+delar = [kor(f"{i}/4") for i in range(4)]
+ider = [set(d["band"]) for d in delar]
+assert set().union(*ider) == set(hel["band"]) and sum(len(i) for i in ider) == len(hel["band"]), "täckning/överlapp"
+assert sum(len(d["spellistor"]) for d in delar) == 7
+
+import spotapi_ihop
+ihop = spotapi_ihop.ihop(delar)
+assert ihop["band"] == hel["band"]
+assert ihop["statistik"]["band_efterfragade"] == 23 and ihop["statistik"]["nya"] == 23
+# en del saknas: resten används, och utan några delar blir filen "tom" (reservkällor)
+delvis = spotapi_ihop.ihop([delar[0], None, delar[2], {"fel": "x"}])
+assert delvis["statistik"]["delar_giltiga"] == 2 and "band" in delvis
+assert "band" not in spotapi_ihop.ihop([None, {"fel": "x"}])
+print("OK")
