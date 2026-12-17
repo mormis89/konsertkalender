@@ -396,3 +396,7 @@ nav button{position:relative}
 .src summary{cursor:pointer}
 /* utrymme upptill så lyftet på korten (2 px) inte klipps av listans overflow; tas igen med negativ marginal så inget nytt avstånd tillkommer */
 .ld-cards{padding-top:3px;margin-top:-3px}
+/* diskret toning vid byte mellan Konserter, Festivaler och Favoriter */
+@keyframes sbyte{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sbyte{animation:sbyte .18s ease-out}
+@media(prefers-reduced-motion:reduce){.sbyte{animation:none}}
