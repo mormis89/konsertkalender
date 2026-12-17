@@ -36,7 +36,7 @@ h3 span{font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--m
 .nm{font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl{font-size:.9rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.25rem}
 .ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
-.pl .ic{width:.95em;color:var(--ac)}.r .pl{color:#e1cec6}
+.pl .ic{width:.95em;color:var(--ac)}.r .pl{color:#dadada}
 .st{font-size:.8rem;font-weight:700;color:var(--ac)}.st.g{color:var(--mu);font-weight:500}
 .ch{color:var(--mu);transition:rotate .2s;font-size:1.2rem}.open .ch{rotate:90deg}
 .x{padding:.2rem 1rem 1.1rem 1rem;background:var(--soft);border-top:1px solid var(--bd)}.x[hidden]{display:none}
