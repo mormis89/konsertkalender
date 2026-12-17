@@ -26,7 +26,7 @@ const C = ctx.C || [], F = ctx.F || [], IB = ctx.IB || {};
 const MOL = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const base = a => String(a).replace(/\s*\(.*\)\s*$/, "").split(/ & | – |: /)[0];
-const img = a => { const u = IB[a] || IB[base(a)] || ""; return /^bilder\//.test(u) ? u : ""; };
+const img = a => { const u = IB[a] || IB[base(a)] || ""; return /^(bilder\/|https:\/\/)/.test(u) ? u : ""; };
 const namn = x => x.n || x.a;
 // Måste vara samma som slug() i index.html
 const slug = x => (namn(x) + "-" + x.i).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -43,7 +43,7 @@ function info(x) {
 function sida(x) {
   const s = slug(x), i = info(x), mal = "../#" + s;
   const besk = i.plats + " · " + i.nar;
-  const bild = i.bild ? BAS + "/" + i.bild : "";
+  const bild = i.bild ? (/^https:/.test(i.bild) ? i.bild : BAS + "/" + i.bild) : "";
   return `<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

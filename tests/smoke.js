@@ -23,7 +23,10 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     pg.on("console", m => { if (m.type() === "error" && !/net::|Failed to load resource/.test(m.text())) js.push(m.text()); });
     pg.on("response", r => { if (r.url().startsWith(url) && r.status() >= 400) bild.push(r.url().replace(url, "")); });
     // externa tjänster (typsnitt, karta) behövs inte för testet
-    await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    // bandbilderna ligger hos Spotify (i.scdn.co): svara med en liten bild så att testet inte beror på nätet
+    const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+    await pg.route(/^https:\/\/i\.scdn\.co\//, r => r.fulfill({ status: 200, contentType: "image/png", body: PNG }));
+    await pg.route(/^https?:\/\/(?!127\.0\.0\.1|i\.scdn\.co)/, r => r.abort());
     await pg.goto(url, { waitUntil: "load" });
     await pg.waitForSelector(".r", { timeout: 10000 }).catch(() => {});
     // startsida: Konserter är första fliken, med fokusbild och "nytt senaste veckan"
