@@ -44,3 +44,15 @@ delvis = spotapi_ihop.ihop([delar[0], None, delar[2], {"fel": "x"}])
 assert delvis["statistik"]["delar_giltiga"] == 2 and "band" in delvis
 assert "band" not in spotapi_ihop.ihop([None, {"fel": "x"}])
 print("OK")
+
+# spellistor: bara festivaler vars lista är gammal (eller saknas) söks om, äldst först, högst MAX_SPELLISTOR
+import datetime as _dt
+sys.modules.pop("spotapi_hamta", None)
+os.environ["SPOTAPI_DEL"] = "0/1"
+S2 = importlib.import_module("spotapi_hamta")
+_i = S2.K.IDAG
+_d = lambda n: (_i - _dt.timedelta(days=n)).isoformat()
+_kal = {"F": [{"n": "Ny"}, {"n": "Farsk"}, {"n": "Gammal"}, {"n": "Aldst"}],
+        "SP": {"Farsk": {"kollad": _d(1)}, "Gammal": {"kollad": _d(10)}, "Aldst": {"kollad": _d(20)}}}
+assert [f["n"] for f in S2.att_soka_spellistor(_kal)] == ["Ny", "Aldst", "Gammal"]
+print("OK spellistor")
