@@ -32,17 +32,17 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Hämta konserter (en gång, delarna nedan delar på resultatet)
         # Går det fel hämtar uppdateringen konserterna själv, och nya band kontrolleras mot Deezer.
         continue-on-error: true
         run: python3 verktyg/konsert.py hamta
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: konserter
           path: |
@@ -67,14 +67,14 @@ jobs:
       SPOTAPI_DEL: ${{ matrix.del }}/4
       SPOTAPI_FIL_UT: spotapi-del-${{ matrix.del }}.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Hämta konsertdata från jobbet ovan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: konserter
@@ -84,7 +84,7 @@ jobs:
       - name: Hämta Spotify-data för nya band, månadens uppdateringar och spellistor (en fjärdedel)
         # Bara nya band och band vars siffror är över 25 dagar gamla hämtas; resten är redan sparat.
         run: python3 verktyg/spotapi_hamta.py "$SPOTAPI_FIL_UT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: spotapi-del-${{ matrix.del }}
           path: spotapi-del-${{ matrix.del }}.json
@@ -100,20 +100,20 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Hämta konsertdata
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: konserter
           path: .
       - name: Hämta delarna
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: spotapi-del-*
@@ -121,7 +121,7 @@ jobs:
           merge-multiple: true
       - name: Slå ihop delarna till spotapi.json
         run: python3 verktyg/spotapi_ihop.py spotapi.json delar/*.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: spotapi
           path: |
@@ -136,15 +136,15 @@ jobs:
     if: ${{ !cancelled() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
       - name: Hämta SpotAPI-data från jobbet ovan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: spotapi
@@ -232,7 +232,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - name: Samla sajtens filer
