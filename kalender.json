@@ -1285,6 +1285,34 @@
    "ds": "Tysk festival för metalcore och hardcore i Leipzig, arrangerad av klädföretaget Impericon."
   },
   {
+   "n": "Göteborg Brinner",
+   "co": "Sverige",
+   "pl": "Frihamnen, Göteborg",
+   "d": "30 juni–1 juli 2027",
+   "i": "2027-06-30",
+   "p": "Se festivalens sida.",
+   "u": "https://www.ticketmaster.se/event/92651873",
+   "b": [
+    "Judas Priest",
+    "In Flames",
+    "Saxon",
+    "HammerFall",
+    "Turbonegro",
+    "Orbit Culture",
+    "Hatebreed",
+    "Heaven Shall Burn",
+    "Amaranthe",
+    "Soilwork",
+    "Graveyard",
+    "Adept",
+    "Pain",
+    "Humanity’s Last Breath",
+    "Bombus"
+   ],
+   "nt": "Tvådagars rock- och metalfestival skapad av In Flames, utomhus på Frihamnen. Dag 1 (30 juni): Judas Priest, Saxon, Turbonegro, Hatebreed, Amaranthe, Graveyard, Pain, Bombus. Dag 2 (1 juli): In Flames, HammerFall, Orbit Culture, Heaven Shall Burn, Soilwork, Adept, Humanity’s Last Breath.",
+   "ad": "2026-12-17"
+  },
+  {
    "n": "Tuska",
    "img": "https://www.sttinfo.fi/data/images/public/69817543/72445533/be0a139b-5a86-45de-94f9-a93499dcdedd-w_960.jpg",
    "co": "Finland",
@@ -6834,15 +6862,6 @@
    "u": "https://www.ticketmaster.fi/artist/royal-blood-lippuja/709593?venueId=12175"
   },
   {
-   "a": "Judas Priest & In Flames (Göteborg Brinner)",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Frihamnen",
-   "d": "30 juni 2027",
-   "i": "2027-06-30",
-   "u": "https://ticketsweden.se/evenemang/ar/2027"
-  },
-  {
    "a": "ZZ Top",
    "co": "Sverige",
    "c": "Uppsala",
@@ -8438,7 +8457,11 @@
   "Sha-Boom": "4cZ1J6zQR8jT4wtn9u7s4e",
   "Secret Service": "3xmyGL7g6crcLsRy1TNOQU",
   "Kenneth & The Knutters": "0s6lE2jjOn56dMsSeQodsZ",
-  "Sofie svensson": "1HCyaDHRTPjT121LtHkxvI"
+  "Sofie svensson": "1HCyaDHRTPjT121LtHkxvI",
+  "Turbonegro": "191rVxQbbZ05wcICUSvLkz",
+  "Heaven Shall Burn": "4sy5qWfwUwpGYBnCKnwfcW",
+  "Amaranthe": "2KaW48xlLnXC2v8tvyhWsa",
+  "Adept": "1TsgX8DlUvpk9mrUqxmOZu"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
