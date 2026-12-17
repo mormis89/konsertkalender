@@ -51,6 +51,17 @@ def bestaende_fel(e):
     return "invalid artist" in str(e)
 
 
+def ogiltiga_nyligen():
+    """Normaliserade namn på band som SpotAPI inte kunde tolka för mindre än OMFORSOK dagar sedan
+    (spotapi_ogiltiga.json, sparas av konsert.py). De hoppas över så att de inte försöks om varje körning."""
+    d = K.las(K.SPOTAPI_OGILTIGA, {}) or {}
+    gräns = (K.IDAG - dt.timedelta(days=K.OGILTIG_OMFORSOK_DAGAR)).isoformat()
+    return {k for k, v in d.items() if v > gräns}
+
+
+OGILTIGA = ogiltiga_nyligen()
+
+
 def tid_kvar():
     return time.time() - START < MAX_MIN * 60
 
@@ -148,6 +159,8 @@ async def hamta_band(kl, kal, db, ut):
     sidar = dict(min_del(list(alla.items())))
     ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
     for b, sid in sidar.items():
+        if K.norm(b) in OGILTIGA:
+            continue  # SpotAPI kunde inte läsa bandet nyligen; försöks igen först efter omförsöksperioden
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             print(f"Avbryter bandhämtning efter {klara} band (tid eller för många fel i rad).")
             break
@@ -158,6 +171,7 @@ async def hamta_band(kl, kal, db, ut):
             fel += 1
             print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
             if bestaende_fel(e):
+                ut.setdefault("ogiltiga", []).append(b)
                 continue  # inget som en ny session eller en paus fixar, och det räknas inte som serie av fel
             fel_i_rad += 1
             await kl.stang()
@@ -198,7 +212,7 @@ async def hamta_kandidater(kl, kal, db, ut):
     except Exception as e:  # noqa: BLE001  (inga kandidater betyder bara att Deezer används som förut)
         print(f"Kandidatlistan kunde inte tas fram ({type(e).__name__}: {e}); Deezer används för nya band.")
         return
-    bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel")][:MAX_KANDIDATER]
+    bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel") and K.norm(b) not in OGILTIGA][:MAX_KANDIDATER]
     bandlista = min_del(bandlista)
     t0 = time.time()
     fel_i_rad, klara, hittade = 0, 0, 0
@@ -221,6 +235,7 @@ async def hamta_kandidater(kl, kal, db, ut):
         except Exception as e:  # noqa: BLE001
             print(f"  kandidat {b}: {type(e).__name__}: {str(e)[:100]}")
             if bestaende_fel(e):
+                ut.setdefault("ogiltiga", []).append(b)
                 continue
             fel_i_rad += 1
             await kl.stang()
