@@ -46,7 +46,6 @@ DATAJS = os.path.join(DATA, "data.js")
 REGLER = os.path.join(MAPP, "regler.json")
 HOPPADE = os.path.join(DATA, "hoppade.json")
 BILDER = os.path.join(DATA, "bilder")
-NYA_BILDER = os.path.join(DATA, "nya-bilder.json")
 NYHETER = os.path.join(DATA, "nyheter.json")  # veckans nyheter, en post per vecka (visas under fliken Nyheter)
 
 IDAG = dt.date.today()
@@ -1453,101 +1452,37 @@ def cmd_land_lyssnare(_args):
     skriv(BAND, db)
 
 
-def ladda_bild(url, fil):
-    req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = r.read()
-    os.makedirs(BILDER, exist_ok=True)
-    with open(os.path.join(BILDER, fil), "wb") as f:
-        f.write(data)
+def bild_url_av(sid, kal, band, hb):
+    """Spotifys bildadress (640 px) för ett band: via SpotAPI-data, annars via den sparade bild-hashen (IMG)."""
+    sp = spotapi_band(sid)
+    if sp and sp.get("bild"):
+        return sp["bild"]
+    for namn in (band, hb):
+        if kal["IMG"].get(namn):
+            return "https://i.scdn.co/image/" + kal["IMG"][namn].replace("ab6761610000f178", "ab6761610000e5eb")
+    return None
 
 
-LITEN_BILD = 30_000  # byte; reserv när Pillow saknas (äldre bilder var 160 px och syns suddiga)
-MIN_BREDD = 400  # px; smalare bilder byts mot 640 px när en bättre finns
-MAX_BREDD = 640  # px; större bilder skalas ner till detta
-WEBP_KVALITET = 85  # ingen synlig skillnad mot originalet, ungefär halva storleken
-
-
-def bild_bredd(fil):
-    """Bildens bredd i pixlar, eller None om Pillow saknas eller filen inte går att läsa."""
-    try:
-        from PIL import Image
-        with Image.open(fil) as im:
-            return im.width
-    except Exception:  # noqa: BLE001
-        return None
-
-
-def for_liten(fil):
-    if not os.path.exists(fil):
-        return True
-    bredd = bild_bredd(fil)
-    return bredd < MIN_BREDD if bredd else os.path.getsize(fil) < LITEN_BILD
-
-
-def webp_bilder(kal):
-    """Gör om bandbilderna (jpg/png) till WebP, högst 640 px breda, och pekar om IB till de nya filerna.
-    Kräver Pillow; utan det lämnas bilderna som de är."""
-    try:
-        from PIL import Image
-    except ImportError:
-        print("Pillow saknas, bilderna lämnas som jpg.", file=sys.stderr)
-        return
-    if not os.path.isdir(BILDER):
-        return
-    fore = efter = antal = 0
-    pekade_om = False
-    for fil in sorted(os.listdir(BILDER)):
-        stam, ext = os.path.splitext(fil)
-        if ext.lower() not in (".jpg", ".jpeg", ".png"):
-            continue
-        kalla, mal = os.path.join(BILDER, fil), os.path.join(BILDER, stam + ".webp")
+def ta_bort_bildfiler(sokv):
+    """Tar bort en sparad bandbild (och miniatyren) när bandet fått en bildadress i stället."""
+    for fil in (os.path.join(DATA, sokv), os.path.join(DATA, "bilder", "t", os.path.basename(sokv))):
         try:
-            with Image.open(kalla) as im:
-                im.load()
-                if im.width > MAX_BREDD:
-                    im = im.resize((MAX_BREDD, round(im.height * MAX_BREDD / im.width)), Image.LANCZOS)
-                if im.mode not in ("RGB", "RGBA"):
-                    im = im.convert("RGBA" if "transparency" in im.info else "RGB")
-                im.save(mal + ".tmp", "WEBP", quality=WEBP_KVALITET, method=6)
-            os.replace(mal + ".tmp", mal)
-        except Exception as e:  # noqa: BLE001
-            print(f"Kunde inte göra om {fil}: {e}", file=sys.stderr)
-            continue
-        fore += os.path.getsize(kalla)
-        efter += os.path.getsize(mal)
-        os.remove(kalla)
-        antal += 1
-        for band, sokv in kal["IB"].items():
-            if sokv == "bilder/" + fil:
-                kal["IB"][band] = "bilder/" + stam + ".webp"
-    for band, sokv in kal["IB"].items():  # gamla hänvisningar till jpg som redan gjorts om
-        stam, ext = os.path.splitext(sokv)
-        if sokv.startswith("bilder/") and ext != ".webp" and not os.path.exists(os.path.join(DATA, sokv)) \
-                and os.path.exists(os.path.join(DATA, stam + ".webp")):
-            kal["IB"][band] = stam + ".webp"
-            pekade_om = True
-    if antal or pekade_om:
-        skriv(KAL, kal)
-    if antal:
-        print(f"WebP: {antal} bilder, {fore // 1024} kB -> {efter // 1024} kB")
+            os.remove(fil)
+        except OSError:
+            pass
 
 
-def uppgradera_bilder(kal, db, max_antal=80):
-    """Byter små bilder mot 640 px från Spotify (via Spotify-ID) eller 500 px från Deezer."""
+def uppgradera_bilder(kal, db, max_antal=400):
+    """Byter sparade bildfiler (bilder/...) mot Spotifys bildadress i IB. Bandet behåller filen tills en adress hittats.
+    Webbläsaren hämtar bilden direkt från Spotify, så inga bilder behöver lagras i repot."""
     bytta = []
     for band, sokv in list(kal["IB"].items()):
         if len(bytta) >= max_antal or not sokv.startswith("bilder/"):
             continue
-        fil = os.path.join(DATA, sokv)
-        if not for_liten(fil):
-            continue
-        url = None
         hb = huvudband(band)
         sid = kal["SID"].get(band) or kal["SID"].get(hb)
-        if kal["IMG"].get(band):
-            url = "https://i.scdn.co/image/" + kal["IMG"][band].replace("ab6761610000f178", "ab6761610000e5eb")
-        elif sid:
+        url = bild_url_av(sid, kal, band, hb)
+        if not url and sid:
             sp = spotify_artist(hb, sid)
             url = sp and sp["bild"]
         if not url:
@@ -1558,19 +1493,27 @@ def uppgradera_bilder(kal, db, max_antal=80):
                     url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_big"]
                 except Exception:  # noqa: BLE001
                     url = None
-        if url and "/artist//" not in url:
-            try:
-                ny = os.path.splitext(os.path.basename(sokv))[0] + ".jpg"  # blir WebP i bygg-steget
-                ladda_bild(url, ny)
-                if ny != os.path.basename(sokv) and os.path.exists(fil):
-                    os.remove(fil)
-                kal["IB"][band] = "bilder/" + ny
-                bytta.append(band)
-            except Exception:  # noqa: BLE001
-                pass
+        if url and url.startswith("https://") and "/artist//" not in url:
+            kal["IB"][band] = url
+            ta_bort_bildfiler(sokv)
+            bytta.append(band)
     if bytta:
-        print(f"Skarpare bilder: {len(bytta)}")
+        print(f"Bildadresser i stället för sparade bilder: {len(bytta)}")
     return bytta
+
+
+def rensa_bildfiler(kal):
+    """Tar bort bildfiler i bilder/ som ingen IB-post pekar på (vid bygget)."""
+    if not os.path.isdir(BILDER):
+        return
+    behalls = {os.path.basename(v) for v in kal["IB"].values() if v.startswith("bilder/")}
+    for rot, _mappar, filer in os.walk(BILDER):
+        for fil in filer:
+            if fil not in behalls and fil.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
+                try:
+                    os.remove(os.path.join(rot, fil))
+                except OSError:
+                    pass
 
 
 def liknande_artister(kal, db, band, max_antal=150):
@@ -2068,7 +2011,7 @@ def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
     tillampa_overrides(kal, db)
-    nya_bilder, klara = las(NYA_BILDER, []), []
+    klara = []
     band = sorted({c["a"] for c in kal["C"] if c["i"] >= IDAG.isoformat()})
     for b in band:
         hb = huvudband(b)
@@ -2116,14 +2059,8 @@ def cmd_berika(_args):
                     url = hamta_json(f"https://api.deezer.com/artist/{deezer_id()}")["picture_big"]
                 except Exception:  # noqa: BLE001
                     url = None
-            if url and "/artist//" not in url:
-                fil = norm(hb) + ".jpg"
-                try:
-                    ladda_bild(url, fil)
-                    kal["IB"][hb] = "bilder/" + fil
-                    nya_bilder.append(fil)
-                except Exception:  # noqa: BLE001
-                    pass
+            if url and url.startswith("https://") and "/artist//" not in url:
+                kal["IB"][hb] = url
         klara.append(hb)
     uppgradera_bilder(kal, db)
     topplatar_fran_spotapi(kal)
@@ -2143,9 +2080,8 @@ def cmd_berika(_args):
     parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal), fakta])
     skriv(KAL, kal)
     skriv(BAND, db)
-    skriv(NYA_BILDER, sorted(set(nya_bilder)))
     print(f"Berikade {len(klara)} band" + (" (SpotAPI)" if not spotapi().get("tom") else " (SpotAPI saknades, reservkällor)")
-          + f". Nya bilder att publicera: {len(set(nya_bilder))}")
+          + ".")
 
 
 SPELLISTA_FYLL = {"festival", "festivalen", "festivals", "official", "officiell", "unofficial", "inofficiell",
@@ -2496,7 +2432,7 @@ def cmd_bygg(_args):
     kal.setdefault("LB", {})
     kal["NW"] = las(NYHETER, [])
     rensa_passerade(kal)
-    webp_bilder(kal)
+    rensa_bildfiler(kal)
     geokoda_stader(kal)
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
@@ -2829,7 +2765,6 @@ def cmd_auto(args):
                 f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")
     spara_nyheter(fore)
     cmd_bygg(args)
-    skriv(NYA_BILDER, [])
     skriv_mejl_html()
 
 

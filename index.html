@@ -450,10 +450,10 @@ function dt(i){var p=i.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function today(){var d=new Date();d.setHours(0,0,0,0);return d}
 function daysTo(i){return Math.round((dt(i)-today())/864e5)}
 function base(a){return String(a).replace(/\s*\(.*\)\s*$/,"").split(/ & | – |: /)[0]}
-function img(a){var u=IB[a]||IB[base(a)]||"";return/^bilder\//.test(u)?u:""}
+function img(a){var u=IB[a]||IB[base(a)]||"";return/^(bilder\/|https:\/\/)/.test(u)?u:""}
 function fimg(x){for(var i=0;i<(x.b||[]).length;i++){var u=img(x.b[i]);if(u)return u}return ""}
-function tmb(u){return u.replace(/^bilder\//,"bilder/t/")}
-function thi(u,n){return'<img src="'+esc(tmb(u))+'" alt="" width="63" height="63" decoding="async"'+(n?' loading="lazy"':"")+' onerror="this.onerror=null;this.src=\''+esc(u)+'\'">'}
+function tmb(u){return u.replace(/^bilder\//,"bilder/t/").replace("/image/ab6761610000e5eb","/image/ab6761610000f178")}
+function thi(u,n,nm){return'<img src="'+esc(tmb(u))+'" alt="" width="63" height="63" decoding="async"'+(n?' loading="lazy"':"")+' data-f="'+esc(u)+'" data-i="'+esc(ini(nm||""))+'" onerror="var s=this;if(s.src!==s.dataset.f){s.src=s.dataset.f}else{s.onerror=null;s.parentNode.textContent=s.dataset.i}">'}
 function pic(x){return x.n?fimg(x):img(x.a)}
 function sp(b){return SID[b]?"https://open.spotify.com/artist/"+SID[b]:"https://open.spotify.com/search/"+encodeURIComponent(b)+"/artists"}
 function song(a,t){return"https://open.spotify.com/search/"+encodeURIComponent(base(a)+" "+t)}
@@ -548,7 +548,7 @@ function shareX(x,bt){const s=shareInfo(x),full=s.txt+"\n"+s.url,en=encodeURICom
 /* På mobil används telefonens egen delningsruta (där finns Messenger, Instagram m.fl.) */
 if(mob&&navigator.share){SX=null;nativeShare(x).catch(()=>{});return}
 SX=x;const im=K.pic(x);
-$("dpv").innerHTML='<div class="th" style="--h:'+K.hue(K.name(x))+'">'+(im?K.thi(im):e(K.ini(K.name(x))))+'</div><div><b>'+e(K.name(x))+'</b><span>'+e(s.txt.split(" · ").slice(1).join(" · "))+'</span></div>';
+$("dpv").innerHTML='<div class="th" style="--h:'+K.hue(K.name(x))+'">'+(im?K.thi(im,0,K.name(x)):e(K.ini(K.name(x))))+'</div><div><b>'+e(K.name(x))+'</b><span>'+e(s.txt.split(" · ").slice(1).join(" · "))+'</span></div>';
 const B=[];
 B.push(['<a class="dsb" href="https://wa.me/?text='+en(full)+'" target="_blank" rel="noopener">',SI("#25d366",'<path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.5 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm5.3 13.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.2.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/>'),"WhatsApp"]);
 B.push(mob?['<a class="dsb" href="fb-messenger://share/?link='+en(s.url)+'">',SI(MSGBG,MSG),"Messenger"]:['<button class="dsb" id="dms" type="button">',SI(MSGBG,MSG),"Messenger"]);
@@ -687,7 +687,7 @@ else{const t=pick(TT,x.a)||[],ls=K.listeners(x),gn=pick(GN,x.a),lb=K.land(x);
 info=(T?tourList(T):'')+'<div class="xi">'+(T?'':'<div>'+IC.pin+'<span>'+e(x.v)+', '+e(x.c)+' ('+e(x.co)+')</span></div>')+(x.s&&!T?'<div>'+IC.users+'<span class="inl">Med '+supLinks(x.s)+'</span></div>':'')+(!T?tkRow(st,pr):'')+
 wpRow(x.a,false,gn,lb)+(ls?'<div>'+IC.hp+'<span>'+e(ls)+(K.fans(x)&&!LS[x.a]?'<small>Reservsiffra, Spotifys egen siffra saknas</small>':'')+'</span></div>':'')+
 (t.length?'<div>'+IC.note+'<span>Mest spelade låtar <small class="spn">(länkarna öppnar Spotify)</small><span class="sg" style="margin:.35rem 0 0">'+t.slice(0,3).map(n=>'<a href="'+K.song(x.a,n)+'" target="_blank" rel="noopener" class="spa" title="Spela '+e(n)+' på Spotify">'+SPOT+e(n)+'</a>').join("")+'</span></span></div>':'')+similar(x)+'</div>'}
-return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+wdr+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
+return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="false"><div class="d'+(day.length>3?' w':'')+'"><b>'+e(day)+'</b><i>'+wdr+'</i></div><div class="th" style="--h:'+K.hue(nm)+'">'+(img?K.thi(img,1,nm):e(K.ini(nm)))+'</div><div><div class="nm"><span>'+e(nm)+'</span>'+(K.isNew(x)?'<span class="ny">Ny</span>':'')+'</div><div class="pl">'+IC.pin+'<span style="overflow:hidden;text-overflow:ellipsis">'+e(T?[...new Set(T.map(K.city))].join(", "):K.place(x))+'</span>'+(NR.o&&x._km!=null?'<span class="km">· '+kmTxt(x._km)+'</span>':'')+'</div>'+(line?'<div>'+line+'</div>':'')+'</div><span class="ch">›</span></div>'+
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?tkBtn(x).u:x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?tkBtn(x).t:"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f&&W[x.n]&&K.safe(W[x.n])!=K.safe(tkBtn(x).u)?'<a href="'+K.safe(W[x.n])+'" target="_blank" rel="noopener">'+IC.globe+'Besök festivalsidan</a>':'')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+STAR+' Favorit'+'</button>')+'</div></div>'}
 const COL=new Set();
 const EMPTY='<div class="dem">'+IC.cal+'<b>Välj en spelning</b><span>Klicka på en spelning i listan för att se detaljer, band och biljetter.</span></div>';
