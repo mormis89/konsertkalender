@@ -2,6 +2,8 @@ name: TEST matris (tas bort)
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [claude/matris]
 
 permissions:
   contents: read
