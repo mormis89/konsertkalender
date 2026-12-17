@@ -195,6 +195,15 @@ def spelning_festival(e):
 
 
 FESTIVALER_FRAN_SPELNING = []  # fylls av hamta_spelning, sparas i kallor.json
+FESTIVALER_FRAN_LIVENATION = []  # festivaler som Live Nation listar som ett enda event, sparas i kallor.json
+
+
+def ar_livenation_festival(namn, lineup):
+    """Live Nation listar en festival som ETT event vars line-up innehåller eventets eget namn
+    (t.ex. "Göteborg Brinner" med 15 band), annars ser den ut som en konsert med många band."""
+    n = norm(namn)
+    ord_ = re.search(r"festival|open air", namn, re.I)
+    return (len(lineup) >= 8 and any(norm(b) == n for b in lineup)) or (len(lineup) >= 5 and bool(ord_))
 
 
 def hamta_spelning(regler):
@@ -273,6 +282,22 @@ def hamta_livenation_sajt(sajt):
                          if t.get("ticketUrl") or t.get("url")), None)
             pris = next((f"{t['priceFrom']} {t.get('currencyCode', '')}".strip()
                          for t in tickets if t.get("priceFrom")), None)
+            if ar_livenation_festival(e["name"], [p["name"] for p in lineup]):
+                band = [p["name"] for p in lineup if norm(p["name"]) != norm(e["name"])]
+                FESTIVALER_FRAN_LIVENATION.append({
+                    "kalla": sajt["domän"], "kalla_id": e["id"], "slug": e.get("url", ""),
+                    "namn": e["name"], "datum": e["eventDate"][:10], "slut": e["eventDate"][:10],
+                    "band": unika(band),
+                    "spotify": {p["name"]: p.get("spotifyId") for p in lineup if p.get("spotifyId")},
+                    "land": LANDNAMN.get(ven.get("country"), ven.get("country")),
+                    "stad": stad(ven.get("city")), "arena": ven.get("name"),
+                    "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+                    "genrer": [g.get("key") for g in e.get("genres") or []],
+                    "pris": (f"från {pris}" if pris else None),
+                    "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
+                    "lank": lank or f"https://www.{sajt['domän']}{e.get('url', '')}",
+                })
+                continue
             ut.append({
                 "kalla": sajt["domän"], "kalla_id": e["id"],
                 "datum": e["eventDate"][:10], "namn": e["name"],
@@ -651,7 +676,8 @@ def cmd_hamta(_args):
           + "".join(f"\n  FEL {x}" for x in sajt_fel), file=sys.stderr if sajt_fel else sys.stdout)
     antal["Festivalsajter"] = len(sajter)
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
-                   "festivaler": FESTIVALER_FRAN_SPELNING, "festivalsajter": sajter, "fest_fel": sajt_fel,
+                   "festivaler": FESTIVALER_FRAN_SPELNING + list({f["kalla_id"]: f for f in FESTIVALER_FRAN_LIVENATION}.values()),
+                   "festivalsajter": sajter, "fest_fel": sajt_fel,
                    "antal": antal})
     spara_halsa(antal)
 
@@ -2242,14 +2268,19 @@ def cmd_festivaler(_args):
         popfest = re.search(r"\bpop\b", genrer) and "metal" not in genrer
         if not hard or popfest or len(e["band"]) < min_band:
             continue
-        # redan inlagd som konsert, t.ex. "Judas Priest & In Flames (Göteborg Brinner)"
-        if any(norm(re.sub(r"\s+(19|20)\d\d$", "", e["namn"])) in norm(c["a"]) for c in kal["C"]):
-            continue
         namn = re.sub(r"\s+(19|20)\d\d$", "", e["namn"]).strip()
+        # Fanns festivalen redan som en konsertpost, t.ex. "Judas Priest & In Flames (Göteborg Brinner)"?
+        # Då var det en halv bild av festivalen: konsertposten tas bort och festivalen läggs in med hela line-upen.
+        stubbar = [c for c in kal["C"] if len(norm(namn)) > 5 and norm(namn) in norm(c["a"]) and c["i"] == e["datum"]]
+        for c in stubbar:
+            kal["C"].remove(c)
+            nya.append(f"(konsertposten '{c['a']}' ersätts av festivalen)")
+        if any(len(norm(namn)) > 5 and norm(namn) in norm(c["a"]) for c in kal["C"]):
+            continue  # liknande namn men annan dag: lämna, undvik dubbletter
         kal["F"].append({"n": namn, "co": e["land"], "pl": ", ".join(x for x in (e["arena"], e["stad"]) if x),
                          "d": svdatum_spann(e["datum"], e["slut"]), "i": e["datum"],
                          "p": e["pris"] or "Se festivalens sida.", "u": e["lank"], "b": e["band"],
-                         "nt": "Hämtad automatiskt från spelning.se.", "ad": IDAG.isoformat()})
+                         "nt": "Hämtad automatiskt från " + ("Live Nation." if e["kalla"].startswith("livenation") else "spelning.se."), "ad": IDAG.isoformat()})
         if e.get("lat"):
             kal["FC"][namn] = [[round(e["lat"], 2), round(e["lon"], 2)]]
         for b, sid in e["spotify"].items():
