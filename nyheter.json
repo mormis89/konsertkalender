@@ -3,7 +3,7 @@
   "ar": 2026,
   "v": 51,
   "d": "2026-12-17",
-  "nk": 463,
+  "nk": 468,
   "k": [
    {
     "a": "Oasis",
@@ -385,7 +385,20 @@
     "l": "cirka 3,1 miljoner"
    }
   ],
-  "b": [],
+  "b": [
+   {
+    "f": "Wacken Open Air",
+    "n": 5,
+    "tot": 95,
+    "nya": [
+     "1914",
+     "Agrypnie",
+     "Carnivore A.D.",
+     "Fleshcrawl",
+     "Undercroft"
+    ]
+   }
+  ],
   "nf": [
    {
     "n": "Arsenik Festival",

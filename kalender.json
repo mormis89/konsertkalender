@@ -1704,7 +1704,12 @@
     "Tanzwut",
     "Vansind",
     "Varang Nord",
-    "Varg"
+    "Varg",
+    "1914",
+    "Agrypnie",
+    "Carnivore A.D.",
+    "Fleshcrawl",
+    "Undercroft"
    ],
    "nt": "36:e upplagan.",
    "ds": "Världens kanske mest kända metalfestival, i byn Wacken i norra Tyskland sedan 1990."
@@ -5049,6 +5054,16 @@
    "u": "https://secure.tickster.com/4jnrkydbradgz7u"
   },
   {
+   "ad": "2026-12-17",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Trollhättan",
+   "v": "Apollon",
+   "d": "2 apr 2027",
+   "i": "2027-04-02",
+   "u": "https://secure.tickster.com/43cdup7098bnb49"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Thundermother",
    "co": "Sverige",
@@ -5088,6 +5103,16 @@
    "d": "3 apr 2027",
    "i": "2027-04-03",
    "u": "https://nortic.se/ticket/event/90111"
+  },
+  {
+   "ad": "2026-12-17",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Frimis",
+   "d": "3 apr 2027",
+   "i": "2027-04-03",
+   "u": "https://secure.tickster.com/lr6ucfvbn8rx2jy"
   },
   {
    "a": "Rush: Fifty Something",
@@ -5169,6 +5194,16 @@
    "u": "https://secure.tickster.com/javjrl3tcwn6c0h"
   },
   {
+   "ad": "2026-12-17",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Debaser Strand",
+   "d": "9 apr 2027",
+   "i": "2027-04-09",
+   "u": "https://biljett.debaser.se/93ra80zavk8k3rn"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Uniklubi",
    "co": "Finland",
@@ -5197,6 +5232,16 @@
    "d": "10 apr 2027",
    "i": "2027-04-10",
    "u": "https://secure.tickster.com/zyelmbgtz2k2cy1"
+  },
+  {
+   "ad": "2026-12-17",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Säffle",
+   "v": "Rotundan",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://secure.tickster.com/4nt0n0lhjnpzrmm"
   },
   {
    "ad": "2026-12-15",
@@ -5563,6 +5608,16 @@
    "i": "2027-04-24",
    "u": "https://secure.tickster.com/j3w8ua4em59pb24",
    "s": "Huggorm, Horndal"
+  },
+  {
+   "ad": "2026-12-17",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "24 apr 2027",
+   "i": "2027-04-24",
+   "u": "https://secure.tickster.com/1bjadfg8myay27z"
   },
   {
    "ad": "2026-12-16",
@@ -9959,6 +10014,10 @@
   "Ljungsbro": [
    58.49,
    15.5
+  ],
+  "Säffle": [
+   59.13,
+   12.92
   ]
  },
  "FC": {
@@ -11006,7 +11065,8 @@
   "Kenneth & The Knutters|2027-11-05": "595 SEK",
   "Kenneth & The Knutters|2027-11-06": "595 SEK",
   "Kenneth & The Knutters|2027-11-12": "595 SEK",
-  "Kenneth & The Knutters|2027-11-13": "595 SEK"
+  "Kenneth & The Knutters|2027-11-13": "595 SEK",
+  "Cult Of Luna|2027-08-28": "890 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
