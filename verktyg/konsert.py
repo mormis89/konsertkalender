@@ -48,7 +48,6 @@ HOPPADE = os.path.join(DATA, "hoppade.json")
 SPOTAPI_OGILTIGA = os.path.join(DATA, "spotapi_ogiltiga.json")  # band som SpotAPI inte kan läsa: namn -> datum
 OGILTIG_OMFORSOK_DAGAR = 60  # så länge väntar vi innan ett sådant band försöks igen
 BILDER = os.path.join(DATA, "bilder")
-NYHETER = os.path.join(DATA, "nyheter.json")  # veckans nyheter, en post per vecka (visas under fliken Nyheter)
 
 IDAG = dt.date.today()
 MAN = ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"]
@@ -257,13 +256,6 @@ def spelning_biljett(url):
         return m.group(1) if m else None
     except Exception:  # noqa: BLE001
         return None
-
-
-def hamta_livenation(regler):
-    ut = []
-    for sajt in regler["livenation"]:
-        ut += hamta_livenation_sajt(sajt)
-    return ut
 
 
 def hamta_livenation_sajt(sajt):
@@ -2393,94 +2385,9 @@ def rensa_passerade(kal):
         print(f"Arkiverade {len(gamla_c)} konserter och {len(gamla_f)} festivaler som redan varit.")
 
 
-def nyhetspost(fore, efter, idag=None):
-    """Jämför kalendern före och efter en körning och ger veckans nyheter: nya konserter (per band),
-    festivaler som fått nya band och helt nya festivaler. Ger None om inget är nytt."""
-    idag = idag or IDAG
-    nyckel = lambda c: (norm(c["a"]), c["i"], norm(c["c"]))
-    hade = {nyckel(c) for c in fore["C"]}
-    per_band = {}
-    nk = 0
-    for c in efter["C"]:
-        if nyckel(c) in hade:
-            continue
-        nk += 1
-        b = per_band.setdefault(c["a"], {"a": c["a"], "n": 0, "st": [], "i": c["i"]})
-        b["n"] += 1
-        b["i"] = min(b["i"], c["i"])
-        if c["c"] not in b["st"]:
-            b["st"].append(c["c"])
-    for b in per_band.values():
-        if efter["GN"].get(b["a"]):
-            b["g"] = efter["GN"][b["a"]]
-        if efter["LS"].get(b["a"]):
-            b["l"] = efter["LS"][b["a"]]
-    konserter = sorted(per_band.values(), key=lambda b: -(lyssnare_tal(b.get("l")) or 0))[:30]
-    fanns = {norm(f["n"]): f for f in fore["F"]}
-    bandsläpp, nya_fest = [], []
-    for f in efter["F"]:
-        g = fanns.get(norm(f["n"]))
-        if g is None:
-            nya_fest.append({"n": f["n"], "d": f["d"], "co": f["co"], "nb": len(f["b"])})
-            continue
-        har = {norm(b) for b in g["b"]}
-        nya = [b for b in f["b"] if norm(b) not in har]
-        if nya:
-            bandsläpp.append({"f": f["n"], "n": len(nya), "tot": len(f["b"]), "nya": nya[:8]})
-    if not (nk or bandsläpp or nya_fest):
-        return None
-    ar, vecka, _ = idag.isocalendar()
-    return {"ar": ar, "v": vecka, "d": idag.isoformat(), "nk": nk, "k": konserter, "b": bandsläpp, "nf": nya_fest}
-
-
-def nyheter_slå_ihop(logg, post, max_veckor=12):
-    """Lägger veckans post i loggen. Körs flera gånger samma vecka (mån/ons/fre) slås posterna ihop."""
-    if not post:
-        return logg
-    ny = next((x for x in logg if (x["ar"], x["v"]) == (post["ar"], post["v"])), None)
-    if not ny:
-        logg.append(post)
-    else:
-        ny["d"] = post["d"]
-        ny["nk"] += post["nk"]
-        bandvis = {b["a"]: b for b in ny["k"]}
-        for b in post["k"]:
-            h = bandvis.get(b["a"])
-            if h:
-                h["n"] += b["n"]
-                h["st"] += [x for x in b["st"] if x not in h["st"]]
-                h["i"] = min(h["i"], b["i"])
-            else:
-                ny["k"].append(b)
-        ny["k"] = sorted(ny["k"], key=lambda b: -(lyssnare_tal(b.get("l")) or 0))[:30]
-        fest = {b["f"]: b for b in ny["b"]}
-        for b in post["b"]:
-            h = fest.get(b["f"])
-            if h:
-                h["n"] += b["n"]
-                h["tot"] = b["tot"]
-                h["nya"] = (h["nya"] + [x for x in b["nya"] if x not in h["nya"]])[:8]
-            else:
-                ny["b"].append(b)
-        ny["nf"] += [x for x in post["nf"] if x["n"] not in {y["n"] for y in ny["nf"]}]
-    logg.sort(key=lambda x: (x["ar"], x["v"]), reverse=True)
-    return logg[:max_veckor]
-
-
-def spara_nyheter(fore):
-    """Skriver veckans nyheter. Får aldrig stoppa uppdateringen."""
-    try:
-        logg = nyheter_slå_ihop(las(NYHETER, []), nyhetspost(fore, las(KAL)))
-        skriv(NYHETER, logg)
-        print(f"Nyheter: {len(logg)} veckor sparade.")
-    except Exception as e:  # noqa: BLE001
-        print(f"Nyheterna kunde inte sparas: {e}", file=sys.stderr)
-
-
 def cmd_bygg(_args):
     kal = las(KAL)
     kal.setdefault("LB", {})
-    kal["NW"] = las(NYHETER, [])
     rensa_passerade(kal)
     rensa_bildfiler(kal)
     geokoda_stader(kal)
@@ -2497,7 +2404,7 @@ def cmd_bygg(_args):
     kal.setdefault("SP", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP", "NW"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
@@ -2779,7 +2686,6 @@ def cmd_auto(args):
     for fil in (AVISERING, AVISERING_JSON, AVISERING_HTML):
         if os.path.exists(fil):
             os.remove(fil)
-    fore = las(KAL)
     spara_ogiltiga()
     if not kallor_farska():
         cmd_hamta(args)
@@ -2814,7 +2720,6 @@ def cmd_auto(args):
         for b in ta_bort_icke_rock([kanon(las(KAL), x) for x in nya_band]):
             with open(RAPPORT, "a", encoding="utf-8") as f:
                 f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")
-    spara_nyheter(fore)
     cmd_bygg(args)
     skriv_mejl_html()
 
