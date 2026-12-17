@@ -56,3 +56,22 @@ _kal = {"F": [{"n": "Ny"}, {"n": "Farsk"}, {"n": "Gammal"}, {"n": "Aldst"}],
         "SP": {"Farsk": {"kollad": _d(1)}, "Gammal": {"kollad": _d(10)}, "Aldst": {"kollad": _d(20)}}}
 assert [f["n"] for f in S2.att_soka_spellistor(_kal)] == ["Ny", "Aldst", "Gammal"]
 print("OK spellistor")
+
+# band som SpotAPI inte kan läsa ("invalid artist"): noteras, hoppas över i 60 dagar och sparas av konsert.py
+import asyncio as _aio
+_ig = _d(10)
+S2.OGILTIGA = {S2.K.norm("Gammalt Fel")}
+_kal2 = {"C": [{"a": a, "i": "2999-01-01"} for a in ("Bra", "Gammalt Fel", "Nytt Fel")],
+         "SID": {"Bra": "i1", "Gammalt Fel": "i2", "Nytt Fel": "i3"}, "IB": {}, "IMG": {}, "F": []}
+_anrop = []
+async def _bd(kl, sid):
+    _anrop.append(sid)
+    if sid == "i3":
+        raise ValueError("invalid artist")
+    return {"namn": sid, "lyssnare": 1}
+S2.band_data = _bd
+_ut = {}
+_aio.run(S2.hamta_band(object(), _kal2, {}, _ut))
+assert sorted(_anrop) == ["i1", "i3"] and _ut["ogiltiga"] == ["Nytt Fel"], (_anrop, _ut.get("ogiltiga"))
+assert spotapi_ihop.ihop([{"band": {}, "ogiltiga": ["A"]}, {"band": {}, "ogiltiga": ["B", "A"]}])["ogiltiga"] == ["A", "B"]
+print("OK ogiltiga")

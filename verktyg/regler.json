@@ -296,6 +296,45 @@
    "url": "https://www.mastersofrock.cz/en/line-up/",
    "typ": "regex",
    "monster": "data-mor-band>([^<]+)<"
+  },
+  {
+   "festival": "Næstved Metalfest",
+   "url": "https://www.naestvedmetalfest.dk/",
+   "typ": "regex",
+   "monster": "([^,<>()]+?)\\s\\([A-Z]{2}\\)",
+   "min": 8
+  },
+  {
+   "festival": "Copenhagen Metal Fest",
+   "url": "https://www.copenhagenmetalfest.dk/",
+   "typ": "regex",
+   "monster": "(?:<strong>|•)\\s*([A-ZÆØÅ][A-ZÆØÅ ]+?)\\s*(?=•|</strong>)",
+   "min": 5
+  },
+  {
+   "festival": "Skogsröjet Festival",
+   "url": "https://skogsrojet.se/",
+   "val": {
+    "tagg": "h3",
+    "klass": "elementor-post__title"
+   },
+   "min": 5
+  },
+  {
+   "festival": "Wings of AOR",
+   "url": "https://wingsofaor.com/line-up/",
+   "val": {
+    "tagg": "h3",
+    "klass": "elementor-post__title"
+   },
+   "min": 5
+  },
+  {
+   "festival": "Göteborg Brinner",
+   "url": "https://www.goteborgbrinner.se/artists",
+   "typ": "regex",
+   "monster": "title\\\\\":\\\\\"([^\"\\\\]+)\\\\\",\\\\\"subtitle\\\\\":\\\\\"\\\\\",\\\\\"caption\\\\\":\\\\\"\\\\\",\\\\\"ctaLabel\\\\\":\\\\\"[^\"\\\\]*\\\\\",\\\\\"ctaUrl\\\\\":\\\\\"/artists/",
+   "min": 5
   }
  ],
  "wikidata_etikett": {
