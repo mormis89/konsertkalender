@@ -238,7 +238,7 @@ return'<div class="dh">'+(img?'<img class="dimg" src="'+e(img)+'" alt="" width="
 function choose(k){const x=cur[k],src=$("x"+k);if(!x||!src)return;SELX=x;
 document.querySelectorAll(".r.on").forEach(r=>{r.classList.remove("on");r.setAttribute("aria-expanded","false")});
 const r=document.querySelector('.r[data-o="'+k+'"]');if(r){r.classList.add("on");r.setAttribute("aria-expanded","true")}
-$("dt").innerHTML=dhead(x)+'<div class="db">'+src.innerHTML.replace(/ id="sg\d+"/g,"")+'</div>';$("dt").scrollTop=0;tabs()}
+$("dt").innerHTML=dhead(x)+'<div class="db">'+src.innerHTML.replace(/ id="sg\d+"/g,"")+'</div>';$("dt").scrollTop=0;anim($("dt"));tabs()}
 $("dt").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const x=SELX;if(!x)return;
 if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.innerHTML=STAR+' Favorit'}
 else if(b.dataset.s!=null)shareX(x,b)
@@ -246,7 +246,8 @@ else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
 function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.appendChild(n);n.after($("fb"),$("nb"))}else if(n.parentNode===b){document.querySelector("header").appendChild(n);document.querySelector("#srchb label").after($("fb"),$("nb"))}}
 function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
-function sbyte(){["out","land","dt"].forEach(i=>{const n=$(i);n.classList.remove("sbyte");void n.offsetWidth;n.classList.add("sbyte")})}
+function anim(n){n.classList.remove("sbyte");void n.offsetWidth;n.classList.add("sbyte")}
+function sbyte(){["out","land","dt"].forEach(i=>anim($(i)))}
 $("mc").onclick=()=>{SELX=null;S.mode="c";S.fav=false;S.co="";S.ci=[];go();sbyte();top()};$("mf").onclick=()=>{SELX=null;S.mode="f";S.fav=false;S.co="";S.ci=[];go();sbyte();top()};$("mfav").onclick=()=>{SELX=null;S.mode="c";S.fav=!S.fav;go();sbyte();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw();qxv()};
 const NWM=["jan","feb","mars","apr","maj","juni","juli","aug","sep","okt","nov","dec"];
@@ -310,7 +311,7 @@ $("out").onclick=ev=>{const mh=ev.target.closest(".mh");if(mh){togMonth(mh);retu
 if(xx&&!String(getSelection()).trim()){if(!ev.target.closest("a,button,input,select,textarea,label,summary,svg,img")&&![...ev.target.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())){fold(xx);return}}
 const b=ev.target.closest("button,.r");if(!b)return;
 if(b.classList.contains("r")&&String(getSelection()).trim()&&b.contains(getSelection().anchorNode))return;
-if(b.dataset.o!=null){if(DESK()){choose(+b.dataset.o);return}const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden)limitOpen(x,b)}
+if(b.dataset.o!=null){if(DESK()){choose(+b.dataset.o);return}const x=$("x"+b.dataset.o);x.hidden=!x.hidden;b.classList.toggle("open",!x.hidden);b.setAttribute("aria-expanded",String(!x.hidden));if(!x.hidden){limitOpen(x,b);anim(x)}}
 else if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":"");b.innerHTML=STAR+' Favorit'}
 else if(b.dataset.s!=null)shareX(cur[+b.dataset.s],b)
 else if(b.dataset.all!=null){const k=+b.dataset.all;b.parentNode.innerHTML=bands(cur[k],k,b.dataset.open!="1")}};
