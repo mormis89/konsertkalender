@@ -26,6 +26,10 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     await pg.goto(url, { waitUntil: "load" });
     await pg.waitForSelector(".r", { timeout: 10000 }).catch(() => {});
+    // Nyheter är startfliken: på dator i detaljytan bredvid listan, på mobil i stället för listan
+    const nyStart = namn === "dator" ? await pg.locator("#dt details").count() >= 1 : await pg.locator("#nyv details").count() >= 1;
+    kolla(nyStart && await pg.locator("#mn.on").count() === 1, `${namn}: Nyheter är första fliken som är öppen`);
+    if (namn === "mobil") await pg.click("#mc");
     const rader = await pg.locator(".r").count();
     kolla(rader >= 10, `${namn}: listan visar ${rader} rader (minst 10)`);
     kolla(js.length === 0, `${namn}: inga JS-fel ${js.join(" | ")}`);
@@ -42,15 +46,19 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     // sidans nya layout: mörk toppbalk, flikar, sök och Lista/Karta finns
     kolla(await pg.locator("nav button").count() === 4, `${namn}: flikarna Konserter/Festivaler/Favoriter/Nyheter finns`);
     await pg.click("#mn");
-    kolla(await pg.locator("#nyv details").count() >= 1 && await pg.locator(".r:visible").count() === 0, `${namn}: Nyheter-fliken visar veckans sammanställning`);
+    kolla(await pg.locator(".nw details").count() >= 1, `${namn}: Nyheter-fliken visar veckans sammanställning`);
     await pg.click("#mc");
+    await pg.fill("#q", "sabaton");
+    kolla(await pg.locator("#qx:visible").count() === 1, `${namn}: sökrutan har ett X när den innehåller text`);
+    await pg.click("#qx");
+    kolla(await pg.inputValue("#q") === "" && await pg.locator("#qx:visible").count() === 0, `${namn}: X rensar sökrutan`);
     kolla(await pg.locator("#q:visible, #fb:visible, #nb:visible, #vl:visible, #vm:visible").count() === 5, `${namn}: sök, Filter, Nära mig och Lista/Karta syns`);
     kolla(await pg.locator("#intro").innerText().then(t => /konserter och \d+ festivaler/.test(t)), `${namn}: inforaden visar antal`);
     if (namn === "dator") {
       // lista till vänster, detaljvy till höger, första spelningen vald direkt
       const l = await pg.locator("#out").boundingBox(), d = await pg.locator("#dt").boundingBox();
       kolla(d && l && d.x >= l.x + l.width - 2 && d.width > 400, "dator: detaljvyn ligger till höger om listan");
-      kolla(await pg.locator(".r.on").count() === 0 && await pg.locator("#dt h2").count() === 0 && await pg.locator("#dt .dem").count() === 1, "dator: ingen spelning vald vid start, panelen visar tom-vy");
+      kolla(await pg.locator(".r.on").count() === 0 && await pg.locator("#dt .nw").count() === 1, "dator: ingen spelning vald vid start, panelen visar Nyheter");
       const före = "(tom)";
       await pg.locator(".r").nth(3).click();
       const efter = await pg.locator("#dt h2").innerText();
