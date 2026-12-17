@@ -381,7 +381,7 @@ nav button{position:relative}
 @media(max-height:900px){#dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 255px),340px)}}}
 @media(hover:hover){.ld-btn,.ld-cc,.bk,.tp,.ld-tiles div{transition:transform .15s,box-shadow .15s,border-color .15s,filter .15s}
 .ld-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.ld-btn.g:hover{border-color:#fff}
-.ld-cc:hover{transform:none;box-shadow:0 3px 10px rgba(0,0,0,.2);border-color:var(--ac);background:var(--soft)}.ld-cc .ld-ci{transition:filter .15s}.ld-cc:hover .ld-ci{filter:brightness(1.15)}.src summary{transition:color .15s,background .15s}.src summary:hover{color:var(--ac);text-decoration:underline}
+.ld-cc:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.2);border-color:var(--ac);background:var(--soft)}.ld-cc .ld-ci{transition:filter .15s}.ld-cc:hover .ld-ci{filter:brightness(1.15)}.src summary{transition:color .15s,background .15s}.src summary:hover{color:var(--ac);text-decoration:underline}
 .bk:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.2)}}
 /* Platt rad för siffror, antal bort ur verktygsraden, Lista/Karta ovanför kalendern */
 .ld-tiles,#dt .ld.nw>.ld-tiles{display:flex;flex-wrap:wrap;gap:0;margin:.7rem 0;padding:.5rem 0;border-block:1px solid var(--bd);grid-template-columns:none}
@@ -394,3 +394,5 @@ nav button{position:relative}
 
 .bkd{font-family:Teko,sans-serif;font-weight:600;text-transform:uppercase;font-size:1.2rem;margin:.8rem 0 .3rem;color:var(--ink)}
 .src summary{cursor:pointer}
+/* utrymme upptill så lyftet på korten (2 px) inte klipps av listans overflow; tas igen med negativ marginal så inget nytt avstånd tillkommer */
+.ld-cards{padding-top:3px;margin-top:-3px}
