@@ -1,0 +1,87 @@
+"""Bygg data.js och rensa passerade evenemang."""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+from grund import DATA, DATAJS, IDAG, KAL, MAN, huvudband, las, skriv
+from kallor import cmd_hamta, geokoda_stader
+from rapport import cmd_rapport
+from bandinfo import band_db, rensa_bildfiler
+from berika import BILJETTLANKAR, cmd_status
+
+
+def festival_slut(f):
+    """Sista dagen för en festival, ur texten i 'd' ("4–6 juni 2027" -> 2027-06-06). Annars start + 7 dagar."""
+    m = re.findall(r"(\d{1,2})\s*(jan|feb|mars|apr|maj|juni|juli|aug|sep|okt|nov|dec)\w*\.?\s+(\d{4})", str(f.get("d", "")))
+    if m:
+        dag, man, ar = m[-1]
+        try:
+            return dt.date(int(ar), MAN.index(man) + 1, int(dag)).isoformat()
+        except ValueError:
+            pass
+    return (dt.date.fromisoformat(f["i"]) + dt.timedelta(days=7)).isoformat()
+
+
+def rensa_passerade(kal):
+    """Flyttar konserter som har varit, och festivaler som slutat, till arkiv.json."""
+    idag = IDAG.isoformat()
+    arkiv = las(os.path.join(DATA, "arkiv.json"), {"C": [], "F": []})
+    gamla_c = [c for c in kal["C"] if c["i"] < idag]
+    gamla_f = [f for f in kal["F"] if festival_slut(f) < idag]
+    if gamla_c or gamla_f:
+        kal["C"] = [c for c in kal["C"] if c["i"] >= idag]
+        kal["F"] = [f for f in kal["F"] if festival_slut(f) >= idag]
+        arkiv["C"] += gamla_c
+        arkiv["F"] += gamla_f
+        skriv(os.path.join(DATA, "arkiv.json"), arkiv)
+        skriv(KAL, kal)
+        print(f"Arkiverade {len(gamla_c)} konserter och {len(gamla_f)} festivaler som redan varit.")
+
+
+def cmd_bygg(_args):
+    kal = las(KAL)
+    kal.setdefault("LB", {})
+    rensa_passerade(kal)
+    rensa_bildfiler(kal)
+    geokoda_stader(kal)
+    db = band_db()
+    kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
+                 if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
+    try:
+        with open(BILJETTLANKAR, encoding="utf-8") as f:
+            tk = json.load(f)
+    except (OSError, ValueError):
+        tk = {}
+    kal["TK"] = {n: u for n, u in tk.items() if isinstance(u, str) and u.startswith("https://")}
+    kal.setdefault("RA", {})
+    kal.setdefault("SP", {})
+    kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
+                 for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP"]
+    rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
+    for n in ordning:
+        if n in ("F", "C"):
+            rader.append(f"var {n}=[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in kal[n]) + "\n];")
+        else:
+            rader.append(f"var {n}=" + json.dumps(kal[n], ensure_ascii=False) + ";")
+    js = "\n".join(rader) + "\n"
+    with open(DATAJS, "w", encoding="utf-8") as f:
+        f.write(js)
+    # kontroll: giltig JavaScript och samma antal poster
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as t:
+        t.write(js + "\nconsole.log(F.length+' '+C.length)")
+    r = subprocess.run(["node", t.name], capture_output=True, text=True)
+    os.unlink(t.name)
+    if r.returncode != 0:
+        sys.exit("data.js är inte giltig: " + r.stderr[:500])
+    print(f"data.js skriven ({len(js) // 1024} kB): {r.stdout.strip().split()[0]} festivaler, "
+          f"{r.stdout.strip().split()[1]} konserter")
+
+
+def cmd_allt(args):
+    cmd_hamta(args)
+    cmd_status(args)
+    cmd_rapport(args)

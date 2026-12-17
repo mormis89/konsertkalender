@@ -1,0 +1,561 @@
+"""Hämtning av spelningar och festivaler (Live Nation, spelning.se, VEGA, Kafé de luxe, All Things Live, festivalsajter)."""
+from html.parser import HTMLParser
+import datetime as dt
+import difflib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error, urllib.parse, urllib.request
+from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, las, norm, skriv, stad, tillfalligt, unika
+
+
+def spelning_festival(e):
+    perf = sorted(e.get("performers") or [], key=lambda p: p.get("order") or 0)
+    ven = e.get("venue") or {}
+    return {
+        "kalla": "spelning.se", "kalla_id": e["id"], "slug": e.get("festivalSlug") or e["slug"],
+        "namn": e.get("festivalName") or e["title"], "datum": e["eventDate"][:10],
+        "slut": (e.get("eventEnd") or e["eventDate"])[:10],
+        "band": unika([p["name"] for p in perf]),
+        "spotify": {p["name"]: p.get("spotifyId") for p in perf if p.get("spotifyId")},
+        "land": LANDNAMN.get(e.get("country"), e.get("country")),
+        "stad": stad(ven.get("city") or (e.get("city") or {}).get("name")),
+        "arena": ven.get("parentName") or ven.get("name"),
+        "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+        "genrer": e.get("genres") or [],
+        "pris": (f"från {e['priceMin']} {e.get('priceCurrency') or 'SEK'}" if e.get("priceMin") else None),
+        "status": {"instock": "Till salu", "lowstock": "Få biljetter kvar",
+                   "soldout": "Slutsålt"}.get(e.get("stockLevel"), "Okänd"),
+        "lank": f"https://www.spelning.se/konsert/{e['slug']}",
+    }
+
+
+FESTIVALER_FRAN_SPELNING = []  # fylls av hamta_spelning, sparas i kallor.json
+FESTIVALER_FRAN_LIVENATION = []  # festivaler som Live Nation listar som ett enda event, sparas i kallor.json
+
+
+def ar_livenation_festival(namn, lineup):
+    """Live Nation listar en festival som ETT event vars line-up innehåller eventets eget namn
+    (t.ex. "Göteborg Brinner" med 15 band), annars ser den ut som en konsert med många band."""
+    n = norm(namn)
+    ord_ = re.search(r"festival|open air", namn, re.I)
+    return (len(lineup) >= 8 and any(norm(b) == n for b in lineup)) or (len(lineup) >= 5 and bool(ord_))
+
+
+def hamta_spelning(regler):
+    ut, sedda = [], set()
+    for genre in regler["spelning_genrer"]:
+        offset = 0
+        while True:
+            q = urllib.parse.urlencode({"offset": offset, "limit": 100, "genre": genre})
+            d = hamta_json(f"https://www.spelning.se/api/events?{q}")
+            for e in d["events"]:
+                if e["id"] in sedda:
+                    continue
+                if e.get("kind") == "festival":
+                    sedda.add(e["id"])
+                    FESTIVALER_FRAN_SPELNING.append(spelning_festival(e))
+                    continue
+                if e.get("kind") not in (None, "concert"):
+                    continue
+                sedda.add(e["id"])
+                perf = e.get("performers") or []
+                ven = e.get("venue") or {}
+                ut.append({
+                    "kalla": "spelning.se", "kalla_id": e["id"],
+                    "datum": e["eventDate"][:10], "namn": e["title"],
+                    "band": unika([p["name"] for p in perf]) or [e["title"]],
+                    "spotify": {p["name"]: p.get("spotifyId") for p in perf if p.get("spotifyId")},
+                    "land": LANDNAMN.get(e.get("country"), e.get("country")),
+                    "stad": stad(ven.get("city") or (e.get("city") or {}).get("name")),
+                    "arena": ven.get("name") or e["title"], "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+                    "genrer": e.get("genres") or [],
+                    "status": {"instock": "Till salu", "lowstock": "Få biljetter kvar",
+                               "soldout": "Slutsålt"}.get(e.get("stockLevel"), "Okänd"),
+                    "pris": (f"{e['priceMin']} {e.get('priceCurrency') or 'SEK'}" if e.get("priceMin") else None),
+                    "lank": f"https://www.spelning.se/konsert/{e['slug']}",
+                })
+            if not d.get("hasMore"):
+                break
+            offset += 100
+    return ut
+
+
+def spelning_biljett(url):
+    """Direkt biljettlänk från en eventsida på spelning.se (ticketUrl)."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            html = r.read().decode("utf-8", "replace")
+        m = re.search(r'ticketUrl\\?"?:\\?"(https?://[^"\\]+)', html)
+        return m.group(1) if m else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def hamta_livenation_sajt(sajt):
+    """En Live Nation-sajt (livenation.se eller livenation.dk)."""
+    ut = []
+    sida = 1
+    while True:
+        q = urllib.parse.urlencode({"culture": sajt["culture"], "genres": sajt["genre"], "page": sida})
+        d = hamta_json(f"https://www.{sajt['domän']}/__api/search/events?{q}")
+        docs = d.get("documents") or []
+        for e in docs:
+            if e.get("isDeleted"):
+                continue
+            lineup = e.get("lineup") or []
+            ven = e.get("venue") or {}
+            tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
+            lank = next((t.get("ticketUrl") or t.get("url") for t in tickets
+                         if t.get("ticketUrl") or t.get("url")), None)
+            pris = next((f"{t['priceFrom']} {t.get('currencyCode', '')}".strip()
+                         for t in tickets if t.get("priceFrom")), None)
+            if ar_livenation_festival(e["name"], [p["name"] for p in lineup]):
+                band = [p["name"] for p in lineup if norm(p["name"]) != norm(e["name"])]
+                FESTIVALER_FRAN_LIVENATION.append({
+                    "kalla": sajt["domän"], "kalla_id": e["id"], "slug": e.get("url", ""),
+                    "namn": e["name"], "datum": e["eventDate"][:10], "slut": e["eventDate"][:10],
+                    "band": unika(band),
+                    "spotify": {p["name"]: p.get("spotifyId") for p in lineup if p.get("spotifyId")},
+                    "land": LANDNAMN.get(ven.get("country"), ven.get("country")),
+                    "stad": stad(ven.get("city")), "arena": ven.get("name"),
+                    "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+                    "genrer": [g.get("key") for g in e.get("genres") or []],
+                    "pris": (f"från {pris}" if pris else None),
+                    "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
+                    "lank": lank or f"https://www.{sajt['domän']}{e.get('url', '')}",
+                })
+                continue
+            ut.append({
+                "kalla": sajt["domän"], "kalla_id": e["id"],
+                "datum": e["eventDate"][:10], "namn": e["name"],
+                "band": unika([p["name"] for p in lineup]) or [e["name"]],
+                "spotify": {p["name"]: p.get("spotifyId") for p in lineup if p.get("spotifyId")},
+                "land": LANDNAMN.get(ven.get("country"), ven.get("country")),
+                "stad": stad(ven.get("city")),
+                "arena": ven.get("name"),
+                "lat": ven.get("latitude"), "lon": ven.get("longitude"),
+                "genrer": [g.get("key") for g in e.get("genres") or []],
+                "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
+                "pris": pris,
+                "biljett": lank,
+                "lank": f"https://www.{sajt['domän']}{e.get('url', '')}",
+            })
+        if sida * 20 >= d.get("total", 0) or not docs:
+            break
+        sida += 1
+    return ut
+
+
+def hamta_vega(regler):
+    """VEGA i Köpenhamn (Store VEGA, Lille VEGA, Ideal Bar) via sajtens öppna Payload-API.
+
+    Ger titel, datum, scen, genrer, pris och direkt Ticketmaster-länk. Bara konserter med
+    någon av genrerna i regler["vega_genrer"] tas med; resten av filtreringen sker som vanligt."""
+    genrer_ok = set(regler.get("vega_genrer", ["Metal", "Rock", "Punk/Hardcore"]))
+    ut, sida = [], 1
+    while True:
+        q = urllib.parse.urlencode({"limit": 200, "page": sida, "depth": 1,
+                                    "where[firstDate][greater_than]": IDAG.isoformat()})
+        d = hamta_json(f"https://payload.vega.dk/api/events?{q}")
+        for e in d.get("docs") or []:
+            genrer = [(e.get(k) or {}).get("name") for k in ("genre", "secondaryGenre")]
+            genrer = [g for g in genrer if g]
+            if not genrer_ok.intersection(genrer):
+                continue
+            titel = re.sub(r"\s+", " ", e.get("title") or "").strip()
+            if not titel:
+                continue
+            ven = (e.get("venue") or {}).get("name") or "VEGA"
+            for dag in e.get("dates") or [{"date": e.get("firstDate")}]:
+                datum = (dag.get("date") or e.get("firstDate") or "")[:10]
+                if not datum or datum < IDAG.isoformat():
+                    continue
+                status = ((dag.get("state") or {}).get("name") or "").lower()
+                ut.append({
+                    "kalla": "vega.dk", "kalla_id": f"{e['id']}-{datum}",
+                    "datum": datum, "namn": titel,
+                    "band": unika(re.split(r"\s+\+\s+", re.sub(r"\s+-\s+(Ekstrakoncert|Udsolgt).*$", "", titel))),
+                    "spotify": {},
+                    "land": "Danmark", "stad": "Köpenhamn",
+                    "arena": ven if "VEGA" in ven else f"{ven}, VEGA",
+                    "lat": 55.6676, "lon": 12.5442,
+                    "genrer": genrer,
+                    "status": "Slutsålt" if "udsolgt" in status else ("Till salu" if "køb" in status else "Okänd"),
+                    "pris": f"{e['price']} DKK" if e.get("price") else None,
+                    "biljett": re.sub(r"[&?]_gl=.*$", "", dag.get("purchaseAtHref") or "") or None,
+                    "lank": f"https://vega.dk/kalender/{e.get('slug')}" if e.get("slug") else "https://vega.dk/",
+                })
+        if not d.get("hasNextPage"):
+            break
+        sida += 1
+    return ut
+
+
+def hamta_kafedeluxe(regler):
+    """Kafé de luxe i Växjö via sajtens JSON-flöde (Squarespace). Stand-up och liknande hoppas över."""
+    import html as htmlmod
+    ut, url = [], "https://www.kafedeluxe.se/kalendarium?format=json"
+    for _ in range(10):
+        d = hamta_json(url)
+        poster = d.get("upcoming") or []
+        for e in poster:
+            titel = htmlmod.unescape(re.sub(r"\s+", " ", e.get("title") or "")).strip()
+            tagg = " ".join((e.get("categories") or []) + (e.get("tags") or [])).lower()
+            if not titel or re.search(r"stand-?up|quiz|bingo", f"{titel} {tagg}", re.I):
+                continue
+            datum = dt.date.fromtimestamp(e["startDate"] / 1000).isoformat()
+            rent = re.sub(r"^(live|konsert)\s*:\s*", "", titel, flags=re.I)
+            ut.append({
+                "kalla": "kafedeluxe.se", "kalla_id": e["id"],
+                "datum": datum, "namn": titel,
+                "band": unika(re.split(r"\s+\+\s+", rent)),
+                "spotify": {},
+                "land": "Sverige", "stad": "Växjö", "arena": "Kafé de luxe",
+                "lat": 56.8778, "lon": 14.8065, "genrer": [],
+                "status": "Okänd", "pris": None, "biljett": None,
+                "lank": "https://www.kafedeluxe.se" + e.get("fullUrl", "/kalendarium"),
+            })
+        nasta = (d.get("pagination") or {}).get("nextPageUrl")
+        if not poster or not nasta:
+            break
+        url = "https://www.kafedeluxe.se" + nasta + "&format=json"
+    return ut
+
+
+def atl_band(titel):
+    """'Sabaton &#8211; Den stora Sverigeturnén' -> 'Sabaton', 'Steve Hackett hösten 2027' -> 'Steve Hackett'."""
+    import html as htmlmod
+    t = re.sub(r"\s+", " ", htmlmod.unescape(titel or "")).strip()
+    t = re.split(r"\s+[–—|-]\s+", t)[0]
+    t = re.sub(r"\s+(på\s+)?(vår|höst|sommar|jul|klubb)turn[ée].*$", "", t, flags=re.I)
+    t = re.sub(r"\s+(våren|hösten|sommaren)\s+\d{4}$", "", t, flags=re.I)
+    return t.strip(" ,;:")
+
+
+def hamta_allthingslive(regler):
+    """All Things Live Sweden via sajtens öppna WordPress-API (atl/v2/events), 100 per sida, ca 5 anrop.
+
+    Bara konserter (inte humor, teater, festivaldagar som saknar exakt speldag). Ger biljettstatus
+    (slutsålt, få kvar) och direkt biljettlänk. Genrer saknas i källan."""
+    ut = []
+    for sida in range(1, 21):
+        d = hamta_json(f"https://allthingslive.se/wp-json/atl/v2/events?per_page=100&page={sida}")
+        for e in d:
+            typer = {t.get("slug") for t in e.get("types") or []}
+            ven = e.get("venue") or {}
+            if "concert" not in typer or not ven.get("city") or not e.get("date_start"):
+                continue
+            if re.search(r"speldag|speldatum", e.get("custom_info") or "", re.I):
+                continue  # festivalspelning utan fast dag
+            ort, _, land = ven["city"].partition(",")
+            band = atl_band(e.get("title"))
+            if not band:
+                continue
+            bilj = (e.get("ticket_url") or "").strip()
+            ut.append({
+                "kalla": "allthingslive.se", "kalla_id": e["id"],
+                "datum": e["date_start"][:10], "namn": band,
+                "band": [band], "spotify": {},
+                "land": land.strip() or "Sverige", "stad": stad(ort.strip()),
+                "arena": ven.get("name") or ort.strip(), "lat": None, "lon": None, "genrer": [],
+                "status": {"sold_out": "Slutsålt", "few_left": "Få biljetter kvar",
+                           "on_sale": "Till salu"}.get((e.get("status") or {}).get("value"), "Okänd"),
+                "pris": None,
+                "biljett": bilj if bilj.startswith("http") else None,
+                "lank": e.get("link") or "https://allthingslive.se/",
+            })
+        if len(d) < 100:
+            break
+    return ut
+
+# ---------- festivalernas egna sajter ----------
+
+FESTIVAL_UA = UA_HTML
+FESTIVAL_MIN_BAND = 10   # färre namn än så från en sajt räknas som ett fel (sidan har ändrats)
+FESTIVAL_MIN_TRAFF = 0.4  # minst så stor andel av banden vi redan har måste finnas i sajtens lista
+
+
+class _ElementText(HTMLParser):
+    """Samlar texten i element med en viss tagg, (del av) klassnamn och, om det anges, en förälder med viss klass."""
+
+    def __init__(self, tagg, klass, inom):
+        super().__init__(convert_charrefs=True)
+        self.tagg, self.klass, self.inom = tagg, klass, inom
+        self.stack, self.ut = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("br", "img", "meta", "link", "input", "hr", "source", "path"):
+            return
+        self.stack.append((tag, dict(attrs).get("class") or "", []))
+
+    def handle_data(self, d):
+        for _, _, buf in self.stack:
+            buf.append(d)
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            t, k, buf = self.stack.pop()
+            if t == tag:
+                if t == self.tagg and self.klass in k and (
+                        not self.inom or any(self.inom in kk for _, kk, _ in self.stack)):
+                    self.ut.append("".join(buf))
+                return
+
+
+def festival_hamta_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": FESTIVAL_UA, "Accept": "text/html,application/json",
+                                               "Accept-Language": "en,sv;q=0.8"})
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception as e:  # noqa: BLE001
+            if n == 2 or not tillfalligt(e):
+                raise RuntimeError(f"{url}: {e}") from e
+            time.sleep(VANTA[n])
+
+
+def liknar(n, kanda):
+    """Sant om det normaliserade namnet n är samma band som något i kanda (även med ett stavfel)."""
+    return any(n == k or (len(n) > 6 and difflib.SequenceMatcher(None, n, k).ratio() >= 0.9) for k in kanda)
+
+
+def festival_rensa(namn, kanoniska):
+    """Städar ett bandnamn från en festivalsajt. VERSALER blir som bandet redan stavas i kalendern, annars
+    Inledande Versal (förkortningar utan vokaler, som NOFX, behåller versalerna)."""
+    n = re.sub(r"\s+", " ", namn.replace("\xa0", " ")).strip(" \t\n-–—•*")
+    if (not n or len(n) > 60 or norm(n) in ("tba", "tbc", "more", "") or re.search(r"https?:|@", n)
+            or re.search(r"tribute|celebrating the|\bplays\b|\bperforms\b", n, re.I)):
+        return None
+    if n.upper() == n and re.search(r"[A-ZÅÄÖ]", n):
+        k = kanoniska.get(norm(n))
+        if k:
+            return k
+        n = " ".join(w if (len(w) <= 4 and not re.search(r"[AEIOUYÅÄÖ]", w)) or re.search(r"[\d./&]", w) else w.capitalize()
+                     for w in n.split(" "))
+    return n
+
+
+def festival_namn_fran_sajt(k):
+    """Lista med bandnamn (råa) för en festivalsajt enligt dess konfiguration i regler.json."""
+    text = festival_hamta_text(k["url"])
+    typ = k.get("typ", "element")
+    if typ == "wacken":  # öppen JSON-lista med dagens line-up (tidsstämplarna i filen är opålitliga, så ingen årsfiltrering)
+        return [a["artist"]["title"] for a in json.loads(text)]
+    if typ == "regex":
+        import html as htmlmod
+        return [htmlmod.unescape(m) for m in re.findall(k["monster"], text)]
+    ut = []
+    for sel in k["val"] if isinstance(k["val"], list) else [k["val"]]:
+        p = _ElementText(sel["tagg"], sel.get("klass", ""), sel.get("inom"))
+        p.feed(text)
+        ut += p.ut
+    return ut
+
+
+def hamta_festivalsajter(regler, kal):
+    """Hämtar line-up direkt från festivalernas egna sajter (regler.json: festivalsajter). Varje sajt hämtas
+    för sig. En sajt som svarar fel, ger för få namn eller en lista som inte liknar den vi har hoppas över
+    och rapporteras, så att kalendern behåller det som redan finns. Ger (resultat, fel)."""
+    from concurrent.futures import ThreadPoolExecutor
+    kanoniska = {}
+    for c in kal.get("C", []):
+        kanoniska.setdefault(norm(c["a"]), c["a"])
+    for f in kal.get("F", []):
+        for b in f["b"]:
+            kanoniska.setdefault(norm(b), b)
+
+    def en(k):
+        try:
+            rå = festival_namn_fran_sajt(k)
+            namn = unika([n for n in (festival_rensa(x, kanoniska) for x in rå) if n])
+            f = next((x for x in kal["F"] if norm(x["n"]) == norm(k["festival"])), None) or festival_match(kal, k["festival"])
+            if not f:
+                return k["festival"], None, f"{k['festival']}: finns inte i kalendern"
+            if len(namn) < k.get("min", FESTIVAL_MIN_BAND):
+                return k["festival"], None, f"{k['festival']}: bara {len(namn)} namn på {k['url']} (har sidan ändrats?)"
+            fa = {norm(b) for b in f["b"]}
+            if len(fa) >= 10:
+                traff = len(fa & {norm(n) for n in namn}) / len(fa)
+                if traff < FESTIVAL_MIN_TRAFF:
+                    return k["festival"], None, (f"{k['festival']}: listan på {k['url']} liknar inte den vi har "
+                                                 f"({traff:.0%} träff), hoppar över")
+            return k["festival"], namn, None
+        except Exception as e:  # noqa: BLE001
+            return k["festival"], None, f"{k['festival']}: {e}"
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        svar = list(ex.map(en, regler.get("festivalsajter", [])))
+    return ([{"festival": n, "band": b} for n, b, _ in svar if b], [fel for _, b, fel in svar if fel])
+
+
+
+def tickster_status(url):
+    """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
+
+    Sidan kräver en sessionscookie: första anropet sätter den, det andra hämtar produktlistan.
+    Ger "Slutsålt" när alla biljettsorter är slutsålda, "Få biljetter kvar" när Tickster
+    skriver det, annars None."""
+    import http.cookiejar
+    m = re.search(r"tickster\.com/(?:[a-z]{2}/)?([a-z0-9]{10,})", url or "")
+    if not m:
+        return None
+    kod = m.group(1)
+    oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    oppnare.addheaders = [("User-Agent", UA_HTML), ("Accept-Language", "sv-SE")]
+    try:
+        oppnare.open(f"https://secure.tickster.com/{kod}", timeout=30).read()
+        html = oppnare.open(f"https://secure.tickster.com/sv/{kod}/products", timeout=30).read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    sorter = len(re.findall(r'id="quantity\d+"', html))
+    etiketter = [re.sub(r"\s+", " ", t).strip().lower()
+                 for t in re.findall(r'c-pill[^"]*"[^>]*>\s*<span>([^<]+)</span>', html)]
+    if sorter and sum("slutsål" in t for t in etiketter) >= sorter:
+        return "Slutsålt"
+    if any(re.search(r"få (biljetter )?kvar|fåtal|nästan slutsål", t) for t in etiketter):
+        return "Få biljetter kvar"
+    return None
+
+
+def geokoda_stader(kal, max_antal=25):
+    """Koordinater (CO) för konserternas orter som saknar dem, via OpenStreetMap (Nominatim).
+
+    Används av sajtens Nära mig-filter. Högst en fråga per sekund enligt Nominatims regler."""
+    saknas = sorted({c["c"] for c in kal["C"] if c["c"] not in kal["CO"]
+                     and not re.search(r"flera|se orten|från ", c["c"], re.I)})
+    for stad in saknas[:max_antal]:
+        land = next((c["co"] for c in kal["C"] if c["c"] == stad), "")
+        kod = next((k.lower() for k, v in ISOLAND.items() if v == land), "")
+        q = urllib.parse.urlencode({"q": stad, "format": "json", "limit": 1, "countrycodes": kod})
+        try:
+            svar = hamta_json(f"https://nominatim.openstreetmap.org/search?{q}", forsok=1)
+        except Exception:  # noqa: BLE001
+            svar = []
+        if svar:
+            kal["CO"][stad] = [round(float(svar[0]["lat"]), 2), round(float(svar[0]["lon"]), 2)]
+            print(f"Koordinater för {stad}: {kal['CO'][stad]}")
+        time.sleep(1.1)
+
+
+# ---------- kommandon ----------
+
+KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "livenation.no": "Live Nation NO",
+            "livenation.fi": "Live Nation FI", "livenation.de": "Live Nation DE", "livenation.nl": "Live Nation NL",
+            "livenation.be": "Live Nation BE", "livenation.pl": "Live Nation PL", "livenation.co.uk": "Live Nation UK",
+            "livenation.fr": "Live Nation FR", "livenation.es": "Live Nation ES", "livenation.it": "Live Nation IT",
+            "livenation.at": "Live Nation AT", "livenation.cz": "Live Nation CZ", "spelning.se": "spelning.se",
+            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe", "allthingslive.se": "All Things Live"}
+OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
+
+
+def kallor_att_hamta(regler):
+    """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
+    så att ett fel på den ena inte tar bort den andra."""
+    doman = list(dict.fromkeys(s["domän"] for s in regler["livenation"]))
+    ut = [(KALLNAMN.get(d, d), lambda r, d=d: [e for s in r["livenation"] if s["domän"] == d
+                                                for e in hamta_livenation_sajt(s)])
+          for d in doman]
+    return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
+                 ("All Things Live", hamta_allthingslive)]
+
+
+def cmd_hamta(_args):
+    regler = las(REGLER)
+    alla, fel, antal = [], [], {}
+
+    def hamta_kalla(kalla):
+        namn, f = kalla
+        for forsok in (1, 2):
+            fest_fore = len(FESTIVALER_FRAN_SPELNING)  # bara spelning.se lägger till här
+            try:
+                return namn, f(regler), None
+            except Exception as e:  # noqa: BLE001
+                del FESTIVALER_FRAN_SPELNING[fest_fore:]  # inga halva listor från ett avbrutet försök
+                if forsok == 1:
+                    print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
+                    time.sleep(OMFORSOK_KALLA)
+                    continue
+                print(f"FEL {namn}: {e}", file=sys.stderr)
+                return namn, None, e
+
+    from concurrent.futures import ThreadPoolExecutor
+    kallor = kallor_att_hamta(regler)
+    with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
+        resultat = list(ex.map(hamta_kalla, kallor))
+    for namn, r, e in resultat:
+        if e is not None:
+            fel.append(f"{namn}: {e}")
+        if r is None:
+            antal[namn] = None
+            continue
+        print(f"{namn}: {len(r)} evenemang")
+        antal[namn] = len(r)
+        if not r:
+            fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
+        alla += r
+    print(f"Festivaler från spelning.se: {len(FESTIVALER_FRAN_SPELNING)}")
+    try:
+        sajter, sajt_fel = hamta_festivalsajter(regler, las(KAL))
+    except Exception as e:  # noqa: BLE001
+        sajter, sajt_fel = [], [f"Festivalsajterna: {e}"]
+    print(f"Festivalernas egna sajter: {len(sajter)} av {len(regler.get('festivalsajter', []))} lästes"
+          + "".join(f"\n  FEL {x}" for x in sajt_fel), file=sys.stderr if sajt_fel else sys.stdout)
+    antal["Festivalsajter"] = len(sajter)
+    skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
+                   "festivaler": FESTIVALER_FRAN_SPELNING + list({f["kalla_id"]: f for f in FESTIVALER_FRAN_LIVENATION}.values()),
+                   "festivalsajter": sajter, "fest_fel": sajt_fel,
+                   "antal": antal})
+    spara_halsa(antal)
+
+
+KALLHALSA = os.path.join(DATA, "kallhalsa.json")
+
+
+def spara_halsa(antal):
+    """Antal evenemang per källa för de senaste körningarna (kallhalsa.json), så att en källa
+    som plötsligt ger mycket färre syns i nyhetsbrevet."""
+    h = las(KALLHALSA, [])
+    h.append({"datum": dt.datetime.now().isoformat(timespec="minutes"), "antal": antal})
+    skriv(KALLHALSA, h[-20:])
+
+
+def halsorad():
+    """[(källa, antal, varning)] för den senaste hämtningen. Varning när källan inte gick att läsa,
+    gav 0, eller gav under hälften av medianen för de tidigare körningarna."""
+    h = las(KALLHALSA, [])
+    if not h:
+        return []
+    nu, tidigare = h[-1]["antal"], h[:-1][-10:]
+    ut = []
+    for namn, n in nu.items():
+        hist = sorted(x["antal"][namn] for x in tidigare if x["antal"].get(namn))
+        median = hist[len(hist) // 2] if hist else None
+        if n is None:
+            varning = "gick inte att läsa"
+        elif n == 0:
+            varning = "gav inga evenemang"
+        elif median and median >= 10 and n < median / 2:
+            varning = f"ovanligt få (brukar vara cirka {median})"
+        else:
+            varning = None
+        ut.append((namn, n, varning))
+    return ut
+
+
+def festival_match(kal, namn):
+    """Befintlig festival med samma namn (utan årtal, 'festival' och skiljetecken)."""
+    def kort(x):
+        x = norm(re.sub(r"\b(19|20)\d\d\b", "", x))
+        return re.sub(r"(festivalen|festival|fest)$", "", x)
+    n = kort(namn)
+    for f in kal["F"]:
+        k = kort(f["n"])
+        # "Close-Up Båten METAL" = "Close-Up Båten", men "Time To Rock Under Roof" är en egen festival
+        if n and (k == n or (len(n) > 5 and (n in k or k in n) and abs(len(n) - len(k)) <= 6)):
+            return f
+    return None
