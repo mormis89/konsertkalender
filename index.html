@@ -377,7 +377,11 @@ nav button{position:relative}
 .ld-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.8rem 0}.ld-tiles div{background:var(--sf);border:1px solid var(--bd);border-radius:.8rem;padding:.5rem;text-align:center;font-size:.75rem;color:var(--mu)}.ld-tiles b{display:block;font-family:Teko,sans-serif;font-size:2.1rem;line-height:1;color:var(--ac)}
 #land{padding:.6rem var(--gx) .2rem}#land:empty{display:none}
 @media(max-width:999px){.ld-hero{min-height:230px}.ld-hero h2,#dt .ld-hero h2{font-size:2.7rem}.ld-hero>div{padding:1rem}.ld-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.3rem}.ld-cc{flex:0 0 46%;scroll-snap-align:start}#land .ld-hint{display:none}}
-@media(min-width:1000px){#land{display:none}}
+@media(min-width:1000px){#land{display:none}
+#dt .ld.nw{max-width:none;margin:0;padding:.2rem 0 1rem;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:.4rem 1.2rem;align-items:stretch}
+#dt .ld.nw>*{grid-column:1/-1}#dt .ld.nw>.ld-hero{grid-column:1;grid-row:1;min-height:380px}
+#dt .ld.nw>.ld-tiles{grid-column:2;grid-row:1;grid-template-columns:1fr;margin:0;gap:.7rem}#dt .ld-tiles div{display:flex;flex-direction:column;justify-content:center;font-size:.85rem}#dt .ld-tiles b{font-size:3.2rem}
+#dt .ld-cards{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));grid-template-rows:auto;grid-auto-rows:0;overflow:hidden;gap:0 .7rem}#dt .ld-cards.two{grid-template-rows:auto auto}#dt .ld-cc{margin-bottom:.7rem}}
 </style></head><body>
 <main>
 <header>
@@ -748,19 +752,19 @@ let o='<div class="ld-tiles"><div><b>'+N.length+'</b>'+(f?"nya festivaler":"nya 
 if(!N.length)return o;const seen=new Set(),cards=[];
 N.forEach(x=>{const nm=K.name(x);if(seen.has(nm))return;seen.add(nm);const n=N.filter(y=>K.name(y)==nm).length;
 cards.push(f?ldCard(nm,"f",K.pic(x),nm,x.d+" · "+x.co,(x.b||[]).length+" band","Ny",(x.b||[])[0]):ldCard(nm,"c",K.img(nm),nm,(n>1?n+" nya datum":dShort(x.i))+" · "+x.c,lsTxt(nm),"Ny"))});
-return o+'<div class="ld-sec">Nytt senaste veckan</div><div class="ld-cards">'+cards.slice(0,8).join("")+'</div>'}
+return o+'<div class="ld-sec">Nytt senaste veckan</div><div class="ld-cards two">'+cards.slice(0,16).join("")+'</div>'}
 function landC(full){const B=landBands(),H=B.filter(b=>heavy(b.a)),pool=H.length>=5?H:B,se=pool.filter(b=>b.c.some(c=>c.co=="Sverige"));if(!pool.length)return EMPTY;
 const h=se[0]||pool[0],hc=h.c.filter(c=>c.co=="Sverige"),first=(hc[0]||h.c[0]);
 let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.img(h.a))+'><div><span class="ld-lab">Störst i Sverige just nu</span><h2>'+e(h.a)+'</h2><p>'+e([h.c.length>1?h.c.length+" datum från "+dShort(h.c[0].i):dShort(first.i)+" · "+first.c,GN[h.a],lsTxt(h.a)].filter(Boolean).join(" · "))+'</p>'+
 '<a class="ld-btn" href="'+K.safe(first.u)+'" target="_blank" rel="noopener">Biljetter</a><button class="ld-btn g" data-nq="c" data-q="'+e(h.a)+'">'+(h.c.length>1?"Visa turnén":"Visa spelningen")+'</button></div></div>';
-const rest=se.slice(1).concat(pool.filter(b=>se.indexOf(b)<0)).slice(0,4);
+const rest=se.slice(1).concat(pool.filter(b=>se.indexOf(b)<0)).slice(0,8);
 if(rest.length)o+='<div class="ld-sec">Fler stora spelningar</div><div class="ld-cards">'+rest.map(b=>{const c=b.c.find(x=>x.co=="Sverige")||b.c[0];return ldCard(b.a,"c",K.img(b.a),b.a,dShort(c.i)+" · "+c.c,lsTxt(b.a))}).join("")+'</div>';
 return o+landNew("c")+ldHint("spelning")+'</div>'}
 function landF(){const L=F.filter(f=>(f.b||[]).length).sort((p,q)=>q.b.length-p.b.length);if(!L.length)return EMPTY;const h=L.find(f=>f.co=="Sverige"&&K.pic(f))||L.find(f=>K.pic(f))||L[0];
 const sp=typeof SP!="undefined"&&SP[h.n]&&SP[h.n].id;
 let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.pic(h))+'><div><span class="ld-lab">'+(h.co=="Sverige"?"Största svenska festivalen":"Största festivalen")+'</span><h2>'+e(h.n)+'</h2><p>'+e(h.d+" · "+h.pl+" · "+h.b.length+" band")+'<br><b>'+e(h.b[0])+'</b>'+e(h.b.slice(1,4).map(x=>" · "+x).join(""))+'</p>'+
 '<button class="ld-btn" data-nq="f" data-q="'+e(h.n)+'">Se hela line-upen</button>'+(sp?'<a class="ld-btn g" href="https://open.spotify.com/playlist/'+e(sp)+'" target="_blank" rel="noopener">Spellista</a>':'')+'</div></div>';
-const rest=L.filter(f=>f!==h).slice(0,4);
+const rest=L.filter(f=>f!==h).slice(0,8);
 if(rest.length)o+='<div class="ld-sec">Fler stora festivaler</div><div class="ld-cards">'+rest.map(f=>ldCard(f.n,"f",K.pic(f),f.n,f.d+" · "+f.co,f.b.length+" band · "+f.b.slice(0,2).join(", "),"",f.b[0])).join("")+'</div>';
 return o+landNew("f")+ldHint("festival")+'</div>'}
 function landFor(){return S.mode=="f"?landF():landC()}
@@ -770,7 +774,9 @@ function landMob(){const l=$("land");if(!l)return;const show=!DESK()&&!S.fav&&!S
 function qxv(){$("qx").hidden=!$("q").value;landMob()}
 function openItem(mode,q){S.mode=mode;S.fav=false;S.co=S.from=S.to="";S.ci=[];S.ge=[];S.ny=S.free=false;S.q="";$("q").value="";SELX=null;go();
 const k=cur.findIndex(x=>K.name(x)==q);if(k<0)return;if(k>=shown){shown=k+1;draw()}
-if(DESK())choose(k);else{const r=document.querySelector('.r[data-o="'+k+'"]');if(r){if(!$("x"+k)||$("x"+k).hidden)r.click();r.scrollIntoView({block:"center"})}}}
+const r=document.querySelector('.r[data-o="'+k+'"]');if(!r)return;const mh=r.closest(".mg,.mb,[class~=c]");if(mh&&mh.classList.contains("c")){const hd=mh.previousElementSibling;if(hd&&hd.dataset.mk)togMonth(hd)}
+if(DESK())choose(k);else if(!$("x"+k)||$("x"+k).hidden)r.click();
+r.scrollIntoView({block:"center"})}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".nw [data-nq]");if(!b)return;openItem(b.dataset.nq,b.dataset.q)});
 $("qx").onclick=()=>{$("q").value="";S.q="";shown=80;draw();qxv();$("q").focus()};
 if(DESK()){if(!SELX)$("dt").innerHTML=dtEmpty();tabs()}
