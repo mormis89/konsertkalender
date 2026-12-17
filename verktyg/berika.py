@@ -265,6 +265,31 @@ def svdatum_spann(fran, till):
 
 
 
+def markera_nya_band(f, tillagda):
+    """Sparar datum för band som kommit till en festivals line-up (f['bad']), så sajten kan visa en röd plupp en vecka.
+    Festivaler som skapades i samma körning hoppas över: där är hela festivalen redan markerad som ny."""
+    if not tillagda or f.get("ad") == IDAG.isoformat():
+        return
+    bad = f.setdefault("bad", {})
+    for b in tillagda:
+        bad.setdefault(b, IDAG.isoformat())
+
+
+def fyll_festivalsidor(kal, regler):
+    """Festivalsida (kal['W']) för festivaler som saknar en: startsidan för den line-up-sida som regler.json har.
+    Redan ifyllda festivalsidor ändras inte."""
+    from urllib.parse import urlsplit
+    webb = kal.setdefault("W", {})
+    for s in regler.get("festivalsajter", []):
+        f = next((x for x in kal["F"] if norm(x["n"]) == norm(s["festival"])), None) or festival_match(kal, s["festival"])
+        if not f or f["n"] in webb:
+            continue
+        p = urlsplit(s["url"])
+        if p.scheme == "https" and p.netloc:
+            webb[f["n"]] = f"{p.scheme}://{p.netloc}/"
+    return webb
+
+
 def cmd_festivaler(_args):
     """Uppdaterar line-up för svenska festivaler från spelning.se och lägger till nya rock-/metalfestivaler."""
     kal, k, regler = las(KAL), las(KALLOR), las(REGLER)
@@ -278,7 +303,9 @@ def cmd_festivaler(_args):
         f = festival_match(kal, e["namn"])
         if f:
             fore = len(f["b"])
-            f["b"] = unika(f["b"] + [b for b in e["band"] if norm(b) not in {norm(x) for x in f["b"]}])
+            tillagda = [b for b in e["band"] if norm(b) not in {norm(x) for x in f["b"]}]
+            f["b"] = unika(f["b"] + tillagda)
+            markera_nya_band(f, unika(tillagda))
             if len(f["b"]) > fore:
                 uppd.append(f"{f['n']} (+{len(f['b']) - fore} band)")
             continue
@@ -311,9 +338,12 @@ def cmd_festivaler(_args):
         fore = len(f["b"])
         har = [norm(x) for x in f["b"]]
         # stavfel i källan ("Kanonefieber") ska inte bli en dubblett av "Kanonenfieber"
-        f["b"] = unika(f["b"] + [b for b in e["band"] if not liknar(norm(b), har)])
+        tillagda = [b for b in e["band"] if not liknar(norm(b), har)]
+        f["b"] = unika(f["b"] + tillagda)
+        markera_nya_band(f, unika(tillagda))
         if len(f["b"]) > fore:
             uppd.append(f"{f['n']} (+{len(f['b']) - fore} band)")
+    fyll_festivalsidor(kal, regler)
     kal["F"].sort(key=lambda x: x["i"])
     skriv(KAL, kal)
     print(f"Nya festivaler: {len(nya)}" + ("\n  " + "\n  ".join(nya) if nya else ""))
