@@ -388,6 +388,14 @@ nav button{position:relative}
 .ld-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.ld-btn.g:hover{border-color:#fff}
 .ld-cc:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.2);border-color:var(--ac)}
 .bk:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}.tp:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.2)}}
+/* Platt rad för siffror, antal bort ur verktygsraden, Lista/Karta ovanför kalendern */
+.ld-tiles,#dt .ld.nw>.ld-tiles{display:flex;flex-wrap:wrap;gap:0;margin:.7rem 0;padding:.5rem 0;border-block:1px solid var(--bd);grid-template-columns:none}
+.ld-tiles div,#dt .ld.nw>.ld-tiles div{display:flex;flex-direction:row;align-items:baseline;gap:.4rem;background:none;border:0;border-radius:0;padding:0 1rem;text-align:left;font-size:.85rem;color:var(--mu)}
+.ld-tiles div:first-child{padding-left:0}.ld-tiles div+div{border-left:1px solid var(--bd)}
+.ld-tiles b,#dt .ld.nw>.ld-tiles b{display:inline;font-size:1.5rem;line-height:1}
+#dt .ld.nw>.ld-hero{grid-column:1/-1}#dt .ld.nw>.ld-tiles{grid-column:1/-1;grid-row:2;margin:.6rem 0 0}
+#cnt:empty{display:none}
+@media(min-width:1000px){.cntw{justify-content:flex-start;padding:.35rem var(--gx)!important}}
 </style></head><body>
 <main>
 <header>
@@ -683,7 +691,7 @@ return'<div class="r" role="button" tabindex="0" data-o="'+k+'" aria-expanded="f
 '<div class="x" id="x'+k+'" hidden>'+info+'<div class="btns">'+(T?'':'<a class="go" href="'+K.safe(f?tkBtn(x).u:x.u)+'" target="_blank" rel="noopener">'+IC.tk+(f?tkBtn(x).t:"Biljetter")+'</a>')+(f?'':'<a href="'+K.sp(x.a)+'" target="_blank" rel="noopener">Spotify</a>')+(f&&W[x.n]&&K.safe(W[x.n])!=K.safe(tkBtn(x).u)?'<a href="'+K.safe(W[x.n])+'" target="_blank" rel="noopener">'+IC.globe+'Besök festivalsidan</a>':'')+(f?splBtn(x,k):'')+'<button data-s="'+k+'">'+IC.share+'Dela</button>'+(f?'':'<button class="fv'+(K.fav(x.a)?" on":"")+'" data-a="'+e(x.a)+'">'+STAR+' Favorit'+'</button>')+'</div></div>'}
 const COL=new Set();
 const EMPTY='<div class="dem">'+IC.cal+'<b>Välj en spelning</b><span>Klicka på en spelning i listan för att se detaljer, band och biljetter.</span></div>';
-function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av dina favoriter":"");drawMap();if(!cur.length){$("dt").innerHTML="";SELX=null;$("out").innerHTML='<div class="empty">'+(S.fav?"Du har inga favoriter med spelningar ännu. Tryck på Favorit i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
+function draw(){cur=L();const tot=cur.reduce((n,x)=>n+(x._t?x._t.length:1),0);$("cnt").textContent=($("act").children.length||$("q").value.trim())?tot+(S.mode=="f"?" festivaler":" konserter")+(S.fav?" av dina favoriter":""):"";drawMap();if(!cur.length){$("dt").innerHTML="";SELX=null;$("out").innerHTML='<div class="empty">'+(S.fav?"Du har inga favoriter med spelningar ännu. Tryck på Favorit i en konsert.":"Inga träffar. Prova att ta bort ett filter.")+'</div>';return}
 let h="",k=0;(NR.o&&NR.sort?groupKm(cur.slice(0,shown)):K.groupMonth(cur.slice(0,shown))).forEach(g=>{const gk=g.k||g.label,c=COL.has(gk);h+='<h3 class="mh" role="button" tabindex="0" data-mk="'+e(gk)+'" aria-expanded="'+!c+'"><span class="mt">'+IC.chev+(g.k?K.MOL[+g.k.slice(5)-1]+' '+g.y:e(g.label))+'</span><span>'+g.L.length+' st</span></h3><div class="mg'+(c?' c':'')+'">';g.L.forEach(x=>{h+=row(x,k++)});h+='</div>'});
 if(cur.length>shown)h+='<button class="more" id="more">Visa fler ('+(cur.length-shown)+')</button>';$("out").innerHTML=h;if($("more"))$("more").onclick=()=>{shown+=100;draw()};if(DESK()){const k=SELX?idx(SELX):-1;if(k>-1)choose(k);else{SELX=null;$("dt").innerHTML=dtEmpty()}}else $("dt").innerHTML=""}
 
@@ -738,8 +746,8 @@ if(b.dataset.a!=null){const on=K.togFav(b.dataset.a);b.className="fv"+(on?" on":
 else if(b.dataset.s!=null)shareX(x,b)
 else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands(x,k,b.dataset.open!="1")}};
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
-function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.insertBefore(n,$("cntw")||null);n.after($("fb"),$("nb"))}else if(n.parentNode===b){document.querySelector("header").appendChild(n);document.querySelector("#srchb label").after($("fb"),$("nb"))}}
-function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(d){if(c.parentNode!==b)b.appendChild(c)}else if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
+function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.appendChild(n);n.after($("fb"),$("nb"))}else if(n.parentNode===b){document.querySelector("header").appendChild(n);document.querySelector("#srchb label").after($("fb"),$("nb"))}}
+function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
 $("mc").onclick=()=>{SELX=null;S.mode="c";S.fav=false;S.co="";S.ci=[];go();top()};$("mf").onclick=()=>{SELX=null;S.mode="f";S.fav=false;S.co="";S.ci=[];go();top()};$("mfav").onclick=()=>{SELX=null;S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw();qxv()};
 const NWM=["jan","feb","mars","apr","maj","juni","juli","aug","sep","okt","nov","dec"];
