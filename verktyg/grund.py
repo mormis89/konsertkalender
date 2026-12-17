@@ -68,8 +68,30 @@ DEEZER_FEL = [0]  # fel i rad från Deezer; efter några hoppar vi över Deezer 
 DEEZER_MAX_FEL = 5
 
 
+SPELNING_PAUS = 1.5  # sekunder mellan anrop till spelning.se, så att vi inte får 429 (för många anrop)
+SPELNING_SENAST = [0.0]
+
+
+def spelning_vanta():
+    """Väntar så att det blir minst SPELNING_PAUS sekunder mellan två anrop till spelning.se."""
+    kvar = SPELNING_PAUS - (time.time() - SPELNING_SENAST[0])
+    if kvar > 0:
+        time.sleep(kvar)
+    SPELNING_SENAST[0] = time.time()
+
+
+def retry_after(e):
+    """Sekunder enligt Retry-After-huvudet i ett 429/503-svar (högst 120 s), annars None."""
+    try:
+        v = e.headers.get("Retry-After") if isinstance(e, urllib.error.HTTPError) else None
+        return min(120, max(0, int(v))) if v and v.strip().isdigit() else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def hamta_json(url, forsok=4):
     """JSON från en adress. Tillfälliga fel provas igen med allt längre väntan (3, 10, 30 s).
+    Vid 429 (för många anrop) väntar vi Retry-After om sajten anger det. spelning.se får en paus mellan anropen.
     Deezer: 403 (blockerad/för många anrop) provas inte om, och efter flera fel i rad pausas Deezer."""
     deezer = "api.deezer.com" in url
     if deezer and DEEZER_FEL[0] >= DEEZER_MAX_FEL:
@@ -77,6 +99,8 @@ def hamta_json(url, forsok=4):
     req = urllib.request.Request(url, headers={"User-Agent": UA_HTML,
                                                "Accept": "application/json"})
     for n in range(forsok):
+        if "spelning.se" in url:
+            spelning_vanta()
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 d = json.load(r)
@@ -91,8 +115,11 @@ def hamta_json(url, forsok=4):
                 DEEZER_FEL[0] += 1
             if n == forsok - 1 or not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
-            print(f"  nytt försök om {VANTA[n]} s ({e})", file=sys.stderr)
-            time.sleep(VANTA[n])
+            vanta = VANTA[n]
+            if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+                vanta = max(vanta, retry_after(e) or 0, 20 * (n + 1))
+            print(f"  nytt försök om {vanta} s ({e})", file=sys.stderr)
+            time.sleep(vanta)
 
 
 def norm(s):
