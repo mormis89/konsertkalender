@@ -45,6 +45,8 @@ RAPPORT = os.path.join(DATA, "rapport.md")
 DATAJS = os.path.join(DATA, "data.js")
 REGLER = os.path.join(MAPP, "regler.json")
 HOPPADE = os.path.join(DATA, "hoppade.json")
+SPOTAPI_OGILTIGA = os.path.join(DATA, "spotapi_ogiltiga.json")  # band som SpotAPI inte kan läsa: namn -> datum
+OGILTIG_OMFORSOK_DAGAR = 60  # så länge väntar vi innan ett sådant band försöks igen
 BILDER = os.path.join(DATA, "bilder")
 NYHETER = os.path.join(DATA, "nyheter.json")  # veckans nyheter, en post per vecka (visas under fliken Nyheter)
 
@@ -1078,6 +1080,23 @@ def spotapi():
         except (OSError, ValueError):
             _SPOTAPI["tom"] = True
     return _SPOTAPI
+
+
+def spara_ogiltiga():
+    """Sparar band som SpotAPI-jobbet inte kunde tolka ("invalid artist") i spotapi_ogiltiga.json, så att
+    de inte försöks om varje körning (spotapi_hamta.py hoppar över dem i OGILTIG_OMFORSOK_DAGAR dagar).
+    Jobbet saknar skrivrättigheter, så sparandet sker här. Gamla poster som försöktes igen och nu fungerar rensas."""
+    d = las(SPOTAPI_OGILTIGA, {}) or {}
+    sp = spotapi()
+    nya = sp.get("ogiltiga") or []
+    for b in nya:
+        d[norm(b)] = IDAG.isoformat()
+    if sp.get("band") is not None:  # giltig körning: ta bort poster som gått ut utan att dyka upp igen
+        gräns = (IDAG - dt.timedelta(days=OGILTIG_OMFORSOK_DAGAR * 2)).isoformat()
+        d = {k: v for k, v in d.items() if v >= gräns}
+    if d != (las(SPOTAPI_OGILTIGA, {}) or {}):
+        skriv(SPOTAPI_OGILTIGA, dict(sorted(d.items())))
+        print(f"SpotAPI: {len(nya)} band kunde inte läsas och sparades ({len(d)} totalt), de försöks inte om varje körning.")
 
 
 def spotapi_band(sid):
@@ -2761,6 +2780,7 @@ def cmd_auto(args):
         if os.path.exists(fil):
             os.remove(fil)
     fore = las(KAL)
+    spara_ogiltiga()
     if not kallor_farska():
         cmd_hamta(args)
     k = las(KALLOR)

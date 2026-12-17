@@ -21,6 +21,7 @@ def ihop(delar):
         ut["band"].update(d["band"])
         ut["sok"].update(d.get("sok") or {})
         ut["spellistor"].update(d.get("spellistor") or {})
+        ut["ogiltiga"] = sorted(set(ut.get("ogiltiga", [])) | set(d.get("ogiltiga") or []))
         st = d.get("statistik") or {}
         for k in ("band_efterfragade", "band_klara", "fel"):
             ut["statistik"][k] = ut["statistik"].get(k, 0) + (st.get(k) or 0)
