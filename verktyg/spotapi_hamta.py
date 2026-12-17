@@ -23,6 +23,18 @@ UPPDATERA_EFTER = int(os.environ.get("SPOTAPI_UPPDATERA_EFTER", "25"))  # dagar;
 MAX_UPPDATERA = int(os.environ.get("SPOTAPI_MAX_UPPDATERA", "60"))  # per körning, så att en månads band sprids ut
 MAX_KANDIDATER = 250  # första körningen tar flest; funna band sparas i band.json och är sedan klara
 START = time.time()
+sys.stdout.reconfigure(line_buffering=True)  # loggen visar tid per steg medan jobbet går, inte först i slutet
+
+
+def fas(namn, t0):
+    """Tidslogg: hur länge ett steg tog (för att se var tiden går)."""
+    print(f"[tid] {namn}: {time.time() - t0:.0f} s (totalt {time.time() - START:.0f} s)")
+
+
+def bestaende_fel(e):
+    """Fel som inte beror på nätet eller en utgången nyckel: Spotify skickade en artist som SpotAPI inte kan
+    tolka (till exempel ovanlig biografi). Att vänta och öppna ny session hjälper inte; bandet hoppas över."""
+    return "invalid artist" in str(e)
 
 
 def tid_kvar():
@@ -117,6 +129,7 @@ async def sok_artist(kl, namn):
 
 async def hamta_band(kl, kal, db, ut):
     kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
+    t0 = time.time()
     sidar, n_nya, n_gamla = att_hamta(kommande, kal, db)
     ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
     for b, sid in sidar.items():
@@ -128,9 +141,11 @@ async def hamta_band(kl, kal, db, ut):
             fel_i_rad, klara = 0, klara + 1
         except Exception as e:  # noqa: BLE001
             fel += 1
+            print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
+            if bestaende_fel(e):
+                continue  # inget som en ny session eller en paus fixar, och det räknas inte som serie av fel
             fel_i_rad += 1
             await kl.stang()
-            print(f"  {b}: {type(e).__name__}: {str(e)[:120]}")
             await asyncio.sleep(3)
         await asyncio.sleep(0.4)
     ut["statistik"] = {"band_efterfragade": len(sidar), "band_klara": klara, "fel": fel,
@@ -138,6 +153,8 @@ async def hamta_band(kl, kal, db, ut):
                        "hoppade_over": len(kommande) - len(sidar)}
     print(f"Band: {klara} av {len(sidar)} hämtade ({n_nya} nya, {n_gamla} månadsuppdateringar), "
           f"{fel} fel. {len(kommande) - len(sidar)} band hoppades över, de är redan sparade.")
+    fas(f"bandhämtning ({klara} band)", t0)
+    t0 = time.time()
     # band utan Spotify-ID: exakt namnträff i sökningen (samma regel som förut)
     ut["sok"] = {}
     saknas = [b for b in kommande if not kal["SID"].get(b) and not db.get(b, {}).get("spotify")
@@ -155,6 +172,7 @@ async def hamta_band(kl, kal, db, ut):
             print(f"  sökning {b}: {type(e).__name__}")
             await kl.stang()
         await asyncio.sleep(0.4)
+    fas("sökning av band utan ID", t0)
 
 
 async def hamta_kandidater(kl, kal, db, ut):
@@ -166,6 +184,7 @@ async def hamta_kandidater(kl, kal, db, ut):
         print(f"Kandidatlistan kunde inte tas fram ({type(e).__name__}: {e}); Deezer används för nya band.")
         return
     bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel")][:MAX_KANDIDATER]
+    t0 = time.time()
     fel_i_rad, klara, hittade = 0, 0, 0
     for b in bandlista:
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
@@ -184,16 +203,19 @@ async def hamta_kandidater(kl, kal, db, ut):
                 hittade += 1
             fel_i_rad, klara = 0, klara + 1
         except Exception as e:  # noqa: BLE001
+            print(f"  kandidat {b}: {type(e).__name__}: {str(e)[:100]}")
+            if bestaende_fel(e):
+                continue
             fel_i_rad += 1
             await kl.stang()
-            print(f"  kandidat {b}: {type(e).__name__}: {str(e)[:100]}")
             await asyncio.sleep(3)
     print(f"Kandidatband: {klara} av {len(bandlista)} kontrollerade mot Spotify, {hittade} hittades.")
+    fas("kandidatband", t0)
 
 
 async def hamta_spellistor(kl, kal, ut):
     ut["spellistor"] = {}
-    fel_i_rad = 0
+    fel_i_rad, t0 = 0, time.time()
     for f in kal["F"]:
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
@@ -236,6 +258,7 @@ async def hamta_spellistor(kl, kal, ut):
                 await asyncio.sleep(0.4)
         ut["spellistor"][f["n"]] = kand[:8]
     print(f"Spellistor: kandidater för {sum(1 for v in ut['spellistor'].values() if v)} av {len(kal['F'])} festivaler.")
+    fas("spellistor", t0)
 
 
 async def main():
