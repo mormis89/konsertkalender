@@ -47,7 +47,11 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     kolla(await pg.locator("nav button").count() === 4, `${namn}: flikarna Konserter/Festivaler/Favoriter/Nyheter finns`);
     await pg.click("#mn");
     kolla(await pg.locator(".nw details").count() >= 1, `${namn}: Nyheter-fliken visar veckans sammanställning`);
+    kolla(await pg.locator(".ld-hero .ld-tag").count() >= 1, `${namn}: nyheterna har fokusbild med etikett (Konsert/Festival)`);
+    await pg.click("#mf");
+    kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-hero").count() === 1, `${namn}: Festivaler har en startsida med fokusbild`);
     await pg.click("#mc");
+    kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-hero").count() === 1, `${namn}: Konserter har en startsida med fokusbild`);
     await pg.fill("#q", "sabaton");
     kolla(await pg.locator("#qx:visible").count() === 1, `${namn}: sökrutan har ett X när den innehåller text`);
     await pg.click("#qx");
