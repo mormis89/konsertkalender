@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Håller actions/checkout, setup-python m.fl. uppdaterade. SpotAPI är fastlåst på en granskad
+  # commit i uppdatera.yml och ska bara uppdateras efter granskning, så pip bevakas inte här.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
