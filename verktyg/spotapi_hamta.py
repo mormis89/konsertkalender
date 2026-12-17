@@ -229,10 +229,26 @@ async def hamta_kandidater(kl, kal, db, ut):
     fas("kandidatband", t0)
 
 
+MAX_SPELLISTOR = int(os.environ.get("SPOTAPI_MAX_SPELLISTOR", "16"))  # festivaler per körning (alla jobb tillsammans)
+
+
+def att_soka_spellistor(kal):
+    """Festivaler vars spellista behöver sökas om. konsert.py använder ändå inte ett resultat för en festival
+    vars lista kollades för färre än SPELLISTA_MAX_ALDER dagar sedan, så de hoppas över här (sökningen är den
+    långsammaste delen av jobbet). Festivaler utan lista först, sedan de som kollades längst sedan; högst
+    MAX_SPELLISTOR per körning så att arbetet sprids ut. Samma lista i alla parallella jobb."""
+    grans = (K.IDAG - dt.timedelta(days=K.SPELLISTA_MAX_ALDER)).isoformat()
+    sp = kal.get("SP") or {}
+    stale = [f for f in kal["F"] if (sp.get(f["n"]) or {}).get("kollad", "") <= grans]
+    stale.sort(key=lambda f: ((sp.get(f["n"]) or {}).get("kollad", ""), f["n"]))
+    print(f"Spellistor: {len(stale)} av {len(kal['F'])} festivaler behöver sökas, högst {MAX_SPELLISTOR} tas nu.")
+    return stale[:MAX_SPELLISTOR]
+
+
 async def hamta_spellistor(kl, kal, ut):
     ut["spellistor"] = {}
     fel_i_rad, t0 = 0, time.time()
-    for f in min_del(kal["F"]):
+    for f in min_del(att_soka_spellistor(kal)):
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
         ar = f["i"][:4]

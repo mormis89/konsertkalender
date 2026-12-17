@@ -2114,7 +2114,7 @@ SPELLISTA_FYLL = {"festival", "festivalen", "festivals", "official", "officiell"
                   "playlist", "spellista", "lineup", "line", "up", "the", "edition", "of", "open", "air", "metal",
                   "fest", "rock", "music", "musik", "bands", "band", "confirmed", "artists", "and", "x"}
 SPELLISTA_MIN_LATAR = 20
-SPELLISTA_MAX_ALDER = 3  # dagar innan sökningen görs om för en festival som redan har en lista
+SPELLISTA_MAX_ALDER = 7  # dagar innan sökningen görs om för en festival som redan har en lista
 
 
 def festival_karnord(namn):
