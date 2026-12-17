@@ -40,7 +40,10 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     const horisontell = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     kolla(!horisontell, `${namn}: ingen sidledes scroll`);
     // sidans nya layout: mörk toppbalk, flikar, sök och Lista/Karta finns
-    kolla(await pg.locator("header nav button").count() === 3, `${namn}: flikarna Konserter/Festivaler/Mina band finns`);
+    kolla(await pg.locator("nav button").count() === 4, `${namn}: flikarna Konserter/Festivaler/Favoriter/Nyheter finns`);
+    await pg.click("#mn");
+    kolla(await pg.locator("#nyv details").count() >= 1 && await pg.locator(".r:visible").count() === 0, `${namn}: Nyheter-fliken visar veckans sammanställning`);
+    await pg.click("#mc");
     kolla(await pg.locator("#q:visible, #fb:visible, #nb:visible, #vl:visible, #vm:visible").count() === 5, `${namn}: sök, Filter, Nära mig och Lista/Karta syns`);
     kolla(await pg.locator("#intro").innerText().then(t => /konserter och \d+ festivaler/.test(t)), `${namn}: inforaden visar antal`);
     if (namn === "dator") {
