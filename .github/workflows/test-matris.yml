@@ -15,7 +15,7 @@ jobs:
   # används reservkällorna (Deezer, streamclout, Music Metrics Vault) för just den delen och uppdateringen
   # fortsätter ändå.
   konserter:
-        runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
     permissions:
