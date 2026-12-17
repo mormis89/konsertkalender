@@ -89,7 +89,7 @@ def att_hamta(kommande, kal, db):
     """Band som behöver full hämtning: nya (inga SpotAPI-data sparade) först, sedan de som är äldre än
     UPPDATERA_EFTER dagar, äldst först och högst MAX_UPPDATERA. Ger (band->ID, antal nya, antal uppdateringar)."""
     gräns = (K.IDAG - dt.timedelta(days=UPPDATERA_EFTER)).isoformat()
-    nya, gamla = [], []
+    nya, gamla, bildlosa = [], [], []
     for b in kommande:
         sid = kal["SID"].get(b) or db.get(b, {}).get("spotify")
         if not sid:
@@ -98,10 +98,12 @@ def att_hamta(kommande, kal, db):
         senast = post.get("hamtad") if post.get("kalla") == "spotapi" and post.get("lyssnare") else None
         if not senast:
             nya.append((b, sid))
+        elif str(kal["IB"].get(b) or "").startswith("bilder/") and not kal["IMG"].get(b):
+            bildlosa.append((b, sid))  # bilden ligger som fil i repot: hämta Spotifys bildadress i stället
         elif senast < gräns:
             gamla.append((senast, b, sid))
     gamla = sorted(gamla)[:MAX_UPPDATERA]
-    return dict(nya + [(b, sid) for _, b, sid in gamla]), len(nya), len(gamla)
+    return dict(nya + bildlosa + [(b, sid) for _, b, sid in gamla]), len(nya) + len(bildlosa), len(gamla)
 
 
 async def sok_artist(kl, namn):
