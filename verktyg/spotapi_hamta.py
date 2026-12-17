@@ -21,6 +21,20 @@ MAX_MIN = float(os.environ.get("SPOTAPI_MAX_MIN", "25"))
 MAX_I_RAD_FEL = 8
 UPPDATERA_EFTER = int(os.environ.get("SPOTAPI_UPPDATERA_EFTER", "25"))  # dagar; månadsgränsen i konsert.py är 30
 MAX_UPPDATERA = int(os.environ.get("SPOTAPI_MAX_UPPDATERA", "60"))  # per körning, så att en månads band sprids ut
+# Delning mellan parallella jobb (matris i workflowen): SPOTAPI_DEL="i/N" gör att det här jobbet bara tar
+# varje N:te post (position i de redan sorterade listorna, som är lika i alla jobb) och skriver sin del.
+# Ingen del-variabel betyder 0/1, alltså allt, precis som förut. Delarna slås ihop av spotapi_ihop.py.
+_del = os.environ.get("SPOTAPI_DEL") or "0/1"
+DEL_NR, DEL_ANTAL = (int(x) for x in _del.split("/"))
+if not (DEL_ANTAL >= 1 and 0 <= DEL_NR < DEL_ANTAL):
+    sys.exit(f"Ogiltig SPOTAPI_DEL: {_del}")
+
+
+def min_del(lista):
+    """Den del av listan som tillhör det här jobbet (varannan, var tredje ... efter position)."""
+    return [x for i, x in enumerate(lista) if i % DEL_ANTAL == DEL_NR]
+
+
 MAX_KANDIDATER = 250  # första körningen tar flest; funna band sparas i band.json och är sedan klara
 START = time.time()
 sys.stdout.reconfigure(line_buffering=True)  # loggen visar tid per steg medan jobbet går, inte först i slutet
@@ -130,7 +144,8 @@ async def sok_artist(kl, namn):
 async def hamta_band(kl, kal, db, ut):
     kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
     t0 = time.time()
-    sidar, n_nya, n_gamla = att_hamta(kommande, kal, db)
+    alla, n_nya, n_gamla = att_hamta(kommande, kal, db)
+    sidar = dict(min_del(list(alla.items())))
     ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
     for b, sid in sidar.items():
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
@@ -150,16 +165,16 @@ async def hamta_band(kl, kal, db, ut):
         await asyncio.sleep(0.4)
     ut["statistik"] = {"band_efterfragade": len(sidar), "band_klara": klara, "fel": fel,
                        "nya": n_nya, "uppdateringar": n_gamla,
-                       "hoppade_over": len(kommande) - len(sidar)}
+                       "hoppade_over": len(kommande) - len(alla)}
     print(f"Band: {klara} av {len(sidar)} hämtade ({n_nya} nya, {n_gamla} månadsuppdateringar), "
-          f"{fel} fel. {len(kommande) - len(sidar)} band hoppades över, de är redan sparade.")
+          f"{fel} fel. {len(kommande) - len(alla)} band hoppades över, de är redan sparade.")
     fas(f"bandhämtning ({klara} band)", t0)
     t0 = time.time()
     # band utan Spotify-ID: exakt namnträff i sökningen (samma regel som förut)
     ut["sok"] = {}
     saknas = [b for b in kommande if not kal["SID"].get(b) and not db.get(b, {}).get("spotify")
               and not db.get(b, {}).get("spotify_fel")]
-    for b in saknas[:60]:
+    for b in min_del(saknas[:60]):
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
         try:
@@ -184,6 +199,7 @@ async def hamta_kandidater(kl, kal, db, ut):
         print(f"Kandidatlistan kunde inte tas fram ({type(e).__name__}: {e}); Deezer används för nya band.")
         return
     bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel")][:MAX_KANDIDATER]
+    bandlista = min_del(bandlista)
     t0 = time.time()
     fel_i_rad, klara, hittade = 0, 0, 0
     for b in bandlista:
@@ -216,7 +232,7 @@ async def hamta_kandidater(kl, kal, db, ut):
 async def hamta_spellistor(kl, kal, ut):
     ut["spellistor"] = {}
     fel_i_rad, t0 = 0, time.time()
-    for f in kal["F"]:
+    for f in min_del(kal["F"]):
         if not tid_kvar() or fel_i_rad >= MAX_I_RAD_FEL:
             break
         ar = f["i"][:4]
@@ -257,7 +273,7 @@ async def hamta_spellistor(kl, kal, ut):
                 kand.append(p)
                 await asyncio.sleep(0.4)
         ut["spellistor"][f["n"]] = kand[:8]
-    print(f"Spellistor: kandidater för {sum(1 for v in ut['spellistor'].values() if v)} av {len(kal['F'])} festivaler.")
+    print(f"Spellistor: kandidater för {sum(1 for v in ut['spellistor'].values() if v)} av {len(ut['spellistor'])} festivaler.")
     fas("spellistor", t0)
 
 
@@ -271,6 +287,8 @@ async def main():
         ut["fel"] = str(e)
         json.dump(ut, open(UT, "w", encoding="utf-8"), ensure_ascii=False)
         return
+    if DEL_ANTAL > 1:
+        print(f"Del {DEL_NR + 1} av {DEL_ANTAL}.")
     kl = Klient(Catalogue)
     try:
         await hamta_band(kl, kal, db, ut)
