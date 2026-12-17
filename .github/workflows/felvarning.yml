@@ -1,0 +1,27 @@
+name: Varning om uppdateringen misslyckas
+
+on:
+  workflow_run:
+    workflows: ["Uppdatera kalendern"]
+    types: [completed]
+
+permissions:
+  issues: write
+  actions: read
+
+jobs:
+  varna:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Öppna issue om ingen redan finns
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGG: ${{ github.event.workflow_run.html_url }}
+        run: |
+          finns=$(gh issue list --repo "${{ github.repository }}" --state open --search "Uppdateringen misslyckades in:title" --json number --jq length)
+          if [ "$finns" = "0" ]; then
+            gh issue create --repo "${{ github.repository }}" \
+              --title "Uppdateringen misslyckades $(date -u +%Y-%m-%d)" \
+              --body "@${{ github.repository_owner }} Hela körningen av Uppdatera kalendern misslyckades. Logg: $LOGG"
+          fi

@@ -1,0 +1,34 @@
+name: Städa gamla körningar
+
+on:
+  schedule:
+    - cron: "0 4 * * 0"   # söndagar
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  stada:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ta bort körningar äldre än 30 dagar (behåll alltid de 20 senaste per workflow)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | [.id, .workflow_id, .created_at] | @tsv' > runs.tsv
+          grans=$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          sort -k2,2n -k3,3r runs.tsv | awk -v g="$grans" '{n[$2]++; if (n[$2] > 20 && $3 < g) print $1}' | while read id; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" --silent && echo "borta: $id"
+          done
+      - name: Ta bort gamla artefakter (över 7 dagar)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grans=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.created_at < \"$grans\") | .id" | while read id; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" --silent && echo "borta: $id"
+          done

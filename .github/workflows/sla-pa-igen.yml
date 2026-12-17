@@ -1,0 +1,20 @@
+name: Slå på uppdateringen igen 18 dec
+
+# Uppdateringen är tillfälligt avstängd så att fredagens schemalagda körning 2026-12-18 hoppas över
+# (den kördes manuellt 17 dec i stället). Den här slår på den igen efter fredagens tid, så måndagen går som vanligt.
+on:
+  schedule:
+    - cron: "0 8 18 12 *"
+    - cron: "0 12 18 12 *"   # reserv om första körningen skulle utebli
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+jobs:
+  sla-pa:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable uppdatera.yml --repo "${{ github.repository }}"

@@ -1,0 +1,31 @@
+name: Veckokoll av biljettlänkar
+
+on:
+  schedule:
+    - cron: "30 6 * * 0"   # söndagar
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lankkoll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 verktyg/lankkoll.py
+      - name: Rapportera trasiga länkar som issue
+        if: hashFiles('lankrapport.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }}"; echo; cat lankrapport.md; } > text.md
+          gh issue create --repo "${{ github.repository }}" --label "länkkoll" \
+            --title "Trasiga biljettlänkar $(date -u +%Y-%m-%d)" --body-file text.md \
+            || gh issue create --repo "${{ github.repository }}" \
+            --title "Trasiga biljettlänkar $(date -u +%Y-%m-%d)" --body-file text.md
