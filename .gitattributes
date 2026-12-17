@@ -1,0 +1,5 @@
+# Genererade/stora datafiler: dölj i diffar och språkstatistik
+data.js linguist-generated=true -diff
+kalender.json linguist-generated=true
+band.json linguist-generated=true
+spotapi_ogiltiga.json linguist-generated=true

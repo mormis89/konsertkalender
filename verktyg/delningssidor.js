@@ -28,7 +28,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const base = a => String(a).replace(/\s*\(.*\)\s*$/, "").split(/ & | – |: /)[0];
 const img = a => { const u = IB[a] || IB[base(a)] || ""; return /^(bilder\/|https:\/\/)/.test(u) ? u : ""; };
 const namn = x => x.n || x.a;
-// Måste vara samma som slug() i index.html
+// Måste vara samma som slug() i sajt-logik.js/sajt-app.js
 const slug = x => (namn(x) + "-" + x.i).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const datum = x => { const [y, m, d] = x.i.split("-"); return (+d) + " " + MOL[+m - 1] + " " + y; };
 
