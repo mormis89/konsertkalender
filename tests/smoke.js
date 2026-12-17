@@ -3,7 +3,7 @@
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
-const types = { ".html": "text/html", ".js": "text/javascript", ".webp": "image/webp", ".json": "application/json" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".json": "application/json" };
 const srv = http.createServer((q, r) => {
   let p = path.join(root, decodeURIComponent(q.url.split("?")[0]));
   if (p.endsWith(path.sep)) p += "index.html";
