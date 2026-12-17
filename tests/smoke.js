@@ -26,9 +26,9 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
     await pg.goto(url, { waitUntil: "load" });
     await pg.waitForSelector(".r", { timeout: 10000 }).catch(() => {});
-    // Nyheter är startfliken: på dator i detaljytan bredvid listan, på mobil i stället för listan
-    const nyStart = namn === "dator" ? await pg.locator("#dt details").count() >= 1 : await pg.locator("#nyv details").count() >= 1;
-    kolla(nyStart && await pg.locator("#mn.on").count() === 1, `${namn}: Nyheter är första fliken som är öppen`);
+    // startsida: Konserter är första fliken, med fokusbild och "nytt senaste veckan"
+    kolla(await pg.locator("#mc.on").count() === 1 && await pg.locator("#mn").count() === 0, `${namn}: Konserter är första fliken och Nyheter-fliken är borta`);
+    kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-tiles").count() === 1, `${namn}: startsidan visar nya spelningar senaste veckan`);
     if (namn === "mobil") await pg.click("#mc");
     const rader = await pg.locator(".r").count();
     kolla(rader >= 10, `${namn}: listan visar ${rader} rader (minst 10)`);
@@ -44,14 +44,21 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     const horisontell = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     kolla(!horisontell, `${namn}: ingen sidledes scroll`);
     // sidans nya layout: mörk toppbalk, flikar, sök och Lista/Karta finns
-    kolla(await pg.locator("nav button").count() === 4, `${namn}: flikarna Konserter/Festivaler/Favoriter/Nyheter finns`);
-    await pg.click("#mn");
-    kolla(await pg.locator(".nw details").count() >= 1, `${namn}: Nyheter-fliken visar veckans sammanställning`);
-    kolla(await pg.locator(".ld-hero .ld-tag").count() >= 1, `${namn}: nyheterna har fokusbild med etikett (Konsert/Festival)`);
+    kolla(await pg.locator("nav button").count() === 3, `${namn}: flikarna Konserter/Festivaler/Favoriter finns`);
     await pg.click("#mf");
     kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-hero").count() === 1, `${namn}: Festivaler har en startsida med fokusbild`);
     await pg.click("#mc");
     kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-hero").count() === 1, `${namn}: Konserter har en startsida med fokusbild`);
+    // klick på ett kort på startsidan öppnar spelningen direkt (sökrutan fylls inte), och line-upen ska aldrig visa [object Object]
+    await pg.click("#mf");
+    const kort = pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-cc, " + (namn === "dator" ? "#dt" : "#land") + " .ld-btn[data-nq]").first();
+    if (await kort.count()) {
+      await kort.click(); await pg.waitForTimeout(300);
+      kolla(await pg.inputValue("#q") === "", `${namn}: klick på startsidans kort lämnar sökrutan tom`);
+      const txt = await pg.evaluate(() => document.body.innerText);
+      kolla(!/\[object Object\]/.test(txt), `${namn}: inget [object Object] i festivalens line-up`);
+    }
+    await pg.click("#mc");
     await pg.fill("#q", "sabaton");
     kolla(await pg.locator("#qx:visible").count() === 1, `${namn}: sökrutan har ett X när den innehåller text`);
     await pg.click("#qx");
@@ -62,7 +69,7 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       // lista till vänster, detaljvy till höger, första spelningen vald direkt
       const l = await pg.locator("#out").boundingBox(), d = await pg.locator("#dt").boundingBox();
       kolla(d && l && d.x >= l.x + l.width - 2 && d.width > 400, "dator: detaljvyn ligger till höger om listan");
-      kolla(await pg.locator(".r.on").count() === 0 && await pg.locator("#dt .nw").count() === 1, "dator: ingen spelning vald vid start, panelen visar Nyheter");
+      kolla(await pg.locator(".r.on").count() === 0 && await pg.locator("#dt .nw").count() === 1, "dator: ingen spelning vald vid start, panelen visar startsidan");
       const före = "(tom)";
       await pg.locator(".r").nth(3).click();
       const efter = await pg.locator("#dt h2").innerText();

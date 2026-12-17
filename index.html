@@ -350,8 +350,7 @@ nav button{padding:.4rem 0;font-size:.74rem}
 body{padding-bottom:calc(3.6rem + env(safe-area-inset-bottom))}
 }
 
-nav button{position:relative}.nd{position:absolute;top:.35rem;left:calc(50% + .6rem);width:.55rem;height:.55rem;border-radius:50%;background:var(--ac)}
-body.nyl #srchb,body.nyl .info,body.nyl #act,body.nyl #cntw,body.nyl #map,body.nyl .ms{display:none!important}
+nav button{position:relative}
 .nw{max-width:720px;margin:0 auto;padding:.4rem 1rem 1rem}.nw h2{font-family:Teko,sans-serif;font-weight:600;text-transform:uppercase;font-size:1.9rem;margin:.4rem 0 .1rem}.nw .nl{color:var(--mu);font-size:.9rem;margin:0 0 .6rem}
 .nw details{background:var(--sf);border:1px solid var(--bd);border-radius:.9rem;margin:.5rem 0;overflow:hidden}.nw summary{list-style:none;padding:.75rem .9rem;cursor:pointer;display:flex;gap:.7rem;align-items:center;font-weight:700}.nw summary::-webkit-details-marker{display:none}
 .nw summary .wn{font-family:Teko,sans-serif;font-size:1.5rem;color:var(--ac);min-width:3rem}.nw summary small{display:block;font-weight:400;color:var(--mu);font-size:.8rem}.nw summary .ch{margin-left:auto;color:var(--mu);transition:transform .2s}.nw details[open] .ch{transform:rotate(90deg)}
@@ -387,7 +386,6 @@ body.nyl #srchb,body.nyl .info,body.nyl #act,body.nyl #cntw,body.nyl #map,body.n
 <div><h1 aria-label="Konsertkalendern">Konsert<b>kalendern</b></h1><p class="tag">Metal och rockspelningar i Sverige/Europa</p></div>
 </div>
 <nav>
-<button id="mn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11" /> <path d="M8 8l4 0" /> <path d="M8 12l4 0" /> <path d="M8 16l4 0" /></svg>Nyheter<i class="nd" id="nd" hidden></i></button>
 <button id="mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l0 2" /> <path d="M15 11l0 2" /> <path d="M15 17l0 2" /> <path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2" /></svg>Konserter</button>
 <button id="mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9" /> <path d="M5 21v-7" /></svg>Festivaler</button>
 <button id="mfav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></svg>Favoriter</button>
@@ -413,7 +411,6 @@ Kolla alltid datum och pris hos biljettsäljaren innan du köper.</div></details
 <div id="map" aria-label="Karta över spelningar"></div>
 <div id="land" class="nw"></div>
 <div class="ms"><div id="out"></div><aside id="dt" aria-label="Detaljer" aria-live="polite"></aside></div>
-<section id="nyv" hidden aria-label="Nyheter"></section>
 </main>
 
 <div class="sh" id="sh" hidden><div class="pn" role="dialog" aria-label="Filter"><div class="ph"><h2>Filter</h2><button id="px" aria-label="Stäng">×</button></div>
@@ -712,7 +709,7 @@ const G={};cur.forEach((h,k)=>(h._t||[h]).forEach(x=>spots(x).forEach(p=>{const 
 const pts=GR.map(g=>[g.p[0],g.p[1]]);
 const key=S.mode+"|"+cur.length+"|"+(NR.o?NR.o.p+NR.r:"");setTimeout(()=>{MAP.invalidateSize();if(key==lastFit)return;lastFit=key;
 if(NR.o&&NR.r)MAP.fitBounds(LL.latLng(NR.o.p).toBounds(NR.r*2000),{padding:[20,20]});else if(pts.length)MAP.fitBounds(NR.o?pts.concat([NR.o.p]):pts,{padding:[36,36],maxZoom:9})},60)}
-function go(){if(document.body.classList.contains("nyl")&&typeof nwHide=="function")nwHide();shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").className=S.mode=="f"?"on":"";$("mfav").className=S.fav?"on":"";actives();draw();tabs();qxv()}
+function go(){shown=80;$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").className=S.mode=="f"?"on":"";$("mfav").className=S.fav?"on":"";actives();draw();tabs();qxv()}
 const top=()=>scrollTo(0,0);
 /* Dator: lista till vänster, detaljvy till höger. Mobil: korten viks ut i listan som förut. */
 const DESK=()=>matchMedia("(min-width:1000px)").matches;let SELX=null;
@@ -732,26 +729,10 @@ else if(b.dataset.all!=null){const k=cur.indexOf(x);b.parentNode.innerHTML=bands
 matchMedia("(min-width:1000px)").addEventListener("change",()=>draw());
 function placeNav(){const d=matchMedia("(min-width:1200px)").matches,n=document.querySelector("header nav")||document.querySelector("#srchb nav"),b=$("srchb");if(!n||!b)return;if(d){if(n.parentNode!==b)b.insertBefore(n,$("cntw")||null);n.after($("fb"),$("nb"))}else if(n.parentNode===b){document.querySelector("header").appendChild(n);document.querySelector("#srchb label").after($("fb"),$("nb"))}}
 function placeCnt(){const d=matchMedia("(min-width:1000px)").matches,c=$("cntw"),b=$("srchb");if(!c||!b)return;if(d){if(c.parentNode!==b)b.appendChild(c)}else if(c.parentNode===b)$("act").after(c)}placeCnt();matchMedia("(min-width:1000px)").addEventListener("change",placeCnt);placeNav();matchMedia("(min-width:1200px)").addEventListener("change",placeNav);
-$("mc").onclick=()=>{NWT=false;SELX=null;S.mode="c";S.fav=false;S.co="";S.ci=[];go();top()};$("mf").onclick=()=>{NWT=false;SELX=null;S.mode="f";S.fav=false;S.co="";S.ci=[];go();top()};$("mfav").onclick=()=>{NWT=false;SELX=null;S.mode="c";S.fav=!S.fav;go();top()};
+$("mc").onclick=()=>{SELX=null;S.mode="c";S.fav=false;S.co="";S.ci=[];go();top()};$("mf").onclick=()=>{SELX=null;S.mode="f";S.fav=false;S.co="";S.ci=[];go();top()};$("mfav").onclick=()=>{SELX=null;S.mode="c";S.fav=!S.fav;go();top()};
 $("q").oninput=ev=>{S.q=ev.target.value;shown=80;draw();qxv()};
-/* Nyheter: en sammanställning per veckouppdatering, byggd av nyheter.json via data.js (NW) */
 const NWM=["jan","feb","mars","apr","maj","juni","juli","aug","sep","okt","nov","dec"];
 const nwDate=d=>{const p=String(d).split("-");return(+p[2])+" "+NWM[+p[1]-1]};
-const nwList=(typeof NW!="undefined"&&Array.isArray(NW))?NW:[];
-function nwSeen(){try{return localStorage.getItem("kk_nyheter")||""}catch(_){return""}}
-function nwMark(){try{if(nwList[0])localStorage.setItem("kk_nyheter",nwList[0].d)}catch(_){}$("nd").hidden=true}
-function nwDot(){$("nd").hidden=!(nwList[0]&&nwList[0].d>nwSeen())}
-function nwSummary(w){const a=[];if(w.nk)a.push("lades <b>"+w.nk+" nya konserter</b> till");const t=w.k&&w.k[0];
-let s=a.length?"Den här veckan "+a[0]+(t?". Störst är <b>"+e(t.a)+"</b>"+(t.st&&t.st.length?" ("+e(t.st.slice(0,3).join(", "))+")":"")+".":"."):"";
-if(w.b&&w.b.length)s+=(s?" ":"Den här veckan ")+"fick <b>"+w.b.length+" "+(w.b.length>1?"festivaler":"festival")+"</b> nya band.";
-if(w.nf&&w.nf.length)s+=" <b>"+w.nf.length+" nya festivaler</b> kom till.";return s}
-function nwWeek(w,open){let h='<details'+(open?' open':'')+'><summary><span class="wn">V.'+w.v+'</span><span>'+nwHead(w)+'<small>Uppdaterad '+nwDate(w.d)+'</small></span><span class="ch">›</span></summary><div class="nwb"><p>'+nwSummary(w)+'</p>';
-h+='<div class="tl"><div><b>'+(w.nk||0)+'</b>nya konserter</div><div><b>'+((w.b||[]).reduce((n,x)=>n+x.n,0))+'</b>nya festivalband</div><div><b>'+((w.nf||[]).length)+'</b>nya festivaler</div></div>';
-if(w.k&&w.k.length){h+='<div class="nh">Nya konserter</div>';w.k.forEach((b,i)=>{h+='<div class="li"'+(i>4?' data-more hidden':'')+'><span><b>'+e(b.a)+'</b>'+(b.n>1?" · "+b.n+" datum":"")+'<small>'+e((b.st||[]).slice(0,4).join(", "))+(b.g?" · "+e(b.g):"")+'</small></span><button data-nq="c" data-q="'+e(b.a)+'">Visa</button></div>'});if(w.k.length>5)h+='<button class="mo" data-more-btn>Visa fler ('+(w.k.length-5)+')</button>'}
-if(w.b&&w.b.length){h+='<div class="nh">Festivaler med nya band</div>';w.b.forEach(b=>{h+='<div class="li"><span><b>'+e(b.f)+'</b> · +'+b.n+' band'+(b.tot?" ("+b.tot+" totalt)":"")+(b.nya&&b.nya.length?'<small>'+e(b.nya.slice(0,5).join(", "))+(b.n>5&&b.nya.length>=5?" m.fl.":"")+'</small>':"")+'</span><button data-nq="f" data-q="'+e(b.f)+'">Visa</button></div>'})}
-if(w.nf&&w.nf.length){h+='<div class="nh">Nya festivaler</div>';w.nf.forEach(f=>{h+='<div class="li"><span><b>'+e(f.n)+'</b><small>'+e(f.d)+" · "+e(f.co)+(f.nb?" · "+f.nb+" band":"")+'</small></span><button data-nq="f" data-q="'+e(f.n)+'">Visa</button></div>'})}
-return h+'</div></details>'}
-function nwHead(w){if(w.b&&w.b.length&&!w.nk)return e(w.b[0].f)+" släppte nya band";if(w.nk)return w.nk+" nya konserter"+(w.nf&&w.nf.length?" och "+w.nf.length+" nya festivaler":"");return w.nf&&w.nf.length?w.nf.length+" nya festivaler":"Nyheter"}
 const HEAVY=/metal|hård|core|punk|thrash|doom|sludge|grunge|stoner|death|black|heavy|industri|garage|psyk/i,SOFT=/pop|rhythm|dance|soul|hip/i;
 function lsn(a){const t=String((typeof LS!="undefined"&&(LS[a]||LS[a.replace(/\s*\(.*\)\s*$/,"")]))||"").toLowerCase();let m=t.match(/([\d,.]+)\s*miljon/);if(m)return parseFloat(m[1].replace(",","."))*1e6;m=t.match(/(\d[\d  ]*)/);return m?+m[1].replace(/\D/g,""):0}
 function heavy(a){const g=String(GN[a]||"");return HEAVY.test(g)&&!SOFT.test(g)}
@@ -761,49 +742,38 @@ const ldHint=t=>'<div class="ld-hint">'+ARROW+'<div><b>Välj en '+t+' i kalender
 const bgs=u=>u?' style="background-image:url(\''+e(u)+'\')"':'';
 function ldCard(q,mode,imgU,title,l1,l2,tag,txt){return'<button class="ld-cc" data-nq="'+mode+'" data-q="'+e(q)+'">'+(tag?'<span class="ld-tag">'+tag+'</span>':'')+'<span class="ld-ci"'+(imgU?bgs(imgU):' style="background:radial-gradient(120% 140% at 100% 0%,hsl('+K.hue(title)+' 45% 28%),var(--soft))"')+'>'+(imgU?'':e(txt||""))+'</span><span><b>'+e(title)+'</b><small>'+e(l1||"")+'</small><small>'+e(l2||"")+'</small></span></button>'}
 function dShort(i){const d=K.dt(i);return d.getDate()+" "+NWM[d.getMonth()]}
-function bands(){const by={};C.forEach(c=>{const h=by[c.a]||(by[c.a]={a:c.a,c:[]});h.c.push(c)});return Object.values(by).filter(b=>K.img(b.a)).sort((p,q)=>lsn(q.a)-lsn(p.a))}
-function landC(full){const B=bands(),H=B.filter(b=>heavy(b.a)),pool=H.length>=5?H:B,se=pool.filter(b=>b.c.some(c=>c.co=="Sverige"));if(!pool.length)return EMPTY;
+function landBands(){const by={};C.forEach(c=>{const h=by[c.a]||(by[c.a]={a:c.a,c:[]});h.c.push(c)});return Object.values(by).filter(b=>K.img(b.a)).sort((p,q)=>lsn(q.a)-lsn(p.a))}
+function landNew(mode){const f=mode=="f",A=(f?F:C),N=A.filter(K.isNew),tot=A.length;
+let o='<div class="ld-tiles"><div><b>'+N.length+'</b>'+(f?"nya festivaler":"nya spelningar")+' senaste veckan</div><div><b>'+tot+'</b>'+(f?"festivaler":"konserter")+' i kalendern</div><div><b>'+new Set(A.map(x=>x.co)).size+'</b>länder</div></div>';
+if(!N.length)return o;const seen=new Set(),cards=[];
+N.forEach(x=>{const nm=K.name(x);if(seen.has(nm))return;seen.add(nm);const n=N.filter(y=>K.name(y)==nm).length;
+cards.push(f?ldCard(nm,"f",K.pic(x),nm,x.d+" · "+x.co,(x.b||[]).length+" band","Ny",(x.b||[])[0]):ldCard(nm,"c",K.img(nm),nm,(n>1?n+" nya datum":dShort(x.i))+" · "+x.c,lsTxt(nm),"Ny"))});
+return o+'<div class="ld-sec">Nytt senaste veckan</div><div class="ld-cards">'+cards.slice(0,8).join("")+'</div>'}
+function landC(full){const B=landBands(),H=B.filter(b=>heavy(b.a)),pool=H.length>=5?H:B,se=pool.filter(b=>b.c.some(c=>c.co=="Sverige"));if(!pool.length)return EMPTY;
 const h=se[0]||pool[0],hc=h.c.filter(c=>c.co=="Sverige"),first=(hc[0]||h.c[0]);
 let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.img(h.a))+'><div><span class="ld-lab">Störst i Sverige just nu</span><h2>'+e(h.a)+'</h2><p>'+e([h.c.length>1?h.c.length+" datum från "+dShort(h.c[0].i):dShort(first.i)+" · "+first.c,GN[h.a],lsTxt(h.a)].filter(Boolean).join(" · "))+'</p>'+
 '<a class="ld-btn" href="'+K.safe(first.u)+'" target="_blank" rel="noopener">Biljetter</a><button class="ld-btn g" data-nq="c" data-q="'+e(h.a)+'">'+(h.c.length>1?"Visa turnén":"Visa spelningen")+'</button></div></div>';
 const rest=se.slice(1).concat(pool.filter(b=>se.indexOf(b)<0)).slice(0,4);
 if(rest.length)o+='<div class="ld-sec">Fler stora spelningar</div><div class="ld-cards">'+rest.map(b=>{const c=b.c.find(x=>x.co=="Sverige")||b.c[0];return ldCard(b.a,"c",K.img(b.a),b.a,dShort(c.i)+" · "+c.c,lsTxt(b.a))}).join("")+'</div>';
-return o+ldHint("spelning")+'</div>'}
+return o+landNew("c")+ldHint("spelning")+'</div>'}
 function landF(){const L=F.filter(f=>(f.b||[]).length).sort((p,q)=>q.b.length-p.b.length);if(!L.length)return EMPTY;const h=L.find(f=>f.co=="Sverige"&&K.pic(f))||L.find(f=>K.pic(f))||L[0];
 const sp=typeof SP!="undefined"&&SP[h.n]&&SP[h.n].id;
 let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.pic(h))+'><div><span class="ld-lab">'+(h.co=="Sverige"?"Största svenska festivalen":"Största festivalen")+'</span><h2>'+e(h.n)+'</h2><p>'+e(h.d+" · "+h.pl+" · "+h.b.length+" band")+'<br><b>'+e(h.b[0])+'</b>'+e(h.b.slice(1,4).map(x=>" · "+x).join(""))+'</p>'+
 '<button class="ld-btn" data-nq="f" data-q="'+e(h.n)+'">Se hela line-upen</button>'+(sp?'<a class="ld-btn g" href="https://open.spotify.com/playlist/'+e(sp)+'" target="_blank" rel="noopener">Spellista</a>':'')+'</div></div>';
 const rest=L.filter(f=>f!==h).slice(0,4);
 if(rest.length)o+='<div class="ld-sec">Fler stora festivaler</div><div class="ld-cards">'+rest.map(f=>ldCard(f.n,"f",K.pic(f),f.n,f.d+" · "+f.co,f.b.length+" band · "+f.b.slice(0,2).join(", "),"",f.b[0])).join("")+'</div>';
-return o+ldHint("festival")+'</div>'}
-function nwHtml(){const w=nwList[0];if(!w)return'<div class="ld nw"><h2>Nyheter</h2><p class="nl">Inga nyheter ännu.</p></div>';
-const K1=(w.k||[]).filter(b=>K.img(b.a)),KH=K1.filter(b=>heavy(b.a)),ks=(KH.length?KH:K1).concat(K1.filter(b=>KH.indexOf(b)<0)),h=ks[0];
-let o='<div class="ld nw">';
-if(h){o+='<div class="ld-hero"'+bgs(K.img(h.a))+'><span class="ld-tag">Konsert</span><div><span class="ld-lab">Vecka '+w.v+' · Veckans största nyhet</span><h2>'+e(h.a)+(h.n>1?": "+h.n+" nya datum":" kommer till "+e((h.st||[])[0]||""))+'</h2><p>'+e([(h.st||[]).slice(0,4).join(", "),h.g,lsTxt(h.a)].filter(Boolean).join(" · "))+'</p><button class="ld-btn" data-nq="c" data-q="'+e(h.a)+'">Visa</button></div></div>'}
-o+='<div class="ld-tiles"><div><b>'+(w.nk||0)+'</b>nya konserter</div><div><b>'+(w.nf||[]).length+'</b>nya festivaler</div><div><b>'+(w.b||[]).reduce((n,x)=>n+x.n,0)+'</b>nya festivalband</div></div>';
-const cards=[];(w.b||[]).slice(0,1).forEach(b=>{const f=F.find(x=>x.n==b.f)||{};const u=(b.nya||[]).map(K.img).find(Boolean)||K.pic(f);cards.push(ldCard(b.f,"f",u,b.f,"+"+b.n+" nya band",(b.nya||[]).slice(0,3).join(", "),"Festival",(b.nya||[])[0]))});
-(w.nf||[]).slice(0,1).forEach(n=>{const f=F.find(x=>x.n==n.n)||{};cards.push(ldCard(n.n,"f",K.pic(f),n.n,"Ny festival",n.d+(n.nb?" · "+n.nb+" band":""),"Festival",(f.b||[])[0]))});
-ks.slice(1,1+4-cards.length).forEach(b=>cards.unshift(ldCard(b.a,"c",K.img(b.a),b.a,b.n>1?b.n+" nya datum":"Nytt datum",(b.st||[]).slice(0,3).join(", "),"Konsert")));
-if(cards.length)o+='<div class="ld-sec">Fler nyheter den här veckan</div><div class="ld-cards">'+cards.join("")+'</div>';
-o+='<div class="ld-sec">Hela veckan</div>'+nwWeek(w,false);
-if(nwList.length>1)o+='<div class="ld-sec">Tidigare veckor</div>'+nwList.slice(1).map(x=>nwWeek(x,false)).join("");
-return o+ldHint("spelning")+'</div>'}
-var NWT=true;
-function landFor(){return NWT?nwHtml():S.mode=="f"?landF():landC()}
+return o+landNew("f")+ldHint("festival")+'</div>'}
+function landFor(){return S.mode=="f"?landF():landC()}
 function dtEmpty(){try{return landFor()}catch(_){return EMPTY}}
-function newsOn(){return DESK()?NWT:document.body.classList.contains("nyl")}
-function tabs(){const n=newsOn();$("mn").className=n?"on":"";$("mc").className=!n&&S.mode=="c"&&!S.fav?"on":"";$("mf").className=!n&&S.mode=="f"?"on":"";$("mfav").className=!n&&S.fav?"on":"";landMob()}
-function landMob(){const l=$("land");if(!l)return;const show=!DESK()&&!document.body.classList.contains("nyl")&&!S.fav&&!S.q&&!nAct();let h="";if(show){try{h=S.mode=="f"?landF():landC()}catch(_){h=""}}if(l.innerHTML!=h)l.innerHTML=h}
+function tabs(){$("mc").className=S.mode=="c"&&!S.fav?"on":"";$("mf").className=S.mode=="f"?"on":"";$("mfav").className=S.fav?"on":"";landMob()}
+function landMob(){const l=$("land");if(!l)return;const show=!DESK()&&!S.fav&&!S.q&&!nAct();let h="";if(show){try{h=S.mode=="f"?landF():landC()}catch(_){h=""}}if(l.innerHTML!=h)l.innerHTML=h}
 function qxv(){$("qx").hidden=!$("q").value;landMob()}
-function nwShow(){NWT=true;if(DESK()){SELX=null;document.querySelectorAll(".r.on").forEach(r=>{r.classList.remove("on");r.setAttribute("aria-expanded","false")});$("dt").innerHTML=nwHtml();$("dt").scrollTop=0}
-else{document.body.classList.add("nyl");$("nyv").hidden=false;$("nyv").innerHTML=nwHtml();top()}
-tabs();nwMark()}
-function nwHide(){document.body.classList.remove("nyl");$("nyv").hidden=true}
-$("mn").onclick=nwShow;
-document.addEventListener("click",ev=>{const m=ev.target.closest(".nw [data-more-btn]");if(m){m.parentNode.querySelectorAll("[data-more]").forEach(x=>x.hidden=false);m.remove();return}
-const b=ev.target.closest(".nw [data-nq]");if(!b)return;NWT=false;S.mode=b.dataset.nq;S.fav=false;S.co=S.from=S.to="";S.ci=[];S.ge=[];S.ny=S.free=false;S.q=b.dataset.q;$("q").value=S.q;nwHide();go();if(cur.length&&DESK())choose(0);else if(cur.length){const r=document.querySelector('.r[data-o="0"]');if(r)r.click()}top()});
+function openItem(mode,q){S.mode=mode;S.fav=false;S.co=S.from=S.to="";S.ci=[];S.ge=[];S.ny=S.free=false;S.q="";$("q").value="";SELX=null;go();
+const k=cur.findIndex(x=>K.name(x)==q);if(k<0)return;if(k>=shown){shown=k+1;draw()}
+if(DESK())choose(k);else{const r=document.querySelector('.r[data-o="'+k+'"]');if(r){if(!$("x"+k)||$("x"+k).hidden)r.click();r.scrollIntoView({block:"center"})}}}
+document.addEventListener("click",ev=>{const b=ev.target.closest(".nw [data-nq]");if(!b)return;openItem(b.dataset.nq,b.dataset.q)});
 $("qx").onclick=()=>{$("q").value="";S.q="";shown=80;draw();qxv();$("q").focus()};
-if(DESK()){if(!SELX)$("dt").innerHTML=dtEmpty();tabs()}else queueMicrotask(nwShow);
+if(DESK()){if(!SELX)$("dt").innerHTML=dtEmpty();tabs()}
 
 /* högst 3 öppna kort: det äldsta fälls ihop, och kortet man tryckte på ligger kvar på samma plats */
 let OT=0;
