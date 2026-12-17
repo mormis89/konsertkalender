@@ -8,7 +8,7 @@ import re
 import sys
 import time
 import urllib.error, urllib.parse, urllib.request
-from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, las, norm, skriv, stad, tillfalligt, unika
+from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, las, retry_after, spelning_vanta, norm, skriv, stad, tillfalligt, unika
 
 
 def spelning_festival(e):
@@ -87,8 +87,19 @@ def spelning_biljett(url):
     """Direkt biljettlänk från en eventsida på spelning.se (ticketUrl)."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            html = r.read().decode("utf-8", "replace")
+        html = None
+        for n in range(2):  # ett omförsök vid 429, efter Retry-After (eller 30 s)
+            spelning_vanta()
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    html = r.read().decode("utf-8", "replace")
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or n == 1:
+                    raise
+                time.sleep(retry_after(e) or 30)
+        if html is None:
+            return None
         m = re.search(r'ticketUrl\\?"?:\\?"(https?://[^"\\]+)', html)
         return m.group(1) if m else None
     except Exception:  # noqa: BLE001
