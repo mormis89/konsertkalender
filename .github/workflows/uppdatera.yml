@@ -74,7 +74,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Hämta konsertdata från jobbet ovan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: konserter
@@ -107,13 +107,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Hämta konsertdata
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: konserter
           path: .
       - name: Hämta delarna
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: spotapi-del-*
@@ -144,7 +144,7 @@ jobs:
         with:
           node-version: "20"
       - name: Hämta SpotAPI-data från jobbet ovan
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: spotapi
