@@ -278,7 +278,7 @@ const sp=typeof SP!="undefined"&&SP[h.n]&&SP[h.n].id;
 let o='<div class="ld nw"><div class="ld-hero"'+bgs(K.pic(h))+'><div><span class="ld-lab">'+(h.co=="Sverige"?"Största svenska festivalen":"Största festivalen")+'</span><h2>'+e(h.n)+'</h2><p>'+e(h.d+" · "+h.pl+" · "+h.b.length+" band")+'<br><b>'+e(h.b[0])+'</b>'+e(h.b.slice(1,4).map(x=>" · "+x).join(""))+'</p>'+
 '<button class="ld-btn" data-nq="f" data-q="'+e(h.n)+'">Se hela line-upen</button>'+(sp?'<a class="ld-btn g" href="https://open.spotify.com/playlist/'+e(sp)+'" target="_blank" rel="noopener">Spellista</a>':'')+'</div></div>';
 const rest=L.filter(f=>f!==h).slice(0,8);
-if(rest.length)o+='<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">'+rest.map(f=>ldCard(f.n,"f",K.pic(f),f.n,f.d+" · "+f.co,f.b.length+" band · "+f.b.slice(0,2).join(", "),"",f.b[0])).join("")+'</div>';
+if(rest.length)o+='<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">'+rest.map(f=>ldCard(f.n,"f",K.pic(f),f.n,f.d+" · "+f.co,f.b.length+" band","",f.b[0])).join("")+'</div>';
 return o+landNew("f")+ldHint("festival")+'</div>'}
 function landFor(){return S.mode=="f"?landF():landC()}
 function dtEmpty(){try{return landFor()}catch(_){return EMPTY}}
