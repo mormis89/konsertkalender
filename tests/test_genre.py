@@ -160,9 +160,12 @@ for _ in range(bandinfo.MB_MAX_FEL):
         pass
 try:
     bandinfo.musicbrainz("x")
-    kolla(False, "MB ska vara avstängt efter för många fel")
+    kolla(False, "MB ska vara pausat efter för många fel")
 except bandinfo.MBUpptaget:
     pass
+bandinfo.MB_STOPP_TILL[0] = 0  # pausen löper ut
+bandinfo._musicbrainz = lambda url: {"ok": 0}
+kolla(bandinfo.musicbrainz("x") == {"ok": 0}, "efter pausen ska MB provas igen")
 bandinfo.MB_FEL[0] = 0
 bandinfo._musicbrainz = lambda url: {"ok": 1}
 kolla(bandinfo.musicbrainz("x") == {"ok": 1} and bandinfo.MB_FEL[0] == 0, "lyckat anrop nollställer felräknaren")
