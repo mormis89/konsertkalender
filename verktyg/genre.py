@@ -6,7 +6,8 @@ import sys
 import time
 import urllib.error, urllib.parse, urllib.request
 from grund import IDAG, norm, REGLER, UA_BOT, hamta_json, las
-from bandinfo import gammal, musicbrainz
+from bandinfo import gammal, musicbrainz, mb_artist_url, MB_ANROP
+from artistmetadata import artistnycklar, wd_artister, WD_ANROP
 from genretax import genre_text, ma_taggar, osaker, slå_ihop_mb
 
 
@@ -48,20 +49,8 @@ WD_FALT = (" OPTIONAL { ?item wdt:P571 ?inc } OPTIONAL { ?item wdt:P740 ?pl . ?p
 
 
 def wd_band(nycklar):
-    """{nyckel: post} för band via Spotify-ID (P1902) eller MusicBrainz-ID (P434). nycklar: [(namn, egenskap, id)]."""
-    ut = {}
-    for prop in ("P1902", "P434"):
-        ids = {i: n for n, p, i in nycklar if p == prop}
-        for a in range(0, len(ids), 80):
-            delar = list(ids)[a:a + 80]
-            q = ("SELECT ?key ?item ?inc ?plats ?dsv ?den ?svw ?enw WHERE { VALUES ?key { "
-                 + " ".join(f'"{i}"' for i in delar) + f" }} ?item wdt:{prop} ?key ." + WD_FALT + " }")
-            for b in wd_sparql(q):
-                n = ids.get(b["key"]["value"])
-                if n and n not in ut:
-                    ut[n] = wd_post(b)
-            time.sleep(2)
-    return ut
+    """Fakta och genrer återanvänder samma Wikidata-svar."""
+    return {n: p.get("fakta", {}) for n, p in wd_artister(nycklar, delresultat=True).items()}
 
 
 def wd_festivaler(namn):
@@ -107,17 +96,11 @@ def wikipedia_fakta(kal, db, band):
         return p is None or (not p.get("d") and not p.get("w") and gammal(p.get("t"), WP_PROVA_IGEN_DAGAR))
     try:
         att = [b for b in band if behov(b)][:WP_MAX_PER_KORNING]
-        nyck = []
-        for b in att:
-            sid, mb = kal["SID"].get(b) or db.get(b, {}).get("spotify"), db.get(b, {}).get("mbid")
-            if sid:
-                nyck.append((b, "P1902", sid))
-            if mb:
-                nyck.append((b, "P434", mb))
+        nyck = [n for b in att for n in artistnycklar(kal, db, b)]
         svar = wd_band(nyck) if nyck else {}
         for b in att:
-            if not any(n == b for n, _, _ in nyck):
-                continue  # inget ID att slå upp med ännu
+            if b not in svar:
+                continue  # inget ID, budget slut eller nätfel: försök senare
             wp[b] = dict(svar.get(b, {}), t=idag)
         fester = [f["n"] for f in kal["F"] if behov(f["n"])][:WP_MAX_PER_KORNING]
         if fester:
@@ -178,20 +161,8 @@ def valj_genre(namn):
 
 
 def wd_genrer(nycklar):
-    """{namn: [engelska genrenamn]} ur Wikidata (P136) via Spotify-ID (P1902) eller MusicBrainz-ID (P434)."""
-    ut = {}
-    for prop in ("P1902", "P434"):
-        ids = {i: n for n, p, i in nycklar if p == prop}
-        lista = list(ids)
-        for a in range(0, len(lista), 80):
-            q = ("SELECT ?key ?gl WHERE { VALUES ?key { " + " ".join(f'"{i}"' for i in lista[a:a + 80])
-                 + f" }} ?item wdt:{prop} ?key . ?item wdt:P136 ?g . ?g rdfs:label ?gl FILTER(LANG(?gl)='en') }}")
-            for b in wd_sparql(q):
-                n = ids.get(b["key"]["value"])
-                if n:
-                    ut.setdefault(n, []).append(b["gl"]["value"])
-            time.sleep(2)
-    return ut
+    """Genre från samma gemensamma Wikidata-uppslag som land och fakta."""
+    return {n: p["genrer"] for n, p in wd_artister(nycklar).items() if p["genrer"]}
 
 
 def wd_via_namn(namn):
@@ -348,6 +319,7 @@ def genre_och_reserv(kal, db, band):
     idag = IDAG.isoformat()
     gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
     anrop = {"musicbrainz": 0, "wikidata": 0, "deezer": 0, "metal-archives": 0}
+    mb_fore, wd_fore = MB_ANROP[0], WD_ANROP[0]
     fore = genre_statistik(kal, db, band)
     korrigerade = nya = 0
     try:
@@ -371,17 +343,8 @@ def genre_och_reserv(kal, db, band):
         kallor = {i: {} for i in valda}
         fel = {i: False for i in valda}
         # Wikidata i omgångar (ett anrop per 80 ID)
-        nyck = []
-        for i in valda:
-            for m in att[i][:1]:
-                sid = (kal.get("SID") or {}).get(m) or db.get(m, {}).get("spotify")
-                mbid = db.get(m, {}).get("mbid")
-                if sid:
-                    nyck.append((i, "P1902", sid))
-                if mbid:
-                    nyck.append((i, "P434", mbid))
+        nyck = [n for i in valda for m in att[i][:1] for n in artistnycklar(kal, db, m, i)]
         try:
-            anrop["wikidata"] += max(1, (len(nyck) + 79) // 80) if nyck else 0
             for i, g in (wd_genrer(nyck) if nyck else {}).items():
                 kallor[i]["wikidata"] = [(n, 0) for n in g]
         except Exception as e:  # noqa: BLE001
@@ -390,8 +353,7 @@ def genre_och_reserv(kal, db, band):
         for n, i in enumerate(mb_lista):
             m = att[i][0]
             try:
-                anrop["musicbrainz"] += 1
-                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{db[m]['mbid']}?inc=tags+genres&fmt=json")
+                a = musicbrainz(mb_artist_url(db[m]["mbid"]))
                 kallor[i]["musicbrainz"] = slå_ihop_mb(a.get("genres"), a.get("tags"))
             except Exception:  # noqa: BLE001
                 for j in mb_lista[n:]:
@@ -469,6 +431,8 @@ def genre_och_reserv(kal, db, band):
                     gn[m] = text
                     info["genre_kalla"] = kalla
         synka_genre(kal, db, band)
+        anrop["musicbrainz"] = MB_ANROP[0] - mb_fore
+        anrop["wikidata"] += WD_ANROP[0] - wd_fore
         efter = genre_statistik(kal, db, band)
         print(f"Genre: {efter['med_genre']} av {len(band)} band har genre (före {fore['med_genre']}), "
               f"{korrigerade} rättade, {nya} nya, {efter['flera_genrer']} med flera genrer, "
