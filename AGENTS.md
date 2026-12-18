@@ -22,6 +22,10 @@ Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
   eller körschema kräver separat godkännande. Bevara slumpade starttider.
   Använd isolerade manuella tester vid behov. Skydda hemligheter i loggar.
 
+## Självständig drift
+
+Följ avsnittet [Självständig drift och långsiktig hållbarhet](CLAUDE.md#självständig-drift-och-långsiktig-hållbarhet) i CLAUDE.md. Ordinarie drift får aldrig kräva en AI-assistent.
+
 ## Resurser
 
 - Prioritera Python, Ruff, befintliga tester, Pytest, Playwright och GitHub
