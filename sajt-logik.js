@@ -198,7 +198,83 @@ var K = (function () {
     var b = a.replace(/\s*\(.*\)\s*$/, "");
     return D[a] != null ? D[a] : D[b] != null ? D[b] : D[b.split(/ & | – |: | \+ /)[0].trim()];
   }
-  function genOf(a) {
+  /* GENRETAXONOMI START (genererad av verktyg/genre_filter.py) */
+  var GT = {"genrer":{"alternative metal":["Alternativ metal",[]],"alternative rock":["Alternativ rock",[]],"arena rock":["Arenarock",[]],"atmospheric black metal":["Atmosfärisk black metal",["black metal"]],"beatdown hardcore":["Beatdown hardcore",["hardcore punk"]],"black metal":["Black metal",[]],"blackened death metal":["Blackened death metal",["black metal","death metal"]],"blackened deathcore":["Blackened deathcore",["deathcore"]],"blackgaze":["Blackgaze",["black metal","post-black metal","shoegaze"]],"blues rock":["Bluesrock",[]],"brutal death metal":["Brutal death metal",["death metal"]],"crossover thrash":["Crossover thrash",["hardcore punk","thrash metal"]],"death metal":["Death metal",[]],"death-doom":["Death-doom",["death metal","doom metal"]],"deathcore":["Deathcore",["metalcore"]],"desert rock":["Desert rock",["stoner rock"]],"djent":["Djent",["progressive metal"]],"doom metal":["Doom metal",[]],"drone metal":["Drone metal",["doom metal"]],"electronicore":["Electronicore",["metalcore"]],"emo":["Emo",[]],"epic doom metal":["Epic doom",["doom metal"]],"epic heavy metal":["Epic heavy metal",["heavy metal"]],"folk metal":["Folkmetal",[]],"folk punk":["Folkpunk",["punk rock"]],"funeral doom":["Funeral doom",["doom metal"]],"garage rock":["Garagerock",[]],"glam metal":["Glam metal",["hard rock","heavy metal"]],"glam rock":["Glamrock",[]],"goregrind":["Goregrind",["grindcore"]],"gothic metal":["Gotisk metal",[]],"gothic rock":["Gotisk rock",[]],"grindcore":["Grindcore",[]],"groove metal":["Groove metal",["thrash metal"]],"grunge":["Grunge",[]],"hard rock":["Hårdrock",[]],"hardcore punk":["Hardcore punk",[]],"heavy metal":["Heavy metal",[]],"heavy psych":["Heavy psych",["psychedelic rock"]],"indie rock":["Indierock",["alternative rock"]],"industrial":["Industrial",[]],"industrial metal":["Industrial metal",[]],"mathcore":["Mathcore",["metalcore"]],"melodic black metal":["Melodisk black metal",["black metal"]],"melodic death metal":["Melodisk death metal",["death metal"]],"melodic deathcore":["Melodisk deathcore",["deathcore"]],"melodic hardcore":["Melodisk hardcore",["hardcore punk"]],"melodic metalcore":["Melodisk metalcore",["metalcore"]],"melodic rock":["Melodisk rock",[]],"metalcore":["Metalcore",[]],"new wave":["New wave",[]],"noise rock":["Noiserock",[]],"nu metal":["Nu metal",[]],"nwobhm":["NWOBHM",["traditional heavy metal"]],"old school death metal":["Old school death metal",["death metal"]],"pagan metal":["Pagan metal",["folk metal"]],"pirate metal":["Pirate metal",["folk metal","power metal"]],"pop punk":["Poppunk",["punk rock"]],"post-black metal":["Post-black metal",["black metal"]],"post-grunge":["Post-grunge",["grunge"]],"post-hardcore":["Post-hardcore",[]],"post-metal":["Postmetal",[]],"post-punk":["Postpunk",[]],"post-rock":["Postrock",[]],"power metal":["Power metal",["heavy metal"]],"progressive death metal":["Progressiv death metal",["death metal","progressive metal"]],"progressive metal":["Progressiv metal",[]],"progressive metalcore":["Progressiv metalcore",["metalcore","progressive metal"]],"progressive rock":["Progressiv rock",[]],"psychedelic rock":["Psykedelisk rock",[]],"punk rock":["Punkrock",[]],"raw black metal":["Rå black metal",["black metal"]],"rock":["Rock",[]],"screamo":["Screamo",["post-hardcore"]],"shoegaze":["Shoegaze",["alternative rock"]],"skate punk":["Skatepunk",["punk rock"]],"sludge metal":["Sludge metal",["doom metal"]],"southern rock":["Southern rock",[]],"speed metal":["Speed metal",["heavy metal"]],"stoner metal":["Stonermetal",["doom metal"]],"stoner rock":["Stonerrock",[]],"symphonic black metal":["Symfonisk black metal",["black metal","symphonic metal"]],"symphonic death metal":["Symfonisk death metal",["death metal","symphonic metal"]],"symphonic deathcore":["Symfonisk deathcore",["deathcore","symphonic metal"]],"symphonic metal":["Symfonisk metal",[]],"symphonic power metal":["Symfonisk power metal",["power metal"]],"technical death metal":["Teknisk death metal",["death metal"]],"technical deathcore":["Teknisk deathcore",["deathcore"]],"technical metal":["Teknisk metal",["progressive metal"]],"thrash metal":["Thrash metal",["heavy metal"]],"traditional heavy metal":["Traditional heavy metal",["heavy metal"]],"viking metal":["Viking metal",["folk metal"]]},"alias":{"alt metal":"alternative metal","alt rock":"alternative rock","alternativ metal":"alternative metal","alternativ rock":"alternative rock","alternative":"alternative rock","alternative metal":"alternative metal","alternative rock":"alternative rock","arena rock":"arena rock","arenarock":"arena rock","atmosfärisk black metal":"atmospheric black metal","atmospheric black metal":"atmospheric black metal","beatdown":"beatdown hardcore","beatdown hardcore":"beatdown hardcore","black metal":"black metal","blackened death metal":"blackened death metal","blackened deathcore":"blackened deathcore","blackened hardcore":"blackened death metal","blackened metal":"black metal","blackgaze":"blackgaze","blues rock":"blues rock","bluesrock":"blues rock","brutal death":"brutal death metal","brutal death metal":"brutal death metal","classic heavy metal":"traditional heavy metal","classic metal":"traditional heavy metal","crossover thrash":"crossover thrash","death doom":"death-doom","death doom metal":"death-doom","death metal":"death metal","death-doom":"death-doom","death/doom":"death-doom","deathcore":"deathcore","desert rock":"desert rock","djent":"djent","djent metal":"djent","doom":"doom metal","doom death":"death-doom","doom metal":"doom metal","drone doom":"drone metal","drone doom metal":"drone metal","drone metal":"drone metal","electronic metalcore":"electronicore","electronicore":"electronicore","emo":"emo","emo punk":"emo","emocore":"emo","epic doom":"epic doom metal","epic doom metal":"epic doom metal","epic heavy metal":"epic heavy metal","epic metal":"epic heavy metal","folk":"folk metal","folk metal":"folk metal","folk punk":"folk punk","folkmetal":"folk metal","folkpunk":"folk punk","funeral doom":"funeral doom","funeral doom metal":"funeral doom","garage rock":"garage rock","garagerock":"garage rock","glam metal":"glam metal","glam rock":"glam rock","glamrock":"glam rock","goregrind":"goregrind","goth":"gothic rock","goth rock":"gothic rock","gothic":"gothic rock","gothic metal":"gothic metal","gothic rock":"gothic rock","gotisk metal":"gothic metal","gotisk rock":"gothic rock","grind":"grindcore","grindcore":"grindcore","groove metal":"groove metal","grunge":"grunge","hard rock":"hard rock","hard-rock":"hard rock","hardcore":"hardcore punk","hardcore punk":"hardcore punk","heavy":"heavy metal","heavy metal":"heavy metal","heavy psych":"heavy psych","heavy psychedelic rock":"heavy psych","hårdrock":"hard rock","indie rock":"indie rock","indierock":"indie rock","industrial":"industrial","industrial metal":"industrial metal","industrial rock":"industrial","math core":"mathcore","mathcore":"mathcore","melodeath":"melodic death metal","melodic black metal":"melodic black metal","melodic death":"melodic death metal","melodic death metal":"melodic death metal","melodic deathcore":"melodic deathcore","melodic hardcore":"melodic hardcore","melodic metalcore":"melodic metalcore","melodic rock":"melodic rock","melodisk black metal":"melodic black metal","melodisk death metal":"melodic death metal","melodisk deathcore":"melodic deathcore","melodisk hardcore":"melodic hardcore","melodisk metalcore":"melodic metalcore","melodisk rock":"melodic rock","metal":"heavy metal","metalcore":"metalcore","new wave":"new wave","new wave of british heavy metal":"nwobhm","noise rock":"noise rock","noiserock":"noise rock","nu metal":"nu metal","nu-metal":"nu metal","numetal":"nu metal","nwobhm":"nwobhm","old school death":"old school death metal","old school death metal":"old school death metal","oldschool death metal":"old school death metal","orchestral black metal":"symphonic black metal","pagan":"pagan metal","pagan metal":"pagan metal","pirate metal":"pirate metal","pop punk":"pop punk","pop-punk":"pop punk","poppunk":"pop punk","post black metal":"post-black metal","post hardcore":"post-hardcore","post metal":"post-metal","post-black":"post-black metal","post-black metal":"post-black metal","post-grunge":"post-grunge","post-hardcore":"post-hardcore","post-metal":"post-metal","post-punk":"post-punk","post-rock":"post-rock","postmetal":"post-metal","postpunk":"post-punk","postrock":"post-rock","power metal":"power metal","prog":"progressive rock","prog metal":"progressive metal","prog metalcore":"progressive metalcore","prog rock":"progressive rock","progressiv death metal":"progressive death metal","progressiv extrem metal":"progressive metal","progressiv metal":"progressive metal","progressiv metalcore":"progressive metalcore","progressiv rock":"progressive rock","progressive":"progressive rock","progressive death metal":"progressive death metal","progressive extreme metal":"progressive metal","progressive metal":"progressive metal","progressive metalcore":"progressive metalcore","progressive rock":"progressive rock","psychedelic metal":"heavy psych","psychedelic rock":"psychedelic rock","psykedelisk rock":"psychedelic rock","punk":"punk rock","punk rock":"punk rock","punkrock":"punk rock","raw black metal":"raw black metal","rock":"rock","rå black metal":"raw black metal","screamo":"screamo","shoegaze":"shoegaze","skate punk":"skate punk","skatepunk":"skate punk","sludge":"sludge metal","sludge metal":"sludge metal","southern rock":"southern rock","speed metal":"speed metal","stoner":"stoner rock","stoner doom":"stoner metal","stoner metal":"stoner metal","stoner rock":"stoner rock","stonermetal":"stoner metal","stonerrock":"stoner rock","symfonisk black metal":"symphonic black metal","symfonisk death metal":"symphonic death metal","symfonisk deathcore":"symphonic deathcore","symfonisk metal":"symphonic metal","symfonisk power metal":"symphonic power metal","symphonic":"symphonic metal","symphonic black metal":"symphonic black metal","symphonic death metal":"symphonic death metal","symphonic deathcore":"symphonic deathcore","symphonic metal":"symphonic metal","symphonic power metal":"symphonic power metal","tech death":"technical death metal","tech metal":"technical metal","techdeath":"technical death metal","technical death":"technical death metal","technical death metal":"technical death metal","technical deathcore":"technical deathcore","technical metal":"technical metal","technical thrash metal":"thrash metal","teknisk death metal":"technical death metal","teknisk deathcore":"technical deathcore","teknisk metal":"technical metal","thrash":"thrash metal","thrash metal":"thrash metal","traditional heavy metal":"traditional heavy metal","traditional metal":"traditional heavy metal","viking":"viking metal","viking metal":"viking metal"},"fast":["alternative metal","alternative rock","arena rock","black metal","blues rock","death metal","deathcore","djent","doom metal","emo","folk metal","garage rock","glam rock","gothic metal","gothic rock","grindcore","groove metal","grunge","hard rock","hardcore punk","heavy metal","industrial","industrial metal","melodic death metal","melodic rock","metalcore","new wave","noise rock","nu metal","post-hardcore","post-metal","post-punk","post-rock","power metal","progressive metal","progressive rock","psychedelic rock","punk rock","rock","sludge metal","southern rock","stoner metal","stoner rock","symphonic metal","thrash metal","traditional heavy metal"],"minArtister":3,"minStora":2,"minPoang":0.12,"vikt":[0.4,0.35,0.25]};
+  /* GENRETAXONOMI SLUT */
+  function genreKey(text) {
+    var n = String(text || "").trim().toLowerCase().replace(/\s+music$/, "").replace(/_/g, " ").replace(/\s+/g, " ");
+    return Object.prototype.hasOwnProperty.call(GT.alias, n) ? GT.alias[n] : null;
+  }
+  function genreMatches(label, query) {
+    var q = String(query || "").trim().toLowerCase(), k = genreKey(label);
+    return String(label).toLowerCase().includes(q) || !!k &&
+      (k.includes(q) || Object.keys(GT.alias).some(function (a) { return GT.alias[a] === k && a.includes(q); }));
+  }
+  function directGenreKeys(text) {
+    if (!text) return [];
+    var whole = genreKey(text);
+    if (whole) return [whole];
+    return Array.from(new Set(String(text).split(/\s*[/;]\s*/).map(genreKey).filter(Boolean)));
+  }
+  function ancestors(k, out) {
+    out = out || new Set();
+    if (!GT.genrer[k] || out.has(k)) return out;
+    out.add(k);
+    GT.genrer[k][1].forEach(function (f) { ancestors(f, out); });
+    return out;
+  }
+  function listenerNumber(s) {
+    s = String(s || "").toLowerCase().replace(/\u00a0/g, " ");
+    // Kombinerade lyssnartexter beskriver flera band, inte en unik artist.
+    if ((s.match(/cirka/g) || []).length > 1) return 0;
+    var m = s.match(/([\d,.]+)\s*miljon/);
+    if (m) return Math.round(Number(m[1].replace(",", ".")) * 1e6) || 0;
+    m = s.match(/([\d ]*\d)/);
+    return m ? Number(m[1].replace(/ /g, "")) || 0 : 0;
+  }
+  function artistKey(a) {
+    var sid = SID[a];
+    // En artist med flera namn eller turnédatum ska inte räknas flera gånger.
+    return sid ? "sid:" + sid : "namn:" + String(a).normalize("NFC").trim().toLowerCase();
+  }
+  function genreRanking() {
+    // Alla redan sparade artistgenrer, inte antalet aktuella konserter. Varje
+    // artisträkning är unik per genre. Lyssnarantal är en proxy, inte unika fans.
+    var artister = new Map(), stats = Object.create(null);
+    Object.keys(GN).forEach(function (a) {
+      var genres = directGenreKeys(GN[a]);
+      if (!genres.length) return;
+      var id = artistKey(a), p = artister.get(id);
+      if (!p) { p = {n: 0, genrer: new Set()}; artister.set(id, p); }
+      p.n = Math.max(p.n, listenerNumber(LS[a]));
+      genres.forEach(function (g) { p.genrer.add(g); });
+    });
+    artister.forEach(function (p) {
+      p.genrer.forEach(function (g) {
+        var t = stats[g] || (stats[g] = {artister: 0, lyssnare: 0, stora: 0, poang: 0});
+        t.artister++;
+        t.lyssnare += p.n;
+        if (p.n >= 80000) t.stora++;
+      });
+    });
+    var max = {artister: 1, lyssnare: 1, stora: 1};
+    Object.values(stats).forEach(function (t) {
+      Object.keys(max).forEach(function (k) { max[k] = Math.max(max[k], t[k]); });
+    });
+    Object.keys(stats).forEach(function (g) {
+      var t = stats[g];
+      t.poang = GT.vikt[0] * t.lyssnare / max.lyssnare + GT.vikt[1] * t.artister / max.artister +
+        GT.vikt[2] * t.stora / max.stora;
+    });
+    return stats;
+  }
+  var genreStats = genreRanking();
+  var fristaende = new Set(GT.fast);
+  Object.keys(genreStats).forEach(function (g) {
+    var t = genreStats[g];
+    if (t.artister >= GT.minArtister && t.stora >= GT.minStora && t.poang >= GT.minPoang) fristaende.add(g);
+  });
+  function gamlaGenrer(a) {
     if (!a) return [];
     var g = pk(GN, a);
     if (!g) return [];
@@ -215,16 +291,26 @@ var K = (function () {
     if (!r.length) r.push("Annat");
     return r;
   }
+  function genOf(a) {
+    if (!a) return [];
+    var keys = directGenreKeys(pk(GN, a));
+    if (!keys.length) return gamlaGenrer(a);
+    var allKeys = new Set();
+    keys.forEach(function (g) { ancestors(g, allKeys); });
+    return Array.from(allKeys).map(function (g) { return GT.genrer[g][0]; });
+  }
+  function artistNames(x) {
+    if (x.n) return x.b || [];
+    // Använd redan kända supportgenrer, utan uppslag. Konsertens huvudband
+    // fortsätter matcha även om supportuppgift saknas.
+    return [x.a].concat(Array.isArray(x.s) ? x.s : String(x.s || "").split(/,\s*/).filter(Boolean));
+  }
   function genres(x) {
-    var a = x.n ? x.b || [] : [x.a],
-      s = [];
-    a.forEach(function (b) {
-      genOf(b).forEach(function (g) {
-        if (s.indexOf(g) < 0) s.push(g);
-      });
+    var s = new Set();
+    artistNames(x).forEach(function (b) {
+      genOf(b).forEach(function (g) { s.add(g); });
     });
-    if (!s.length) s.push("Okänd genre");
-    return s;
+    return s.size ? Array.from(s) : ["Okänd genre"];
   }
   function hay(x) {
     return (
@@ -238,7 +324,7 @@ var K = (function () {
       " " +
       (x.b || []).join(" ") +
       " " +
-      (GN[x.a] || "") +
+      (GN[x.a] || "") + " " + genres(x).join(" ") +
       " " +
       land(x)
     ).toLowerCase();
@@ -284,18 +370,19 @@ var K = (function () {
       return s[b] - s[a];
     });
   }
-  function genreList() {
-    var s = {};
+  function genreList(allaUndergenrer) {
+    var s = Object.create(null);
     all().forEach(function (x) {
-      genres(x).forEach(function (g) {
-        s[g] = (s[g] || 0) + 1;
-      });
+      genres(x).forEach(function (g) { s[g] = (s[g] || 0) + 1; });
     });
-    return Object.keys(s).sort(function (a, b) {
-      var u = function (k) {
-        return k == "Okänd genre" || k == "Annat" ? 1 : 0;
-      };
-      return u(a) - u(b) || s[b] - s[a];
+    return Object.keys(s).filter(function (g) {
+      var k = genreKey(g);
+      // Även små genrer kan hittas via sökrutan, men tar ingen plats i grundlistan.
+      return allaUndergenrer || !k || fristaende.has(k) || S.ge.indexOf(g) > -1;
+    }).sort(function (a, b) {
+      var u = function (k) { return k == "Okänd genre" || k == "Annat" ? 1 : 0; };
+      var p = function (g) { var t = genreStats[genreKey(g)]; return t ? t.poang : 0; };
+      return u(a) - u(b) || (p(b) - p(a)) || s[b] - s[a] || a.localeCompare(b, "sv");
     });
   }
   function groupMonth(L) {
@@ -405,7 +492,9 @@ var K = (function () {
     cities: cities,
     genres: genreList,
     genOf: genOf,
+    genreMatches: genreMatches,
     genresOf: genres,
+    genreRanking: function () { return genreStats; },
     groupMonth: groupMonth,
     newWeek: newWeek,
     share: share,
