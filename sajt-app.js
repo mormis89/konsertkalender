@@ -714,7 +714,7 @@
       .join("");
   const sugHtml = (id, v) => {
     const sel = S[CHK[id]];
-    return SGL(cbItems(id), v, id == "pge")
+    return SGL(cbItems(id, v), v, id == "pge")
       .map((c) => {
         const on = sel.indexOf(c) > -1;
         return (
@@ -749,7 +749,7 @@
       '<h4>Stad</h4><div class="cbw"><input id="pci" class="cbi" type="search" autocomplete="off" placeholder="Sök stad" aria-label="Stad"><div id="pcis" class="sug"></div></div><div class="chs" id="pcic">' +
       chips("pci") +
       "</div>" +
-      '<h4>Genre</h4><div class="cbw"><input id="pge" class="cbi" type="search" autocomplete="off" placeholder="Sök genre" aria-label="Genre"><div id="pges" class="sug"></div></div><div class="chs" id="pgec">' +
+      '<h4>Genre</h4><div class="cbw"><input id="pge" class="cbi" type="search" autocomplete="off" placeholder="Sök genre eller undergenre" aria-label="Genre"><div id="pges" class="sug"></div></div><div class="chs" id="pgec">' +
       chips("pge") +
       "</div>" +
       '<h4>Datum</h4><div class="ops">' +
@@ -945,11 +945,11 @@
     if (!v) return all ? items : [];
     const st = (c) => c.toLowerCase().startsWith(v);
     return items
-      .filter((c) => c.toLowerCase().includes(v))
+      .filter((c) => all ? K.genreMatches(c, v) : c.toLowerCase().includes(v))
       .sort((a, b) => st(b) - st(a))
       .slice(0, 8);
   };
-  const cbItems = (id) => (id == "pci" ? K.cities() : id == "pge" ? K.genres() : ORIG);
+  const cbItems = (id, v) => (id == "pci" ? K.cities() : id == "pge" ? K.genres(!!(v || "").trim()) : ORIG);
   function cbToggle(id, v) {
     const k = CHK[id],
       i = S[k].indexOf(v);
@@ -1023,7 +1023,7 @@
     const t = ev.target;
     if (ev.key != "Enter" || (t.id != "pci" && t.id != "pno" && t.id != "pge")) return;
     ev.preventDefault();
-    const m = SGL(cbItems(t.id), t.value, t.id == "pge");
+    const m = SGL(cbItems(t.id, t.value), t.value, t.id == "pge");
     if (m.length) {
       t.id == "pno" ? cbApply("pno", m[0]) : cbToggle(t.id, m[0]);
     } else if (!t.value.trim() && t.id == "pno") cbClear("pno");

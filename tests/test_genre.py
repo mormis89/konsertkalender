@@ -131,11 +131,11 @@ kolla(k2["GN"]["Septicflesh"].startswith("Symfonisk death metal"), f"MA+MB ska r
 kolla("metalarchives" in (d2["Septicflesh"]["genre_kalla"] or ""), "genre_kalla ska nämna metalarchives")
 
 # ---------- 5. frontend: undergenrer hamnar i rätt filterkategori, inte 'Annat' ----------
-KAT = [("Black metal / Blackgaze", "Black metal"), ("Symfonisk death metal", "Death metal"), ("Djent", "Progressivt"),
-       ("Progressiv metalcore", "Metalcore & hardcore"), ("Postmetal / Sludge metal", "Doom, stoner & sludge"),
-       ("Post-hardcore", "Metalcore & hardcore"), ("Desert rock", "Doom, stoner & sludge"), ("Crossover thrash", "Thrash & groove"),
-       ("Shoegaze", "Alternativ, indie & grunge"), ("Heavy metal", "Heavy metal & hårdrock"), ("NWOBHM", "Heavy metal & hårdrock"),
-       ("Arenarock", "Rock"), ("Folkmetal", "Heavy metal & hårdrock"), ("Mathcore", "Metalcore & hardcore")]
+KAT = [("Black metal / Blackgaze", "Black metal"), ("Symfonisk death metal", "Death metal"), ("Djent", "Progressiv metal"),
+       ("Progressiv metalcore", "Metalcore"), ("Postmetal / Sludge metal", "Doom metal"),
+       ("Post-hardcore", "Post-hardcore"), ("Desert rock", "Stonerrock"), ("Crossover thrash", "Thrash metal"),
+       ("Shoegaze", "Alternativ rock"), ("Heavy metal", "Heavy metal"), ("NWOBHM", "Heavy metal"),
+       ("Arenarock", "Arenarock"), ("Folkmetal", "Folkmetal"), ("Mathcore", "Metalcore")]
 js = """global.GN=%s;global.LS={};global.SID={};global.TT={};global.F=[];global.C=[];global.CO={};global.FC={};global.IMG={};global.IB={};global.W={};global.TS={};global.CP={};global.LB={};global.RA={};global.WP={};global.SP={};global.TK={};global.DF={};
 const fs=require('fs');const vm=require('vm');vm.runInThisContext(fs.readFileSync(%s,'utf8')+';global.K=K;');
 const ut={};for(const a of Object.keys(GN)){ut[a]=K.genOf(a);}console.log(JSON.stringify(ut));""" % (
