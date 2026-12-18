@@ -68,6 +68,8 @@ MB_FEL = [0]  # misslyckade anrop i rad (efter alla omförsök)
 MB_MAX_FEL = 4  # därefter pausar MusicBrainz-anropen en stund
 MB_PAUS = 300  # sekunder paus när MB_MAX_FEL nåtts (sedan provas ett anrop igen; ett nytt fel pausar igen)
 MB_STOPP_TILL = [0.0]
+MB_FELTID = [0.0]  # sekunder som gått åt till misslyckade anrop (väntan och omförsök) i den här körningen
+MB_FELTID_MAX = 600  # över det stängs MusicBrainz av för resten av körningen, så att ett driftstopp max kostar 10 min
 
 
 class MBUpptaget(Exception):
@@ -80,20 +82,26 @@ def musicbrainz(url):
     (anropen under pausen kastar MBUpptaget direkt; det som saknas tas nästa körning)."""
     if time.time() < MB_STOPP_TILL[0]:
         raise MBUpptaget("MusicBrainz pausat (för många fel i rad)")
+    t0 = time.time()
     try:
         ut = _musicbrainz(url)
     except urllib.error.HTTPError as e:
         if e.code in (429, 503):
-            _mb_fel()
+            _mb_fel(time.time() - t0)
         raise
     except (ConnectionError, TimeoutError, urllib.error.URLError):
-        _mb_fel()
+        _mb_fel(time.time() - t0)
         raise
     MB_FEL[0] = 0
     return ut
 
 
-def _mb_fel():
+def _mb_fel(sekunder=0.0):
+    MB_FELTID[0] += sekunder
+    if MB_FELTID[0] > MB_FELTID_MAX:
+        MB_STOPP_TILL[0] = float("inf")
+        print(f"MusicBrainz: {MB_FELTID[0]:.0f} s gått åt till fel, stängs av resten av körningen.", file=sys.stderr, flush=True)
+        return
     MB_FEL[0] += 1
     if MB_FEL[0] >= MB_MAX_FEL:
         MB_STOPP_TILL[0] = time.time() + MB_PAUS
