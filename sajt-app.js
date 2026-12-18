@@ -2090,7 +2090,7 @@
   function landNew(mode) {
     const f = mode == "f",
       A = f ? F : C,
-      N = A.filter(K.isNew),
+      N = A.filter(K.isNew).sort((p, q) => (p.ad < q.ad ? 1 : p.ad > q.ad ? -1 : 0)),
       tot = A.length;
     let o =
       '<div class="ld-tiles"><div><b>' +
