@@ -50,21 +50,33 @@ def validera(kalender, tidigare=None):
                      and p["i"] >= idag.isoformat()]
             if len(gamla) >= 10 and len(poster) < len(gamla) * 0.75:
                 fel.append(f"{typ}: antalet har minskat med över 25 procent från föregående version")
-            # Samma artist på annan ort eller dag är inte automatiskt samma konsert.
-            # En flytt på samma ort behålls när arena och artist fortfarande stämmer.
             if typ == "C":
-                nya = {(str(p.get("a", "")).casefold(), str(p.get("i", "")),
+                nya = [(str(p.get("a", "")).casefold(), str(p.get("i", "")),
                         str(p.get("c", "")).casefold(), str(p.get("v", "")).casefold())
-                       for p in poster if isinstance(p, dict)}
-                saknade = [
-                    p for p in gamla
-                    if not any(namn == str(p.get("a", "")).casefold()
-                               and stad == str(p.get("c", "")).casefold()
-                               and (datum == p.get("i") or arena == str(p.get("v", "")).casefold())
-                               for namn, datum, stad, arena in nya)
-                ]
+                       for p in poster if isinstance(p, dict)]
+                saknade = []
+                for post in gamla:
+                    artist = str(post.get("a", "")).casefold()
+                    dag = str(post.get("i", ""))
+                    stad = str(post.get("c", "")).casefold()
+                    arena = str(post.get("v", "")).casefold()
+                    exakt = any(a == artist and d == dag and c == stad and v == arena
+                                for a, d, c, v in nya)
+                    # En unik flytt av ort eller datum får ersätta den gamla posten.
+                    samma_dag_gamla = sum(str(p.get("a", "")).casefold() == artist and p.get("i") == dag
+                                           for p in gamla)
+                    samma_dag_nya = [p for p in nya if p[0] == artist and p[1] == dag]
+                    flyttad_ort = samma_dag_gamla == len(samma_dag_nya) == 1
+                    flyttat_datum = any(a == artist and c == stad and v == arena for a, _, c, v in nya)
+                    if not (exakt or flyttad_ort or flyttat_datum):
+                        saknade.append(post)
                 if saknade:
                     fel.append(f"{typ}: {len(saknade)} framtida konserter från föregående version saknas")
+            else:
+                nya_namn = {str(p.get("n", "")).casefold() for p in poster if isinstance(p, dict)}
+                saknade = [p for p in gamla if str(p.get("n", "")).casefold() not in nya_namn]
+                if saknade:
+                    fel.append(f"{typ}: {len(saknade)} framtida festivaler från föregående version saknas")
 
     return fel
 

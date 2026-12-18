@@ -36,6 +36,24 @@ class Validering(unittest.TestCase):
         self.assertIn("25 procent", fel)
         self.assertIn("identisk post", fel)
 
+    def test_uppehall_och_flytt(self):
+        bas = copy.deepcopy(self.kal)
+        self.kal["C"][0]["c"] = "Lund"
+        self.assertEqual(validera(self.kal, bas), [])
+        bas["C"][1]["i"] = "2001-01-01"
+        self.kal["C"].pop(1)
+        self.assertEqual(validera(self.kal, bas), [])
+
+    def test_saknad_framtida_konsert(self):
+        bas = copy.deepcopy(self.kal)
+        self.kal["C"].pop()
+        self.assertIn("framtida konserter", " ".join(validera(self.kal, bas)))
+
+    def test_saknad_framtida_festival(self):
+        bas = copy.deepcopy(self.kal)
+        bas["F"] = [{"n": "Metal", "i": self.kal["C"][0]["i"], "co": "Sverige", "u": "https://example.org"}]
+        self.assertIn("framtida festivaler", " ".join(validera(self.kal, bas)))
+
     def test_tva_arenor_ar_olika_spelningar(self):
         self.kal["C"][1] = dict(self.kal["C"][0], v="Annan scen")
         self.assertEqual(validera(self.kal), [])
