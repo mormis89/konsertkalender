@@ -167,6 +167,7 @@ jobs:
 
   uppdatera:
     needs: [tid, ihop]
+    timeout-minutes: 60   # en hängd körning ska inte gå i flera timmar
     if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
     steps:
@@ -186,7 +187,7 @@ jobs:
       - name: Hämta nya konserter och bygg data.js
         env:
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
-        run: python3 verktyg/konsert.py auto
+        run: python3 -u verktyg/konsert.py auto   # -u: loggen visas direkt, inte först när jobbet är klart
       - name: Skicka nyhetsbrev om nya konserter
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
         # Utan dem skickas i stället ett ärende (issue), så att GitHub mejlar en enkel lista.
