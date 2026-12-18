@@ -609,7 +609,11 @@ def hamta_billetto(regler):
             nasta = d.get("next_url")
             if not d.get("has_more") or not nasta:
                 break
-            url = nasta
+            # API-svaret får aldrig styra nyckelparet till en annan värd.
+            sida = urllib.parse.urlsplit(urllib.parse.urljoin(url, nasta))
+            if sida.scheme != "https" or sida.netloc.lower() != domän:
+                raise ValueError("Billetto gav en otillåten adress för nästa sida")
+            url = sida.geturl()
     return ut
 
 
