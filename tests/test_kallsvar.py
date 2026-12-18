@@ -99,29 +99,24 @@ class Kallsvar(unittest.TestCase):
         self.assertEqual(forsok[0]["festivaler"], [{"kalla": "test", "kalla_id": "ratt"}])
         self.assertEqual(len(forsok[0]["fel"]), 1)
 
-    def test_billetto_landfel_bevarar_andra_landets_resultat(self):
-        def svar(request, timeout):
-            if "billetto.se" in request.full_url:
-                raise TimeoutError("timeout")
-            return jsonsvar({"data": [{
-                "id": 20, "title": "Danskt band", "startdate": "2099-01-01T20:00:00Z",
-                "categorization": {"category": "music", "subcategory": "rock"},
-                "location": {"country_code": "DK"},
-            }]})
-        sparat = []
-        med = [(n, f) for n, f in kallor.kallor_att_hamta({"livenation": []}) if n.startswith("Billetto")]
-        with patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test"), \
-                patch("urllib.request.build_opener") as bygg, \
-                patch.object(kallor, "kallor_att_hamta", return_value=med), \
-                patch.object(kallor, "hamta_festivalsajter", return_value=([], [])), \
-                patch.object(kallor, "las", return_value={}), \
-                patch.object(kallor, "skriv", side_effect=lambda _, data: sparat.append(data)), \
-                patch.object(kallor, "spara_halsa"):
-            bygg.return_value.open.side_effect = svar
-            kallor.cmd_hamta([])
-        self.assertEqual([e["namn"] for e in sparat[0]["evenemang"]], ["Danskt band"])
-        self.assertEqual(len(sparat[0]["fel"]), 1)
-        self.assertIn("Billetto SE", sparat[0]["fel"][0])
+    def test_billetto_kallista_anvander_endast_se(self):
+        kallor_lista = kallor.kallor_att_hamta({"livenation": []})
+        billetto = [(namn, f) for namn, f in kallor_lista if namn.startswith("Billetto")]
+        self.assertEqual([namn for namn, _ in billetto], ["Billetto SE"])
+        with patch.object(kallor, "hamta_billetto", return_value=[]) as hamta:
+            billetto[0][1]({})
+            hamta.assert_called_once_with({}, ("billetto.se",))
+
+    @patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test")
+    @patch("urllib.request.build_opener")
+    def test_billetto_se_bevarar_danska_evenemang(self, bygg):
+        bygg.return_value.open.return_value = jsonsvar({"data": [{
+            "id": 20, "title": "Danskt band", "startdate": "2099-01-01T20:00:00Z",
+            "categorization": {"category": "music", "subcategory": "rock"},
+            "location": {"country_code": "DK"},
+        }]})
+        evenemang = kallor.hamta_billetto({}, ("billetto.se",))
+        self.assertEqual(evenemang[0]["land"], "Danmark")
 
     @patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test")
     @patch("urllib.request.build_opener")
