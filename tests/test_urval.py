@@ -47,6 +47,9 @@ def ev(i, band, genrer, namn=None, stad="Göteborg", datum="2027-03-10"):
 
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
+band_db.update({"Angus": {"lyssnare": 297203, "spotify": "namne-id"},
+                "Krogband": {"lyssnare": 200000}, "Fel Namne": {"lyssnare": 150000, "spotify": "fel-id"},
+                "Riktigt Metalband": {"lyssnare": 200000}, "Rätt Namne": {"lyssnare": 150000, "spotify": "match-id"}})
 kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
     ev(1, ["Okänd Head", "Stor Support"], ["rock"]),                         # huvudbandet okänt, support 200k: med
     ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # metal-tagg räcker inte: okänd siffra, ingen Deezer-träff -> bort (prövas igen nästa körning)
@@ -55,6 +58,12 @@ kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
     ev(5, ["Popstjärna"], ["pop", "rock"], stad="Boden"),                     # pop: bort
     ev(6, ["B1", "B2", "B3", "B4", "B5", "B6", "Sjunde Bandet"], ["rock"], stad="Luleå"),  # 7:e bandet kvalificerar
     ev(7, ["Ghost", "Ghost Bath"], ["metal"], stad="Visby"),
+    ev(8, ["Svartlistat Stöd", "Angus"], ["rock"]),
+    ev(9, ["Krogband"], ["rock"], namn="Krogshow AC/DC & EUROPE"),
+    {**ev(10, ["Fel Namne"], ["metal"]), "spotify": {"Fel Namne": "ratt-id"}},
+    {**ev(11, ["Okänt Head 2", "Fel Namne"], ["metal"]), "spotify": {"Fel Namne": "ratt-id"}},
+    ev(12, ["Riktigt Metalband", "Angus"], ["metal"]),
+    {**ev(13, ["Rätt Namne"], ["metal"]), "spotify": {"Rätt Namne": "match-id"}},
 ]}
 rapport.KAL = sk("kal.json", {"C": [], "F": [], "SID": {}, "LS": {}, "GN": {}, "TT": {}, "IB": {}, "CO": {}, "TS": {}, "CP": {}, "TK": {}})
 rapport.KALLOR = sk("kallor.json", kallor)
@@ -65,7 +74,16 @@ rapport.RAPPORT = os.path.join(tmp, "rapport.md")
 rapport.KALLHALSA = sk("kallhalsa.json", [{"datum": "x", "antal": {}}])  # statistiken skrivs hit, inte till repots fil
 rapport.BAND = bandinfo.BAND = grund.BAND = sk("band.json", band_db)
 rapport.deezer_fans = lambda db, b: None
+# Kandidatmatchningen får inte läsa en namnes Spotify-siffra.
+rapport.spotapi = lambda: {"sok": {"Fel Namne": "annan-id"}}
+rapport.spotapi_band = lambda sid: {"lyssnare": 200000}
+kolla(rapport.spotify_lyssnare_kandidat(band_db, "Fel Namne", {}) is None,
+      "sökresultat med annat ID får inte användas")
+kolla(bandinfo.band_lyssnare(band_db, "Fel Namne", "ratt-id") == (None, False),
+      "cachekonflikt får inte göra nätanrop eller returnera fel lyssnare")
 rapport.spotify_lyssnare_kandidat = lambda db, b, e: None  # inga nätanrop
+samla = rapport.cmd_rapport(["--samla"])
+kolla("Angus" not in samla and "Fel Namne" not in samla, "uteslutna/mismatchade band får inte schemaläggas för lyssnaruppslag")
 rapport.cmd_rapport([])
 kand = {c["band"][0]: c for c in json.load(open(rapport.KAND, encoding="utf-8"))}
 kolla("Okänd Head" in kand, "stödband på 200k ska kvalificera evenemanget")
@@ -78,6 +96,12 @@ kolla("Rumours of Fleetwood Mac" not in kand, "tribute ska bort")
 kolla("Liten Rockare" not in kand, "känd siffra under 80k ska bort, även med metal-tagg")
 kolla("Popstjärna" not in kand, "pop ska bort")
 kolla("B1" in kand and kand["B1"].get("kval_band") == "Sjunde Bandet", "band långt ner i raden ska kunna kvalificera")
+kolla("Svartlistat Stöd" not in kand, "svartlistat supportband får inte kvalificera spelning")
+kolla("Krogband" not in kand, "krogshow ska filtreras bort")
+kolla("Fel Namne" not in kand and "Okänt Head 2" not in kand, "fel Spotify-ID får inte kvalificera huvud- eller supportband")
+kolla("Riktigt Metalband" in kand and kand["Riktigt Metalband"]["kval_band"] == "Riktigt Metalband",
+      "riktigt huvudband ska fortfarande kunna kvalificera oberoende av svartlistat supportband")
+kolla("Rätt Namne" in kand, "matchande ID får fortfarande kvalificera")
 kolla("Ghost" not in kand, "Ghost-evenemanget har okänd siffra och ska inte med utan 80k")
 kolla(unika(["Ghost", "Ghost Bath"]) == ["Ghost", "Ghost Bath"], "båda banden i en line-up ska bevaras")
 # siffran sparas på rätt band när kandidaten läggs in
