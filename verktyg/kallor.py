@@ -496,6 +496,7 @@ def geokoda_stader(kal, max_antal=25):
     """Koordinater (CO) för konserternas orter som saknar dem, via OpenStreetMap (Nominatim).
 
     Används av sajtens Nära mig-filter. Högst en fråga per sekund enligt Nominatims regler."""
+    fore = dict(kal["CO"])
     saknas = sorted({c["c"] for c in kal["C"] if c["c"] not in kal["CO"]
                      and not re.search(r"flera|se orten|från ", c["c"], re.I)})
     for stad in saknas[:max_antal]:
@@ -510,6 +511,11 @@ def geokoda_stader(kal, max_antal=25):
             kal["CO"][stad] = [round(float(svar[0]["lat"]), 2), round(float(svar[0]["lon"]), 2)]
             print(f"Koordinater för {stad}: {kal['CO'][stad]}")
         time.sleep(1.1)
+    if kal["CO"] != fore:
+        # Spara koordinaterna i kalender.json, annars slås samma orter upp på nytt varje körning.
+        fil = las(KAL)
+        fil["CO"] = kal["CO"]
+        skriv(KAL, fil)
 
 
 # ---------- kommandon ----------
