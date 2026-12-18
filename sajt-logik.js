@@ -81,12 +81,12 @@ var K = (function () {
     return "https://open.spotify.com/search/" + encodeURIComponent(base(a) + " " + t);
   }
   function isNew(x) {
-    return !!x.ad && Date.now() - dt(x.ad).getTime() < 7 * 864e5;
+    return !!x.ad && Date.now() - dt(x.ad).getTime() < 5 * 864e5;
   }
   /* Band som kommit till festivalens line-up under den senaste veckan (x.bad = {band: datum}) */
   function newBand(x, b) {
     var d = x.bad && x.bad[b];
-    return !!d && Date.now() - dt(d).getTime() < 7 * 864e5;
+    return !!d && Date.now() - dt(d).getTime() < 5 * 864e5;
   }
   function name(x) {
     return x.n || x.a;
@@ -318,7 +318,7 @@ var K = (function () {
     return g;
   }
   function newWeek() {
-    var g = Date.now() - 7 * 864e5,
+    var g = Date.now() - 5 * 864e5,
       n = 0,
       f = 0;
     C.forEach(function (x) {
