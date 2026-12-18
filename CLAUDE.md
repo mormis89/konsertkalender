@@ -45,6 +45,24 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
 - Enhetstest: `python3 tests/test_spotapi_delning.py` och `python3 tests/test_urval.py 2>&1 | tail -3` (urvalsregeln, namnmatchning, källfel i cmd_auto).
 - Röktest av sajten: `NODE_PATH=$(npm root -g) node tests/smoke.js` (Playwright finns förinstallerat).
 
+## Självständig drift och långsiktig hållbarhet
+
+- Konsertkalender ska köras automatiskt via GitHub Actions och GitHub Pages,
+  även om ChatGPT, Codex, Claude eller andra AI-assistenter försvinner.
+- AI får hjälpa till med utveckling, testning och felsökning, men får aldrig
+  vara ett krav för den löpande driften.
+- Kod, konfiguration, dokumentation och nödvändig beständig data ska finnas
+  i repot eller hanteras av GitHubs funktioner. Hemliga nycklar ska ligga i
+  GitHub Secrets, aldrig i repot eller AI-chattar.
+- Undvik driftkritiska beroenden av lokala miljöer, AI-sessioner och
+  tillfälliga filer. Dokumentera externa tjänster, beroenden, nyckelkrav
+  och återställningsrutiner så att en ny utvecklare kan ta över.
+- Källfel ska hanteras automatiskt med lämpliga återförsök, reservkällor
+  och larm, utan att fungerande data går förlorade.
+- Prioritera enkla, robusta och underhållsvänliga lösningar. Kontrollera
+  före varje ändring att den ordinarie driften inte kräver AI eller
+  manuella steg. Inga nya kostnader utan Tims uttryckliga godkännande.
+
 ## Regler
 - Claude har enligt tidigare instruktion stående tillåtelse att slå ihop testade, ofarliga ändringar själv. Stora/riskabla ändringar samlas i EN PR. ChatGPT/Codex visar testresultat och väntar på Tims uttryckliga merge-godkännande enligt AGENTS.md.
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
