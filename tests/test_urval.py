@@ -1,0 +1,110 @@
+"""Regressionstest för urvalet av nya konserter (lyssnarregeln), namnmatchningen och källfelen i cmd_auto.
+Körs: python3 tests/test_urval.py 2>&1 | tail -3   (inga nätanrop, allt sker i en tillfällig mapp)"""
+import json, os, sys, tempfile
+
+HAR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HAR), "verktyg"))
+import grund, bandinfo, rapport, auto  # noqa: E402
+from grund import norm, unika, huvudband  # noqa: E402
+
+fel = []
+
+
+def kolla(villkor, text):
+    if not villkor:
+        fel.append(text)
+        print("FEL:", text)
+
+
+# ---------- namn ----------
+kolla(norm("Møl") == "mol" and norm("Mgła") == "mgla" and norm("Æther Realm") == "aetherrealm", "norm: ø/æ/ł försvinner")
+kolla(norm("БЫК") != "" and norm("メタル") != norm("БЫК"), "norm: icke-latinska namn blir tomma")
+kolla(huvudband("Dead by April (Tribute)") == "Dead by April (Tribute)", "huvudband: tribute i parentes ska behållas")
+kolla(huvudband("Judas Priest & In Flames (Göteborg Brinner)") == "Judas Priest", "huvudband: vanlig parentes ska bort")
+kolla(not rapport.samma_band("Dead By April", "Dead By April (Tribute)"), "samma_band: tributeband är inte originalet")
+kolla(rapport.samma_band("Slash", "SLASH featuring Myles Kennedy"), "samma_band: featuring ska fortfarande matcha")
+kolla(rapport.samma_band("Uncle Acid & The Deadbeats", "Uncle Acid and The Deadbeats"), "samma_band: & = and")
+kolla(unika(["Ghost", "Ghost Bath"]) == ["Ghost", "Ghost Bath"], "unika: Ghost och Ghost Bath är olika band")
+kolla(unika(["AC/DC", "ACDC", "Kiss"]) == ["AC/DC", "Kiss"], "unika: stavningsdubbletter ska bort")
+kolla(not rapport.samma_band("Ghost", "Ghost Bath"), "samma_band: Ghost = Ghost Bath")
+
+# ---------- urval i cmd_rapport ----------
+tmp = tempfile.mkdtemp()
+
+
+def sk(namn, data):
+    p = os.path.join(tmp, namn)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    return p
+
+
+def ev(i, band, genrer, namn=None, stad="Göteborg", datum="2027-03-10"):
+    return {"kalla": "spelning.se", "kalla_id": f"t{i}", "datum": datum, "namn": namn or band[0], "band": band,
+            "spotify": {}, "land": "Sverige", "stad": stad, "arena": f"Scen {i}", "lat": None, "lon": None,
+            "genrer": genrer, "status": "Till salu", "pris": None, "lank": f"https://exempel.se/{i}", "biljett": None}
+
+
+regler = json.load(open(grund.REGLER, encoding="utf-8"))
+band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
+kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
+    ev(1, ["Okänd Head", "Stor Support"], ["rock"]),                         # huvudbandet okänt, support 200k: med
+    ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # tydlig metal-tagg: med trots okänd siffra
+    ev(3, ["Rumours of Fleetwood Mac"], ["arts-and-culture", "rock"], stad="Lund"),  # tribute: bort
+    ev(4, ["Liten Rockare"], ["rock"], stad="Umeå"),                          # känd siffra under 80k, ingen tagg: bort
+    ev(5, ["Popstjärna"], ["pop", "rock"], stad="Boden"),                     # pop: bort
+    ev(6, ["B1", "B2", "B3", "B4", "B5", "B6", "Sjunde Bandet"], ["rock"], stad="Luleå"),  # 7:e bandet kvalificerar
+    ev(7, ["Ghost", "Ghost Bath"], ["metal"], stad="Visby"),
+]}
+rapport.KAL = sk("kal.json", {"C": [], "F": [], "SID": {}, "LS": {}, "GN": {}, "TT": {}, "IB": {}, "CO": {}, "TS": {}, "CP": {}, "TK": {}})
+rapport.KALLOR = sk("kallor.json", kallor)
+rapport.REGLER = sk("regler.json", regler)
+rapport.HOPPADE = sk("hoppade.json", [])
+rapport.KAND = os.path.join(tmp, "kand.json")
+rapport.RAPPORT = os.path.join(tmp, "rapport.md")
+rapport.KALLHALSA = sk("kallhalsa.json", [{"datum": "x", "antal": {}}])  # statistiken skrivs hit, inte till repots fil
+rapport.BAND = bandinfo.BAND = grund.BAND = sk("band.json", band_db)
+rapport.deezer_fans = lambda db, b: None
+rapport.spotify_lyssnare_kandidat = lambda db, b, e: None  # inga nätanrop
+rapport.cmd_rapport([])
+kand = {c["band"][0]: c for c in json.load(open(rapport.KAND, encoding="utf-8"))}
+kolla("Okänd Head" in kand, "stödband på 200k ska kvalificera evenemanget")
+c = kand.get("Okänd Head") or {}
+kolla(c.get("lyssnare") is None and c.get("kval_lyssnare") == 200000 and c.get("kval_band") == "Stor Support",
+      f"huvudbandets eget tal får inte ersättas av stödbandets: {c.get('lyssnare')}, {c.get('kval_lyssnare')}")
+kolla("Okänt Metalband" in kand and kand["Okänt Metalband"].get("metal_tagg"), "okänt metalband ska med via taggen")
+kolla("Rumours of Fleetwood Mac" not in kand, "tribute ska bort")
+kolla("Liten Rockare" not in kand, "känd siffra under 80k utan tagg ska bort")
+kolla("Popstjärna" not in kand, "pop ska bort")
+kolla("B1" in kand and kand["B1"].get("kval_band") == "Sjunde Bandet", "band långt ner i raden ska kunna kvalificera")
+kolla("Ghost" in kand and kand["Ghost"]["band"] == ["Ghost", "Ghost Bath"], "båda banden i Ghost-evenemanget ska bevaras")
+# siffran sparas på rätt band när kandidaten läggs in
+rapport.cmd_lagg_till([c["id"]] if c else [])
+kal = json.load(open(rapport.KAL, encoding="utf-8"))
+kolla("Okänd Head" not in kal["LS"], "stödbandets tal ska inte sparas som huvudbandets lyssnare (LS)")
+kolla(any(x["a"] == "Okänd Head" and x["s"] == "Stor Support" for x in kal["C"]), "evenemanget ska läggas in med sitt stödband")
+
+# ---------- cmd_auto: fungerande källor fortsätter när två fallerar ----------
+anrop = []
+for namn in ("cmd_status", "cmd_rapport", "cmd_festivaler", "cmd_berika", "cmd_bygg", "cmd_lagg_till", "cmd_hoppa"):
+    setattr(auto, namn, (lambda n: lambda *a, **k: anrop.append(n) or ([], []))(namn))
+auto.spara_ogiltiga = lambda: None
+auto.kallor_farska = lambda: True
+auto.skriv_mejl_html = lambda: None
+auto.skriv_avisering = lambda *a, **k: None
+auto.skriv_larm = lambda *a, **k: None
+auto.halsorad = lambda: []
+auto.AVISERING = auto.AVISERING_JSON = auto.AVISERING_HTML = os.path.join(tmp, "finns-inte")
+auto.RAPPORT = os.path.join(tmp, "rapport-auto.md")
+auto.KAND = sk("kand-auto.json", [])
+auto.KAL = sk("kal-auto.json", {"C": []})
+auto.KALLOR = sk("kallor-auto.json", {"hamtad": "x", "fel": ["A: nere", "B: nere"], "fest_fel": [], "evenemang": [{"kalla": "C"}]})
+auto.cmd_auto([])
+kolla("cmd_rapport" in anrop and "cmd_status" in anrop, f"två trasiga källor ska inte stoppa tillägget: {anrop}")
+anrop.clear()
+auto.KALLOR = sk("kallor-tom.json", {"hamtad": "x", "fel": ["A: nere"], "fest_fel": [], "evenemang": []})
+auto.cmd_auto([])
+kolla("cmd_rapport" not in anrop and "cmd_bygg" in anrop, f"utan några evenemang ska inget läggas till men bygget köras: {anrop}")
+
+print("OK urval" if not fel else f"{len(fel)} FEL")
+sys.exit(1 if fel else 0)
