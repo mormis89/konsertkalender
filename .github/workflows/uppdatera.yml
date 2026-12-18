@@ -32,6 +32,9 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Slumpa starttid (schemalagda körningar, 0–59 min)
+        if: github.event_name == 'schedule'
+        run: sleep $((RANDOM % 3600))
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
