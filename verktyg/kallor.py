@@ -1,4 +1,4 @@
-"""Hämtning av spelningar och festivaler (Live Nation, spelning.se, VEGA, Kafé de luxe, All Things Live, festivalsajter)."""
+"""Hämtning av spelningar och festivaler (Live Nation, spelning.se, VEGA, Kafé de luxe, All Things Live, metalgigs.se, festivalsajter)."""
 from html.parser import HTMLParser
 import datetime as dt
 import difflib
@@ -290,6 +290,58 @@ def hamta_allthingslive(regler):
             break
     return ut
 
+def metalgigs_gig(slug):
+    """En gigsida på metalgigs.se -> evenemang (schema.org MusicEvent i sidans JSON-LD), eller None."""
+    html = festival_hamta_text(f"https://metalgigs.se/gig/{slug}")
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    j = json.loads(m.group(1))
+    if j.get("@type") != "MusicEvent" or not j.get("startDate") or "Cancelled" in (j.get("eventStatus") or ""):
+        return None
+    plats = j.get("location") or {}
+    adr = plats.get("address") or {}
+    band = unika([p["name"] for p in j.get("performer") or [] if p.get("name")]) or [j["name"]]
+    off = j.get("offers") or {}
+    if isinstance(off, list):
+        off = off[0] if off else {}
+    bilj = (off.get("url") or "").strip()
+    tillg = off.get("availability") or ""
+    return {
+        "kalla": "metalgigs.se", "kalla_id": slug,
+        "datum": j["startDate"][:10], "namn": j["name"], "band": band, "spotify": {},
+        "land": LANDNAMN.get(adr.get("addressCountry"), adr.get("addressCountry")) or "Sverige",
+        "stad": stad(adr.get("addressLocality")), "arena": plats.get("name") or adr.get("addressLocality") or "",
+        "lat": None, "lon": None,
+        "genrer": ["metal", "rock", "punk"],  # hela sajten är metal/rock/punk (bandens egna genrer anges inte)
+        "status": "Slutsålt" if "SoldOut" in tillg else "Till salu" if "InStock" in tillg else "Okänd",
+        "pris": f"{off['price']} {off.get('priceCurrency') or 'SEK'}" if off.get("price") else None,
+        "biljett": bilj if bilj.startswith("http") else None,
+        "lank": f"https://metalgigs.se/gig/{slug}",
+    }
+
+
+def hamta_metalgigs(regler):
+    """metalgigs.se: startsidan listar alla kommande gig (ingen paginering), varje gigsida har JSON-LD.
+    Ca 65 sidor med tre trådar. Enstaka sidor som fallerar hoppas över; fallerar över en fjärdedel räknas källan som trasig."""
+    html = festival_hamta_text("https://metalgigs.se/")
+    slugs = sorted(set(re.findall(r'href="/gig/([^"/]+)"', html)))
+    from concurrent.futures import ThreadPoolExecutor
+
+    def en(slug):
+        try:
+            return metalgigs_gig(slug), None
+        except Exception as e:  # noqa: BLE001
+            return None, e
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        res = list(ex.map(en, slugs))
+    fel = [e for _, e in res if e]
+    if slugs and len(fel) > len(slugs) / 4:
+        raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})")
+    return [e for e, _ in res if e]
+
+
 # ---------- festivalernas egna sajter ----------
 
 FESTIVAL_UA = UA_HTML
@@ -468,7 +520,8 @@ KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK"
             "livenation.be": "Live Nation BE", "livenation.pl": "Live Nation PL", "livenation.co.uk": "Live Nation UK",
             "livenation.fr": "Live Nation FR", "livenation.es": "Live Nation ES", "livenation.it": "Live Nation IT",
             "livenation.at": "Live Nation AT", "livenation.cz": "Live Nation CZ", "spelning.se": "spelning.se",
-            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe", "allthingslive.se": "All Things Live"}
+            "vega.dk": "VEGA", "kafedeluxe.se": "Kafé de luxe", "allthingslive.se": "All Things Live",
+            "metalgigs.se": "metalgigs.se"}
 OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
 
 
@@ -483,20 +536,26 @@ def kallor_att_hamta(regler):
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
-                 ("All Things Live", hamta_allthingslive)]
+                 ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs)]
 
 
 def cmd_hamta(_args):
     regler = las(REGLER)
-    alla, fel, antal = [], [], {}
+    alla, fel, antal, tider, forsok_per = [], [], {}, {}, {}
 
     def hamta_kalla(kalla):
         namn, f = kalla
+        start = time.time()
         for forsok in (1, 2):
+            forsok_per[namn] = forsok
+            tider[namn] = None
             fest_fore = len(FESTIVALER_FRAN_SPELNING)  # bara spelning.se lägger till här
             try:
-                return namn, f(regler), None
+                ut = f(regler)
+                tider[namn] = round(time.time() - start, 1)
+                return namn, ut, None
             except Exception as e:  # noqa: BLE001
+                tider[namn] = round(time.time() - start, 1)
                 del FESTIVALER_FRAN_SPELNING[fest_fore:]  # inga halva listor från ett avbrutet försök
                 if forsok == 1:
                     print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
@@ -538,17 +597,21 @@ def cmd_hamta(_args):
                    "festivaler": FESTIVALER_FRAN_SPELNING + list({f["kalla_id"]: f for f in FESTIVALER_FRAN_LIVENATION}.values()),
                    "festivalsajter": sajter, "fest_fel": sajt_fel,
                    "antal": antal})
-    spara_halsa(antal)
+    spara_halsa(antal, tider, forsok_per)
 
 
 KALLHALSA = os.path.join(DATA, "kallhalsa.json")
 
 
-def spara_halsa(antal):
+def spara_halsa(antal, tider=None, forsok=None):
     """Antal evenemang per källa för de senaste körningarna (kallhalsa.json), så att en källa
-    som plötsligt ger mycket färre syns i nyhetsbrevet."""
+    som plötsligt ger mycket färre syns i nyhetsbrevet. Dessutom körtid (s), antal försök och
+    senaste lyckade hämtning per källa. rapport.py lägger till "statistik" (unika bidrag m.m.)."""
     h = las(KALLHALSA, [])
-    h.append({"datum": dt.datetime.now().isoformat(timespec="minutes"), "antal": antal})
+    nu = dt.datetime.now().isoformat(timespec="minutes")
+    senast = dict(h[-1].get("senast_ok") or {}) if h else {}
+    senast.update({n: nu for n, a in antal.items() if a})  # bara källor som gav något räknas som lyckade
+    h.append({"datum": nu, "antal": antal, "tid": tider or {}, "forsok": forsok or {}, "senast_ok": senast})
     skriv(KALLHALSA, h[-20:])
 
 

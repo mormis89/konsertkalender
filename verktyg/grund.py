@@ -123,11 +123,19 @@ def hamta_json(url, forsok=4):
             time.sleep(vanta)
 
 
+_TECKEN = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ł": "l", "Ł": "L",
+                         "ß": "ss", "þ": "th", "Þ": "Th", "ð": "d", "Ð": "D", "đ": "d", "Đ": "D", "ı": "i"})
+
+
 def norm(s):
-    """Normaliserat namn för jämförelser: små bokstäver, utan accenter och skiljetecken."""
-    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"^the\s+", "", s)
-    return re.sub(r"[^a-z0-9]+", "", s)
+    """Normaliserat namn för jämförelser: små bokstäver, utan accenter och skiljetecken.
+    Nordiska/polska tecken som NFKD inte delar upp (ø, æ, ł, ß, þ) skrivs om i stället för att försvinna.
+    Namn helt utan latinska tecken (kyrilliska, japanska m.m.) behåller sina tecken i stället för att bli ''."""
+    s = str(s or "")
+    ascii_ = unicodedata.normalize("NFKD", s.translate(_TECKEN)).encode("ascii", "ignore").decode().lower()
+    ascii_ = re.sub(r"^the\s+", "", ascii_)
+    ut = re.sub(r"[^a-z0-9]+", "", ascii_)
+    return ut or re.sub(r"\W+", "", s.lower())
 
 
 def stad(namn):
@@ -146,9 +154,16 @@ def unika(namn):
     return ut
 
 
+TRIBUTE_ORD = re.compile(r"tribut|\bcover|hyllning|experience|\bshow\b|revival|\bplays\b|performs", re.I)
+
+
 def huvudband(a):
-    """'Judas Priest & In Flames (Göteborg Brinner)' -> 'Judas Priest'"""
-    a = re.sub(r"\s*\(.*\)\s*$", "", str(a))
+    """'Judas Priest & In Flames (Göteborg Brinner)' -> 'Judas Priest'.
+    En avslutande parentes med tribute/cover-ord behålls, så att 'Dead by April (Tribute)' inte blir samma band som Dead by April."""
+    a = str(a)
+    m = re.search(r"\s*\((.*)\)\s*$", a)
+    if m and not TRIBUTE_ORD.search(m.group(1)):
+        a = a[:m.start()]
     return re.split(r" & | – |: | \+ ", a)[0].strip()
 
 

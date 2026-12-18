@@ -258,7 +258,8 @@ def cmd_auto(args):
         cmd_hamta(args)
     k = las(KALLOR)
     nya_band = []
-    skriv_larm(k["fel"] + k.get("fest_fel", []))
+    ovanligt = [f"{n}: {v}" for n, _, v in halsorad() if v and v.startswith("ovanligt få")]  # ger få träffar utan att kasta fel
+    skriv_larm(k["fel"] + k.get("fest_fel", []) + ovanligt)
     if len(k["fel"]) >= 2 or not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
     else:
