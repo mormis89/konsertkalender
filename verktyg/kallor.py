@@ -349,7 +349,10 @@ def hamta_metalgigs(regler):
     if slugs and len(fel) > len(slugs) / 4:
         raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})")
     if fel:
-        print(f"VARNING metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa", file=sys.stderr)
+        varning = f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa"
+        print(f"VARNING {varning}", file=sys.stderr)
+        if hasattr(_kallresultat, "varningar"):
+            _kallresultat.varningar.append(varning)
     return [e for e, _ in res if e]
 
 
@@ -662,11 +665,11 @@ def cmd_hamta(_args):
         for forsok in (1, 2):
             forsok_per[namn] = forsok
             tider[namn] = None
-            _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett = [], [], {}
+            _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar = [], [], {}, []
             try:
                 ut = f(regler)
                 tider[namn] = round(time.time() - start, 1)
-                return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett
+                return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar
             except Exception as e:  # noqa: BLE001
                 tider[namn] = round(time.time() - start, 1)
                 if forsok == 1:
@@ -674,14 +677,15 @@ def cmd_hamta(_args):
                     time.sleep(OMFORSOK_KALLA)
                     continue
                 print(f"FEL {namn}: {e}", file=sys.stderr)
-                return namn, None, e, [], [], {}
+                return namn, None, e, [], [], {}, []
 
     from concurrent.futures import ThreadPoolExecutor
     kallor = kallor_att_hamta(regler)
     with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
         resultat = list(ex.map(hamta_kalla, kallor))
     festivaler_spelning, festivaler_livenation = [], []
-    for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett in resultat:
+    for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett, varningar in resultat:
+        fel.extend(varningar)
         LN_SETT.update(ln_sett)
         festivaler_spelning.extend(spelning_festivaler)
         festivaler_livenation.extend(livenation_festivaler)
