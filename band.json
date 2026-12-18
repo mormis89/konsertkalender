@@ -1476,7 +1476,10 @@
   "spotify": "21ojeH5LNADIGzJKc3hIlE"
  },
  "Dark Tranquillity": {
-  "spotify": "5EHvXKnNz78jkAVgTQLQ5O"
+  "spotify": "5EHvXKnNz78jkAVgTQLQ5O",
+  "deezer_fans": 105871,
+  "deezer_id": 3561,
+  "deezer_datum": "2026-12-18"
  },
  "Dartagnan": {
   "spotify": "7Lj8CmxeAuJ2c2I6YxA6AJ"
@@ -5348,5 +5351,110 @@
   "deezer_fans": 0,
   "deezer_id": null,
   "deezer_datum": "2026-12-17"
+ },
+ "G-Anx": {
+  "deezer_fans": 53,
+  "deezer_id": 10859822,
+  "deezer_datum": "2026-12-18"
+ },
+ "Skitsystem": {
+  "deezer_fans": 2189,
+  "deezer_id": 99709,
+  "deezer_datum": "2026-12-18"
+ },
+ "Bulldozer": {
+  "deezer_fans": 2115,
+  "deezer_id": 9544,
+  "deezer_datum": "2026-12-18"
+ },
+ "Magnum": {
+  "deezer_fans": 11413,
+  "deezer_id": 10303,
+  "deezer_datum": "2026-12-18"
+ },
+ "Industrial Puke": {
+  "deezer_fans": 27,
+  "deezer_id": 171284127,
+  "deezer_datum": "2026-12-18"
+ },
+ "S.O.R.M": {
+  "deezer_fans": 43,
+  "deezer_id": 14390919,
+  "deezer_datum": "2026-12-18"
+ },
+ "Vulgar Display of Pantera": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-18"
+ },
+ "Lake of Tears": {
+  "deezer_fans": 8821,
+  "deezer_id": 9401,
+  "deezer_datum": "2026-12-18"
+ },
+ "Morgal": {
+  "deezer_fans": 44,
+  "deezer_id": 219619485,
+  "deezer_datum": "2026-12-18"
+ },
+ "Riket": {
+  "deezer_fans": 44,
+  "deezer_id": 10307798,
+  "deezer_datum": "2026-12-18"
+ },
+ "Vittra": {
+  "deezer_fans": 80,
+  "deezer_id": 58036652,
+  "deezer_datum": "2026-12-18"
+ },
+ "RÖK": {
+  "deezer_fans": 999,
+  "deezer_id": 113214152,
+  "deezer_datum": "2026-12-18"
+ },
+ "Lorna Shore": {
+  "deezer_fans": 71779,
+  "deezer_id": 482260,
+  "deezer_datum": "2026-12-18"
+ },
+ "Dressed To Thrill": {
+  "deezer_fans": 0,
+  "deezer_id": 7675306,
+  "deezer_datum": "2026-12-18"
+ },
+ "GN'R Tribute": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-18"
+ },
+ "Falling Hazard": {
+  "deezer_fans": 2,
+  "deezer_id": 70723182,
+  "deezer_datum": "2026-12-18"
+ },
+ "Rocks OFF": {
+  "deezer_fans": 1,
+  "deezer_id": 140215922,
+  "deezer_datum": "2026-12-18"
+ },
+ "Be Purple": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-18"
+ },
+ "The Night Flight Orchestra": {
+  "deezer_fans": 7576,
+  "deezer_id": 1849611,
+  "deezer_datum": "2026-12-18"
+ },
+ "Dizzy Mizz Lizzy": {
+  "deezer_fans": 9170,
+  "deezer_id": 13564,
+  "deezer_datum": "2026-12-18"
+ },
+ "Saturnus": {
+  "deezer_fans": 9175,
+  "deezer_id": 194121,
+  "deezer_datum": "2026-12-18"
  }
 }
