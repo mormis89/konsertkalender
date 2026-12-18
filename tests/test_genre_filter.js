@@ -1,0 +1,26 @@
+// Testa popularitet, unik artist, hierarki och sökbara små genrer utan nät.
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), vm = require("node:vm"), path = require("node:path");
+Object.assign(global, {GN: {A:"Teknisk death metal", Alias:"Technical death metal", B:"Technical death metal", C:"Teknisk death metal", D:"Funeral doom", E:"Djent", F:"Death metal", G:"Blackgaze"}, LS:{A:"cirka 1,2 miljoner",Alias:"cirka 1 200 000",B:"cirka 100 000",C:"cirka 80 000",D:"cirka 1000",F:"cirka 5 miljoner"}, SID:{A:"a",Alias:"a"}, TT:{},F:[{n:"Festival", b:["A","D"],i:"2027-07-01"}],C:[{a:"A",i:"2027-05-01"},{a:"D",i:"2027-05-02"},{a:"E",i:"2027-05-03"},{a:"F",s:"G",i:"2027-05-04"},{a:"Unknown",i:"2027-05-05"},{a:"A",i:"2027-05-06"}],CO:{},FC:{},IMG:{},IB:{},W:{},TS:{},CP:{},LB:{},RA:{},WP:{},SP:{},TK:{},DF:{}});
+vm.runInThisContext(fs.readFileSync(path.join(__dirname,"../sajt-logik.js"),"utf8")+";global.K=K;");
+const t=K.genreRanking()["technical death metal"];
+assert.equal(t.artister,3);
+assert.equal(t.lyssnare,1380000);
+assert.equal(t.stora,3);
+assert(K.genres().includes("Teknisk death metal"));
+assert(K.genres().includes("Djent"));
+assert(K.genres().includes("Doom metal"));
+assert(!K.genres().includes("Funeral doom"));
+assert(K.genres(true).includes("Funeral doom"));
+assert(K.genreMatches("Teknisk death metal","technical death"));
+assert(K.genreMatches("Melodisk death metal","melodeath"));
+assert(K.genOf("A").includes("Death metal"));
+assert(K.genOf("A").includes("Teknisk death metal"));
+assert(!K.genOf("F").includes("Teknisk death metal"));
+assert(K.genresOf(C[3]).includes("Black metal"));
+assert(K.genresOf(C[4]).includes("Okänd genre"));
+K.S.ge=["Death metal"]; assert.equal(K.list().length,3);
+K.S.ge=["Teknisk death metal"]; assert.equal(K.list().length,2);
+K.S.ge=["Funeral doom"]; assert.equal(K.list().length,1); assert(K.genres().includes("Funeral doom"));
+K.S.mode="f"; assert.equal(K.list().length,1); assert(K.genresOf(F[0]).includes("Death metal"));
+console.log("OK: genrepopularitet, alias, hierarki, sökning och filtrering");
