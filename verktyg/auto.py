@@ -138,6 +138,31 @@ def biljettkort(kal, c, favorit=False):
 </table>"""
 
 
+def herokort(kal, c, favorit=False):
+    """Stort bildkort överst i nyhetsbrevet: bred bild (beskuren med overflow, funkar även i Gmail), datumbricka, namn och knapp."""
+    d = dt.date.fromisoformat(c["datum"])
+    namn = ", ".join(c["band"])
+    bild = bandbild_url(kal, c["band"][0])
+    rad2 = _h(f"{c['arena']}, {c['stad']}") + ("" if c["land"] == "Sverige" else _h(f", {c['land']}"))
+    ff = "font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif"
+    ff_teko = "font-family:Teko,'Arial Narrow',Impact,Arial,sans-serif"
+    bricka = "&#9733; FAVORIT" if favorit else "NY KONSERT"
+    bildrad = (f'<tr><td style="background:#2c323a;border-radius:15px 15px 0 0;font-size:0;line-height:0"><div style="height:250px;overflow:hidden;border-radius:15px 15px 0 0">'
+               f'<img src="{_h(bild)}" width="580" alt="" style="display:block;width:100%;height:auto;margin-top:-60px"></div></td></tr>') if bild else ""
+    return f"""
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#252a31;border:1px solid #3a424b;border-top:3px solid #e0652f;border-radius:16px;border-collapse:separate;margin:0 0 16px">
+{bildrad}
+<tr><td style="padding:18px 20px 20px;{ff};color:#f2f2f2">
+<div style="margin:0 0 8px"><span style="background:#e0652f;color:#ffffff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px">{bricka}</span>
+<span style="font-size:13px;font-weight:700;color:#f0a07c;margin-left:8px">{VECKODAG[d.weekday()]} {d.day} {MANAD_LANG[d.month - 1]} {d.year}</span></div>
+<div style="{ff_teko};font-size:42px;font-weight:600;line-height:1;text-transform:uppercase;color:#f2f2f2">{_h(namn)}</div>
+<div style="font-size:14px;color:#b4bcc6;margin-top:6px">{rad2}</div>
+{f'<div style="font-size:13px;color:#b4bcc6;margin-top:2px">Från {_h(c["pris"])}</div>' if c.get("pris") else ""}
+<div style="margin-top:16px"><a href="{_h(c['lank'])}" style="display:inline-block;background:#e0652f;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 24px;border-radius:10px">Till biljetter &rsaquo;</a></div>
+</td></tr>
+</table>"""
+
+
 def halsotext(html=False):
     """'Live Nation SE 121 · spelning.se 1 455 · VEGA ⚠ gick inte att läsa ...'"""
     delar = []
@@ -174,13 +199,20 @@ def skriv_mejl_html():
     kal = las(KAL)
     antal = len(d["sv"]) + len(d["fav"])
     delar = []
-    if d["fav"]:
-        delar.append(rubrik("&#9733; Dina favoritband", "Nya spelningar med band du lyssnar mest på."))
-        delar += [biljettkort(kal, c, True) for c in d["fav"]]
-    if d["sv"]:
+    # Stort bildkort överst: första favoriten, annars första nya konserten (helst en som har bild)
+    kandidater = [(c, True) for c in d["fav"]] + [(c, False) for c in d["sv"]]
+    hjalte = next((k for k in kandidater if bandbild_url(kal, k[0]["band"][0])), kandidater[0] if kandidater else None)
+    if hjalte:
+        delar.append(herokort(kal, hjalte[0], hjalte[1]))
+    favrest = [c for c in d["fav"] if not (hjalte and c is hjalte[0])]
+    svrest = [c for c in d["sv"] if not (hjalte and c is hjalte[0])]
+    if favrest:
+        delar.append(rubrik("&#9733; Fler med dina favoritband", "Nya spelningar med band du lyssnar mest på."))
+        delar += [biljettkort(kal, c, True) for c in favrest]
+    if svrest:
         n = len(d["sv"])
         delar.append(rubrik(f"{n} {'ny konsert' if n == 1 else 'nya konserter'} i Sverige", "Sorterat på datum."))
-        delar += [biljettkort(kal, c) for c in d["sv"]]
+        delar += [biljettkort(kal, c) for c in svrest]
     if d["fest"]:
         delar.append(rubrik("Nya festivaler"))
         delar.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#252a31;border:1px dashed #e0652f;border-radius:12px"><tr><td style="padding:12px 16px;font-family:system-ui,-apple-system,\'Segoe UI\',Arial,sans-serif;font-size:15px;color:#f2f2f2;line-height:1.7">'
@@ -194,17 +226,18 @@ def skriv_mejl_html():
     if d["fest"]:
         ingress.append(f"{len(d['fest'])} nya festivaler")
     html = f"""<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&amp;family=Teko:wght@500;600&amp;display=swap" rel="stylesheet"><title>Nytt i konsertkalendern</title></head>
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&amp;family=Teko:wght@500;600&amp;display=swap" rel="stylesheet"><title>Konsertkalendern – Nyhetsbrev</title></head>
 <body bgcolor="#1a1d22" style="margin:0;padding:0;background:#1a1d22">
 <div style="display:none;max-height:0;overflow:hidden">{_h(", ".join(ingress))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1a1d22"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">
 <tr><td style="background:#12141a;border:1px solid #3a424b;border-bottom:3px solid #e0652f;border-radius:16px;padding:22px 24px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2f2f2">
 <div style="font-family:Teko,'Arial Narrow',Impact,Arial,sans-serif;font-size:44px;font-weight:600;line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#f2f2f2">KONSERT<br><span style="color:#e0652f">KALENDERN</span></div>
-<div style="font-size:18px;font-weight:800;margin-top:12px">Nytt i kalendern</div>
+<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#e0652f;margin-top:12px">NYHETSBREV</div>
+<div style="font-size:18px;font-weight:800;margin-top:4px">Nytt i kalendern</div>
 <div style="font-size:14px;margin-top:4px;color:#b4bcc6">{_h(datum)} &middot; {_h(", ".join(ingress))}</div>
 </td></tr>
-<tr><td style="padding:0 2px">{"".join(delar)}</td></tr>
+<tr><td style="padding:16px 2px 0">{"".join(delar)}</td></tr>
 <tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#e0652f;color:#ffffff;text-decoration:none;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
 {halsoruta()}
 <tr><td align="center" style="padding:8px 0 0;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#b4bcc6">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
@@ -310,7 +343,7 @@ def cmd_testmejl(_args):
     ovriga = [post(c) for c in sv if norm(c["a"]) not in fav][:3]
     skriv(AVISERING_JSON, {"fav": favposter, "sv": ovriga, "fest": ["Exempelfestivalen"]})
     skriv_mejl_html()
-    body = {"from": "Konsertkalendern <onboarding@resend.dev>", "to": [till],
+    body = {"from": "Konsertkalendern – Nyhetsbrev <onboarding@resend.dev>", "to": [till],
             "subject": "TESTMEJL: Nytt i kalendern",
             "html": open(AVISERING_HTML, encoding="utf-8").read()}
     req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(),
