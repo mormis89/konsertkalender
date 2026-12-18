@@ -1790,3 +1790,16 @@ nav button{position:relative}
 .dimg.ph0::before{font-size:6rem}
 .ld-hero.ph0:before{background:none}
 .ld-hero.ph0::before{left:auto;bottom:auto;top:-18%;right:-2%}
+/* Standardbild D: bara den stora orange initialen (::before) visas; den vanliga initialtexten i mitten döljs */
+.th.ph0,.kp-p.ph0,.dimg.ph0{color:transparent}
+.th.ph0::before,.kp-p.ph0::before,.dimg.ph0::before{
+  left:50%;
+  right:auto;
+  top:50%;
+  translate:-50% -50%;
+  z-index:0;
+  color:rgba(224,101,47,.75);
+  font-size:1.9rem;
+}
+.kp-p.ph0::before{font-size:1.3rem}
+.dimg.ph0::before{font-size:4rem}
