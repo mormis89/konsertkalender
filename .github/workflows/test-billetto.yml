@@ -1,0 +1,20 @@
+name: Testa Billetto API manuellt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  billetto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 verktyg/testa_billetto.py
+        env:
+          BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
+          BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
