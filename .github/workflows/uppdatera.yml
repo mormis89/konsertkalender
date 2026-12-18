@@ -2,8 +2,8 @@ name: Uppdatera kalendern
 
 on:
   schedule:
-    # Varje dag kl 05:37 UTC (06:37 svensk vintertid, 07:37 sommartid)
-    - cron: "37 5 * * *"
+    # Varje dag kl 05:00 UTC. Jobbet väntar sedan slumpvis 0–59 min (första steget), så starten ligger mellan 05 och 06 UTC.
+    - cron: "0 5 * * *"
   workflow_dispatch: {}   # knappen "Run workflow" för att köra när du vill
   push:
     branches: [main]
@@ -32,6 +32,9 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Slumpa starttid (schemalagda körningar, 0–59 min)
+        if: github.event_name == 'schedule'
+        run: sleep $((RANDOM % 3600))
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
