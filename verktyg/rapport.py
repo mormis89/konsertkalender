@@ -112,15 +112,26 @@ MAX_SUPPORT_UPPSLAG = 8  # nya Spotify-uppslag per evenemang (supportband efter 
 def ar_tribute(e):
     """Tribute- och coverband: Live Nations tagg arts-and-culture, spelning.se:s tagg tribute eller tribute-ord i namnet."""
     tagg = {g.lower() for g in e.get("genrer") or []}
-    return bool(tagg & {"arts-and-culture", "tribute"}) or bool(TRIBUTE_ORD.search(f"{e['namn']} {e['band'][0]}"))
+    return (bool(tagg & {"arts-and-culture", "tribute"})
+            or bool(TRIBUTE_ORD.search(f"{e['namn']} {e['band'][0]}"))
+            or bool(re.search(r"\bkrogshow(?:en|er|erna)?\b", e["namn"], re.I)))
+
+
+def spotify_id_konflikt(db, band, sid):
+    """En cached lyssnarsiffra får inte användas för en annan Spotify-artist."""
+    sparat = (slå_upp(db, band) or {}).get("spotify") if sid else None
+    return bool(sparat and sparat != sid)
 
 
 def spotify_lyssnare_kandidat(db, hb, e):
     """Månadslyssnare på Spotify för ett nytt band, från SpotAPI-jobbets sökning (spotapi.json, "sok").
     Sparas i band.json. Ger None om SpotAPI saknades eller bandet inte hittades; då tar Deezer över."""
     sok = spotapi().get("sok") or {}
-    for v in [hb] + list(e.get("namnvarianter") or []):
-        sid = sok.get(v)
+    kallsid = slå_upp(e.get("spotify") or {}, hb)
+    sids = [kallsid] if kallsid else [sok.get(v) for v in [hb] + list(e.get("namnvarianter") or [])]
+    for sid in sids:
+        if spotify_id_konflikt(db, hb, sid):
+            continue
         sp = spotapi_band(sid)
         if sp and sp.get("lyssnare"):
             db.setdefault(hb, {}).setdefault("spotify", sid)
@@ -164,6 +175,7 @@ def cmd_rapport(args):
             if s:
                 i_kalendern.add(nyckel(s, c["i"]))
     i_kalendern_band = {norm(c["a"]) for c in kal["C"]}
+    sid_per_namn = {norm(b): sid for b, sid in kal["SID"].items()}
     bort_namn = {norm(x) for x in regler["uteslut_band"]}
     hoppade = set(las(HOPPADE, []))
     alltid = [norm(x) for x in regler["alltid_med_arena"]]
@@ -204,10 +216,21 @@ def cmd_rapport(args):
             bort("hoppad av Tim", e)
             continue
         hb = e["band"][0]
-        if any(norm(v) in bort_namn for v in e.get("namnvarianter") or [hb]):
+        namn_hb = unika([hb] + list(e.get("namnvarianter") or []))
+        if any(norm(v) in bort_namn for v in namn_hb):
             bort("uteslutet band", e)
             continue
-        if ar_icke_rock((slå_upp(db, hb) or {}).get("genre"), regler) and norm(hb) not in favoriter():
+        # Källa före kalenderns ID; undvik att en namne kvalificerar konserten.
+        # Bara lokala data används i kontrollen, inga nya nätanrop.
+        namn_alla = unika(namn_hb + e["band"])
+        kall_id = e.get("spotify") or {}
+        huvud_id = next((sid for b in namn_hb if (sid := slå_upp(kall_id, b))), None)
+        referenser = {b: slå_upp(kall_id, b) or (huvud_id if b in namn_hb else None)
+                      or kal["SID"].get(b) or sid_per_namn.get(norm(b))
+                      for b in namn_alla if norm(b) not in bort_namn}
+        konflikter = {b for b, sid in referenser.items() if spotify_id_konflikt(db, b, sid)}
+        namn_alla = [b for b in namn_alla if b in referenser and b not in konflikter]
+        if hb not in konflikter and ar_icke_rock((slå_upp(db, hb) or {}).get("genre"), regler) and norm(hb) not in favoriter():
             bort("genredatan säger inte rock", e)
             continue  # genredatan säger pop/hiphop/folk m.m. (t.ex. Role Model)
         genrer = " ".join(e["genrer"]).lower()
@@ -228,21 +251,23 @@ def cmd_rapport(args):
         # Alla band på evenemanget räknas lika (inte bara huvudbandet). Det högsta talet gäller, aldrig summan.
         # Två olika tal hålls isär: bandets EGET (visas på kortet, sparas i LS) och evenemangets kvalificerande tal
         # (högsta bland alla band, avgör bara om evenemanget tas med).
-        namn_alla = unika(list(e.get("namnvarianter") or [hb]) + e["band"])
         if not arena_ok and (tal_for(namn_alla) is None or tal_for(namn_alla) < lag):
             # Utfallet hänger på fler siffror. Uppslag görs bara för de band som saknar siffra (cachen används först).
             kolla = unika([hb] + e["band"][1:1 + MAX_SUPPORT_UPPSLAG])
-            saknas = [b for b in kolla if tal_for([b]) is None]
+            saknas = [b for b in kolla if b in namn_alla and tal_for([b]) is None]
             if samla is not None:  # samlingsläge (spotapi-jobbet): vilka band behöver en lyssnarsiffra?
                 samla.update(saknas)
                 continue
             for b in saknas:  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
-                spotify_lyssnare_kandidat(db, b, e if b == hb else {})
+                uppslag = dict(e) if b == hb else {}
+                if referenser[b]:
+                    uppslag["spotify"] = {b: referenser[b]}
+                spotify_lyssnare_kandidat(db, b, uppslag)
                 if (tal_for([b]) or 0) >= lag:
                     break  # ett kvalificerande band räcker, fler uppslag behövs inte
         elif samla is not None:
             continue
-        n_hb = tal_for(e.get("namnvarianter") or [hb])
+        n_hb = tal_for([b for b in namn_hb if b in namn_alla])
         n, kval_band = None, None
         for b in namn_alla:
             t = tal_for([b])
@@ -257,6 +282,9 @@ def cmd_rapport(args):
             under += 1
             bort(f"under {lag:,} lyssnare på alla band".replace(",", " "), e)
             continue
+        if hb in konflikter:
+            bort("Spotify-ID-konflikt", e)
+            continue  # samma namn är inte en säker Deezer-reserv vid en känd identitetskonflikt
         fans = deezer_fans(db, hb)
         if fans is not None and fans < regler["deezer_fans_under_bort"]:
             smaband += 1
@@ -356,7 +384,10 @@ def cmd_lagg_till(args):
             post["s"] = ", ".join(kanon(kal, b) for b in c["band"][1:])
         kal["C"].append(post)
         info = slå_upp(db, hb) or {}
-        sid = c["spotify"].get(hb) or info.get("spotify")
+        kallsid = slå_upp(c["spotify"], hb) or slå_upp(kal["SID"], hb)
+        if spotify_id_konflikt(db, hb, kallsid):
+            info = {}
+        sid = kallsid or info.get("spotify")
         if sid:
             kal["SID"].setdefault(hb, sid)
         for s, sid in c["spotify"].items():
