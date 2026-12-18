@@ -420,6 +420,8 @@ def band_lyssnare(db, band, sid):
     post = db.setdefault(band, {})
     if not sid:
         return post.get("lyssnare"), False
+    if post.get("spotify") and post["spotify"] != sid:
+        return None, False  # annan artist: återanvänd eller skriv inte lyssnarsiffran
     sp = spotapi_band(sid)
     if sp and sp.get("lyssnare"):  # SpotAPI först, utan anrop härifrån (hämtades i ett eget jobb)
         post.update({"lyssnare": sp["lyssnare"], "datum": spotapi().get("datum") or IDAG.isoformat(),
