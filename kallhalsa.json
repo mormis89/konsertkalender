@@ -289,5 +289,166 @@
     "hoppad av Tim": 29
    }
   }
+ },
+ {
+  "datum": "2026-12-18T18:23",
+  "antal": {
+   "Live Nation SE": 124,
+   "Live Nation DK": 129,
+   "Live Nation NO": 106,
+   "Live Nation FI": 63,
+   "Live Nation DE": 253,
+   "Live Nation UK": 1242,
+   "Live Nation NL": 69,
+   "Live Nation BE": 181,
+   "Live Nation PL": 61,
+   "Live Nation CZ": 23,
+   "livenation.ee": 5,
+   "livenation.lt": 2,
+   "spelning.se": 1480,
+   "VEGA": 49,
+   "Kafé de luxe": 4,
+   "All Things Live": 257,
+   "metalgigs.se": 60,
+   "Billetto": 108,
+   "Festivalsajter": 23
+  },
+  "tid": {
+   "Live Nation SE": 6.6,
+   "Live Nation DK": 6.8,
+   "Live Nation NO": 7.6,
+   "Live Nation FI": 4.7,
+   "Live Nation DE": 11.6,
+   "Live Nation UK": 68.4,
+   "Live Nation NL": 4.4,
+   "Live Nation BE": 13.2,
+   "Live Nation PL": 3.9,
+   "Live Nation CZ": 2.1,
+   "livenation.ee": 1.4,
+   "livenation.lt": 1.9,
+   "spelning.se": 25.9,
+   "VEGA": 1.4,
+   "Kafé de luxe": 1.4,
+   "All Things Live": 5.8,
+   "metalgigs.se": 17.0,
+   "Billetto": 7.9
+  },
+  "forsok": {
+   "Live Nation SE": 1,
+   "Live Nation DK": 1,
+   "Live Nation NO": 1,
+   "Live Nation FI": 1,
+   "Live Nation DE": 1,
+   "Live Nation UK": 1,
+   "Live Nation NL": 1,
+   "Live Nation BE": 1,
+   "Live Nation PL": 1,
+   "Live Nation CZ": 1,
+   "livenation.ee": 1,
+   "livenation.lt": 1,
+   "spelning.se": 1,
+   "VEGA": 1,
+   "Kafé de luxe": 1,
+   "All Things Live": 1,
+   "metalgigs.se": 1,
+   "Billetto": 1
+  },
+  "senast_ok": {
+   "Live Nation SE": "2026-12-18T18:23",
+   "Live Nation DK": "2026-12-18T18:23",
+   "Live Nation NO": "2026-12-18T18:23",
+   "Live Nation FI": "2026-12-18T18:23",
+   "Live Nation DE": "2026-12-18T18:23",
+   "Live Nation UK": "2026-12-18T18:23",
+   "Live Nation NL": "2026-12-18T18:23",
+   "Live Nation BE": "2026-12-18T18:23",
+   "Live Nation PL": "2026-12-18T18:23",
+   "Live Nation CZ": "2026-12-18T18:23",
+   "livenation.ee": "2026-12-18T18:23",
+   "livenation.lt": "2026-12-18T18:23",
+   "spelning.se": "2026-12-18T18:23",
+   "VEGA": "2026-12-18T18:23",
+   "Kafé de luxe": "2026-12-18T18:23",
+   "All Things Live": "2026-12-18T18:23",
+   "metalgigs.se": "2026-12-18T18:23",
+   "Festivalsajter": "2026-12-18T18:23",
+   "Billetto": "2026-12-18T18:23"
+  },
+  "statistik": {
+   "datum": "2026-12-18",
+   "kallor": {
+    "livenation.se": {
+     "hamtade": 124,
+     "unika": 37,
+     "kandidater": 1
+    },
+    "livenation.dk": {
+     "hamtade": 125,
+     "unika": 100,
+     "kandidater": 0
+    },
+    "livenation.no": {
+     "hamtade": 106,
+     "unika": 97,
+     "kandidater": 0
+    },
+    "livenation.fi": {
+     "hamtade": 62,
+     "unika": 59,
+     "kandidater": 0
+    },
+    "livenation.de": {
+     "hamtade": 181,
+     "unika": 165,
+     "kandidater": 0
+    },
+    "spelning.se": {
+     "hamtade": 1366,
+     "unika": 1168,
+     "kandidater": 0
+    },
+    "vega.dk": {
+     "hamtade": 45,
+     "unika": 37,
+     "kandidater": 0
+    },
+    "kafedeluxe.se": {
+     "hamtade": 2,
+     "unika": 2,
+     "kandidater": 0
+    },
+    "allthingslive.se": {
+     "hamtade": 232,
+     "unika": 177,
+     "kandidater": 0
+    },
+    "metalgigs.se": {
+     "hamtade": 56,
+     "unika": 15,
+     "kandidater": 0
+    },
+    "billetto.se": {
+     "hamtade": 48,
+     "unika": 30,
+     "kandidater": 0
+    },
+    "billetto.dk": {
+     "hamtade": 49,
+     "unika": 49,
+     "kandidater": 0
+    }
+   },
+   "bortfiltrerade": {
+    "pop/mjuk genre": 912,
+    "litet band enligt Deezer": 142,
+    "ingen rock/metal-genre i källan": 175,
+    "uteslutet band": 82,
+    "redan i kalendern": 499,
+    "under 80 000 lyssnare på alla band": 207,
+    "tribute/cover": 44,
+    "hoppad av Tim": 31,
+    "Spotify-ID-konflikt": 1
+   }
+  }
  }
 ]
