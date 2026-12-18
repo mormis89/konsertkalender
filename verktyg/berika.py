@@ -5,7 +5,7 @@ import re
 import sys
 import time
 import unicodedata
-from grund import BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
+from grund import mat_steg, BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
 from kallor import festival_match, liknar, spelning_biljett, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
@@ -105,12 +105,8 @@ def cmd_festivalbilder(_args):
     skriv(BAND, db)
 
 
-def cmd_berika(_args):
-    """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
-    kal, db = las(KAL), band_db()
-    tillampa_overrides(kal, db)
+def komplettera_band(kal, db, band):
     klara = []
-    band = sorted({c["a"] for c in kal["C"] if c["i"] >= IDAG.isoformat()})
     for b in band:
         hb = huvudband(b)
         behov_tt, behov_ib = hb not in kal["TT"] and b not in kal["TT"], not (kal["IB"].get(b) or kal["IB"].get(hb))
@@ -160,19 +156,32 @@ def cmd_berika(_args):
             if url and url.startswith("https://") and "/artist//" not in url:
                 kal["IB"][hb] = url
         klara.append(hb)
-    festivalbilder(kal, db)
-    uppgradera_bilder(kal, db)
+    return klara
+
+
+def cmd_berika(_args):
+    """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
+    kal, db = las(KAL), band_db()
+    tillampa_overrides(kal, db)
+    band = sorted({c["a"] for c in kal["C"] if c["i"] >= IDAG.isoformat()})
+    klara = mat_steg("Topplåtar, bilder och artist-ID", komplettera_band, kal, db, band)
+    mat_steg("Festivalbilder", festivalbilder, kal, db)
+    mat_steg("Bandbilder", uppgradera_bilder, kal, db)
     topplatar_fran_spotapi(kal)
     hb_lista = sorted({huvudband(b) for b in band})
     for hb in hb_lista:
         db.setdefault(hb, {})  # alla poster finns innan trådarna startar
-    land_och_lyssnare(kal, db, hb_lista)  # fyller i Spotify-ID som de andra stegen använder
+    mat_steg("Land och lyssnare", land_och_lyssnare, kal, db, hb_lista)  # fyller i Spotify-ID som de andra stegen använder
 
     def fakta():
-        wikipedia_fakta(kal, db, hb_lista)
-        genre_och_reserv(kal, db, hb_lista)
+        mat_steg("Wikipedia", wikipedia_fakta, kal, db, hb_lista)
+        mat_steg("Genrer", genre_och_reserv, kal, db, hb_lista)
     # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
-    parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal), fakta])
+    parallellt([
+        lambda: mat_steg("Liknande artister", liknande_artister, kal, db, hb_lista),
+        lambda: mat_steg("Festivalspellistor", festival_spellistor, kal),
+        fakta,
+    ])
     skriv(KAL, kal)
     skriv(BAND, db)
     print(f"Berikade {len(klara)} band" + (" (SpotAPI)" if not spotapi().get("tom") else " (SpotAPI saknades, reservkällor)")

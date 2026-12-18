@@ -5,7 +5,7 @@ import os
 import re
 import sys
 import urllib.error, urllib.parse, urllib.request
-from grund import DATA, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, norm, skriv, svdatum
+from grund import mat_steg, DATA, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, norm, skriv, svdatum
 from kallor import cmd_hamta, halsorad
 from rapport import cmd_hoppa, cmd_lagg_till, cmd_rapport, kanon
 from bandinfo import spara_ogiltiga
@@ -288,7 +288,7 @@ def cmd_auto(args):
             os.remove(fil)
     spara_ogiltiga()
     if not kallor_farska():
-        cmd_hamta(args)
+        mat_steg("Källhämtning", cmd_hamta, args)
     k = las(KALLOR)
     nya_band = []
     ovanligt = [f"{n}: {v}" for n, _, v in halsorad() if v and v.startswith("ovanligt få")]  # ger få träffar utan att kasta fel
@@ -298,8 +298,8 @@ def cmd_auto(args):
     if not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
     else:
-        cmd_status(args)
-        cmd_rapport(args)
+        mat_steg("Biljettstatus", cmd_status, args)
+        mat_steg("Urval och rapport", cmd_rapport, args)
         kand = las(KAND, [])
         fest = [c["id"] for c in kand if FESTIVALORD.search(f"{c['namn']} {c['arena']}")]
         med = [c["id"] for c in kand if c["id"] not in fest]
@@ -307,24 +307,24 @@ def cmd_auto(args):
             cmd_hoppa(fest)
         nya_band = [c["band"][0] for c in kand if c["id"] in med]
         if med:
-            cmd_lagg_till(med)
+            mat_steg("Lägg till konserter", cmd_lagg_till, med)
         with open(RAPPORT, "a", encoding="utf-8") as f:
             f.write(f"\n## Körning {dt.datetime.now().isoformat(timespec='minutes')}\n\n"
                     f"Inlagda automatiskt: {len(med)}. Festivalspelningar som hoppades över: {len(fest)}.\n")
             for c in kand:
                 if c["id"] in med:
                     f.write(f"- {c['datum']} {c['band'][0]}, {c['stad']} ({c['arena']})\n")
-        nya_f, uppd_f = cmd_festivaler(args)
+        nya_f, uppd_f = mat_steg("Festivaler", cmd_festivaler, args)
         with open(RAPPORT, "a", encoding="utf-8") as f:
             f.write(f"Nya festivaler: {', '.join(nya_f) or 'inga'}. Utökad line-up: {', '.join(uppd_f) or 'ingen'}.\n")
         skriv_avisering(kand, med, nya_f)
-    cmd_berika(args)
+    mat_steg("Berikning totalt", cmd_berika, args)
     if k.get("evenemang"):
         for b in ta_bort_icke_rock([kanon(las(KAL), x) for x in nya_band]):
             with open(RAPPORT, "a", encoding="utf-8") as f:
                 f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")
-    cmd_bygg(args)
-    skriv_mejl_html()
+    mat_steg("Bygg data.js", cmd_bygg, args)
+    mat_steg("Nyhetsbrev", skriv_mejl_html)
 
 
 def cmd_testmejl(_args):
