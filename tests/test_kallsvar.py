@@ -1,0 +1,126 @@
+"""Offline-test av riktiga källparsrar med små syntetiska, sparade svar.
+
+Inga liveanrop, API-nycklar eller ändringar av kalenderdata. Testa också
+HTTP-lagret så att en källändring inte kan dölja ett fel med ett riktigt anrop.
+"""
+import io
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
+
+ROT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROT / "verktyg"))
+import grund
+import kallor
+
+SVAR = json.loads((Path(__file__).parent / "fixtures/kallsvar.json").read_text(encoding="utf-8"))
+
+
+def jsonsvar(data):
+    return io.BytesIO(json.dumps(data).encode())
+
+
+class Kallsvar(unittest.TestCase):
+    def setUp(self):
+        for lista in (kallor.FESTIVALER_FRAN_SPELNING, kallor.FESTIVALER_FRAN_LIVENATION):
+            lista.clear()
+        kallor.LN_SETT.clear()
+        self.addCleanup(kallor.FESTIVALER_FRAN_SPELNING.clear)
+        self.addCleanup(kallor.FESTIVALER_FRAN_LIVENATION.clear)
+        self.addCleanup(kallor.LN_SETT.clear)
+        # Ingen väntan i test, inga okända anrop får nå nätet.
+        paus = patch.object(grund, "spelning_vanta")
+        paus.start()
+        self.addCleanup(paus.stop)
+        sov = patch.object(grund.time, "sleep")
+        sov.start()
+        self.addCleanup(sov.stop)
+        nat = patch("urllib.request.urlopen", side_effect=AssertionError("Oväntat nätanrop"))
+        self.nat = nat.start()
+        self.addCleanup(nat.stop)
+
+    def test_spelning_paginering_dubblett_festival(self):
+        def svar(req, **_):
+            url = urlsplit(req.full_url)
+            self.assertEqual((url.netloc, url.path), ("www.spelning.se", "/api/events"))
+            q = parse_qs(url.query)
+            self.assertIn(q["genre"][0], ("rock", "metal"))
+            if q["offset"] == ["0"]:
+                return jsonsvar(SVAR["spelning"])
+            self.assertEqual(q["offset"], ["100"])
+            # Samma konsert från nästa sida och från ännu en genre.
+            return jsonsvar({"events": SVAR["spelning"]["events"][:1], "hasMore": False})
+        self.nat.side_effect = svar
+        ut = kallor.hamta_spelning({"spelning_genrer": ["rock", "metal"]})
+        self.assertEqual(self.nat.call_count, 4)
+        self.assertEqual(len(ut), 1)
+        self.assertEqual(ut[0]["band"], ["Exempelband", "Support"])
+        self.assertEqual(ut[0]["stad"], "Göteborg")
+        self.assertEqual(ut[0]["pris"], "300 SEK")
+        self.assertEqual(ut[0]["spotify"], {"Exempelband": "test-id"})
+        self.assertEqual(len(kallor.FESTIVALER_FRAN_SPELNING), 1)
+        fest = kallor.FESTIVALER_FRAN_SPELNING[0]
+        self.assertEqual(fest["slut"], "2099-07-03")
+        self.assertEqual(fest["band"], ["Exempelband", "Support"])
+
+    def test_livenation_bara_festivaler(self):
+        def svar(req, **_):
+            url = urlsplit(req.full_url)
+            self.assertEqual((url.netloc, url.path), ("www.livenation.nl", "/__api/search/events"))
+            sida = parse_qs(url.query)["page"]
+            if sida == ["1"]:
+                return jsonsvar(SVAR["livenation"])
+            self.assertEqual(sida, ["2"])
+            return jsonsvar({"documents": [], "total": 21})
+        self.nat.side_effect = svar
+        sajt = {"domän": "livenation.nl", "culture": "nl-nl", "genre": "rock", "bara_festivaler": True}
+        self.assertEqual(kallor.hamta_livenation_sajt(sajt), [])
+        self.assertEqual(self.nat.call_count, 2)
+        self.assertEqual(kallor.LN_SETT["livenation.nl"], 2)
+        self.assertEqual(len(kallor.FESTIVALER_FRAN_LIVENATION), 1)
+        fest = kallor.FESTIVALER_FRAN_LIVENATION[0]
+        self.assertEqual(fest["land"], "Nederländerna")
+        self.assertEqual(len(fest["band"]), 5)
+
+    def test_metalgigs_jsonld_och_installd(self):
+        j = dict(SVAR["metalgigs"])
+        for installd in (False, True):
+            with self.subTest(installd=installd):
+                j["eventStatus"] = "https://schema.org/EventCancelled" if installd else "https://schema.org/EventScheduled"
+                html = '<script type="application/ld+json">' + json.dumps(j) + "</script>"
+                with patch.object(kallor, "festival_hamta_text", return_value=html) as hamta:
+                    ev = kallor.metalgigs_gig("testspelning")
+                hamta.assert_called_once_with("https://metalgigs.se/gig/testspelning")
+                if installd:
+                    self.assertIsNone(ev)
+                else:
+                    self.assertEqual(ev["band"], ["Testband", "Support"])
+                    self.assertEqual(ev["stad"], "Göteborg")
+                    self.assertEqual(ev["biljett"], "https://example.invalid/biljetter")
+                    self.assertEqual(ev["status"], "Till salu")
+
+    def test_429_omforsok(self):
+        url = "https://example.invalid/test"
+        self.nat.side_effect = [HTTPError(url, 429, "Too Many Requests", {"Retry-After": "35"}, None), jsonsvar({"ok": True})]
+        with patch.object(grund.time, "sleep") as sov:
+            self.assertEqual(grund.hamta_json(url), {"ok": True})
+        sov.assert_called_once_with(35)
+        self.assertEqual(self.nat.call_count, 2)
+
+    def test_spelning_sidfel_far_inte_ge_delresultat(self):
+        url = "https://www.spelning.se/api/events"
+        self.nat.side_effect = [jsonsvar(SVAR["spelning"])] + [
+            HTTPError(url, 503, "Service Unavailable", {}, None) for _ in range(4)
+        ]
+        with patch.object(grund.time, "sleep"):
+            with self.assertRaises(RuntimeError):
+                kallor.hamta_spelning({"spelning_genrer": ["metal"]})
+        self.assertEqual(self.nat.call_count, 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
