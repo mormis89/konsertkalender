@@ -37,7 +37,7 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
 - Vid små färg-/textändringar räcker snabbtestet (`node --check sajt-app.js` + `node tests/smoke.js`). Full mobil-/skärmbildskontroll bara vid större layoutändringar.
 - Statisk kontroll: `python3 -m pyflakes verktyg/*.py` (inga "undefined name").
 - Bygg-regression: `python3 verktyg/konsert.py bygg` ska ge samma data.js (CO-raden kan ändras av geokodning). Återställ sedan: `git checkout data.js kalender.json`.
-- Enhetstest: `python3 tests/test_spotapi_delning.py`.
+- Enhetstest: `python3 tests/test_spotapi_delning.py` och `python3 tests/test_urval.py 2>&1 | tail -3` (urvalsregeln, namnmatchning, källfel i cmd_auto).
 - Röktest av sajten: `NODE_PATH=$(npm root -g) node tests/smoke.js` (Playwright finns förinstallerat).
 
 ## Regler

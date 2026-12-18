@@ -26,7 +26,10 @@ def nyckel(band, datum):
 
 def bandnyckel(namn):
     """Striktare än norm för jämförelse mellan källor: '&' och 'and' räknas som samma sak."""
-    namn = re.sub(r"\s*\(.*\)\s*$", "", str(namn))
+    namn = str(namn)
+    m = re.search(r"\s*\((.*)\)\s*$", namn)
+    if m and not TRIBUTE_ORD.search(m.group(1)):  # '(Tribute)' behålls: tributeband är inte originalbandet
+        namn = namn[:m.start()]
     return norm(re.sub(r"\s*&\s*|\s+and\s+|\s+och\s+", " ", namn, flags=re.I))
 
 
@@ -103,6 +106,8 @@ def sla_ihop(evenemang):
             ut.append(bas)
     return ut
 
+
+MAX_SUPPORT_UPPSLAG = 8  # nya Spotify-uppslag per evenemang (supportband efter huvudbandet); redan kända siffror läses alltid från cachen
 
 # Tydlig hård tagg i källan (släpper in små och okända band) och ord som gör taggen osäker (pop, indie, klassiskt m.m.)
 STARK_TAGG = re.compile(r"metal|hardcore|\bcore\b|grind|doom|sludge|stoner|thrash|\bpunk\b|crust|hard.?rock|grunge|goth", re.I)
@@ -228,34 +233,37 @@ def cmd_rapport(args):
         arena_ok = any(a in norm(e["arena"]) for a in alltid)
         tagg_ok = bool(STARK_TAGG.search(genrer)) and not MJUK_TAGG.search(genrer)  # tydlig metal/punk-tagg, inget mjukt
         # Alla band på evenemanget räknas lika (inte bara huvudbandet). Det högsta talet gäller, aldrig summan.
-        namn_alla = unika([v for v in (e.get("namnvarianter") or [hb])] + e["band"])[:8]
-        n = tal_for(namn_alla)
-        if n is None and not arena_ok:
+        # Två olika tal hålls isär: bandets EGET (visas på kortet, sparas i LS) och evenemangets kvalificerande tal
+        # (högsta bland alla band, avgör bara om evenemanget tas med).
+        namn_alla = unika(list(e.get("namnvarianter") or [hb]) + e["band"])
+        if not arena_ok and (tal_for(namn_alla) is None or (tal_for(namn_alla) < lag and not tagg_ok)):
+            # Utfallet hänger på fler siffror. Uppslag görs bara för de band som saknar siffra (cachen används först),
+            # och bara för huvudbandet när källan redan taggar tydligt metal/punk (då avgör siffran ingenting).
+            kolla = [hb] if tagg_ok else unika([hb] + e["band"][1:1 + MAX_SUPPORT_UPPSLAG])
+            saknas = [b for b in kolla if tal_for([b]) is None]
             if samla is not None:  # samlingsläge (spotapi-jobbet): vilka band behöver en lyssnarsiffra?
-                samla.add(hb)
-                if not tagg_ok:  # utfallet hänger på banden: kolla även supportband (tas bara fram när det behövs)
-                    samla.update(b for b in e["band"][1:6] if tal_for([b]) is None)
+                samla.update(saknas)
                 continue
-            for b in ([hb] if tagg_ok else unika([hb] + e["band"][1:6])):  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
-                if tal_for([b]) is None:
-                    spotify_lyssnare_kandidat(db, b, e if b == hb else {})
-                if not tagg_ok and tal_for([b]) is not None and tal_for([b]) >= lag:
-                    break
-            n = tal_for(namn_alla)
-        elif n is not None and n < lag and not arena_ok and samla is not None and not tagg_ok:
-            samla.update(b for b in e["band"][1:6] if tal_for([b]) is None)  # supportband kan ha över 80 000
+            for b in saknas:  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
+                spotify_lyssnare_kandidat(db, b, e if b == hb else {})
+                if not tagg_ok and (tal_for([b]) or 0) >= lag:
+                    break  # ett kvalificerande band räcker, fler uppslag behövs inte
+        elif samla is not None:
             continue
-        elif n is not None and n < lag and not arena_ok and samla is None and not tagg_ok:
-            for b in e["band"][1:6]:
-                if tal_for([b]) is None:
-                    spotify_lyssnare_kandidat(db, b, {})
-            n = tal_for(namn_alla)
+        n_hb = tal_for(e.get("namnvarianter") or [hb])
+        n, kval_band = None, None
+        for b in namn_alla:
+            t = tal_for([b])
+            if t is not None and (n is None or t > n):
+                n, kval_band = t, b
+        eget = {"lyssnare": n_hb, "kval_lyssnare": n, "kval_band": kval_band}
         if arena_ok or (n is not None and n >= lag):
-            kand.append({**e, "lyssnare": n, "under_grans": (n is not None and n < hog), "arena_undantag": arena_ok and (n is None or n < lag)})
+            kand.append({**e, **eget, "under_grans": (n_hb is not None and n_hb < hog),
+                         "arena_undantag": arena_ok and (n is None or n < lag)})
             continue
         if tagg_ok:  # källan taggar tydligt metal/punk/hardcore m.m.: små och okända band får vara med
             tagg_liten += 1
-            kand.append({**e, "lyssnare": n, "deezer_fans": None, "under_grans": n is not None,
+            kand.append({**e, **eget, "deezer_fans": None, "under_grans": n_hb is not None,
                          "arena_undantag": False, "metal_tagg": True})
             continue
         if n is not None:  # känd siffra men under 80 000 på samtliga band
@@ -268,10 +276,10 @@ def cmd_rapport(args):
             bort("litet band enligt Deezer", e)
             continue
         if fans is not None and fans >= regler["deezer_fans_over_med"]:
-            kand.append({**e, "lyssnare": None, "deezer_fans": fans, "under_grans": False, "arena_undantag": False})
+            kand.append({**e, **eget, "deezer_fans": fans, "under_grans": False, "arena_undantag": False})
             continue
         if fans:  # gränsfall: med, enligt Tim (16 dec)
-            kand.append({**e, "lyssnare": None, "deezer_fans": fans, "under_grans": False,
+            kand.append({**e, **eget, "deezer_fans": fans, "under_grans": False,
                          "arena_undantag": False, "gransfall": True})
             continue
         saknar.setdefault(hb, []).append(f"{e['datum']}, finns inte på Deezer")  # okänt är inte 0: prövas igen nästa körning
@@ -292,17 +300,20 @@ def cmd_rapport(args):
     rader += [f"## Nya konserter som klarar gränsen ({len(kand)})", "",
               "| id | datum | band | stad | arena | lyssnare | status | källa |", "|---|---|---|---|---|---|---|---|"]
     for c in kand:
+        kv = ""
+        if c.get("kval_band") and c["kval_band"] != c["band"][0]:  # evenemanget kvalificerade via ett annat band
+            kv = f" (kval: {c['kval_band']} {c['kval_lyssnare']:,})".replace(",", " ")
         if c.get("metal_tagg"):
             ly = "metal-taggad, " + (f"{c['lyssnare']:,}".replace(",", " ") if c["lyssnare"] else "okänd siffra")
         elif c["arena_undantag"] and c["lyssnare"] is None:
             ly = "undantag (arena)"
-        elif c["lyssnare"] is None:
+        elif c["lyssnare"] is None and c.get("deezer_fans") is not None:
             ly = (f"? (Deezer {c['deezer_fans']:,} fans)".replace(",", " ")
                   + (" gränsfall" if c.get("gransfall") else ""))
         else:
-            ly = f"{c['lyssnare']:,}".replace(",", " ") + (" *" if c["under_grans"] else "")
+            ly = (f"{c['lyssnare']:,}".replace(",", " ") if c["lyssnare"] else "okänd") + (" *" if c["under_grans"] else "")
         rader.append(f"| {c['id']} | {c['datum']} | {', '.join(c['band'][:3])} | {c['stad']} | {c['arena']} | "
-                     f"{ly} | {c['status']} | {' + '.join(c.get('kallor') or [c['kalla']])} |")
+                     f"{ly}{kv} | {c['status']} | {' + '.join(c.get('kallor') or [c['kalla']])} |")
     rader += ["", "\\* under 120 000: skriv ut siffran på kortet.", "",
               f"## Band som saknar lyssnarsiffra ({len(saknar)})", "",
               "Banden hittades varken på Spotify eller Deezer. Ta med dem som verkar vara rock eller metal.", ""]

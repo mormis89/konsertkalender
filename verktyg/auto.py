@@ -260,7 +260,9 @@ def cmd_auto(args):
     nya_band = []
     ovanligt = [f"{n}: {v}" for n, _, v in halsorad() if v and v.startswith("ovanligt få")]  # ger få träffar utan att kasta fel
     skriv_larm(k["fel"] + k.get("fest_fel", []) + ovanligt)
-    if len(k["fel"]) >= 2 or not k["evenemang"]:
+    # Fungerande källor får bidra även när andra fallerar: tillägget bara lägger till, och inget i kalendern tas bort
+    # för att en källa saknas. Bara när ingen källa gav något görs inget.
+    if not k["evenemang"]:
         print("Ingen källa gick att hämta. Lägger inte till något den här gången.", file=sys.stderr)
     else:
         cmd_status(args)
@@ -284,7 +286,7 @@ def cmd_auto(args):
             f.write(f"Nya festivaler: {', '.join(nya_f) or 'inga'}. Utökad line-up: {', '.join(uppd_f) or 'ingen'}.\n")
         skriv_avisering(kand, med, nya_f)
     cmd_berika(args)
-    if k.get("evenemang") and len(k["fel"]) < 2:
+    if k.get("evenemang"):
         for b in ta_bort_icke_rock([kanon(las(KAL), x) for x in nya_band]):
             with open(RAPPORT, "a", encoding="utf-8") as f:
                 f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")

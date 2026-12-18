@@ -45,7 +45,7 @@ jobs:
     needs: tid
     if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 80   # upp till 60 min slumpad väntan (steget nedan) + insamlingen (några minuter) + marginal
     continue-on-error: true
     permissions:
       contents: read
