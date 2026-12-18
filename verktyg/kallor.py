@@ -348,6 +348,8 @@ def hamta_metalgigs(regler):
     fel = [e for _, e in res if e]
     if slugs and len(fel) > len(slugs) / 4:
         raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})")
+    if fel:
+        print(f"VARNING metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa", file=sys.stderr)
     return [e for e, _ in res if e]
 
 
