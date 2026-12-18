@@ -30,7 +30,8 @@ LANDNAMN = {"SE": "Sverige", "DK": "Danmark", "Sweden": "Sverige", "Denmark": "D
             "NO": "Norge", "Norway": "Norge", "FI": "Finland", "Germany": "Tyskland", "Switzerland": "Schweiz",
             "Netherlands": "Nederländerna", "Belgium": "Belgien", "Poland": "Polen", "United Kingdom": "England",
             "Ireland": "Irland", "France": "Frankrike", "Spain": "Spanien", "Italy": "Italien",
-            "Austria": "Österrike", "Czech Republic": "Tjeckien"}
+            "Austria": "Österrike", "Czech Republic": "Tjeckien",
+            "Estonia": "Estland", "Latvia": "Lettland", "Lithuania": "Litauen"}
 STADNAMN = {"København": "Köpenhamn", "Copenhagen": "Köpenhamn", "København K": "Köpenhamn",
             "København V": "Köpenhamn", "København N": "Köpenhamn", "København S": "Köpenhamn",
             "Gothenburg": "Göteborg", "Århus": "Aarhus", "Aarhus C": "Aarhus"}
