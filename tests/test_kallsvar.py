@@ -68,6 +68,107 @@ class Kallsvar(unittest.TestCase):
             for land in ("se", "dk") for sida in ("limit=100", "page=2")
         ])
 
+    def test_parallella_kallors_festivaler_isoleras_vid_fel(self):
+        import threading
+        barriar = threading.Barrier(2)
+        forsok = []
+
+        def misslyckad(_):
+            kallor._kallresultat.spelning.append({"kalla_id": "fel"})
+            if not getattr(kallor._kallresultat, "testat", False):
+                kallor._kallresultat.testat = True
+                barriar.wait(timeout=3)
+            raise ValueError("fel")
+
+        def lyckad(_):
+            kallor._kallresultat.livenation.append({"kalla": "test", "kalla_id": "ratt"})
+            barriar.wait(timeout=3)
+            return [{"kalla": "test"}]
+
+        # Första försöket kör parallellt med den lyckade källan.
+        def samla(_):
+            with patch.object(kallor, "kallor_att_hamta", return_value=[
+                ("fel", misslyckad), ("lyckad", lyckad)
+            ]), patch.object(kallor, "hamta_festivalsajter", return_value=([], [])), \
+                    patch.object(kallor, "las", return_value={}), \
+                    patch.object(kallor, "skriv", side_effect=lambda _, data: forsok.append(data)), \
+                    patch.object(kallor, "spara_halsa"):
+                kallor.cmd_hamta([])
+
+        samla(None)
+        self.assertEqual(forsok[0]["festivaler"], [{"kalla": "test", "kalla_id": "ratt"}])
+        self.assertEqual(len(forsok[0]["fel"]), 1)
+
+    def test_billetto_landfel_bevarar_andra_landets_resultat(self):
+        def svar(request, timeout):
+            if "billetto.se" in request.full_url:
+                raise TimeoutError("timeout")
+            return jsonsvar({"data": [{
+                "id": 20, "title": "Danskt band", "startdate": "2099-01-01T20:00:00Z",
+                "categorization": {"category": "music", "subcategory": "rock"},
+                "location": {"country_code": "DK"},
+            }]})
+        sparat = []
+        med = [(n, f) for n, f in kallor.kallor_att_hamta({"livenation": []}) if n.startswith("Billetto")]
+        with patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test"), \
+                patch("urllib.request.build_opener") as bygg, \
+                patch.object(kallor, "kallor_att_hamta", return_value=med), \
+                patch.object(kallor, "hamta_festivalsajter", return_value=([], [])), \
+                patch.object(kallor, "las", return_value={}), \
+                patch.object(kallor, "skriv", side_effect=lambda _, data: sparat.append(data)), \
+                patch.object(kallor, "spara_halsa"):
+            bygg.return_value.open.side_effect = svar
+            kallor.cmd_hamta([])
+        self.assertEqual([e["namn"] for e in sparat[0]["evenemang"]], ["Danskt band"])
+        self.assertEqual(len(sparat[0]["fel"]), 1)
+        self.assertIn("Billetto SE", sparat[0]["fel"][0])
+
+    @patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test")
+    @patch("urllib.request.build_opener")
+    def test_billetto_sidgrans_ger_fel(self, bygg):
+        bygg.return_value.open.side_effect = [
+            jsonsvar({"data": [], "has_more": True, "next_url": "?page=2"})
+            for _ in range(10)
+        ]
+        with self.assertRaisesRegex(RuntimeError, "sidgränsen"):
+            kallor.hamta_billetto({}, ("billetto.se",))
+
+    def test_sidgrans_for_ovriga_kallor(self):
+        with patch.object(kallor, "hamta_json", return_value={
+            "upcoming": [{"id": "1", "title": "Band", "startDate": 4070908800000}],
+            "pagination": {"nextPageUrl": "/next?offset=10"},
+        }) as hamta:
+            with self.assertRaisesRegex(RuntimeError, "sidgränsen"):
+                kallor.hamta_kafedeluxe({})
+            self.assertEqual(hamta.call_count, 10)
+        with patch.object(kallor, "hamta_json", return_value=[{}] * 100) as hamta:
+            with self.assertRaisesRegex(RuntimeError, "sidgränsen"):
+                kallor.hamta_allthingslive({})
+            self.assertEqual(hamta.call_count, 20)
+
+    def test_metalgigs_delfel_ger_varning(self):
+        html = '<a href="/gig/a">a</a><a href="/gig/b">b</a>' + \
+               '<a href="/gig/c">c</a><a href="/gig/d">d</a>'
+        def gig(slug):
+            if slug == "a":
+                raise TimeoutError()
+            return {"kalla_id": slug}
+        with patch.object(kallor, "festival_hamta_text", return_value=html), \
+                patch.object(kallor, "metalgigs_gig", side_effect=gig):
+            kallor._kallresultat.varningar = []
+            try:
+                self.assertEqual(len(kallor.hamta_metalgigs({})), 3)
+                self.assertIn("1 av 4", kallor._kallresultat.varningar[0])
+            finally:
+                del kallor._kallresultat.varningar
+
+    def test_festival_retry_after(self):
+        error = HTTPError("https://example.test", 429, "rate", {"Retry-After": "42"}, None)
+        with patch("urllib.request.urlopen", side_effect=[error, io.BytesIO(b"ok")]), \
+                patch.object(kallor.time, "sleep") as paus:
+            self.assertEqual(kallor.festival_hamta_text("https://example.test"), "ok")
+        paus.assert_called_once_with(42)
+
     def test_billetto_band_och_originaltitel(self):
         post = {
             "id": 1, "title": "Horndal | Slaktkyrkan", "startdate": "2099-01-01T20:00:00Z",

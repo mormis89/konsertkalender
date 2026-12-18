@@ -1,6 +1,7 @@
 """Hämtning av spelningar och festivaler (Live Nation, spelning.se, VEGA, Kafé de luxe, All Things Live, metalgigs.se, festivalsajter)."""
 from html.parser import HTMLParser
 import datetime as dt
+import threading
 import difflib
 import json
 import os
@@ -44,6 +45,9 @@ def ar_livenation_festival(namn, lineup):
     return (len(lineup) >= 8 and any(norm(b) == n for b in lineup)) or (len(lineup) >= 5 and bool(ord_))
 
 
+_kallresultat = threading.local()
+
+
 def hamta_spelning(regler):
     ut, sedda = [], set()
     for genre in regler["spelning_genrer"]:
@@ -56,7 +60,7 @@ def hamta_spelning(regler):
                     continue
                 if e.get("kind") == "festival":
                     sedda.add(e["id"])
-                    FESTIVALER_FRAN_SPELNING.append(spelning_festival(e))
+                    getattr(_kallresultat, "spelning", FESTIVALER_FRAN_SPELNING).append(spelning_festival(e))
                     continue
                 if e.get("kind") not in (None, "concert"):
                     continue
@@ -121,7 +125,8 @@ def hamta_livenation_sajt(sajt):
         for e in docs:
             if e.get("isDeleted"):
                 continue
-            LN_SETT[sajt["domän"]] = LN_SETT.get(sajt["domän"], 0) + 1
+            antal_lasta = getattr(_kallresultat, "ln_sett", LN_SETT)
+            antal_lasta[sajt["domän"]] = antal_lasta.get(sajt["domän"], 0) + 1
             lineup = e.get("lineup") or []
             ven = e.get("venue") or {}
             tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
@@ -131,7 +136,7 @@ def hamta_livenation_sajt(sajt):
                          for t in tickets if t.get("priceFrom")), None)
             if ar_livenation_festival(e["name"], [p["name"] for p in lineup]):
                 band = [p["name"] for p in lineup if norm(p["name"]) != norm(e["name"])]
-                FESTIVALER_FRAN_LIVENATION.append({
+                getattr(_kallresultat, "livenation", FESTIVALER_FRAN_LIVENATION).append({
                     "kalla": sajt["domän"], "kalla_id": e["id"], "slug": e.get("url", ""),
                     "namn": e["name"], "datum": e["eventDate"][:10], "slut": e["eventDate"][:10],
                     "band": unika(band),
@@ -241,6 +246,8 @@ def hamta_kafedeluxe(regler):
         if not poster or not nasta:
             break
         url = "https://www.kafedeluxe.se" + nasta + "&format=json"
+    else:
+        raise RuntimeError("Kafé de luxe: sidgränsen nåddes med fler sidor kvar")
     return ut
 
 
@@ -288,6 +295,8 @@ def hamta_allthingslive(regler):
             })
         if len(d) < 100:
             break
+    else:
+        raise RuntimeError("All Things Live: sidgränsen nåddes och fler sidor kan finnas")
     return ut
 
 def metalgigs_gig(slug):
@@ -339,6 +348,11 @@ def hamta_metalgigs(regler):
     fel = [e for _, e in res if e]
     if slugs and len(fel) > len(slugs) / 4:
         raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})")
+    if fel:
+        varning = f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa"
+        print(f"VARNING {varning}", file=sys.stderr)
+        if hasattr(_kallresultat, "varningar"):
+            _kallresultat.varningar.append(varning)
     return [e for e, _ in res if e]
 
 
@@ -386,7 +400,7 @@ def festival_hamta_text(url):
         except Exception as e:  # noqa: BLE001
             if n == 2 or not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(VANTA[n])
+            time.sleep(retry_after(e) or VANTA[n])
 
 
 def liknar(n, kanda):
@@ -496,6 +510,7 @@ def geokoda_stader(kal, max_antal=25):
     """Koordinater (CO) för konserternas orter som saknar dem, via OpenStreetMap (Nominatim).
 
     Används av sajtens Nära mig-filter. Högst en fråga per sekund enligt Nominatims regler."""
+    fore = dict(kal["CO"])
     saknas = sorted({c["c"] for c in kal["C"] if c["c"] not in kal["CO"]
                      and not re.search(r"flera|se orten|från ", c["c"], re.I)})
     for stad in saknas[:max_antal]:
@@ -510,6 +525,11 @@ def geokoda_stader(kal, max_antal=25):
             kal["CO"][stad] = [round(float(svar[0]["lat"]), 2), round(float(svar[0]["lon"]), 2)]
             print(f"Koordinater för {stad}: {kal['CO'][stad]}")
         time.sleep(1.1)
+    if kal["CO"] != fore:
+        # Spara koordinaterna i kalender.json, annars slås samma orter upp på nytt varje körning.
+        fil = las(KAL)
+        fil["CO"] = kal["CO"]
+        skriv(KAL, fil)
 
 
 # ---------- kommandon ----------
@@ -552,7 +572,7 @@ def billetto_band(titel, arena, headliners):
     return unika(delar)
 
 
-def hamta_billetto(regler):
+def hamta_billetto(regler, domaner=("billetto.se", "billetto.dk")):
     """Billetto (billetto.se och billetto.dk) via det publika API:et. Nyckelparet läses ur
     BILLETTO_API_KEY och BILLETTO_API_SECRET; saknas det hoppas källan över utan fel.
 
@@ -566,7 +586,7 @@ def hamta_billetto(regler):
     stockholm = ZoneInfo("Europe/Stockholm")
     opener = urllib.request.build_opener(_IngenOmdirigering)
     ut = []
-    for domän in ("billetto.se", "billetto.dk"):
+    for domän in domaner:
         url = f"https://{domän}/api/v3/public/events?limit=100"
         for _ in range(10):  # högst 1000 evenemang per domän
             req = urllib.request.Request(url, headers={"Api-Keypair": f"{nyckel}:{hemlighet}", "Accept": "application/json"})
@@ -614,6 +634,8 @@ def hamta_billetto(regler):
             if sida.scheme != "https" or sida.netloc.lower() != domän:
                 raise ValueError("Billetto gav en otillåten adress för nästa sida")
             url = sida.geturl()
+        else:
+            raise RuntimeError(f"{domän}: sidgränsen nåddes med fler sidor kvar")
     return ut
 
 
@@ -629,7 +651,8 @@ def kallor_att_hamta(regler):
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs),
-                 ("Billetto", hamta_billetto)]
+                 ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",))),
+                 ("Billetto DK", lambda r: hamta_billetto(r, ("billetto.dk",)))]
 
 
 def cmd_hamta(_args):
@@ -642,26 +665,30 @@ def cmd_hamta(_args):
         for forsok in (1, 2):
             forsok_per[namn] = forsok
             tider[namn] = None
-            fest_fore = len(FESTIVALER_FRAN_SPELNING)  # bara spelning.se lägger till här
+            _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar = [], [], {}, []
             try:
                 ut = f(regler)
                 tider[namn] = round(time.time() - start, 1)
-                return namn, ut, None
+                return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar
             except Exception as e:  # noqa: BLE001
                 tider[namn] = round(time.time() - start, 1)
-                del FESTIVALER_FRAN_SPELNING[fest_fore:]  # inga halva listor från ett avbrutet försök
                 if forsok == 1:
                     print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
                     time.sleep(OMFORSOK_KALLA)
                     continue
                 print(f"FEL {namn}: {e}", file=sys.stderr)
-                return namn, None, e
+                return namn, None, e, [], [], {}, []
 
     from concurrent.futures import ThreadPoolExecutor
     kallor = kallor_att_hamta(regler)
     with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
         resultat = list(ex.map(hamta_kalla, kallor))
-    for namn, r, e in resultat:
+    festivaler_spelning, festivaler_livenation = [], []
+    for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett, varningar in resultat:
+        fel.extend(varningar)
+        LN_SETT.update(ln_sett)
+        festivaler_spelning.extend(spelning_festivaler)
+        festivaler_livenation.extend(livenation_festivaler)
         if e is not None:
             fel.append(f"{namn}: {e}")
         if r is None:
@@ -678,7 +705,7 @@ def cmd_hamta(_args):
         if not r:
             fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
         alla += r
-    print(f"Festivaler från spelning.se: {len(FESTIVALER_FRAN_SPELNING)}")
+    print(f"Festivaler från spelning.se: {len(festivaler_spelning)}")
     try:
         sajter, sajt_fel = hamta_festivalsajter(regler, las(KAL))
     except Exception as e:  # noqa: BLE001
@@ -687,7 +714,7 @@ def cmd_hamta(_args):
           + "".join(f"\n  FEL {x}" for x in sajt_fel), file=sys.stderr if sajt_fel else sys.stdout)
     antal["Festivalsajter"] = len(sajter)
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
-                   "festivaler": FESTIVALER_FRAN_SPELNING + list({f["kalla_id"]: f for f in FESTIVALER_FRAN_LIVENATION}.values()),
+                   "festivaler": festivaler_spelning + list({(f["kalla"], f["kalla_id"]): f for f in festivaler_livenation}.values()),
                    "festivalsajter": sajter, "fest_fel": sajt_fel,
                    "antal": antal})
     spara_halsa(antal, tider, forsok_per)
