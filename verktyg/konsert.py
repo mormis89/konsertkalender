@@ -15,6 +15,7 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py festivaler      Line-up och nya rock-/metalfestivaler från spelning.se
   python3 konsert.py spellistor      Färdiga Spotify-spellistor för festivalerna (via SpotAPI-data)
   python3 konsert.py berika          Topplåtar, bild och Spotify-ID för nya band (SpotAPI-data, Deezer som reserv)
+  python3 konsert.py festivalbilder  Bild till festivaler där inget band har någon (Spotify, annars Deezer)
   python3 konsert.py land-lyssnare   Land (Wikidata/MusicBrainz) och månadslyssnare (Music Metrics Vault)
   python3 konsert.py bygg             Skriver data.js från kalender.json och kontrollerar den
   python3 konsert.py allt             hamta + status + rapport
@@ -25,7 +26,7 @@ import sys
 from kallor import cmd_hamta
 from rapport import cmd_hoppa, cmd_lagg_till, cmd_lyssnare, cmd_rapport
 from bandinfo import cmd_land_lyssnare
-from berika import cmd_berika, cmd_festivaler, cmd_spellistor, cmd_status
+from berika import cmd_berika, cmd_festivalbilder, cmd_festivaler, cmd_spellistor, cmd_status
 from bygg import cmd_allt, cmd_bygg
 from auto import cmd_auto, cmd_testmejl
 # Bakåtkompatibilitet: spotapi_hamta.py använder konsert som K.<namn>
@@ -39,7 +40,7 @@ from bygg import *  # noqa: F401,F403
 from auto import *  # noqa: F401,F403
 
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,
-             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "spellistor": cmd_spellistor, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
+             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "festivalbilder": cmd_festivalbilder, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "spellistor": cmd_spellistor, "status": cmd_status, "bygg": cmd_bygg, "allt": cmd_allt,
              "testmejl": cmd_testmejl}
 
 if __name__ == "__main__":

@@ -63,6 +63,48 @@ def topplatar_fran_spotapi(kal):
         print(f"Topplåtar från SpotAPI: {nya} band uppdaterade")
 
 
+def festivalbilder(kal, db, max_band=8):
+    """Bild för festivaler där inget band i line-upen har någon. Berika hämtar annars bara bilder för konsertband,
+    så festivalband utan egen konsert fick aldrig bild. Tar första bandet (rubrikbandet först) som får en bild:
+    Spotifys (SpotAPI) om Spotify-ID finns, annars Deezer med exakt namnträff och minst 500 fans."""
+    def har_bild(b):
+        return kal["IB"].get(b) or kal["IB"].get(huvudband(b))
+    nya = 0
+    for f in kal["F"]:
+        band = f.get("b") or []
+        if not band or any(har_bild(b) for b in band):
+            continue
+        for b in band[:max_band]:
+            hb = huvudband(b)
+            url = None
+            sp = spotapi_band(kal["SID"].get(b) or kal["SID"].get(hb))
+            if sp and sp.get("bild"):
+                url = sp["bild"]
+            else:
+                fans = deezer_fans(db, hb)
+                did = db.get(hb, {}).get("deezer_id")
+                if did and (fans or 0) >= 500:
+                    try:
+                        url = hamta_json(f"https://api.deezer.com/artist/{did}")["picture_big"]
+                    except Exception:  # noqa: BLE001
+                        url = None
+            if url and url.startswith("https://") and "/artist//" not in url:
+                kal["IB"][b] = url
+                nya += 1
+                break
+    if nya:
+        print(f"Festivalbilder: {nya} festivaler fick bild")
+    return nya
+
+
+def cmd_festivalbilder(_args):
+    """Bild till festivaler där inget band har någon (Spotify, annars Deezer)."""
+    kal, db = las(KAL), band_db()
+    festivalbilder(kal, db)
+    skriv(KAL, kal)
+    skriv(BAND, db)
+
+
 def cmd_berika(_args):
     """Topplåtar (TT), bild (IB) och Spotify-ID (SID) för konsertband som saknar dem."""
     kal, db = las(KAL), band_db()
@@ -118,6 +160,7 @@ def cmd_berika(_args):
             if url and url.startswith("https://") and "/artist//" not in url:
                 kal["IB"][hb] = url
         klara.append(hb)
+    festivalbilder(kal, db)
     uppgradera_bilder(kal, db)
     topplatar_fran_spotapi(kal)
     hb_lista = sorted({huvudband(b) for b in band})
