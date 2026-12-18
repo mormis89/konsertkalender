@@ -1009,7 +1009,10 @@
     "Midsummer Blaze"
    ],
    "nt": "308 band totalt enligt arrangören. Alla namngivna är med (varje band räknas en gång), ett Very Special Guest-pass är ännu hemligt. Samma helg som Graspop.",
-   "ds": "Frankrikes största metalfestival, i Clisson sedan 2006."
+   "ds": "Frankrikes största metalfestival, i Clisson sedan 2006.",
+   "bad": {
+    "Monolord": "2026-12-18"
+   }
   },
   {
    "n": "Graspop Metal Meeting",
@@ -1495,7 +1498,10 @@
     "Alestorm"
    ],
    "nt": "NY i kalendern.",
-   "ds": "Tjeckisk metalfestival i Vizovice, med mycket power- och heavy metal."
+   "ds": "Tjeckisk metalfestival i Vizovice, med mycket power- och heavy metal.",
+   "bad": {
+    "Slash": "2026-12-18"
+   }
   },
   {
    "n": "Alive Festival",
@@ -1594,7 +1600,10 @@
     "Johan Tell"
    ],
    "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa).",
-   "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne."
+   "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne.",
+   "bad": {
+    "Bat 50 Celebrating Meat Loaf": "2026-12-18"
+   }
   },
   {
    "n": "Rock The Night Festival",
@@ -1753,7 +1762,12 @@
     "Undercroft"
    ],
    "nt": "36:e upplagan.",
-   "ds": "Världens kanske mest kända metalfestival, i byn Wacken i norra Tyskland sedan 1990."
+   "ds": "Världens kanske mest kända metalfestival, i byn Wacken i norra Tyskland sedan 1990.",
+   "bad": {
+    "Bülent Ceylan & Band": "2026-12-18",
+    "John 5 And The Creatures": "2026-12-18",
+    "Slash feat. Myles Kennedy and The Conspirators": "2026-12-18"
+   }
   },
   {
    "n": "Brutal Assault",
@@ -1864,7 +1878,10 @@
     "Yob"
    ],
    "nt": "34 nya band släpptes 11 december. Sisters of Mercy ställde in en tidigare upplaga, kolla om det gäller 2027.",
-   "ds": "Festival för extrem metal inne i den gamla fästningen Josefov i Tjeckien."
+   "ds": "Festival för extrem metal inne i den gamla fästningen Josefov i Tjeckien.",
+   "bad": {
+    "John 5 And The Creatures Featuring Wednesday 13": "2026-12-18"
+   }
   },
   {
    "n": "Skogsröjet Festival",
@@ -2149,7 +2166,10 @@
     "MGLA"
    ],
    "nt": "NY i kalendern.",
-   "ds": "Belgisk hårdrock- och metalfestival i Kortrijk."
+   "ds": "Belgisk hårdrock- och metalfestival i Kortrijk.",
+   "bad": {
+    "John 5 And The Creatures Featuring Wednesday 13": "2026-12-18"
+   }
   },
   {
    "n": "Reload Festival",
@@ -2213,7 +2233,10 @@
     "Left To Suffer"
    ],
    "nt": "NY i kalendern, delvis lista.",
-   "ds": "Tysk rock- och metalfestival i Sulingen, Niedersachsen."
+   "ds": "Tysk rock- och metalfestival i Sulingen, Niedersachsen.",
+   "bad": {
+    "John 5 & The Creatures FEAT. Wednesday 13": "2026-12-18"
+   }
   },
   {
    "n": "Summer Breeze",
@@ -7162,8 +7185,7 @@
    "v": "Dalhalla",
    "d": "28 aug 2027",
    "i": "2027-08-28",
-   "u": "https://hurbra.se/konserter-sverige-2027/",
-   "l": "Länken går till en sammanställning, direkt biljettlänk saknas."
+   "u": "https://shop.dalhalla.se/h26ecl9l1crku75"
   },
   {
    "ad": "2026-12-17",
@@ -10790,7 +10812,8 @@
   "Mustasch|2027-04-03": "395 SEK",
   "Mustasch|2027-04-09": "395 SEK",
   "Mustasch|2027-04-10": "350 SEK",
-  "Mustasch|2027-04-24": "395 SEK"
+  "Mustasch|2027-04-24": "395 SEK",
+  "Meshuggah|2027-08-28": "890 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
