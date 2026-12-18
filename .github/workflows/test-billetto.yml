@@ -10,31 +10,11 @@ jobs:
   billetto:
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    outputs:
-      dk: ${{ steps.api.outputs.dk }}
-      se: ${{ steps.api.outputs.se }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - id: api
-        run: python3 verktyg/testa_billetto.py
+      - run: python3 verktyg/billetto_stickprov.py
         env:
           BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
           BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
-
-  exempel:
-    needs: billetto
-    if: ${{ !cancelled() }}
-    name: "${{ matrix.land }} · ${{ matrix.exempel }}"
-    runs-on: ubuntu-latest
-    permissions: {}
-    strategy:
-      matrix:
-        include:
-          - land: DK
-            exempel: ${{ needs.billetto.outputs.dk || 'Inget resultat' }}
-          - land: SE
-            exempel: ${{ needs.billetto.outputs.se || 'Inget resultat' }}
-    steps:
-      - run: exit 0

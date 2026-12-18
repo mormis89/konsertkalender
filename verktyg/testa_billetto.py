@@ -14,7 +14,7 @@ class IngenOmdirigering(HTTPRedirectHandler):
         return None
 
 
-def evenemangsposter(svar):
+def sammanfatta(svar):
     poster = svar
     if isinstance(svar, dict):
         poster = svar.get("events", svar.get("data"))
@@ -23,10 +23,6 @@ def evenemangsposter(svar):
     if not isinstance(poster, list) or not all(isinstance(p, dict) for p in poster):
         raise ValueError("Okänt svarsformat")
 
-    return poster
-
-
-def sammanfatta(poster):
     falt = {namn for p in poster for namn in p if re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]{0,63}", namn)}
     arrangorer = set()
     land = Counter()
@@ -59,35 +55,7 @@ def sammanfatta(poster):
     }
 
 
-def spelningsexempel(poster):
-    """Välj en möjlig rock- eller metalspelning ur de publika posterna."""
-    for post in poster:
-        titel = post.get("title") or post.get("name")
-        if not isinstance(titel, str) or not titel.strip():
-            continue
-        kategorier = [post.get(namn) for namn in ("category", "categories", "tags")]
-        soktext = " ".join((titel, json.dumps(kategorier, ensure_ascii=False)))
-        if not re.search(r"\b(rock|metal|hardrock|hårdrock|heavy metal|punk)\b", soktext, re.I):
-            continue
-        datumfalt = (
-            "startdate", "start_date", "start_time", "starts_at", "start_at",
-            "start_datetime", "start_date_time", "startDate", "startDateTime",
-            "startTime", "startsAt", "start", "date",
-        )
-        datum = next(
-            (f"{post[namn][:10]} via {namn}" for namn in datumfalt
-             if isinstance(post.get(namn), str) and re.match(r"^\d{4}-\d{2}-\d{2}", post[namn])),
-            None,
-        )
-        if datum is None:
-            falt = sorted(namn for namn in post if re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]{0,40}", namn))
-            datum = "datum saknas, fält " + ", ".join(falt)[:110]
-        return f"{' '.join(titel.split())[:100]} ({datum})"
-    return "Ingen möjlig rock- eller metalspelning bland de returnerade posterna"
-
-
 def testa(doman, nyckelpar):
-    exempel = "Inget exempel vid API-fel"
     start = time.monotonic()
     resultat = {"domän": doman, "http_status": None}
     try:
@@ -101,9 +69,7 @@ def testa(doman, nyckelpar):
         resultat["svarstid_ms"] = round((time.monotonic() - start) * 1000)
         if len(innehall) > 5_000_000:
             raise ValueError("För stort svar")
-        poster = evenemangsposter(json.loads(innehall))
-        resultat.update(sammanfatta(poster))
-        exempel = spelningsexempel(poster)
+        resultat.update(sammanfatta(json.loads(innehall)))
     except HTTPError as fel:
         resultat["http_status"] = fel.code
         resultat["fel"] = "HTTP-fel"
@@ -117,17 +83,8 @@ def testa(doman, nyckelpar):
     # Filtrera även fältnamn eftersom de kommer från ett externt svar.
     utskrift = json.dumps(resultat, ensure_ascii=False)
     for hemlighet in nyckelpar.split(":", 1):
-        exempel = exempel.replace(hemlighet, "[maskerat]")
         utskrift = utskrift.replace(hemlighet, "[maskerat]")
     print(utskrift)
-    sammanstallning = (
-        f"HTTP {resultat['http_status']}, {resultat['svarstid_ms']} ms, "
-        f"{resultat.get('evenemang', '?')} event, "
-        f"{resultat.get('unika_arrangörs_id', '?')} arrangörs-ID"
-    )
-    if utdata := os.getenv("GITHUB_OUTPUT"):
-        with open(utdata, "a", encoding="utf-8") as fil:
-            print(f"{doman[-2:]}={sammanstallning} · {exempel}", file=fil)
     return "fel" not in resultat
 
 
