@@ -535,6 +535,23 @@ class _IngenOmdirigering(urllib.request.HTTPRedirectHandler):
 BILLETTO_UNDERKAT = {"rock": "Rock", "metal": "Metal", "alternative": "Alternativ rock"}
 
 
+def billetto_band(titel, arena, headliners):
+    """Prioritera artistlistan. Rensa bara tydliga platstillägg i reservnamnet."""
+    namn = [(h.get("name") or "").strip() for h in headliners]
+    band = unika([n for n in namn if n])
+    if band:
+        return band
+
+    arena = " ".join(arena.split())
+    if arena:
+        # Matcha hela arenan så att t.ex. ett bindestreck i bandnamnet bevaras.
+        slut = r"(?:\s*[\|@]\s*|\s+(?:[-–—]|på|at)\s+)" + re.escape(arena) + r"$"
+        titel = re.sub(slut, "", titel, flags=re.I).strip() or titel
+    # & kan ingå i ett bandnamn. Dela bara vid uttryckligt angiven support.
+    delar = re.split(r"\s+\+\s+support\s*:?\s+", titel, flags=re.I)
+    return unika(delar)
+
+
 def hamta_billetto(regler):
     """Billetto (billetto.se och billetto.dk) via det publika API:et. Nyckelparet läses ur
     BILLETTO_API_KEY och BILLETTO_API_SECRET; saknas det hoppas källan över utan fel.
@@ -577,7 +594,8 @@ def hamta_billetto(regler):
                 ut.append({
                     "kalla": domän, "kalla_id": f"{domän}-{e['id']}",
                     "datum": datum, "namn": titel,
-                    "band": unika([h.get("name") for h in (e.get("headliners") or {}).get("data") or [] if h.get("name")]) or [titel],
+                    "band": billetto_band(titel, plats.get("location_name") or "",
+                                          (e.get("headliners") or {}).get("data") or []),
                     "spotify": {},
                     "land": land, "stad": plats.get("city") or "",
                     "arena": plats.get("location_name") or "",
