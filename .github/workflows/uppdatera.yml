@@ -75,6 +75,9 @@ jobs:
       - name: Hämta konserter (en gång, delarna nedan delar på resultatet)
         # Går det fel hämtar uppdateringen konserterna själv, och nya band kontrolleras mot Deezer.
         continue-on-error: true
+        env:
+          BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
+          BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
         run: python3 verktyg/konsert.py hamta
       - uses: actions/upload-artifact@v7
         with:
