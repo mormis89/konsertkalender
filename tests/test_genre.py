@@ -167,6 +167,16 @@ bandinfo.MB_STOPP_TILL[0] = 0  # pausen löper ut
 bandinfo._musicbrainz = lambda url: {"ok": 0}
 kolla(bandinfo.musicbrainz("x") == {"ok": 0}, "efter pausen ska MB provas igen")
 bandinfo.MB_FEL[0] = 0
+bandinfo._mb_fel(bandinfo.MB_FELTID_MAX + 1)  # för mycket tid på fel: avstängt resten av körningen
+bandinfo._mb_fel(0)
+try:
+    bandinfo.musicbrainz("x")
+    kolla(False, "MB ska vara avstängt när felbudgeten är slut")
+except bandinfo.MBUpptaget:
+    pass
+bandinfo.MB_STOPP_TILL[0] = 0
+bandinfo.MB_FELTID[0] = 0
+bandinfo.MB_FEL[0] = 0
 bandinfo._musicbrainz = lambda url: {"ok": 1}
 kolla(bandinfo.musicbrainz("x") == {"ok": 1} and bandinfo.MB_FEL[0] == 0, "lyckat anrop nollställer felräknaren")
 
