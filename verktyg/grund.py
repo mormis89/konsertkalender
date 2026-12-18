@@ -39,6 +39,17 @@ STADNAMN = {"København": "Köpenhamn", "Copenhagen": "Köpenhamn", "København 
 
 # ---------- hjälpfunktioner ----------
 
+def mat_steg(namn, funktion, *args):
+    """Logga väggtid inklusive nätverksväntan. Parallella steg överlappar."""
+    start = time.perf_counter()
+    try:
+        return funktion(*args)
+    finally:
+        sekunder = time.perf_counter() - start
+        prefix = "::notice::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+        print(f"{prefix}[tid] {namn} {sekunder:.2f} s", file=sys.stderr, flush=True)
+
+
 def las(p, standard=None):
     if not os.path.exists(p):
         return standard
