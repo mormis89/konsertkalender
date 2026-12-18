@@ -18,7 +18,7 @@ class Startsida(HTMLParser):
             self.jsonld += 1
         if tag == "a":
             lank = attribut.get("href") or ""
-            if re.search(r"event|konsert|concert|spelning|biljett|ticket|show|gig", lank, re.I):
+            if re.search(r"event|konsert|concert|spelning|biljett|ticket|show|gig", lank, re.IGNORECASE):
                 self.lankar.add(lank)
 
 
@@ -30,6 +30,10 @@ def prova(doman):
         tid = time.perf_counter() - start
         sida = Startsida()
         sida.feed(html)
+        titel = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
+        if titel:
+            rubrik = " ".join(titel[1].split())[:100].replace("%", "%25")
+            print(f"::notice::{doman} {rubrik}, {html.count('<script')} skript")
         datum = html.count("startDate")
         print(f"::notice::{doman} HTTP {svar.status} via {urlsplit(svar.url).hostname}, "
               f"{tid:.2f} s, {sida.jsonld} JSON-LD, {datum} startDate, "
@@ -37,8 +41,8 @@ def prova(doman):
 
 
 if __name__ == "__main__":
-    for doman in ("nortic.se", "digga.se", "triffidanddanger.com"):
+    for doman in ("nortic.se", "digga.se", "triffidanddanger.com", "www.triffidanddanger.com"):
         try:
             prova(doman)
         except (OSError, ValueError) as fel:
-            print(f"::warning::{doman} {type(fel).__name__} {getattr(fel, 'code', '')}")
+            print(f"::warning::{doman} {type(getattr(fel, 'reason', fel)).__name__} {getattr(fel, 'code', '')}")
