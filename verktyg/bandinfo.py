@@ -65,51 +65,66 @@ MB_LAS = threading.Lock()
 
 
 MB_FEL = [0]  # misslyckade anrop i rad (efter alla omförsök)
-MB_MAX_FEL = 4  # därefter är MusicBrainz avstängt resten av körningen (nästa körning provar igen)
+MB_MAX_FEL = 4  # därefter pausar MusicBrainz-anropen en stund
+MB_PAUS = 300  # sekunder paus när MB_MAX_FEL nåtts (sedan provas ett anrop igen; ett nytt fel pausar igen)
+MB_STOPP_TILL = [0.0]
 
 
 class MBUpptaget(Exception):
-    """MusicBrainz svarar 503/429/tidsgräns gång på gång: sluta fråga i den här körningen så att den inte hänger."""
+    """MusicBrainz svarar 503/429/tidsgräns gång på gång: pausa så att körningen inte hänger sig."""
 
 
 def musicbrainz(url):
-    """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent. Efter MB_MAX_FEL misslyckade anrop
-    i rad (varje med omförsök) stängs MusicBrainz av för resten av körningen; det som saknas tas nästa körning."""
-    if MB_FEL[0] >= MB_MAX_FEL:
-        raise MBUpptaget("MusicBrainz avstängt i den här körningen (för många fel i rad)")
+    """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent. Ett anrop åt gången (även över trådar),
+    Retry-After följs, och efter MB_MAX_FEL misslyckade anrop i rad pausas MusicBrainz i MB_PAUS sekunder
+    (anropen under pausen kastar MBUpptaget direkt; det som saknas tas nästa körning)."""
+    if time.time() < MB_STOPP_TILL[0]:
+        raise MBUpptaget("MusicBrainz pausat (för många fel i rad)")
     try:
         ut = _musicbrainz(url)
     except urllib.error.HTTPError as e:
         if e.code in (429, 503):
-            MB_FEL[0] += 1
+            _mb_fel()
         raise
     except (ConnectionError, TimeoutError, urllib.error.URLError):
-        MB_FEL[0] += 1
+        _mb_fel()
         raise
     MB_FEL[0] = 0
     return ut
 
 
+def _mb_fel():
+    MB_FEL[0] += 1
+    if MB_FEL[0] >= MB_MAX_FEL:
+        MB_STOPP_TILL[0] = time.time() + MB_PAUS
+        MB_FEL[0] = MB_MAX_FEL - 1  # efter pausen räcker ett fel till för att pausa igen
+        print(f"MusicBrainz: {MB_MAX_FEL} fel i rad, pausar {MB_PAUS} s.", file=sys.stderr, flush=True)
+
+
 def _musicbrainz(url):
-    with MB_LAS:  # ett anrop per sekund totalt, även när flera trådar frågar
-        vanta = 1.1 - (time.time() - MB_SENAST[0])
-        if vanta > 0:
-            time.sleep(vanta)
-        MB_SENAST[0] = time.time()
-    req = urllib.request.Request(url, headers={"User-Agent": UA_BOT,
-                                               "Accept": "application/json"})
-    for n in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or n == 3:
-                raise
-        except (ConnectionError, TimeoutError, urllib.error.URLError):
-            if n == 3:
-                raise
-        time.sleep(5 * (n + 1))  # MusicBrainz säger 503 när den har för mycket att göra
-        MB_SENAST[0] = time.time()
+    req = urllib.request.Request(url, headers={"User-Agent": UA_BOT, "Accept": "application/json"})
+    with MB_LAS:  # ett anrop åt gången och minst 1,1 s mellan anropen, även när flera trådar frågar
+        for n in range(4):
+            vanta = 1.1 - (time.time() - MB_SENAST[0])
+            if vanta > 0:
+                time.sleep(vanta)
+            MB_SENAST[0] = time.time()
+            paus = 5 * (n + 1)
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 503) or n == 3:
+                    raise
+                try:  # Retry-After i sekunder, högst en minut
+                    paus = min(max(paus, int(e.headers.get("Retry-After", 0))), 60)
+                except (TypeError, ValueError):
+                    pass
+            except (ConnectionError, TimeoutError, urllib.error.URLError):
+                if n == 3:
+                    raise
+            time.sleep(paus)
+            MB_SENAST[0] = time.time()
 
 
 def deezer_via_musicbrainz(db, band, sid):
