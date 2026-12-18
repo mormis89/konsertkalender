@@ -525,6 +525,76 @@ KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK"
 OMFORSOK_KALLA = 60  # sekunder innan en källa som fallerat helt provas en gång till
 
 
+class _IngenOmdirigering(urllib.request.HTTPRedirectHandler):
+    """Nyckelparet skickas aldrig vidare till en annan adress."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+BILLETTO_UNDERKAT = {"rock": "Rock", "metal": "Metal", "alternative": "Alternativ rock"}
+
+
+def hamta_billetto(regler):
+    """Billetto (billetto.se och billetto.dk) via det publika API:et. Nyckelparet läses ur
+    BILLETTO_API_KEY och BILLETTO_API_SECRET; saknas det hoppas källan över utan fel.
+
+    Bara musik i underkategorierna rock, metal och alternativ tas med. Datum görs om till svensk tid
+    och nycklarna skickas aldrig till en annan adress (ingen omdirigering)."""
+    nyckel, hemlighet = os.environ.get("BILLETTO_API_KEY"), os.environ.get("BILLETTO_API_SECRET")
+    if not nyckel or not hemlighet:
+        print("Billetto: nyckelparet saknas, hoppar över källan.", file=sys.stderr)
+        return []
+    from zoneinfo import ZoneInfo
+    stockholm = ZoneInfo("Europe/Stockholm")
+    opener = urllib.request.build_opener(_IngenOmdirigering)
+    ut = []
+    for domän in ("billetto.se", "billetto.dk"):
+        url = f"https://{domän}/api/v3/public/events?limit=100"
+        for _ in range(10):  # högst 1000 evenemang per domän
+            req = urllib.request.Request(url, headers={"Api-Keypair": f"{nyckel}:{hemlighet}", "Accept": "application/json"})
+            with opener.open(req, timeout=30) as svar:
+                d = json.loads(svar.read(5_000_001))
+            for e in d.get("data") or []:
+                kat = e.get("categorization") or {}
+                genre = BILLETTO_UNDERKAT.get(kat.get("subcategory")) if kat.get("category") == "music" else None
+                if not genre or not e.get("startdate"):
+                    continue
+                plats = e.get("location") or {}
+                land = {"SE": "Sverige", "DK": "Danmark"}.get((plats.get("country_code") or "").upper())
+                if not land:
+                    continue
+                start = dt.datetime.fromisoformat(e["startdate"].replace("Z", "+00:00")).astimezone(stockholm)
+                datum = start.date().isoformat()
+                if datum < IDAG.isoformat():
+                    continue
+                titel = re.sub(r"\s+", " ", e.get("title") or "").strip()
+                if not titel:
+                    continue
+                koord = plats.get("coordinates") or {}
+                pris = e.get("minimum_price") or {}
+                belopp = pris.get("amount_in_cents")
+                ut.append({
+                    "kalla": domän, "kalla_id": f"{domän}-{e['id']}",
+                    "datum": datum, "namn": titel,
+                    "band": unika([h.get("name") for h in (e.get("headliners") or {}).get("data") or [] if h.get("name")]),
+                    "spotify": {},
+                    "land": land, "stad": plats.get("city") or "",
+                    "arena": plats.get("location_name") or "",
+                    "lat": koord.get("latitude"), "lon": koord.get("longitude"),
+                    "genrer": [genre],
+                    "status": "Till salu" if e.get("availability") else "Slutsålt",
+                    "pris": f"{belopp / 100:.0f} {pris.get('currency')}" if isinstance(belopp, int) and pris.get("currency") else None,
+                    "biljett": e.get("branded_url") or e.get("url"),
+                    "lank": e.get("url") or f"https://{domän}/",
+                })
+            nasta = d.get("next_url")
+            if not d.get("has_more") or not nasta:
+                break
+            url = nasta
+    return ut
+
+
 def kallor_att_hamta(regler):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
@@ -536,7 +606,8 @@ def kallor_att_hamta(regler):
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
-                 ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs)]
+                 ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs),
+                 ("Billetto", hamta_billetto)]
 
 
 def cmd_hamta(_args):
