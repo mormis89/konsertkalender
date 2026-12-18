@@ -2677,6 +2677,17 @@
    "u": "https://www.ticketmaster.dk/event/the-black-dahlia-murder-billetter/1361756668"
   },
   {
+   "ad": "2026-12-18",
+   "a": "The Black Dahlia Murder",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "20 jan 2027",
+   "i": "2027-01-20",
+   "u": "https://www.ticketmaster.dk/event/1361756668?language=da-dk&brand=dk_livenation",
+   "s": "Fuming Mouth, Celestial Sanctuary"
+  },
+  {
    "a": "The Black Dahlia Murder",
    "co": "Sverige",
    "c": "Stockholm",
@@ -2771,6 +2782,17 @@
    "s": "Methane"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Sabaton",
+   "co": "Sverige",
+   "c": "Kiruna",
+   "v": "Arena Arctica",
+   "d": "29 jan 2027",
+   "i": "2027-01-29",
+   "u": "https://secure.tickster.com/53nh75d4n6tkze4",
+   "s": "Majestica, Hulkoff"
+  },
+  {
    "a": "Bullet for My Valentine",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -2803,6 +2825,17 @@
    "s": "Dragonland, Crystal Eyes, Insania"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Bullet For My Valentine",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Annexet",
+   "d": "30 jan 2027",
+   "i": "2027-01-30",
+   "u": "https://fkpscorpio.se/evenemang/detail/bullet-for-my-valentine/",
+   "s": "Pendulum"
+  },
+  {
    "a": "Bullet for My Valentine",
    "co": "Sverige",
    "c": "Stockholm",
@@ -2831,6 +2864,16 @@
    "d": "1 feb 2027",
    "i": "2027-02-01",
    "u": "https://www.ticketmaster.de/artist/31020?venueId=20951&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Sabaton",
+   "co": "Sverige",
+   "c": "Umeå",
+   "v": "Energi Arena Vind",
+   "d": "1 feb 2027",
+   "i": "2027-02-01",
+   "u": "https://secure.tickster.com/rffvuaa3f8kv55u"
   },
   {
    "ad": "2026-12-16",
@@ -2874,6 +2917,16 @@
    "d": "3 feb 2027",
    "i": "2027-02-03",
    "u": "https://www.ticketmaster.de/artist/31020?venueId=21241&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Sabaton",
+   "co": "Sverige",
+   "c": "Sandviken",
+   "v": "Ferrum Arena",
+   "d": "3 feb 2027",
+   "i": "2027-02-03",
+   "u": "https://secure.tickster.com/5bfhr76vagcdgx3"
   },
   {
    "ad": "2026-12-16",
@@ -3003,6 +3056,16 @@
    "u": "https://apolloturku.fi/keikat/162/uniklubi"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Floor Jansen",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Stora Salen",
+   "d": "5 feb 2027",
+   "i": "2027-02-05",
+   "u": "https://secure.tickster.com/xpj4mp6fl2z2rct"
+  },
+  {
    "a": "Aktiv Dödshjelp",
    "co": "Sverige",
    "c": "Växjö",
@@ -3087,6 +3150,17 @@
    "s": "Voodus"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Imminence",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Slagthuset – Saluhallen",
+   "d": "6 feb 2027",
+   "i": "2027-02-06",
+   "u": "https://www.tickster.com/se/sv/events/2eb18c78whjvlnv/2027-02-06/imminence",
+   "s": "August Burns Red, House of Protection"
+  },
+  {
    "a": "Enslaved",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3138,6 +3212,17 @@
    "u": "https://www.lippu.fi/eventseries/name-4224493"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Signs of the Swarm",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "7 feb 2027",
+   "i": "2027-02-07",
+   "u": "https://www.ticketmaster.dk/event/670581812?language=da-dk&brand=dk_livenation",
+   "s": "TEN56, Oceans Ate Alaska, Face Yourself"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Dirty Honey",
    "co": "Danmark",
@@ -3167,6 +3252,16 @@
    "i": "2027-02-08",
    "u": "https://www.monument031.com/event/elder-support-temple-fang-8-2/",
    "s": "Temple Fang"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Dirty Honey",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "8 feb 2027",
+   "i": "2027-02-08",
+   "u": "https://www.ticketmaster.dk/event/1825375274?language=da-dk&brand=dk_livenation"
   },
   {
    "ad": "2026-12-15",
@@ -3223,6 +3318,17 @@
    "s": "Temple Fang"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Catch Your Breath",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "9 feb 2027",
+   "i": "2027-02-09",
+   "u": "https://www.ticketmaster.dk/event/1410450739?language=da-dk&brand=dk_livenation",
+   "s": "Ocean Sleeper, Elijah"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Signs of the Swarm",
    "co": "Sverige",
@@ -3263,6 +3369,17 @@
    "d": "10 feb 2027",
    "i": "2027-02-10",
    "u": "https://www.lippu.fi/eventseries/name-4230140"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Signs of the Swarm",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Kollektivet Livet",
+   "d": "10 feb 2027",
+   "i": "2027-02-10",
+   "u": "https://tickets.nortic.se/ticket/show/358817",
+   "s": "TEN56, Oceans Ate Alaska, Face Yourself"
   },
   {
    "ad": "2026-12-16",
@@ -3316,6 +3433,17 @@
    "i": "2027-02-11",
    "u": "https://www.ticketmaster.de/artist/1388803?venueId=20773",
    "s": "Arankai, Call Me Amour"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Elder",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Kollektivet Livet",
+   "d": "11 feb 2027",
+   "i": "2027-02-11",
+   "u": "https://fkpscorpio.se/evenemang/detail/elder/",
+   "s": "Temple Fang"
   },
   {
    "a": "Elder",
@@ -3411,6 +3539,37 @@
    "u": "https://www.ticketmaster.de/artist/1374244?venueId=20463&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Elder",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "12 feb 2027",
+   "i": "2027-02-12",
+   "u": "https://www.ticketmaster.dk/event/542422121?language=da-dk&brand=dk_livenation",
+   "s": "Temple Fangs"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Slomosa",
+   "co": "Danmark",
+   "c": "Århus C",
+   "v": "Voxhall",
+   "d": "12 feb 2027",
+   "i": "2027-02-12",
+   "u": "https://voxhall.dk/koncerter/slomosa"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Sabaton",
+   "co": "Sverige",
+   "c": "Hammarö",
+   "v": "Hammarö Arena",
+   "d": "12 feb 2027",
+   "i": "2027-02-12",
+   "u": "https://secure.tickster.com/gjzt6dfjum7j73e"
+  },
+  {
    "a": "Hollywood Undead",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3494,6 +3653,17 @@
    "u": "https://www.ticketmaster.de/artist/1374244?venueId=20459&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Graveyard",
+   "co": "Sverige",
+   "c": "Sundsvall",
+   "v": "Club Deströyer",
+   "d": "13 feb 2027",
+   "i": "2027-02-13",
+   "u": "https://secure.tickster.com/e8kkuxgb32a0wz6",
+   "s": "Skraeckoedlan, TIDAL WAVE, I Am Low"
+  },
+  {
    "a": "Hollywood Undead",
    "co": "Sverige",
    "c": "Göteborg",
@@ -3552,6 +3722,16 @@
    "d": "14 feb 2027",
    "i": "2027-02-14",
    "u": "https://www.ticketmaster.no/event/236831722?brand=no_livenation"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Slomosa",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "14 feb 2027",
+   "i": "2027-02-14",
+   "u": "https://www.ticketmaster.dk/event/111944685"
   },
   {
    "ad": "2026-12-16",
@@ -3675,6 +3855,27 @@
    "u": "https://secure.tickster.com/5z9e1zak8hnugz5"
   },
   {
+   "ad": "2026-12-18",
+   "a": "TX2",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Sort sal",
+   "d": "17 feb 2027",
+   "i": "2027-02-17",
+   "u": "https://www.ticketmaster.dk/event/1136634067?brand=dk_livenation",
+   "s": "Bailey Spinn"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "YONAKA",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Kollektivet Livet, Stadsgårdsterminalen",
+   "d": "17 feb 2027",
+   "i": "2027-02-17",
+   "u": "https://tickets.nortic.se/ticket/event/88923"
+  },
+  {
    "a": "Ugly Kid Joe",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3725,6 +3926,17 @@
    "i": "2027-02-18",
    "u": "https://secure.tickster.com/k95mjd2h382jmge",
    "s": "Hulkoff"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "The Halo Effect",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Saluhallen",
+   "d": "18 feb 2027",
+   "i": "2027-02-18",
+   "u": "https://secure.tickster.com/8lghzry7fg9f9g3",
+   "s": "Lacuna Coil, Omnium Gatherum"
   },
   {
    "a": "Riddarna",
@@ -4149,6 +4361,27 @@
    "d": "25 feb 2027",
    "i": "2027-02-25",
    "u": "https://www.ticketmaster.se/event/nessa-barrett-the-tough-love-tour-biljetter/468745488"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Frozen Soul",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Kollektivet Livet",
+   "d": "25 feb 2027",
+   "i": "2027-02-25",
+   "u": "https://kollektivetlivet.se/event/frozen-soul-darkest-hour-denial-of-life/",
+   "s": "Darkest Hour, Denial Of Life, Dethroned"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "The Velveteers",
+   "co": "Sverige",
+   "c": "Johanneshov",
+   "v": "Hus 7",
+   "d": "25 feb 2027",
+   "i": "2027-02-25",
+   "u": "https://billetto.se/e/the-velveteers-hus-7-biljetter-1993833?utm_campaign=websites&utm_content=SE+1971858&utm_medium=publishers&utm_source=billetto+advertising"
   },
   {
    "ad": "2026-12-16",
@@ -4609,6 +4842,27 @@
    "u": "https://www.billetlugen.dk/event/22380612/?affiliate=VGA"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Kamelot",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Slagthuset Saluhallen",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://secure.tickster.com/h82a81fu5wpype0"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Kamelot",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Saluhallen",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://secure.tickster.com/h82a81fu5wpype0",
+   "s": "Cyhra"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -4720,6 +4974,16 @@
    "u": "https://www.eventim.se/en/event/manowar-partille-arena-21192224/"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Manowar",
+   "co": "Sverige",
+   "c": "Partille",
+   "v": "Partille Arena",
+   "d": "15 mars 2027",
+   "i": "2027-03-15",
+   "u": "https://www.eventim.se/en/event/manowar-partille-arena-21192224/"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Silica Gel",
    "co": "Tyskland",
@@ -4781,6 +5045,17 @@
    "u": "https://secure.tickster.com/ab68nnjvw6r9wf8"
   },
   {
+   "ad": "2026-12-18",
+   "a": "King Buffalo",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "19 mars 2027",
+   "i": "2027-03-19",
+   "u": "https://www.ticketmaster.dk/event/385033461",
+   "s": "Spirit Mother"
+  },
+  {
    "a": "The Halo Effect",
    "s": "Lacuna Coil, Omnium Gatherum",
    "co": "Sverige",
@@ -4830,6 +5105,17 @@
    "d": "21 mars 2027",
    "i": "2027-03-21",
    "u": "https://biljetter.cirkus.se/sv/buyingflow/tickets/31724/129313/",
+   "s": "Lacuna Coil, Omnium Gatherum"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "The Halo Effect",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Nya Cirkus",
+   "d": "21 mars 2027",
+   "i": "2027-03-21",
+   "u": "https://www.livenation.se/en/event/the-halo-effect-european-tour-2027-stockholm-tickets-edp1679275",
    "s": "Lacuna Coil, Omnium Gatherum"
   },
   {
@@ -4922,6 +5208,16 @@
    "d": "24 mars 2027",
    "i": "2027-03-24",
    "u": "https://secure.tickster.com/zc64mxnf21k528u"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Palaye Royale",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Hamburger Börs",
+   "d": "24 mars 2027",
+   "i": "2027-03-24",
+   "u": "https://shop.showtic.se/3w8h1f0gr4ee5lz"
   },
   {
    "ad": "2026-12-16",
@@ -5222,6 +5518,17 @@
    "u": "https://www.ticketmaster.de/artist/1236?venueId=19843&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Wargasm",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Pumpehuset - Kransalen",
+   "d": "4 apr 2027",
+   "i": "2027-04-04",
+   "u": "https://www.ticketmaster.dk/event/795553702?brand=dk_livenation",
+   "s": "Tropic Gold"
+  },
+  {
    "ad": "2026-12-16",
    "a": "The Animals",
    "co": "Sverige",
@@ -5394,6 +5701,16 @@
    "i": "2027-04-15",
    "u": "https://secure.tickster.com/23h4efuvm6cwmd8",
    "s": "Iotunn, Todomal"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Moonspell",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "15 apr 2027",
+   "i": "2027-04-15",
+   "u": "https://www.monument031.com/event/moonspell-god-is-a-vampire-tour-gothenburg-15-4/"
   },
   {
    "ad": "2026-12-16",
@@ -5634,6 +5951,16 @@
    "d": "21 apr 2027",
    "i": "2027-04-21",
    "u": "https://www.ticketmaster.de/artist/18794?venueId=19003&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Siamese",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Kollektivet Livet, Stadsgårdsterminalen",
+   "d": "21 apr 2027",
+   "i": "2027-04-21",
+   "u": "https://tickets.nortic.se/ticket/event/88640"
   },
   {
    "a": "Mastodon",
@@ -6021,6 +6348,17 @@
    "d": "3 maj 2027",
    "i": "2027-05-03",
    "u": "https://www.ticketmaster.no/event/1687772540?brand=no_livenation"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Harakiri for the Sky",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Stora Scen",
+   "d": "3 maj 2027",
+   "i": "2027-05-03",
+   "u": "https://nortic.se/ticket/event/89912",
+   "s": "Afsky"
   },
   {
    "ad": "2026-12-16",
@@ -6465,6 +6803,17 @@
    "u": "https://www.monument031.com/event/stratovarious-fabio-liones-dawn-of-victory-2-6/"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Stratovarius",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "2 juni 2027",
+   "i": "2027-06-02",
+   "u": "https://www.monument031.com/event/stratovarious-fabio-liones-dawn-of-victory-2-6/",
+   "s": "Fabio Lione’s Dawn of Victory"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -6574,6 +6923,17 @@
    "d": "8 juni 2027",
    "i": "2027-06-08",
    "u": "https://www.livenation.dk/event/nekrogoblikon-københavn-tickets-edp1732956"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Killswitch Engage & Arch Enemy",
+   "co": "Danmark",
+   "c": "Århus C",
+   "v": "Train",
+   "d": "8 juni 2027",
+   "i": "2027-06-08",
+   "u": "https://www.ticketmaster.dk/event/655120619?camefrom=TRAIN&brand=dk_train",
+   "s": "Guilt Trip"
   },
   {
    "ad": "2026-12-16",
@@ -6821,6 +7181,16 @@
    "u": "https://www.ticketmaster.dk/event/418612942"
   },
   {
+   "ad": "2026-12-18",
+   "a": "The Interrupters",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Lille VEGA",
+   "d": "21 juni 2027",
+   "i": "2027-06-21",
+   "u": "https://www.ticketmaster.dk/event/418612942"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kreator",
    "co": "Sverige",
@@ -7035,6 +7405,16 @@
    "s": "Wolf Alice"
   },
   {
+   "ad": "2026-12-18",
+   "a": "ZZ Top",
+   "co": "Sverige",
+   "c": "Huskvarna",
+   "v": "Huskvarna Folkets Park",
+   "d": "1 juli 2027",
+   "i": "2027-07-01",
+   "u": "https://secure.tickster.com/zv0x9g33538vv90"
+  },
+  {
    "ad": "2026-12-16",
    "a": "D-A-D",
    "co": "Sverige",
@@ -7104,6 +7484,16 @@
    "d": "3 juli 2027",
    "i": "2027-07-03",
    "u": "https://secure.tickster.com/lt983fh97nnyre2"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "ZZ Top",
+   "co": "Danmark",
+   "c": "Frederiksberg",
+   "v": "Falkonersalen",
+   "d": "3 juli 2027",
+   "i": "2027-07-03",
+   "u": "https://www.ticketmaster.dk/artist/2289?venueId=4997&brand=dk_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -7201,6 +7591,16 @@
    "co": "Sverige",
    "c": "Göteborg",
    "v": "Liseberg",
+   "d": "29 juli 2027",
+   "i": "2027-07-29",
+   "u": "https://secure.tickster.com/nunhzba7kfbpcef"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "The Hives",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Stora Scenen",
    "d": "29 juli 2027",
    "i": "2027-07-29",
    "u": "https://secure.tickster.com/nunhzba7kfbpcef"
@@ -7536,6 +7936,17 @@
    "u": "https://via.ritzau.dk/pressemeddelelse/15267291/meshuggah-i-kb-hallen-2027"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Meshuggah",
+   "co": "Danmark",
+   "c": "Frederiksberg",
+   "v": "K.B. Hallen",
+   "d": "29 sep 2027",
+   "i": "2027-09-29",
+   "u": "https://www.billetlugen.dk/event/22367359/?affiliate=LN8",
+   "s": "Periphery, Vildhjarta"
+  },
+  {
    "ad": "2026-12-16",
    "a": "The Mission",
    "co": "Sverige",
@@ -7575,6 +7986,16 @@
    "u": "https://www.ticketmaster.se/event/till-lindemann-%7C-world-tour-2027-biljetter/451852340"
   },
   {
+   "ad": "2026-12-18",
+   "a": "Till Lindemann",
+   "co": "Sverige",
+   "c": "Partille",
+   "v": "Partille Arena",
+   "d": "8 okt 2027",
+   "i": "2027-10-08",
+   "u": "https://www.ticketmaster.se/event/till-lindemann-%7C-world-tour-2027-biljetter/451852340"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
@@ -7602,6 +8023,17 @@
    "d": "12 okt 2027",
    "i": "2027-10-12",
    "u": "https://via.ritzau.dk/pressemeddelelse/15267291/meshuggah-i-kb-hallen-2027"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Within Temptation",
+   "co": "Danmark",
+   "c": "Frederiksberg",
+   "v": "K.B. Hallen",
+   "d": "12 okt 2027",
+   "i": "2027-10-12",
+   "u": "https://www.billetlugen.dk/event/22426717/?affiliate=LN2",
+   "s": "Lacuna Coil"
   },
   {
    "ad": "2026-12-16",
@@ -7782,6 +8214,16 @@
    "u": "https://secure.tickster.com/c1k9au3d96ydjac"
   },
   {
+   "ad": "2026-12-18",
+   "a": "HENGE",
+   "co": "Sverige",
+   "c": "Johanneshov",
+   "v": "Slaktkyrkan",
+   "d": "13 nov 2027",
+   "i": "2027-11-13",
+   "u": "https://billetto.se/e/henge-slaktkyrkan-biljetter-2028081?utm_campaign=websites&utm_content=SE+1971858&utm_medium=publishers&utm_source=billetto+advertising"
+  },
+  {
    "a": "Bruce Dickinson",
    "co": "Sverige",
    "c": "Stockholm",
@@ -7912,6 +8354,17 @@
    "d": "12 dec 2027",
    "i": "2027-12-12",
    "u": "https://www.ticketmaster.se/event/powerwolf-moral--madness-world-tour-biljetter/1197033556"
+  },
+  {
+   "ad": "2026-12-18",
+   "a": "Powerwolf",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Scandinavium",
+   "d": "12 dec 2027",
+   "i": "2027-12-12",
+   "u": "https://www.ticketmaster.se/event/1197033556",
+   "s": "Apocalyptica, Majestica"
   },
   {
    "ad": "2026-12-16",
@@ -8518,22 +8971,25 @@
   "The Hawkins": "39t8rOgHVWtzD0782bDAjs",
   "Dead By April & Memphis May Fire": "2otRZcOVNcmdkZ5nEoogy6",
   "Nekrogoblikon": "3FILKvtNoiEfCJO9qVNCNF",
-  "Ian Paice": "2gNdXbhyIbXHWvurrlrUAq"
+  "Ian Paice": "2gNdXbhyIbXHWvurrlrUAq",
+  "Pendulum": "7MqnCTCAX6SsIYYdJCQj9B",
+  "Cyhra": "6tkhw6PSVw7b2M7h5fLBLE",
+  "Killswitch Engage & Arch Enemy": "37394IP6uhnjIpsawpMu4l"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
   "Five Finger Death Punch": "Groove metal / Alternativ metal",
   "Uncle Acid & the Deadbeats": "Doom / psykedelisk rock",
   "Whitechapel": "Deathcore",
-  "Kamelot": "Power / symfonisk metal",
+  "Kamelot": "Power metal / Progressiv metal",
   "The Halo Effect": "Melodisk death metal",
-  "Mastodon": "Progressiv sludge metal",
+  "Mastodon": "Sludge metal / Progressiv metal",
   "In Flames & Trivium": "Melodisk death metal / metalcore",
   "Judas Priest & In Flames (Göteborg Brinner)": "Heavy metal / melodisk death metal",
-  "Meshuggah": "Progressiv extrem metal",
+  "Meshuggah": "Djent",
   "Till Lindemann": "Industrial / Neue Deutsche Härte",
   "Within Temptation": "Symfonisk metal",
-  "Orden Ogan": "Power metal",
+  "Orden Ogan": "Power metal / Folkmetal",
   "Tarja": "Traditional heavy metal",
   "Carcass": "Goregrind / Melodisk death metal",
   "Megadeth": "Thrash metal",
@@ -8542,7 +8998,7 @@
   "Daughtry": "Post-grunge / hårdrock",
   "Foo Fighters": "Post-grunge / Alternativ rock / Hårdrock",
   "Scorpions": "Hårdrock",
-  "Nickelback": "Post-grunge / hårdrock",
+  "Nickelback": "Post-grunge / Alternativ rock / Hårdrock",
   "Cannibal Corpse": "Death metal",
   "Dream Theater": "Progressiv metal / Progressiv rock",
   "Bruce Dickinson": "Heavy metal",
@@ -8558,22 +9014,22 @@
   "Enslaved": "Black metal / Progressiv metal",
   "Elder": "Stonermetal",
   "Ugly Kid Joe": "Hårdrock / Alternativ metal",
-  "Lamb of God": "Groove metal",
-  "Saxon": "Heavy metal (NWOBHM)",
+  "Lamb of God": "Groove metal / Metalcore",
+  "Saxon": "Heavy metal",
   "Rush: Fifty Something": "Progressiv rock",
-  "Ministry": "Industrial metal",
+  "Ministry": "Thrash metal / Industrial metal",
   "ZZ Top": "Blues / hårdrock",
   "The Dead Daisies": "Hårdrock",
   "Good Charlotte": "Pop-punk",
-  "Manowar": "Heavy metal / Power metal",
-  "Moonspell": "Gothic metal",
-  "Memphis May Fire": "Metalcore",
+  "Manowar": "Power metal / Traditional heavy metal",
+  "Moonspell": "Gotisk metal",
+  "Memphis May Fire": "Alternativ metal / Metalcore / Nu metal",
   "Stratovarius": "Power metal",
   "Heilung": "Neo-folk / ritualistisk folk",
-  "Kanonenfieber": "Krigs-/black death metal",
+  "Kanonenfieber": "Death metal / Melodisk black metal",
   "Graveyard & Blues Pills": "Hård bluesrock",
   "Greta Van Fleet": "Bluesrock / Hårdrock",
-  "Palaye Royale": "Alternativ rock / Garagerock",
+  "Palaye Royale": "Indierock / Garagerock / Glamrock",
   "Signs of the Swarm": "Deathcore",
   "Dirty Honey": "Bluesrock / Hårdrock",
   "Catch Your Breath": "Alternativ rock",
@@ -8581,10 +9037,10 @@
   "Slomosa": "Stonerrock",
   "TX2": "Alternativ rock / emo",
   "Bernth": "Progressiv metal (gitarrist)",
-  "Ocean Grove": "Nu metal / alternativ rock",
+  "Ocean Grove": "Alternativ metal / Nu metal",
   "Kalandra": "Nordisk folk / art rock",
-  "Mallory Knox": "Alternativ rock / Posthardcore",
-  "King Buffalo": "Psykedelisk rock",
+  "Mallory Knox": "Alternativ rock",
+  "King Buffalo": "Heavy psych",
   "Wargasm": "Nu metal / punk",
   "Harakiri for the Sky": "Post-black metal",
   "Aktiv Dödshjelp": "Punk",
@@ -8604,35 +9060,35 @@
   "Uncle Acid & The Deadbeats": "Doom / psykedelisk rock",
   "KALEO": "Alternativ rock",
   "Bokassa": "Hardcore punk / Stonerrock",
-  "Nick Cave": "Alternativ rock",
-  "Neurosis": "Hardcore punk",
+  "Nick Cave": "Alternativ rock / Garagerock / Gotisk rock",
+  "Neurosis": "Sludge metal / Hardcore punk",
   "Smash Into Pieces": "Alternativ metal",
-  "Prince Daddy": "Posthardcore",
-  "Rush": "Heavy metal / Progressiv rock",
+  "Prince Daddy": "Poppunk / Emo / Post-hardcore",
+  "Rush": "Alternativ rock / Hårdrock / Progressiv rock",
   "Takida": "Alternativ rock",
   "Big Country": "Alternativ rock",
   "De Staat": "Alternativ rock",
-  "Royal Republic": "Alternativ rock / Garagerock",
+  "Royal Republic": "Alternativ rock / Garagerock / Hårdrock",
   "Sivert Høyem": "Alternativ rock",
-  "Mass Of The Fermenting Dregs": "Alternativ rock / Posthardcore",
+  "Mass Of The Fermenting Dregs": "Alternativ rock",
   "Imminence": "Metalcore",
   "Gutalax": "Goregrind",
   "HENGE": "Experimental rock",
   "Frantic Amber": "Melodisk death metal",
   "Grade 2": "Street punk",
   "Dweezil Zappa": "Psykedelisk rock",
-  "Rod Stewart": "Rhythm and blues / Bluesrock",
+  "Rod Stewart": "Bluesrock / New wave",
   "Eivør": "Folkmetal",
   "Lars Winnerbäck": "Rock",
   "Melrose Avenue": "Punk metal",
   "In Flames": "Melodisk death metal / Alternativ metal",
-  "Katatonia": "Alternativ metal",
-  "Quicksand": "Alternativ metal",
+  "Katatonia": "Alternativ metal / Doom metal / Gotisk metal",
+  "Quicksand": "Alternativ metal / Post-hardcore",
   "Dead By April": "Melodisk metalcore / Alternativ metal",
   "Judas Priest": "Traditional heavy metal",
-  "Robert Plant": "Heavy metal / Bluesrock",
+  "Robert Plant": "Bluesrock / Hårdrock / Psykedelisk rock",
   "Iron Savior": "Power metal",
-  "Mustasch": "Heavy metal / Stonermetal",
+  "Mustasch": "Hårdrock / Stonerrock",
   "Cult Of Luna": "Postmetal",
   "Saga": "Progressiv rock",
   "Hammerfall": "Epic heavy metal / Power metal",
@@ -8657,7 +9113,7 @@
   "Revocation": "Thrash metal",
   "Floor Jansen": "Symfonisk metal",
   "Simple Plan": "Pop-punk",
-  "Killswitch Engage": "Melodic metalcore",
+  "Killswitch Engage": "Melodisk metalcore",
   "The Sisters of Mercy": "Postpunk",
   "The Velveteers": "Alternativ rock",
   "UK Subs": "Hardcore punk",
@@ -8669,7 +9125,7 @@
   "The Flower Kings": "Progressiv rock",
   "Thundermother": "Hårdrock",
   "Siamese": "Alternativ metal",
-  "Mork": "Symfonisk metal",
+  "Mork": "Black metal / Symfonisk metal",
   "Hellripper": "Speed metal / Black metal",
   "Spiders": "Hårdrock / Garagerock",
   "Party Cannon": "Grindcore",
@@ -8701,18 +9157,18 @@
   "Boundaries": "Metal",
   "Sparzanza": "Metal",
   "Fall Out Boy": "Poppunk / Alternativ rock",
-  "Pierce The Veil": "Hardcore punk",
+  "Pierce The Veil": "Poppunk / Alternativ rock / Emo",
   "Bon Jovi": "Glam metal / Arenarock",
-  "Metal Church": "Heavy metal / Thrash metal",
+  "Metal Church": "Power metal / Thrash metal",
   "Staind": "Heavy metal / Alternativ metal",
-  "Mötley Crüe": "Heavy metal / Glam metal",
-  "Royal Blood": "Bluesrock",
+  "Mötley Crüe": "Glam metal",
+  "Royal Blood": "Bluesrock / Hårdrock",
   "Tarja Turunen": "Traditional heavy metal",
   "Thirty Seconds To Mars": "Alternativ rock",
-  "Kings of Leon": "Alternativ rock / Indierock",
-  "Oasis": "Alternativ rock / Indierock",
+  "Kings of Leon": "Alternativ rock",
+  "Oasis": "Indierock",
   "She Wants Revenge": "Postpunk revival",
-  "Karnivool": "Alternativ metal",
+  "Karnivool": "Alternativ metal / Alternativ rock / Progressiv metal",
   "Northlane": "Hardcore punk",
   "Marilyn Manson": "Alternativ metal",
   "The Animals": "Rhythm and blues / Psykedelisk rock",
@@ -8725,14 +9181,14 @@
   "Love": "Rock",
   "Eclipse": "Hårdrock",
   "250kg Kärlek": "Nu metal",
-  "ROMES": "Alternativ rock",
+  "ROMES": "Alternativ rock / Hårdrock",
   "Bonafide": "Hårdrock",
   "Korslagda": "Rock",
   "Beaks": "Alternativ rock / Postpunk",
   "Black River Delta": "Rock",
   "In Color": "Alternativ rock",
   "Kenneth": "Rock",
-  "Portrait": "Dance",
+  "Portrait": "Heavy metal",
   "Shitkid": "Rock",
   "Sofie svensson": "Rock",
   "The Grogans": "Alternativ rock",
@@ -8744,7 +9200,8 @@
   "Mikkey Dee": "Hårdrock",
   "Nekrogoblikon": "Melodisk death metal / Folkmetal",
   "Sportlov": "Black metal",
-  "Thorbjørn Risager": "Rock"
+  "Thorbjørn Risager": "Rock",
+  "Bullet For My Valentine": "Melodisk metalcore / Screamo / Emo"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -9845,6 +10302,11 @@
    "Step Inside This House",
    "Good News",
    "Already Gone"
+  ],
+  "Bullet For My Valentine": [
+   "Tears Don't Fall",
+   "Your Betrayal",
+   "All These Things I Hate (Revolve Around Me)"
   ]
  },
  "CO": {
@@ -10183,6 +10645,94 @@
   "Århus C": [
    56.16,
    10.2
+  ],
+  "Kiruna": [
+   67.82,
+   20.33
+  ],
+  "Johanneshov": [
+   59.29,
+   18.08
+  ],
+  "Baunatal": [
+   51.26,
+   9.41
+  ],
+  "Bergen": [
+   60.39,
+   5.33
+  ],
+  "Dresden": [
+   51.05,
+   13.74
+  ],
+  "Halle Westfalen": [
+   52.04,
+   8.34
+  ],
+  "Halmstad": [
+   56.67,
+   12.86
+  ],
+  "Hammarö": [
+   59.32,
+   13.55
+  ],
+  "Helsingborg": [
+   56.04,
+   12.7
+  ],
+  "Järfälla": [
+   59.42,
+   17.83
+  ],
+  "Karkkila": [
+   60.54,
+   24.21
+  ],
+  "Kouvola": [
+   60.87,
+   26.7
+  ],
+  "Kurikka": [
+   62.62,
+   22.4
+  ],
+  "Magdeburg": [
+   52.13,
+   11.64
+  ],
+  "Nürnberg": [
+   49.45,
+   11.08
+  ],
+  "Oulu": [
+   65.01,
+   25.47
+  ],
+  "Partille": [
+   57.73,
+   12.12
+  ],
+  "Salem": [
+   53.66,
+   10.83
+  ],
+  "Salo": [
+   60.29,
+   23.27
+  ],
+  "Vantaa": [
+   60.29,
+   25.04
+  ],
+  "Wiesbaden": [
+   50.08,
+   8.24
+  ],
+  "Örnsköldsvik": [
+   63.29,
+   18.72
   ]
  },
  "FC": {
@@ -10690,7 +11240,8 @@
   "Huggorm": "cirka 19 000",
   "NECKBREAKKER": "cirka 11 000",
   "Nekrogoblikon": "cirka 143 000",
-  "Mikkey Dee": "cirka 1 000"
+  "Mikkey Dee": "cirka 1 000",
+  "Bullet For My Valentine": "cirka 6,2 miljoner"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -10991,7 +11542,8 @@
   "The Dahmers": "https://cdn-images.dzcdn.net/images/artist/38d26b9fcf4c4d1a6be8ab9e62a3f37c/500x500-000000-80-0-0.jpg",
   "The Good The Bad and The Zugly": "https://cdn-images.dzcdn.net/images/artist/f61f276f1e949a480dd42151f83e8667/500x500-000000-80-0-0.jpg",
   "The Headlines": "https://cdn-images.dzcdn.net/images/artist/90ef48d3b838a05a80cd0f084c83df8e/500x500-000000-80-0-0.jpg",
-  "Thorbjørn Risager": "https://cdn-images.dzcdn.net/images/artist/811d3f3562e0368829ebeb1f1e712c90/500x500-000000-80-0-0.jpg"
+  "Thorbjørn Risager": "https://cdn-images.dzcdn.net/images/artist/811d3f3562e0368829ebeb1f1e712c90/500x500-000000-80-0-0.jpg",
+  "Bullet For My Valentine": "https://i.scdn.co/image/ab6761610000e5eb2920e1ec5d3798d9be3b3f18"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -11520,7 +12072,8 @@
   "The Good The Bad and The Zugly": "Norge",
   "The Headlines": "Sverige",
   "Nekrogoblikon": "USA",
-  "Thorbjørn Risager": "Danmark"
+  "Thorbjørn Risager": "Danmark",
+  "Bullet For My Valentine": "Storbritannien"
  },
  "RA": {
   "Afsky": [
@@ -11633,7 +12186,7 @@
    "Motionless In White",
    "Escape the Fate",
    "Bring Me The Horizon",
-   "Breaking Benjamin"
+   "I Prevail"
   ],
   "Cannibal Corpse": [
    "Dying Fetus",
@@ -13279,6 +13832,14 @@
    "Jonny Lang",
    "Justin Johnson",
    "Samantha Fish"
+  ],
+  "Bullet For My Valentine": [
+   "Killswitch Engage",
+   "Asking Alexandria",
+   "Motionless In White",
+   "Escape the Fate",
+   "Bring Me The Horizon",
+   "I Prevail"
   ]
  },
  "RA_datum": {
@@ -13295,7 +13856,7 @@
   "Boundaries": "2026-12-17",
   "Bruce Dickinson": "2026-12-16",
   "Bryan Adams": "2026-12-17",
-  "Bullet for My Valentine": "2026-12-16",
+  "Bullet for My Valentine": "2026-12-18",
   "Cannibal Corpse": "2026-12-16",
   "Carcass": "2026-12-16",
   "Catch Your Breath": "2026-12-16",
@@ -13512,7 +14073,8 @@
   "The Dahmers": "2026-12-18",
   "The Good The Bad and The Zugly": "2026-12-18",
   "The Headlines": "2026-12-18",
-  "Thorbjørn Risager": "2026-12-18"
+  "Thorbjørn Risager": "2026-12-18",
+  "Bullet For My Valentine": "2026-12-18"
  },
  "WP": {
   "Afsky": {
@@ -15506,6 +16068,15 @@
    "n": "2026-12-18"
   },
   "When Copenhell Freezes Over": {
+   "t": "2026-12-18"
+  },
+  "Bullet For My Valentine": {
+   "q": "Q485385",
+   "d": "Musikband",
+   "sv": true,
+   "y": 1998,
+   "o": "Bridgend",
+   "w": "https://sv.wikipedia.org/wiki/Bullet_for_My_Valentine",
    "t": "2026-12-18"
   }
  },
