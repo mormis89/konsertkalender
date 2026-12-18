@@ -189,6 +189,8 @@ jobs:
           path: .
       - name: Hämta nya konserter och bygg data.js
         env:
+          BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
+          BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
         run: python3 -u verktyg/konsert.py auto   # -u: loggen visas direkt, inte först när jobbet är klart
       - name: Validera kalenderdata före avisering och sparning
@@ -266,7 +268,7 @@ jobs:
 
   publicera:
     needs: uppdatera
-    if: always() && (needs.uppdatera.result == 'success' || needs.uppdatera.result == 'skipped')
+    if: always() && (needs.uppdatera.result == 'success' || (github.event_name == 'push' && needs.uppdatera.result == 'skipped'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
