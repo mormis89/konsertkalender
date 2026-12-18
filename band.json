@@ -171,7 +171,7 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "spotify": "5IRFMGI8aEtZdN07OYrBZc",
-  "genre": "Symfonisk metal",
+  "genre": "Traditional heavy metal",
   "mbid": "1fd8c24b-eaf3-4ee2-9931-b8130099d789",
   "wikidata": "Q484540",
   "land": "Finland",
@@ -180,7 +180,8 @@
   "hamtad": "2026-12-17",
   "mb_land_kod": "FI",
   "mb_omrade": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
-  "mb_deezer": 110592
+  "mb_deezer": 110592,
+  "genre_data": null
  },
  "Cannibal Corpse": {
   "lyssnare": 603211,
@@ -259,7 +260,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "7jy3rLJdDQY21OgRLCZ9sD",
-  "genre": "Alternativ rock",
+  "genre": "Alternativ rock / Post-grunge",
   "mbid": "67f66c07-6e61-4026-ade5-7e782fad3a5d",
   "land": "USA",
   "mb_deezer": 566,
@@ -353,7 +354,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "0XBRd3N11rCbh0s8qHf41m",
-  "genre": "Hårdrock",
+  "genre": "Hårdrock / Bluesrock",
   "mbid": "de7ecc1f-487c-4ef9-8a0c-c18146c309c4",
   "land": "USA",
   "mb_deezer": 14452019,
@@ -422,7 +423,10 @@
   "mbid": "2819381b-b981-4b71-a744-ce32c0a9f4d6",
   "land": "Österrike",
   "mb_deezer": 59741432,
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Ocean Grove": {
   "lyssnare": 130403,
@@ -451,7 +455,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "7bHTSvk96ULRLZPZr1SoCZ",
-  "genre": "Alternativ rock",
+  "genre": "Alternativ rock / Posthardcore",
   "mbid": "94281561-7c6a-48ac-9c71-8f09ce8255ce",
   "land": "Storbritannien",
   "mb_deezer": 632970,
@@ -613,7 +617,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "4CzUzn54Cp9TQr6a7JIlMZ",
-  "genre": "Heavy metal",
+  "genre": "Heavy metal / Power metal",
   "mbid": "00eeed6b-5897-4359-8347-b8cd28375331",
   "wikidata": "Q156049",
   "land": "USA",
@@ -665,7 +669,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "4NpFxQe2UvRCAjto3JqlSl",
-  "genre": "Hårdrock",
+  "genre": "Hårdrock / Bluesrock",
   "mbid": "0be22557-d8c7-4706-a531-625c4c570162",
   "land": "USA",
   "mb_deezer": 5674606,
@@ -678,7 +682,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "0hAd6zwEgt9ILuMDY1prcI",
-  "genre": "Alternativ rock",
+  "genre": "Alternativ rock / Garagerock",
   "mbid": "669b08a0-2144-4800-a446-1522cfef228c",
   "land": "USA",
   "mb_deezer": 4029489,
@@ -722,7 +726,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "3XsgWn63EnA4wYZBjVyxjf",
-  "genre": "Hårdrock",
+  "genre": "Hårdrock / Alternativ metal",
   "mbid": "91f32a6b-fc11-45b6-a243-4dd90eaee781",
   "land": "USA",
   "mb_deezer": 5765,
@@ -766,7 +770,16 @@
   "hamtad": "2026-12-16",
   "deezer_fans": 22012,
   "deezer_id": 4790763,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "hard rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  }
  },
  "Killswitch Engage & Arch Enemy": {
   "lyssnare": 3700000,
@@ -789,7 +802,10 @@
   "mbid": "dcf56211-544a-43fd-9d0b-5128d6fe69da",
   "land": "Norge",
   "mb_deezer": null,
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Riddarna": {
   "lyssnare": 12122,
@@ -811,7 +827,7 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "spotify": "51Blml2LZPmy7TTiAg47vQ",
-  "genre": "Rock",
+  "genre": "Rock / Postpunk",
   "deezer_fans": 7402611,
   "deezer_id": 163,
   "deezer_datum": "2026-12-16",
@@ -842,7 +858,7 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "spotify": "3Z02hBLubJxuFJfhacLSDc",
-  "genre": "Rock / pop",
+  "genre": "Rock / pop / New wave",
   "deezer_fans": 1766875,
   "deezer_id": 170,
   "deezer_datum": "2026-12-16",
@@ -933,7 +949,7 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "spotify": "7jdFEYD2LTYjfwxOdlVjmc",
-  "genre": "Alternativ rock",
+  "genre": "Alternativ rock / Bluesrock",
   "deezer_fans": 275140,
   "deezer_id": 1138351,
   "deezer_datum": "2026-12-16",
@@ -965,7 +981,8 @@
   "mbid": "31745282-b1ea-4d62-939f-226b14d68e7c",
   "mb_deezer": 120,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre": "Melodisk death metal"
  },
  "Trivium": {
   "spotify": "278ZYwGhdK6QTzE3MFePnP",
@@ -977,7 +994,8 @@
   "genre_kalla": "wikidata+taggar",
   "mb_deezer": 1245,
   "hamtad": "2026-12-16",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Metalcore"
  },
  "Judas Priest": {
   "spotify": "2tRsMl4eGxwoNabM08Dm4I",
@@ -991,7 +1009,8 @@
   "kalla": "spotapi",
   "mb_deezer": 533,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre": "Traditional heavy metal"
  },
  "Amon Amarth": {
   "spotify": "3pulcT2wt7FEG10lQlqDJL"
@@ -1243,7 +1262,17 @@
   "lyssnare": 70961,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "thrash metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Thrash metal"
  },
  "Blue Medusa": {
   "spotify": "4BMOQ1GSXhTvuv6a05wk7z"
@@ -1374,7 +1403,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "musicbrainz"
+  "genre_kalla": "musicbrainz",
+  "genre": "Punkrock"
  },
  "Coilguns": {
   "spotify": "02NSYcRNKSTchMm72ZigOH"
@@ -1383,7 +1413,24 @@
   "spotify": "0w1whdVkZF19ZwRaHQp07h"
  },
  "Comastatic": {
-  "spotify": "4KValadymb1TlvrjeHYLXF"
+  "spotify": "4KValadymb1TlvrjeHYLXF",
+  "mbid": "1faf3544-60b9-450d-80d4-a6b054192484",
+  "mb_land_kod": "CH",
+  "mb_omrade": "1333ff06-8e3d-3c8e-9f3a-13a2a38b41df",
+  "mb_deezer": null,
+  "land": "Schweiz",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 55577,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "deezer_fans": 265,
+  "deezer_id": 212252347,
+  "deezer_datum": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Combichrist": {
   "spotify": "5556RAgwP70PnXbaUTGNbR"
@@ -1392,7 +1439,11 @@
   "spotify": "67f7GZXNMGRn98lqrtIdrN"
  },
  "Conan": {
-  "spotify": "11tiA94VlUZOUTVCdQYw3a"
+  "spotify": "11tiA94VlUZOUTVCdQYw3a",
+  "lyssnare": 45048,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
  },
  "Condkoi": {
   "spotify": "2izoqwQMMTJYTV1zHPT0eZ"
@@ -1464,7 +1515,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Hårdrock / Bluesrock"
  },
  "Damantra": {
   "spotify": "7oTrVzkmUKvoEKWidkCKqV"
@@ -1492,7 +1544,17 @@
   "lyssnare": 5003,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "3f80bed4-3807-4423-90ba-a2dae0de8c72",
+  "mb_land_kod": "IT",
+  "mb_omrade": "c6500277-9a3d-349b-bf30-41afdbf42add",
+  "mb_deezer": 15232545,
+  "land": "Italien",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Killswitch Engage": {
   "spotify": "37394IP6uhnjIpsawpMu4l",
@@ -1503,7 +1565,8 @@
   "kalla": "spotapi",
   "mb_deezer": 2124,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre": "Melodic metalcore"
  },
  "Rush": {
   "spotify": "2Hkut4rAAyrQxRdof7FVJq",
@@ -1515,7 +1578,8 @@
   "mb_deezer": 8686,
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-16",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Progressiv rock"
  },
  "Graveyard": {
   "spotify": "0hU5urLse5h1Z0b4zQkovL",
@@ -1533,7 +1597,8 @@
   "mb_deezer": 278887,
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-16",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Hårdrock / Stonerrock"
  },
  "Blues Pills": {
   "spotify": "2lmQ4CUnjmLIIfnwZdRmMY"
@@ -1550,7 +1615,11 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "musicbrainz",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "status": "natfel"
+  },
+  "genre": "Atmosfärisk black metal"
  },
  "Sylosis": {
   "spotify": "2RiGIRDi4GoJpDbjDnPVJl"
@@ -1606,7 +1675,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Alternativ metal"
  },
  "Jethro Tull": {
   "genre": "Progressiv rock",
@@ -1655,7 +1725,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Metalcore"
  },
  "Angus": {
   "deezer_fans": 511,
@@ -1714,12 +1785,27 @@
   "land": "Sverige",
   "land_datum": "2026-12-17",
   "land_kalla": "musicbrainz",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rock"
  },
  "Impurity": {
   "deezer_fans": 7,
   "deezer_id": 14248265,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "de7d5a3d-2bb1-44d6-a7ff-82bc92a98faa",
+  "mb_land_kod": "SE",
+  "mb_omrade": "1127ddc2-eab3-4662-8718-6adbdeea3b10",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 587,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "With Love": {
   "deezer_fans": 49,
@@ -1734,7 +1820,14 @@
  "Maiden Sweden": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Poseidon": {
   "deezer_fans": 71,
@@ -1764,7 +1857,21 @@
  "Bowhead": {
   "deezer_fans": 4,
   "deezer_id": 70176092,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "6aed89eb-ee7a-4659-9f54-64d12eab7301",
+  "mb_land_kod": "SE",
+  "mb_omrade": "fb3459e9-3ebe-448a-8395-f3abfc0306df",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 12,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Nationalteaterns Rockorkester": {
   "deezer_fans": 0,
@@ -1789,7 +1896,17 @@
   "lyssnare": 12413,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "b88ce39a-60e3-4e4e-8bf7-3b920e448ab2",
+  "mb_land_kod": "AU",
+  "mb_omrade": "3f179da4-83c6-4a28-a627-e46b4a8ff1ed",
+  "mb_deezer": null,
+  "land": "Australien",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Kent Wennman": {
   "deezer_fans": 1,
@@ -1804,7 +1921,23 @@
  "Weapon": {
   "deezer_fans": 838,
   "deezer_id": 309711,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null,
+  "lyssnare": 87,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "death metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Death metal"
  },
  "Funeral": {
   "deezer_fans": 1762,
@@ -1818,7 +1951,8 @@
   "lyssnare": 8219,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Doom metal"
  },
  "Cult Of Luna": {
   "deezer_fans": 29652,
@@ -1831,7 +1965,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Postmetal"
  },
  "Svart Katt": {
   "deezer_fans": 103,
@@ -1846,12 +1981,28 @@
  "Nukies": {
   "deezer_fans": 1,
   "deezer_id": 269786932,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Alternativ rock"
  },
  "Phantoms of Lillsjön": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Rocket 88": {
   "deezer_fans": 99,
@@ -1901,7 +2052,17 @@
   "lyssnare": 547,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "218787d3-7ba5-4bd5-9e06-cf75ad729465",
+  "mb_land_kod": "SE",
+  "mb_omrade": "1127ddc2-eab3-4662-8718-6adbdeea3b10",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Paatos": {
   "deezer_fans": 1212,
@@ -1916,7 +2077,17 @@
   "lyssnare": 224,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "670d9618-aa6b-49c6-b391-33957414c9c3",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 14588139,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Eternal Evil": {
   "deezer_fans": 169,
@@ -1926,7 +2097,17 @@
   "lyssnare": 2946,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "717df44a-691b-4fe2-8be1-ebdd9a70af83",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 89541162,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Artillery": {
   "deezer_fans": 6553,
@@ -1941,7 +2122,17 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "thrash metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Thrash metal"
  },
  "Alpaca Haze": {
   "deezer_fans": 4,
@@ -1951,7 +2142,17 @@
   "lyssnare": 85,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "d0adeefe-07a8-4c54-9a37-7f7c846b6a1b",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Köttgrottorna": {
   "deezer_fans": 111,
@@ -1961,12 +2162,30 @@
   "lyssnare": 22284,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "8ccca21a-8c23-4554-8230-2e5339fa1b20",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 1664877,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Fem Förkrympta Förhudar": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "BoH and the Närmast Sörjande": {
   "deezer_fans": 0,
@@ -2012,12 +2231,45 @@
   "lyssnare": 41174,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "8382718b-c4e2-4200-8667-5b845b5da6ac",
+  "mb_land_kod": "US",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 1165325,
+  "wikidata": "Q551619",
+  "land": "USA",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "heavy metal music",
+    "progressive metal",
+    "heavy metal music",
+    "progressive metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Progressiv metal"
  },
  "Lechery": {
   "deezer_fans": 121,
   "deezer_id": 1129580,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "heavy metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Heavy metal"
  },
  "Iron Savior": {
   "deezer_fans": 9731,
@@ -2031,12 +2283,27 @@
   "mb_deezer": 13056,
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Power metal"
  },
  "Radar": {
   "deezer_fans": 1207,
   "deezer_id": 61373,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a1764f62-9ab4-4ddb-a08a-59b7382a919b",
+  "mb_land_kod": "SE",
+  "mb_omrade": "8f6c316e-9924-48ea-967b-16757dd82399",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 68,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Tyrann": {
   "deezer_fans": 166,
@@ -2051,7 +2318,25 @@
   "lyssnare": 13742,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "bf794a26-aff2-46ca-8c99-dd4c0dea9965",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 1158824,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "progressive rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Progressiv rock"
  },
  "Kongh": {
   "deezer_fans": 741,
@@ -2061,7 +2346,11 @@
   "lyssnare": 1599,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "91b04e12-dcef-4c5e-b3d6-aa56a6f87106",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Hostilia": {
   "deezer_fans": 46,
@@ -2071,7 +2360,17 @@
   "lyssnare": 3059,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "ecc3fa23-2855-4656-826c-e1340de79dbe",
+  "mb_land_kod": "SE",
+  "mb_omrade": "8f6c316e-9924-48ea-967b-16757dd82399",
+  "mb_deezer": 155944902,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "KNOGJÄRN": {
   "deezer_fans": 340,
@@ -2081,12 +2380,31 @@
   "lyssnare": 31330,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Metal"
  },
  "Hotet": {
   "deezer_fans": 3,
   "deezer_id": 59525572,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "fc0474f0-8143-4696-bf70-06124807ed26",
+  "mb_spotify": "7yrCM9FnavpkgSJdC3iabR",
+  "spotify": "7yrCM9FnavpkgSJdC3iabR",
+  "lyssnare": 25,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Hellbound": {
   "deezer_fans": 174,
@@ -2096,7 +2414,17 @@
   "lyssnare": 12850,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Elektroniskt"
  },
  "Methane": {
   "deezer_fans": 479,
@@ -2106,12 +2434,29 @@
   "lyssnare": 4240,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "f8d66e40-c856-40de-b52d-9f08a94dba6a",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 5796784,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Hetfieldz": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "The Cruisers": {
   "deezer_fans": 106,
@@ -2126,7 +2471,20 @@
   "lyssnare": 3281,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "groove metal",
+    "doom metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Groove metal / Doom metal"
  },
  "The Midnight Special": {
   "deezer_fans": 124,
@@ -2136,7 +2494,15 @@
  "When Copenhell Freezes Over": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Too Many Zooz": {
   "deezer_fans": 39267,
@@ -2151,7 +2517,16 @@
   "lyssnare": 3648,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Taake": {
   "deezer_fans": 14594,
@@ -2165,7 +2540,8 @@
   "lyssnare": 26369,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Black metal"
  },
  "Floor Jansen": {
   "deezer_fans": 22813,
@@ -2178,12 +2554,27 @@
   "kalla": "spotapi",
   "mb_deezer": 4966005,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Symfonisk metal"
  },
  "Märvel": {
   "deezer_fans": 1115,
   "deezer_id": 403034,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "a6fef3f3-60d2-4454-99ca-e9f87840251e",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 9707,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "The Dire Straits Experience": {
   "deezer_fans": 0,
@@ -2207,12 +2598,33 @@
   "lyssnare": 8702,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Symfonisk metal"
  },
  "Mikkey Dee": {
   "deezer_fans": 1376,
   "deezer_id": 4445915,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "wikidata": "Q282094",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "lyssnare": 1194,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "heavy metal music",
+    "hard rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Hårdrock"
  },
  "Kee Marcello": {
   "deezer_fans": 2690,
@@ -2226,7 +2638,8 @@
   "kalla": "musicmetricsvault",
   "hamtad": "2026-12-16",
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Hårdrock"
  },
  "Zabranjeno Pušenje": {
   "deezer_fans": 60911,
@@ -2266,7 +2679,15 @@
  "MADE IN IRON": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Silversonic": {
   "deezer_fans": 20,
@@ -2276,7 +2697,17 @@
   "lyssnare": 19,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Mefisto": {
   "deezer_fans": 642,
@@ -2286,17 +2717,51 @@
   "lyssnare": 1222,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Metal"
  },
  "Tiny Lizard": {
   "deezer_fans": 0,
   "deezer_id": 227331195,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Alternativ rock"
  },
  "Chúpame el Dedo": {
   "deezer_fans": 168,
   "deezer_id": 10538905,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null,
+  "lyssnare": 1599,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Elektroniskt"
  },
  "Portrait": {
   "deezer_fans": 15,
@@ -2312,7 +2777,8 @@
   "mbid": "e67352bb-209e-44ff-87b7-81ec193808da",
   "land": "Sverige",
   "land_datum": "2026-12-17",
-  "land_kalla": "musicbrainz"
+  "land_kalla": "musicbrainz",
+  "genre": "Dance"
  },
  "Per Persson": {
   "deezer_fans": 24,
@@ -2357,7 +2823,17 @@
   "lyssnare": 24099,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "37c4f87e-a6b0-4e8b-90df-fa5d467e4287",
+  "mb_land_kod": "SE",
+  "mb_omrade": "cfca0d67-018c-4c5e-b9f6-2e098ef9a226",
+  "mb_deezer": 389591,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "The Dahmers": {
   "deezer_fans": 403,
@@ -2367,7 +2843,17 @@
   "lyssnare": 8567,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "7d0ea0b7-0852-4778-b38c-339bca09543f",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 8766820,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Slow Train Coming": {
   "deezer_fans": 0,
@@ -2382,7 +2868,17 @@
   "lyssnare": 398,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "b8c0850e-1bf6-4195-a52d-c6a6206940bd",
+  "mb_land_kod": "SE",
+  "mb_omrade": "1127ddc2-eab3-4662-8718-6adbdeea3b10",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Spiders": {
   "deezer_fans": 1687,
@@ -2397,7 +2893,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Hårdrock / Garagerock"
  },
  "Ozzie Luz": {
   "deezer_fans": 0,
@@ -2441,7 +2938,8 @@
   "lyssnare": 626198,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Punk metal"
  },
  "Dead Kosmonaut": {
   "deezer_fans": 94,
@@ -2451,7 +2949,15 @@
   "lyssnare": 599,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "mbid": "5861c41e-0282-40c8-a16d-99566c7b514b",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Vanir": {
   "deezer_fans": 2200,
@@ -2464,12 +2970,21 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Melodisk death metal"
  },
  "Morupe": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Ralf Gyllenhammar": {
   "deezer_fans": 154,
@@ -2494,7 +3009,17 @@
   "lyssnare": 43,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Alternativ rock"
  },
  "YONAKA": {
   "deezer_fans": 13982,
@@ -2508,7 +3033,8 @@
   "mb_deezer": 9834474,
   "genre_kalla": "musicbrainz+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Indierock"
  },
  "Los Bitchos": {
   "deezer_fans": 8900,
@@ -2527,7 +3053,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal"
  },
  "The Flower Kings": {
   "deezer_fans": 8552,
@@ -2540,7 +3067,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Progressiv rock"
  },
  "Metalucifer": {
   "deezer_fans": 601,
@@ -2588,7 +3116,8 @@
   "kalla": "spotapi",
   "mb_deezer": 9097720,
   "genre_kalla": "musicbrainz",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Atmosfärisk black metal"
  },
  "Evil Conspiracy": {
   "deezer_fans": 33,
@@ -2598,7 +3127,17 @@
   "lyssnare": 52,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "02d79569-1e8f-4340-82bc-0e7d97298553",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "The Australian Pink Floyd Show": {
   "deezer_fans": 22372,
@@ -2628,7 +3167,22 @@
   "land": "Sverige",
   "land_datum": "2026-12-16",
   "land_kalla": "wikidata",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "metalarchives+wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "heavy metal music",
+    "hard rock",
+    "album-oriented rock"
+   ],
+   "ma": [
+    "heavy metal",
+    "hard rock"
+   ],
+   "status": "ok",
+   "ts": "2026-12-18"
+  },
+  "genre": "Hårdrock"
  },
  "This Gift Is A Curse": {
   "deezer_fans": 1062,
@@ -2638,7 +3192,21 @@
   "lyssnare": 1364,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "black metal",
+    "sludge metal",
+    "hardcore"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Sludge metal / Black metal / Hardcore punk"
  },
  "Kardborrebandet": {
   "deezer_fans": 40,
@@ -2648,7 +3216,17 @@
   "lyssnare": 9627,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Alternativ rock"
  },
  "Oowe Oola Hurriganes Tribute": {
   "deezer_fans": 0,
@@ -2666,7 +3244,18 @@
   "kalla": "spotapi",
   "mb_deezer": 3668191,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "melodic death metal",
+    "melodic death metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Melodisk death metal"
  },
  "Creedence Tribute": {
   "deezer_fans": 0,
@@ -2689,7 +3278,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "musicbrainz"
+  "genre_kalla": "musicbrainz",
+  "genre": "Death metal"
  },
  "Remu Aaltonen": {
   "deezer_fans": 46,
@@ -2713,12 +3303,23 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Rudyard": {
   "deezer_fans": 1,
   "deezer_id": 6730625,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "8b66a7af-06a0-4c6a-a6c9-b6ecaab58107",
+  "mb_spotify": "3vqHxEzZfpR8YF7pS1FKNY",
+  "spotify": "3vqHxEzZfpR8YF7pS1FKNY",
+  "lyssnare": 184,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Belsepub: The Cult Night!": {
   "deezer_fans": 0,
@@ -2733,7 +3334,20 @@
   "lyssnare": 169,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "stoner metal",
+    "doom metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Stonermetal"
  },
  "2 Blyga Läppar": {
   "deezer_fans": 810,
@@ -2768,12 +3382,20 @@
   "lyssnare": 4684,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Death metal"
  },
  "Hårdrock för Helvete": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Uje Brandelius": {
   "deezer_fans": 64,
@@ -2817,7 +3439,8 @@
   "kalla": "spotapi",
   "genre_kalla": "musicbrainz+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Progressiv rock"
  },
  "Tim \"Ripper\" Owens": {
   "deezer_fans": 778,
@@ -2840,7 +3463,8 @@
   "kalla": "spotapi",
   "mb_deezer": 107312,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Death metal"
  },
  "Gutalax": {
   "deezer_fans": 7001,
@@ -2852,7 +3476,8 @@
   "lyssnare": 78026,
   "datum": "2026-12-02",
   "kalla": "musicmetricsvault",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Pornogrind"
  },
  "Smash Into Pieces": {
   "deezer_fans": 33730,
@@ -2865,7 +3490,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Alternativ metal"
  },
  "Matti & Conny": {
   "deezer_fans": 0,
@@ -2880,7 +3506,17 @@
   "lyssnare": 11742,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "389eaa21-f809-447d-b094-47739c366e64",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 466227,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "MWW Band": {
   "deezer_fans": 0,
@@ -2905,7 +3541,20 @@
   "lyssnare": 851,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "heavy metal",
+    "hard rock"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Hårdrock"
  },
  "Omnicidal": {
   "deezer_fans": 34,
@@ -2915,7 +3564,19 @@
   "lyssnare": 62,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "death metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Death metal"
  },
  "Hexis": {
   "deezer_fans": 973,
@@ -2925,7 +3586,17 @@
   "lyssnare": 2722,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "5120381f-f792-4269-aee8-38d4ec17f7ef",
+  "mb_land_kod": "DK",
+  "mb_omrade": "4757b525-2a60-324a-b060-578765d2c993",
+  "mb_deezer": 3708181,
+  "land": "Danmark",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Smoking Snakes": {
   "deezer_fans": 131,
@@ -2935,7 +3606,20 @@
   "lyssnare": 2202,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "heavy metal",
+    "hard rock"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Hårdrock"
  },
  "Frantic Amber": {
   "deezer_fans": 3674,
@@ -2948,7 +3632,8 @@
   "kalla": "spotapi",
   "mb_deezer": 1253538,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Melodisk death metal"
  },
  "Rydell and Quick": {
   "deezer_fans": 29,
@@ -2963,7 +3648,24 @@
   "lyssnare": 1410,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "31e71156-c689-495b-b1d6-ff8ab81e1299",
+  "wikidata": "Q7426373",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "rock music",
+    "rock music"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Rock"
  },
  "Min pappa Errol": {
   "deezer_fans": 0,
@@ -2991,7 +3693,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Psykedelisk rock"
  },
  "Getdown Services": {
   "deezer_fans": 4676,
@@ -3008,7 +3711,8 @@
   "kalla": "spotapi",
   "mb_deezer": 118628202,
   "genre_kalla": "musicbrainz",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Postpunk"
  },
  "Cashy": {
   "deezer_fans": 337,
@@ -3033,7 +3737,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Postpunk"
  },
  "Jamie Perrett": {
   "deezer_fans": 22,
@@ -3048,7 +3753,16 @@
  "Millas Mirakel": {
   "deezer_fans": 84,
   "deezer_id": 1506327,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Pop"
  },
  "Jayler": {
   "deezer_fans": 2732,
@@ -3078,7 +3792,17 @@
   "lyssnare": 2589,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Charta 77": {
   "deezer_fans": 427,
@@ -3088,7 +3812,17 @@
   "lyssnare": 35225,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "cd3772a8-6f4e-40c3-ba7d-019809dbd9b4",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 1587882,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "THOSE WITHOUT": {
   "deezer_fans": 336,
@@ -3123,7 +3857,18 @@
   "lyssnare": 35016,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "2ed544ee-f41e-44c7-a78e-626795953d65",
+  "mb_land_kod": "NO",
+  "mb_omrade": "6743d351-6f37-3049-9724-5041161fff4d",
+  "mb_deezer": 1672016,
+  "wikidata": "Q56405164",
+  "land": "Norge",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Ebba & The Flat Tire Band": {
   "deezer_fans": 1,
@@ -3148,7 +3893,12 @@
  "Thorbjørn Risager & The Black Tornado": {
   "deezer_fans": 1538,
   "deezer_id": 8932924,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "1ZH4VWLaW65KivEJmbhhiT",
+  "lyssnare": 137753,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
  },
  "dB – the Bowie Experience": {
   "deezer_fans": 0,
@@ -3183,7 +3933,19 @@
  "Nicke Borg": {
   "deezer_fans": 168,
   "deezer_id": 1419148,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null,
+  "lyssnare": 2375,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Horndal": {
   "deezer_fans": 228,
@@ -3193,7 +3955,20 @@
   "lyssnare": 9678,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mb_deezer": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "sludge metal",
+    "hardcore"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Sludge metal / Hardcore punk"
  },
  "Mustasch": {
   "deezer_fans": 8698,
@@ -3207,7 +3982,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Stonermetal"
  },
  "Mikael Rickfors": {
   "deezer_fans": 164,
@@ -3238,7 +4014,11 @@
   "land_datum": "2026-12-16",
   "land_kalla": "musicbrainz",
   "genre_kalla": "deezer",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre_data": {
+   "status": "natfel"
+  },
+  "genre": "Rock"
  },
  "Gasbox": {
   "deezer_fans": 9,
@@ -3253,7 +4033,17 @@
   "lyssnare": 9349,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "206883b2-0ab3-4be1-8d87-e21d60905de1",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 1169213,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Christer Nerfont": {
   "deezer_fans": 0,
@@ -3281,7 +4071,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Street punk"
  },
  "The Rock Orchestra": {
   "deezer_fans": 2335,
@@ -3332,7 +4123,8 @@
   "kalla": "spotapi",
   "mb_deezer": 2109,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Industrial metal"
  },
  "Wild Roses": {
   "deezer_fans": 551,
@@ -3360,12 +4152,24 @@
   "mb_deezer": 572019,
   "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rock"
  },
  "Dressed To KISS": {
   "deezer_fans": 127,
   "deezer_id": 5379500,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "lyssnare": 4,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Robin Winther": {
   "deezer_fans": 4,
@@ -3380,7 +4184,8 @@
   "land": "Polen",
   "lyssnare_provad": "2026-12-16",
   "mb_deezer": 62316192,
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Black metal"
  },
  "Bernt Andersson": {
   "deezer_fans": 0,
@@ -3399,7 +4204,8 @@
   "mb_deezer": 78856,
   "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "King Falcon": {
   "deezer_fans": 108,
@@ -3428,7 +4234,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Hårdrock"
  },
  "The Animals": {
   "deezer_fans": 359603,
@@ -3447,7 +4254,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rhythm and blues / Psykedelisk rock"
  },
  "Allt": {
   "deezer_fans": 3397,
@@ -3460,7 +4268,21 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "djent",
+    "progressive metalcore",
+    "thall",
+    "metalcore",
+    "deathcore"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Progressiv metalcore / Deathcore / Djent"
  },
  "De Staat": {
   "deezer_fans": 12566,
@@ -3474,7 +4296,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Indierock"
  },
  "Motorpsycho": {
   "deezer_fans": 6817,
@@ -3487,7 +4310,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Progressiv rock"
  },
  "Korslagda": {
   "deezer_fans": 80,
@@ -3503,7 +4327,8 @@
   "land_datum": "2026-12-16",
   "land_kalla": "musicbrainz",
   "genre_kalla": "wikidata-namn",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rock"
  },
  "GNAGS": {
   "deezer_fans": 3424,
@@ -3513,7 +4338,17 @@
  "City Of Ashes 2027": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "land": null,
+  "land_datum": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Kvaen": {
   "deezer_fans": 1191,
@@ -3523,7 +4358,17 @@
   "lyssnare": 5587,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "dc642cfb-0d52-40c8-9776-7d85e7951b5d",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 14212043,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "DREAM DROP": {
   "deezer_fans": 759,
@@ -3533,7 +4378,17 @@
   "lyssnare": 27752,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "2a3909ce-1fde-4c1b-9361-3910a310346c",
+  "mb_land_kod": "SE",
+  "mb_omrade": "8f6c316e-9924-48ea-967b-16757dd82399",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "RAMMSTEIN SYMPHONIC TRIBUTE - HERZFEUER": {
   "deezer_fans": 0,
@@ -3579,7 +4434,17 @@
   "land": "Sverige",
   "land_datum": "2026-12-17",
   "land_kalla": "musicbrainz",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "hard rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Hårdrock"
  },
  "One of These Nights": {
   "deezer_fans": 0,
@@ -3619,7 +4484,17 @@
   "lyssnare": 19349,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "78d1ac9c-778d-4c79-a2ef-273e6205aa2b",
+  "mb_land_kod": "SE",
+  "mb_omrade": "6cfaa7af-8b96-4740-9780-ffc7f3c58977",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Revocation": {
   "deezer_fans": 16787,
@@ -3632,12 +4507,27 @@
   "kalla": "spotapi",
   "mb_deezer": 395770,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Thrash metal"
  },
  "Spirit Possession": {
   "deezer_fans": 411,
   "deezer_id": 102192732,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "933016e3-5aff-41ae-9e44-6dd1b7214e91",
+  "mb_land_kod": "US",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 102192732,
+  "land": "USA",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 6642,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Among Lynx": {
   "deezer_fans": 10,
@@ -3657,7 +4547,8 @@
   "mbid": "190ebb31-955c-4db5-8b40-b914beaa4125",
   "land_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata-namn"
+  "genre_kalla": "wikidata-namn",
+  "genre": "Hardcore punk"
  },
  "ROSALIE CUNNINGHAM": {
   "deezer_fans": 993,
@@ -3667,7 +4558,25 @@
   "lyssnare": 9693,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "c339108e-8eeb-4392-9933-9a72bd50e9b6",
+  "mb_land_kod": "GB",
+  "mb_omrade": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+  "mb_deezer": 4832232,
+  "land": "Storbritannien",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "pop music"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Göran Blomgren": {
   "deezer_fans": 1,
@@ -3690,7 +4599,18 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "black metal",
+    "black metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Black metal"
  },
  "Stone of Duna": {
   "deezer_fans": 88,
@@ -3700,7 +4620,17 @@
   "lyssnare": 527,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "8fdf433c-3ce4-4451-b95d-cec39ea08a8c",
+  "mb_land_kod": "SE",
+  "mb_omrade": "8f6c316e-9924-48ea-967b-16757dd82399",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Conny Nimmersjö": {
   "deezer_fans": 9,
@@ -3738,7 +4668,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Alternativ metal"
  },
  "Siamese": {
   "deezer_fans": 4016,
@@ -3753,7 +4684,8 @@
   "kalla": "spotapi",
   "land_kalla": "musicbrainz",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Alternativ metal"
  },
  "Big Country": {
   "deezer_fans": 16321,
@@ -3768,9 +4700,20 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 9915,
-  "genre_kalla": "wikidata+taggar",
+  "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "alternative rock",
+    "alternative rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Alternativ rock"
  },
  "Laura Veirs": {
   "deezer_fans": 21543,
@@ -3785,7 +4728,18 @@
   "lyssnare": 68392,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "d23be4aa-fa67-4f1a-bafd-cc8f9c094980",
+  "mb_land_kod": "FI",
+  "mb_omrade": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
+  "mb_deezer": 68770512,
+  "wikidata": "Q134571940",
+  "land": "Finland",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Kalle Moraeus": {
   "deezer_fans": 195,
@@ -3803,7 +4757,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Bluesrock"
  },
  "Sparzanza": {
   "deezer_fans": 4374,
@@ -3819,7 +4774,8 @@
   "land_kalla": "manuell",
   "hamtad": "2026-12-17",
   "genre_kalla": "deezer",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Metal"
  },
  "Det Stora Monstret": {
   "deezer_fans": 191,
@@ -3847,7 +4803,8 @@
   "kalla": "spotapi",
   "mb_deezer": 16188,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Progressiv rock"
  },
  "Vintersorg": {
   "deezer_fans": 6453,
@@ -3860,7 +4817,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Progressiv metal"
  },
  "Psyched Up Janis": {
   "deezer_fans": 397,
@@ -3923,7 +4881,20 @@
   "kalla": "spotapi",
   "mb_deezer": 5878646,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "hardcore punk",
+    "stoner rock",
+    "stoner rock",
+    "hardcore punk"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Hardcore punk / Stonerrock"
  },
  "Paul Collins Beat": {
   "deezer_fans": 92,
@@ -3950,7 +4921,8 @@
   "land_datum": "2026-12-16",
   "spotify_fel": "2cRZrfd2YZgyP9Rxi7Ndnl",
   "land_kalla": "musicbrainz",
-  "genre_kalla": "musicbrainz"
+  "genre_kalla": "musicbrainz",
+  "genre": "Punkrock"
  },
  "The Brian Jonestown Massacre": {
   "deezer_fans": 47018,
@@ -3963,7 +4935,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Psykedelisk rock"
  },
  "The Floor Is Made Of Lava": {
   "deezer_fans": 1338,
@@ -3981,7 +4954,8 @@
   "kalla": "spotapi",
   "mb_deezer": 114111122,
   "hamtad": "2026-12-17",
-  "genre_kalla": "musicbrainz"
+  "genre_kalla": "musicbrainz",
+  "genre": "Garagepunk"
  },
  "Winterfylleth": {
   "deezer_fans": 3875,
@@ -3994,7 +4968,8 @@
   "kalla": "spotapi",
   "mb_deezer": 864044,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Black metal"
  },
  "Dragged Into Sunlight": {
   "deezer_fans": 1518,
@@ -4008,7 +4983,8 @@
   "lyssnare": 29098,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Doom metal"
  },
  "NECKBREAKKER": {
   "deezer_fans": 1302,
@@ -4018,7 +4994,17 @@
   "lyssnare": 11347,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "486a268a-c00d-4ba3-9e5d-4d83e179ce98",
+  "mb_land_kod": "DK",
+  "mb_omrade": "4757b525-2a60-324a-b060-578765d2c993",
+  "mb_deezer": 278114331,
+  "land": "Danmark",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Sadness": {
   "deezer_fans": 2775,
@@ -4033,7 +5019,8 @@
   "kalla": "spotapi",
   "mb_deezer": 1688805,
   "genre_kalla": "musicbrainz",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Atmosfärisk black metal"
  },
  "Rumours of Fleetwood Mac": {
   "deezer_fans": 97,
@@ -4056,7 +5043,8 @@
   "kalla": "spotapi",
   "mb_deezer": 65412,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Melodisk death metal"
  },
  "Sek Loso": {
   "deezer_fans": 16134,
@@ -4094,7 +5082,8 @@
   "kalla": "spotapi",
   "mb_deezer": null,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Alternativ metal"
  },
  "Legacy - A Pink Floyd Show": {
   "deezer_fans": 0,
@@ -4109,7 +5098,14 @@
  "Stargazer Alliance": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Hardcore Superstar": {
   "deezer_fans": 16865,
@@ -4126,7 +5122,8 @@
   "lyssnare": 194946,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Glam metal"
  },
  "Love with Johnny Echols": {
   "deezer_fans": 0,
@@ -4146,7 +5143,17 @@
   "land": "USA",
   "land_datum": "2026-12-16",
   "land_kalla": "wikidata",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "rock music"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Rock"
  },
  "The Minds Of 99": {
   "deezer_fans": 11476,
@@ -4175,7 +5182,8 @@
   "mb_deezer": 1440,
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rhythm and blues / Bluesrock"
  },
  "Dweezil Zappa": {
   "deezer_fans": 4224,
@@ -4188,7 +5196,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Psykedelisk rock"
  },
  "UK Subs": {
   "deezer_fans": 16796,
@@ -4201,7 +5210,8 @@
   "kalla": "spotapi",
   "mb_deezer": 3486,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Hardcore punk"
  },
  "250kg Kärlek": {
   "deezer_fans": 387,
@@ -4215,7 +5225,18 @@
   "mbid": "443a5074-4fa2-4a93-9053-e8b8a0b63f51",
   "land": null,
   "land_datum": "2026-12-16",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "rock music",
+    "nu metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Nu metal"
  },
  "The Grogans": {
   "deezer_fans": 1160,
@@ -4234,7 +5255,8 @@
   "land": "Australien",
   "land_datum": "2026-12-17",
   "land_kalla": "musicbrainz",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Simple Plan": {
   "deezer_fans": 1709741,
@@ -4247,7 +5269,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Pop-punk"
  },
  "Slash": {
   "deezer_fans": 1272439,
@@ -4260,7 +5283,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Traditional heavy metal"
  },
  "SLASH ft. Myles Kennedy and The Conspirators": {
   "deezer_fans": 0,
@@ -4286,7 +5310,8 @@
   "kalla": "spotapi",
   "mb_deezer": 5796,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Power metal"
  },
  "Neurosis": {
   "deezer_fans": 31558,
@@ -4302,7 +5327,8 @@
   "kalla": "spotapi",
   "mb_deezer": 2981,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Hardcore punk"
  },
  "Göteborg Brinner": {
   "deezer_fans": 0,
@@ -4344,7 +5370,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Garagerock"
  },
  "Neverland Express": {
   "deezer_fans": 0,
@@ -4363,7 +5390,8 @@
   "mb_deezer": 7258,
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Bluesrock"
  },
  "Robert Plant with Saving Grace and Suzi Dian": {
   "deezer_fans": 0,
@@ -4384,7 +5412,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Postpunk"
  },
  "Adolphson & Falk": {
   "deezer_fans": 417,
@@ -4408,7 +5437,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "The Haunted": {
   "deezer_fans": 14853,
@@ -4421,7 +5451,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Thrash metal"
  },
  "Joddla Med Siv": {
   "deezer_fans": 653,
@@ -4444,7 +5475,8 @@
   "mb_land_kod": "NO",
   "mb_omrade": "6743d351-6f37-3049-9724-5041161fff4d",
   "mb_deezer": 8656,
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Brit Floyd": {
   "deezer_fans": 0,
@@ -4454,7 +5486,21 @@
  "Purpendicular": {
   "deezer_fans": 148,
   "deezer_id": 12264494,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_deezer": null,
+  "lyssnare": 427,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Kenneth & The Knutters": {
   "deezer_fans": 275,
@@ -4477,7 +5523,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Experimental rock"
  },
  "Septicflesh": {
   "deezer_fans": 34265,
@@ -4490,7 +5537,8 @@
   "kalla": "spotapi",
   "mb_deezer": 69024,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Melodisk death metal"
  },
  "Hellripper": {
   "deezer_fans": 4657,
@@ -4503,12 +5551,26 @@
   "kalla": "spotapi",
   "mb_deezer": 12925061,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Black metal"
  },
  "Sportlov": {
   "deezer_fans": 66,
   "deezer_id": 5147044,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "faaad7f6-4ded-4f6f-ba96-2bba92f7f143",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "black metal"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Black metal"
  },
  "Jack F. Skellington": {
   "deezer_fans": 0,
@@ -4530,7 +5592,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
   "mb_deezer": 4073029,
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre": "Doom metal"
  },
  "Friends of Floyd": {
   "deezer_fans": 0,
@@ -4583,12 +5646,18 @@
   "kalla": "spotapi",
   "mb_deezer": 10926686,
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Posthardcore"
  },
  "SYL": {
   "deezer_fans": 70,
   "deezer_id": 6310248,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mbid": "72481187-d9fe-4091-928d-0599af00e457",
+  "mb_spotify": null,
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Iceage": {
   "deezer_fans": 9186,
@@ -4603,7 +5672,8 @@
   "kalla": "spotapi",
   "mb_deezer": 1150958,
   "genre_kalla": "musicbrainz",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Posthardcore"
  },
  "When COPENHELL Freezes Over 2027": {
   "deezer_fans": 0,
@@ -4624,7 +5694,11 @@
   "land_datum": "2026-12-16",
   "land_kalla": "musicbrainz",
   "genre_kalla": "deezer+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre_data": {
+   "status": "natfel"
+  },
+  "genre": "Alternativ rock / Postpunk"
  },
  "Clap Your Hands Say Yeah": {
   "deezer_fans": 27161,
@@ -4642,7 +5716,8 @@
   "hamtad": "2026-12-17",
   "mb_deezer": 1352,
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Indierock"
  },
  "Los Bitchos & Friends": {
   "deezer_fans": 0,
@@ -4664,7 +5739,8 @@
   "kalla": "spotapi",
   "mb_deezer": 6896519,
   "genre_kalla": "wikidata",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Grindcore"
  },
  "MADSEN": {
   "deezer_fans": 59182,
@@ -4682,7 +5758,8 @@
   "hamtad": "2026-12-17",
   "mb_deezer": 12817,
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Indierock"
  },
  "ROMES": {
   "deezer_fans": 1344,
@@ -4698,7 +5775,8 @@
   "land_datum": "2026-12-16",
   "land_kalla": "musicbrainz",
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Rhododendron": {
   "deezer_fans": 469,
@@ -4708,7 +5786,17 @@
   "lyssnare": 20437,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "mbid": "0fcb6ba1-71dd-44a1-9aab-81a011002027",
+  "mb_land_kod": "US",
+  "mb_omrade": "2b748d6e-bc1c-4434-9f7b-ecd6332bc557",
+  "mb_deezer": 1703229,
+  "land": "USA",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
  },
  "Paris Jackson": {
   "deezer_fans": 3759,
@@ -4741,7 +5829,8 @@
   "kalla": "spotapi",
   "genre_kalla": "wikidata",
   "mb_deezer": 171456867,
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre": "Black metal"
  },
  "Boundaries": {
   "deezer_fans": 3288,
@@ -4754,7 +5843,15 @@
   "lyssnare": 389446,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  },
+  "genre": "Metal"
  },
  "Shonen Knife": {
   "deezer_fans": 3605,
@@ -4768,12 +5865,32 @@
   "lyssnare": 51395,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "hamtad": "2026-12-17"
+  "hamtad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "alternative rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Alternativ rock"
  },
  "A Colossal Weekend 2027": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "land": null,
+  "land_datum": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Steppeulvene 60års hyldestkoncert": {
   "deezer_fans": 0,
@@ -4805,7 +5922,8 @@
   "hamtad": "2026-12-17",
   "mb_deezer": 2699111,
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Indierock"
  },
  "Lars Winnerbäck": {
   "deezer_fans": 14496,
@@ -4821,7 +5939,8 @@
   "mb_deezer": 12922,
   "genre_kalla": "wikidata",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rock"
  },
  "The Savage Rose": {
   "deezer_fans": 1284,
@@ -4849,12 +5968,21 @@
   "mb_deezer": 633112,
   "genre_kalla": "wikidata+taggar",
   "hamtad": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Posthardcore"
  },
  "HXC KIDS": {
   "deezer_fans": 0,
   "deezer_id": null,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "She Wants Revenge": {
   "deezer_fans": 51753,
@@ -4872,7 +6000,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Postpunk revival"
  },
  "COMASTATIC": {
   "deezer_fans": 265,
@@ -4921,7 +6050,8 @@
   "mb_land_kod": "FI",
   "mb_omrade": "6a264f94-6ff1-30b1-9a81-41f7bfabd616",
   "mb_deezer": 17153,
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Baby Lasagna": {
   "deezer_fans": 5846,
@@ -4940,8 +6070,22 @@
   "mb_land_kod": "HR",
   "mb_omrade": "20ac01ae-3690-410a-863e-ab226325b7b3",
   "mb_deezer": 237789251,
-  "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_kalla": "wikidata",
+  "genre_forfinad": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "house music",
+    "heavy metal music",
+    "techno",
+    "rock music",
+    "pop-punk"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Poppunk"
  },
  "ROLE MODEL": {
   "deezer_fans": 27278,
@@ -4975,7 +6119,8 @@
   "land": "USA",
   "land_datum": "2026-12-17",
   "land_kalla": "musicbrainz",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "Tarja Turunen": {
   "deezer_fans": 177111,
@@ -4993,7 +6138,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Traditional heavy metal"
  },
  "Stand Atlantic": {
   "deezer_fans": 9929,
@@ -5011,7 +6157,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Pop-punk"
  },
  "Silica Gel": {
   "deezer_fans": 1822,
@@ -5029,7 +6176,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Indierock"
  },
  "Northlane": {
   "deezer_fans": 42460,
@@ -5046,7 +6194,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Hardcore punk"
  },
  "Thirty Seconds To Mars": {
   "deezer_fans": 1763594,
@@ -5065,7 +6214,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock"
  },
  "The Kairos": {
   "deezer_fans": 239,
@@ -5100,7 +6250,8 @@
   "mb_omrade": "82a4e867-19e7-4968-9031-10aaf1c6895b",
   "mb_deezer": 11920445,
   "genre_kalla": "wikidata",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Blues"
  },
  "LEGACY - A Pink Floyd Show": {
   "deezer_fans": 0,
@@ -5121,7 +6272,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Pop-punk"
  },
  "Bon Jovi": {
   "deezer_fans": 5312270,
@@ -5137,7 +6289,26 @@
   "hamtad": "2026-12-17",
   "mbid": "5dcdb5eb-cb72-4e6e-9e63-b7bace604965",
   "mb_deezer": 637,
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "rock music",
+    "hard rock",
+    "glam metal",
+    "arena rock",
+    "pop rock",
+    "hard rock",
+    "glam metal",
+    "rock music",
+    "arena rock",
+    "pop rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre": "Glam metal / Arenarock"
  },
  "Staind": {
   "deezer_fans": 405854,
@@ -5154,7 +6325,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Alternativ metal"
  },
  "Metal Church": {
   "deezer_fans": 28747,
@@ -5171,7 +6343,8 @@
   "mbid": "09830e79-cc8d-422f-ae25-6efde4320b73",
   "mb_deezer": 266681,
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Thrash metal"
  },
  "Wolf Parade": {
   "deezer_fans": 11120,
@@ -5190,7 +6363,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Indierock"
  },
  "Kings of Leon": {
   "deezer_fans": 2403900,
@@ -5208,7 +6382,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Indierock"
  },
  "Pierce The Veil": {
   "deezer_fans": 332410,
@@ -5224,7 +6399,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Hardcore punk"
  },
  "Mötley Crüe": {
   "deezer_fans": 831679,
@@ -5241,7 +6417,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Heavy metal / Glam metal"
  },
  "Royal Blood": {
   "deezer_fans": 388787,
@@ -5257,7 +6434,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Bluesrock"
  },
  "Oasis": {
   "deezer_fans": 4735107,
@@ -5276,7 +6454,8 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata+taggar",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Alternativ rock / Indierock"
  },
  "Karnivool": {
   "deezer_fans": 28575,
@@ -5293,7 +6472,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Alternativ metal"
  },
  "Marilyn Manson": {
   "deezer_fans": 1718290,
@@ -5309,7 +6489,8 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata"
+  "genre_kalla": "wikidata",
+  "genre": "Alternativ metal"
  },
  "Adolphson": {
   "deezer_fans": 0,
@@ -5317,7 +6498,14 @@
   "deezer_datum": "2026-12-16",
   "mb_spotify": null,
   "land": null,
-  "land_datum": "2026-12-17"
+  "land_datum": "2026-12-17",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
  },
  "Kenneth": {
   "deezer_fans": 584,
@@ -5326,7 +6514,15 @@
   "mb_spotify": null,
   "land": null,
   "land_datum": "2026-12-16",
-  "genre_kalla": "deezer"
+  "genre_kalla": "deezer",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  },
+  "genre": "Rock"
  },
  "Sofie svensson": {
   "deezer_fans": 241,
@@ -5345,7 +6541,8 @@
   "genre_kalla": "deezer",
   "land": null,
   "land_datum": "2026-12-17",
-  "genre_forfinad": "2026-12-17"
+  "genre_forfinad": "2026-12-17",
+  "genre": "Rock"
  },
  "BULLS ON PARADE": {
   "deezer_fans": 0,
@@ -5456,5 +6653,346 @@
   "deezer_fans": 9175,
   "deezer_id": 194121,
   "deezer_datum": "2026-12-18"
+ },
+ "LASTKAJ 14": {
+  "spotify": "6xTo3T8agKHb56mxJA3yJI",
+  "lyssnare": 24581,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "wikidata": "Q10554745",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "trallpunk"
+   ],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
+ },
+ "Atomic Spitfire": {
+  "spotify": "7kDlXemtCReC7IWe5gR2WM",
+  "lyssnare": 57,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "death 'n' roll"
+   ],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
+ },
+ "Ulf Wadenbrandt": {
+  "spotify": "2mOdwCHiozD5UJuBcXVQc6",
+  "lyssnare": 78,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Clutter": {
+  "spotify": "5HnivENHHPzXpjX0SIRVGq",
+  "lyssnare": 12161,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Douglas Diamond": {
+  "spotify": "0PtVNyWsupEHclcyHBlT4X",
+  "lyssnare": 1172,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Earth Tongue": {
+  "spotify": "1dceZ2BGZBTMuI6BIL4EQ5",
+  "lyssnare": 29598,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Jonas Gideon": {
+  "spotify": "2nsDCZYzP26m1iBtXcG1CA",
+  "lyssnare": 1421,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Duschpalatset": {
+  "spotify": "6Ean6apDQGkdpypR4fqHjz",
+  "lyssnare": 13355,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Motorfinger": {
+  "spotify": "72IRLS2Y4F6otPmQ8nEGWo",
+  "lyssnare": 111,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Dynazty": {
+  "spotify": "5deRBvKxJssHVa9n6B7tWV",
+  "lyssnare": 690372,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "wikidata": "Q5319192",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "heavy metal music",
+    "power metal",
+    "hard rock"
+   ],
+   "ma": [
+    "heavy metal",
+    "power metal",
+    "hard rock"
+   ],
+   "status": "ok",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives+wikidata",
+  "genre": "Power metal / Hårdrock"
+ },
+ "Farsoth": {
+  "spotify": "4fJIlXFAQeHOBZx5NU04of",
+  "lyssnare": 164,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "death metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives",
+  "genre": "Death metal"
+ },
+ "Velvet Insane": {
+  "spotify": "1d2wo3IQ7E02uB04ZTGZX3",
+  "lyssnare": 4136,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Dinky Diamonds": {
+  "spotify": "73z8qc9NXnowQZIlk9zXKD",
+  "lyssnare": 20,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Hedda hatar": {
+  "spotify": "0gaAp4V9xqGTWGUKMqbgMy",
+  "lyssnare": 97,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Coca Carola": {
+  "spotify": "3SZ1ctTCbqXxdQ8atMJpVh",
+  "lyssnare": 29977,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "City Saints": {
+  "spotify": "3OqJ3cRfFxPVKATChVmrho",
+  "lyssnare": 17501,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Ättestupan": {
+  "spotify": "3wlXiOPLm71MY6gwwocnGV",
+  "lyssnare": 117,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Angry By Nature": {
+  "spotify": "0FEizG40enFImsbpHJmKrp",
+  "lyssnare": 1568,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "mbid": "9745d206-cd8a-4762-bde6-95045986d235",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "status": "natfel"
+  }
+ },
+ "The Impossible Green": {
+  "spotify": "2psF6l9usXt1CYq0hQaNyh",
+  "lyssnare": 5612,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Paradiset Blues": {
+  "spotify": "2ECnZw82RvlFH4UT6ISRDm",
+  "lyssnare": 473,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Jay Smith": {
+  "spotify": "14cxUg2t2XDDqd2iOwXGW1",
+  "lyssnare": 399907,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "wikidata": "Q6167207",
+  "land": "Sverige",
+  "land_datum": "2026-12-18",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "alternative rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Alternativ rock"
+ },
+ "Samling": {
+  "spotify": "29aErGdI9bg0iNImZHOls5",
+  "lyssnare": 4757,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Roger Karlsson": {
+  "spotify": "6gs79n5gVGwXfwtI30WQch",
+  "lyssnare": 372,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Maud Lindström": {
+  "spotify": "0Yo8fMYcLCt3CpEC1otUFe",
+  "lyssnare": 905,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Seven Blood": {
+  "spotify": "0WYN4z4Co3AceuxwU6mFLr",
+  "lyssnare": 20209,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18"
+ },
+ "Country, lite rock & Elvis": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-18"
+ },
+ "Nekrogoblikon": {
+  "spotify": "3FILKvtNoiEfCJO9qVNCNF",
+  "lyssnare": 142602,
+  "datum": "2026-12-18",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "melodic death metal"
+   ],
+   "ma": [
+    "melodic death metal",
+    "folk metal",
+    "metal"
+   ],
+   "status": "ok",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "metalarchives+wikidata",
+  "genre": "Melodisk death metal / Folkmetal"
+ },
+ "Belsepub": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-18",
+  "land": null,
+  "land_datum": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-18"
+  }
+ },
+ "Thorbjørn Risager": {
+  "deezer_fans": 1754,
+  "deezer_id": 126899,
+  "deezer_datum": "2026-12-18",
+  "mbid": "f0212126-8fd6-47b5-bd3f-7fa37fed7b9b",
+  "mb_spotify": null,
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "blues"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
+ },
+ "Tim “Ripper” Owens": {
+  "mbid": "5d61bd85-d2d1-4945-8982-6f85cb206dbc",
+  "mb_land_kod": "US",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 423851,
+  "land": "USA",
+  "land_datum": "2026-12-18",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 31974,
+  "datum": "2026-12-18",
+  "kalla": "streamclout",
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "heavy metal music"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-18"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Heavy metal"
+ },
+ "Uncle Acid & The Deadbeats": {
+  "genre_data": null,
+  "genre": "Doom / psykedelisk rock"
+ },
+ "Signs Of The Swarm": {
+  "genre": "Deathcore"
+ },
+ "KALEO": {
+  "genre": "Alternativ rock"
  }
 }
