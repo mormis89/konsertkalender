@@ -146,7 +146,7 @@ for _k, (_sv, _f) in TAXONOMI.items():
 _SV_TILL_KANON.update({"pop-punk": "pop punk", "progressiv extrem metal": "progressive metal", "metal": "heavy metal"})
 
 # Källornas tillförlitlighet (vikt). Deezer är bara sista reserv och räknas aldrig med de andra.
-KALLVIKT = {"musicbrainz": 1.0, "wikidata": 0.7, "wikipedia": 0.6}
+KALLVIKT = {"musicbrainz": 1.0, "metalarchives": 0.9, "wikidata": 0.7, "wikipedia": 0.6}
 MAX_GENRER = 3
 ALLMANNA = {"rock", "heavy metal"}
 MIN_REL = 0.35  # en genre måste ha minst så stor andel av toppgenrens poäng
@@ -239,3 +239,22 @@ def osaker(kallor):
     """True om genreunderlaget är tunt: bara en källa, eller toppgenren har lågt stöd."""
     p = poang(kallor)
     return not p or max(p.values()) < 0.8
+
+
+def ma_taggar(genre):
+    """Metal Archives genretext -> lista taggar. "Symphonic Black/Death Metal" -> ["symphonic black metal",
+    "death metal"]; "Black Metal (early), Folk Metal (later)" -> ["black metal", "folk metal"]. Delar utan eget
+    "metal" får det av nästa del när den slutar på metal ("Black/Death Metal")."""
+    t = re.sub(r"\([^)]*\)", "", genre or "")
+    delar = [d.strip().lower() for d in re.split(r"[/,;]| with ", t) if d.strip()]
+    ut = []
+    for i, d in enumerate(delar):
+        if not re.search(r"metal|rock|punk|core|doom|grind|goth|industrial|grunge|hardcore", d):
+            nasta = next((x for x in delar[i + 1:] if x.endswith("metal")), None)
+            if nasta:
+                d += " metal"
+        ord_ = d.split()
+        while len(ord_) > 1 and not kanon(" ".join(ord_)):  # "atmospheric sludge metal" -> "sludge metal"
+            ord_ = ord_[1:]
+        ut.append(" ".join(ord_) if kanon(" ".join(ord_)) else d)
+    return ut
