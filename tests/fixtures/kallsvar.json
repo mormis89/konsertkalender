@@ -1,0 +1,67 @@
+{
+  "spelning": {
+    "events": [
+      {
+        "id": "test-konsert",
+        "slug": "test-konsert",
+        "title": "Exempelband",
+        "kind": "concert",
+        "eventDate": "2099-06-01T19:00:00",
+        "country": "SE",
+        "performers": [{"name": "Exempelband", "spotifyId": "test-id"}, {"name": "Support"}],
+        "venue": {"name": "Testscen", "city": "Gothenburg"},
+        "genres": ["metal"],
+        "priceMin": 300,
+        "priceCurrency": "SEK",
+        "stockLevel": "instock"
+      },
+      {
+        "id": "test-festival",
+        "slug": "test-festival",
+        "festivalName": "Testfestival",
+        "title": "Testfestival",
+        "kind": "festival",
+        "eventDate": "2099-07-01T19:00:00",
+        "eventEnd": "2099-07-03T22:00:00",
+        "country": "SE",
+        "performers": [{"name": "Support", "order": 2}, {"name": "Exempelband", "order": 1}],
+        "venue": {"name": "Testpark", "city": "Gothenburg"},
+        "genres": ["rock"]
+      }
+    ],
+    "hasMore": true
+  },
+  "livenation": {
+    "documents": [
+      {
+        "id": "ln-konsert",
+        "name": "Testband",
+        "eventDate": "2099-06-01T19:00:00",
+        "url": "/test-konsert",
+        "lineup": [{"name": "Testband"}],
+        "venue": {"name": "Testscen", "city": "Amsterdam", "country": "Netherlands"},
+        "genres": [{"key": "metal"}],
+        "allTicketStatus": 1
+      },
+      {
+        "id": "ln-festival",
+        "name": "Test Open Air",
+        "eventDate": "2099-07-01T19:00:00",
+        "url": "/test-festival",
+        "lineup": [{"name": "Testband"}, {"name": "Band B"}, {"name": "Band C"}, {"name": "Band D"}, {"name": "Band E"}],
+        "venue": {"name": "Testpark", "city": "Amsterdam", "country": "Netherlands"},
+        "genres": [{"key": "rock"}],
+        "allTicketStatus": 1
+      }
+    ],
+    "total": 21
+  },
+  "metalgigs": {
+    "@type": "MusicEvent",
+    "name": "Testspelning",
+    "startDate": "2099-06-01T19:00:00",
+    "location": {"name": "Testscen", "address": {"addressCountry": "SE", "addressLocality": "Gothenburg"}},
+    "performer": [{"name": "Testband"}, {"name": "Support"}],
+    "offers": [{"url": "https://example.invalid/biljetter", "price": 299, "priceCurrency": "SEK", "availability": "https://schema.org/InStock"}]
+  }
+}

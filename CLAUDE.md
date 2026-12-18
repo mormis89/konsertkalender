@@ -34,14 +34,19 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
 **sajt-logik.js**: gemensam logik `K` (filter, datum, städer). **index.html**: bara skelett och inforaden.
 
 ## Testa
+- Gemensamt snabbtest: `python3 verktyg/snabbtest.py --base main` (ändringar på branch), eller `--files sajt.css verktyg/kallor.py` (angivna filer). Utan argument väljs ändringar mot HEAD, även otrackade filer. `--plan` visar urvalet, `--all` kör allt. Testfel och saknade verktyg ger felstatus; rapportera vad som inte kunde köras.
+- Offline-källtest: `python3 tests/test_kallsvar.py` testar riktiga parsrar med syntetiska sparade svar (spelning.se, Live Nation, MetalGigs, sidindelning, 429/503). Inga externa anrop, nycklar eller riktiga kalenderdata. Nya fixtures ska vara små, anonymiserade och fria från hemligheter.
+- Workflowkontroll: kör [Actionlint](https://github.com/rhysd/actionlint) lokalt (testad version 1.7.12), eller kontrollera med `python3 verktyg/snabbtest.py --files .github/workflows/uppdatera.yml` när binären finns på PATH. Installera utvecklarverktyget via dess officiella distributionskanal, inte som beroende i datainsamlingen.
+- För Python-prestanda: mät först. `python3 -m cProfile -s cumulative tests/test_kallsvar.py` profilerar offline; använd verklighetstrogna testdata för större ändringar. Källornas befintliga tider i `kallhalsa.json` visar nätverk/omförsök, inte ren CPU-tid. Ingen extra profilering i den dagliga körningen.
+- Vid osäkra biblioteks-API:er: använd Context7 om anslutet, annars officiell versionsanpassad dokumentation. Ingen extern tjänst behövs för vanliga lokala kontroller.
 - Vid små färg-/textändringar räcker snabbtestet (`node --check sajt-app.js` + `node tests/smoke.js`). Full mobil-/skärmbildskontroll bara vid större layoutändringar.
-- Statisk kontroll: `python3 -m pyflakes verktyg/*.py` (inga "undefined name").
+- Statisk kontroll: `ruff check --select F821,F822,F823 --no-cache verktyg tests` (odefinierade namn, inga automatiska kodändringar). Ruff (testad version 0.17.6) är bara ett utvecklarverktyg; installera från [officiella släpp](https://github.com/astral-sh/ruff/releases). Tidigare alternativ: `python3 -m pyflakes verktyg/*.py`.
 - Bygg-regression: `python3 verktyg/konsert.py bygg` ska ge samma data.js (CO-raden kan ändras av geokodning). Återställ sedan: `git checkout data.js kalender.json`.
 - Enhetstest: `python3 tests/test_spotapi_delning.py` och `python3 tests/test_urval.py 2>&1 | tail -3` (urvalsregeln, namnmatchning, källfel i cmd_auto).
 - Röktest av sajten: `NODE_PATH=$(npm root -g) node tests/smoke.js` (Playwright finns förinstallerat).
 
 ## Regler
-- Tim har gett stående tillåtelse att slå ihop testade, ofarliga ändringar själv. Stora/riskabla ändringar samlas i EN PR.
+- Claude har enligt tidigare instruktion stående tillåtelse att slå ihop testade, ofarliga ändringar själv. Stora/riskabla ändringar samlas i EN PR. ChatGPT/Codex visar testresultat och väntar på Tims uttryckliga merge-godkännande enligt AGENTS.md.
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
 - Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic).
 - PR-text: börja med attributionsraderna som projektet kräver.
