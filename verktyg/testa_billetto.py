@@ -70,7 +70,7 @@ def spelningsexempel(poster):
         if not re.search(r"\b(rock|metal|hardrock|hårdrock|heavy metal|punk)\b", soktext, re.I):
             continue
         datumfalt = (
-            "start_date", "start_time", "starts_at", "start_at",
+            "startdate", "start_date", "start_time", "starts_at", "start_at",
             "start_datetime", "start_date_time", "startDate", "startDateTime",
             "startTime", "startsAt", "start", "date",
         )
