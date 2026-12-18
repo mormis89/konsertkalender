@@ -6,3 +6,30 @@ testkommandon och projektregler. Läs bara berörda kodavsnitt.
 ChatGPT/Codex: skapa en egen branch och PR, testa och rapportera även ej körda
 tester. Slå inte ihop till main utan Tims uttryckliga godkännande.
 Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
+
+## Arbetsflöde för Codex
+
+- Svara kort på svenska. Läs både CLAUDE.md och AGENTS.md före ändringar.
+- Hämta senaste main från GitHub. Kontrollera aktiva grenar och öppna PR:er
+  så att arbetet samordnas med Claude. Bevara lokala ändringar.
+- Kör relevanta lokala tester före varje PR. Kör röktest vid sajtändringar
+  och jämför skärmbilder på dator och mobil vid större layoutändringar.
+- Redovisa ändringar, tester, risker, blockerare och prestandapåverkan.
+  Skilj mätvärden från uppskattningar. Kontrollera aktuell PR, testad
+  version och konflikter före merge. Respektera gränser och giltighetstid
+  för uttryckliga godkännanden. Erbjud godkännande i chatten när det stöds.
+- Läs aktuella urvalsregler och arbetsflöden i repot. Ändringar av urval
+  eller körschema kräver separat godkännande. Bevara slumpade starttider.
+  Använd isolerade manuella tester vid behov. Skydda hemligheter i loggar.
+
+## Resurser
+
+- Prioritera Python, Ruff, befintliga tester, Pytest, Playwright och GitHub
+  Actions. Mät före optimering och kontrollera att täckningen bevaras.
+- Välj lägsta tillräckliga resonemangsnivå. Använd sidoagenter när det
+  sparar arbete. Vid tillgängligt modellval föredras Instant för dialog,
+  Luna för enkla ändringar, Terra för kod och tester och Sol för svår
+  felsökning. Astra kan samordna arbetet när Tim godkänt modellen.
+  Rapportera bara modellbyten som faktiskt genomförts.
+- Extra krediter, betalda API:er eller andra nya kostnader kräver Tims
+  uttryckliga godkännande.
