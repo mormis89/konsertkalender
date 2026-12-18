@@ -8,6 +8,7 @@ import time
 import urllib.error, urllib.parse, urllib.request
 from grund import IDAG, REGLER, UA_BOT, hamta_json, las
 from bandinfo import gammal, musicbrainz
+from genretax import genre_text, osaker, slå_ihop_mb
 
 
 WP_PROVA_IGEN_DAGAR = 60  # poster utan träff provas om efter så här många dagar
@@ -172,10 +173,9 @@ def genre_sv(en):
 
 
 def valj_genre(namn):
-    """Bästa genre ur en lista engelska namn: den mest specifika rock-/metaletiketten."""
-    kand = [n for n in namn if GENRE_OK.search(n)]
-    kand.sort(key=lambda n: (0 if re.search(r"metal|punk|core|grind|doom|stoner", n, re.I) else 1, -len(n)))
-    return genre_sv(kand[0]) if kand else None
+    """Genre ur en lista engelska namn utan antal (t.ex. Wikidata): viktad enligt genretaxonomin, högst tre
+    genrer, en vald undergenre ersätter sin förälder. Ingen gissning på ordlängd."""
+    return genre_text({"wikidata": [(n, 0) for n in namn]})
 
 
 def wd_genrer(nycklar):
@@ -231,169 +231,191 @@ def deezer_genre(did, genrer):
     return None
 
 
+# ---------- genre: flera källor, viktade, cachade ----------
+
+GENRE_TTL = {"ok": 90, "osaker": 14, "ingen": 30}  # dagar tills en artist omprövas; nätfel provas om vid nästa körning
+GENRE_MAX_PER_KORNING = 60  # MusicBrainz-uppslag per körning (ett per sekund); resten tas nästa gång
+
+
+def artist_id(kal, db, b):
+    """Stabil identitet för en artist: MusicBrainz-ID, annars Spotify-ID. Två namn med samma ID är samma artist
+    (t.ex. "Tarja" och "Tarja Turunen") och ska ha samma genre."""
+    info = db.get(b, {})
+    mb = info.get("mbid")
+    if mb:
+        return "mb:" + mb
+    sid = (kal.get("SID") or {}).get(b) or info.get("spotify")
+    return "sp:" + sid if sid else None
+
+
+def genre_behov(db, b, har_genre, idag):
+    """True om artistens genre ska hämtas/omprövas: saknas, aldrig verifierad, eller cachen har gått ut.
+    Verifierade genrer ligger längre i cachen än osäkra eller okända."""
+    d = db.get(b, {}).get("genre_data")
+    if not har_genre or not d or d.get("status") == "natfel" or not d.get("ts"):
+        return True
+    return gammal(d["ts"], GENRE_TTL.get(d.get("status"), 30))
+
+
+def genre_statistik(kal, db, band):
+    """Nyckeltal för konsertartisterna (före/efter-jämförelse)."""
+    gn = kal.get("GN", {})
+    med = [b for b in band if gn.get(b)]
+    return {"artister": len(band), "med_genre": len(med),
+            "flera_genrer": sum(1 for b in med if " / " in gn[b]),
+            "osakra_eller_okanda": sum(1 for b in band if not gn.get(b) or osaker_cache(db.get(b, {})) ),
+            "kalla": {k: sum(1 for b in med if (db.get(b, {}).get("genre_kalla") or "").startswith(k))
+                      for k in ("musicbrainz", "wikidata", "deezer")}}
+
+
+def osaker_cache(info):
+    return (info.get("genre_data") or {}).get("status") in ("osaker", "ingen", "natfel", None)
+
+
+def synka_genre(kal, db, band):
+    """kalender.json (GN) är den enda sanningen: band.json får samma genre, och namn som delar artist-ID får
+    samma genre (den som verifierades senast vinner, annars den mest detaljerade)."""
+    gn = kal.setdefault("GN", {})
+    grupper = {}
+    for b in set(band) | set(gn):
+        i = artist_id(kal, db, b)
+        if i:
+            grupper.setdefault(i, []).append(b)
+    for medl in grupper.values():
+        med = [b for b in medl if gn.get(b)]
+        if not med:
+            continue
+        bast = max(med, key=lambda b: ((db.get(b, {}).get("genre_data") or {}).get("ts") or "", len(gn[b])))
+        for b in medl:
+            gn[b] = gn[bast]
+            if bast != b:
+                db.setdefault(b, {}).setdefault("genre_data", db.get(bast, {}).get("genre_data"))
+    for b, g in gn.items():
+        db.setdefault(b, {})["genre"] = g
+
+
 def genre_och_reserv(kal, db, band):
-    """Fyller GN (genre) för alla band och fakta (WP) för band som saknar det, i ordning:
-    1. Wikidata via Spotify-/MusicBrainz-ID, 2. MusicBrainz-taggar, 3. Wikidata via exakt bandnamn
-    (bara entydiga träffar), 4. Deezer. Resultatet sparas (GN, WP, band.json) så att körningarna går snabbt."""
+    """Fyller och rättar GN (genre) för konsertbanden, och fakta (WP) för band som saknar det.
+    Källor: 1. MusicBrainz (genrer + taggar med röstantal, räknade en gång), 2. Wikidata via Spotify-/MusicBrainz-ID
+    (annars exakt namn, bara entydiga träffar), 3. Deezer bara om inget annat finns. Källorna viktas i genretax.py
+    (upp till tre genrer). Råtaggar, källa och verifieringsdatum sparas i band.json (genre_data) så att en artist inte
+    slås upp igen i onödan: verifierade genrer omprövas efter 90 dagar, osäkra efter 14, okända efter 30; nätfel
+    räknas inte som 'ingen genre'. Omprövningen sker successivt (högst GENRE_MAX_PER_KORNING per körning)."""
+    t0 = time.time()
     idag = IDAG.isoformat()
     gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
+    anrop = {"musicbrainz": 0, "wikidata": 0, "deezer": 0}
+    fore = genre_statistik(kal, db, band)
+    korrigerade = nya = 0
     try:
-        saknar = [b for b in band if b not in gn]
+        grupper = {}
+        for b in band:
+            grupper.setdefault(artist_id(kal, db, b) or "n:" + b, []).append(b)
+        att = {}
+        for i, medl in grupper.items():
+            har = all(gn.get(m) for m in medl)
+            if any(genre_behov(db, m, bool(gn.get(m)), idag) for m in medl) or not har:
+                att[i] = medl
+        # saknade först, sedan aldrig verifierade, sedan äldst verifierade
+        def prio(i):
+            medl = att[i]
+            d = max((db.get(m, {}).get("genre_data") or {} for m in medl), key=lambda x: x.get("ts") or "")
+            return (0 if not any(gn.get(m) for m in medl) else 1 if not d else 2, d.get("ts") or "")
+        ordning = sorted(att, key=prio)
+        mb_lista = [i for i in ordning if i.startswith("mb:")][:GENRE_MAX_PER_KORNING]
+        _v = set(mb_lista) | {i for i in ordning if not i.startswith("mb:")}
+        valda = [i for i in ordning if i in _v]
+        kallor = {i: {} for i in valda}
+        fel = {i: False for i in valda}
+        # Wikidata i omgångar (ett anrop per 80 ID)
         nyck = []
-        for b in saknar:
-            sid, mb = kal["SID"].get(b) or db.get(b, {}).get("spotify"), db.get(b, {}).get("mbid")
-            if sid:
-                nyck.append((b, "P1902", sid))
-            if mb:
-                nyck.append((b, "P434", mb))
-        for b, g in (wd_genrer(nyck) if nyck else {}).items():
-            v = valj_genre(g)
-            if v:
-                gn[b] = v
-                db.setdefault(b, {})["genre_kalla"] = "wikidata"
-        # fakta via exakt namn för band utan beskrivning/länk (och genre om den fortfarande saknas)
+        for i in valda:
+            for m in att[i][:1]:
+                sid = (kal.get("SID") or {}).get(m) or db.get(m, {}).get("spotify")
+                mbid = db.get(m, {}).get("mbid")
+                if sid:
+                    nyck.append((i, "P1902", sid))
+                if mbid:
+                    nyck.append((i, "P434", mbid))
+        try:
+            anrop["wikidata"] += max(1, (len(nyck) + 79) // 80) if nyck else 0
+            for i, g in (wd_genrer(nyck) if nyck else {}).items():
+                kallor[i]["wikidata"] = [(n, 0) for n in g]
+        except Exception as e:  # noqa: BLE001
+            print(f"Genre: Wikidata otillgängligt ({e}); MusicBrainz används.", file=sys.stderr)
+        # MusicBrainz (huvudkälla)
+        for n, i in enumerate(mb_lista):
+            m = att[i][0]
+            try:
+                anrop["musicbrainz"] += 1
+                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{db[m]['mbid']}?inc=tags+genres&fmt=json")
+                kallor[i]["musicbrainz"] = slå_ihop_mb(a.get("genres"), a.get("tags"))
+            except Exception:  # noqa: BLE001
+                for j in mb_lista[n:]:
+                    fel[j] = True  # MusicBrainz upptaget: nätfel, inte 'ingen genre'
+                break
+        # fakta (WP) och Wikidata via exakt namn för artister utan ID eller utan träff
         utan_fakta = [b for b in band if not (wp.get(b, {}).get("d") or wp.get(b, {}).get("w")) and not wp.get(b, {}).get("n")]
-        utan_genre = [b for b in band if b not in gn]
-        namn = sorted(set(utan_fakta) | set(utan_genre))
+        utan_ingen = [att[i][0] for i in valda if not kallor[i] and not i.startswith("mb:")]
+        namn = sorted(set(utan_fakta) | set(utan_ingen))
         via = wd_via_namn(namn) if namn else {}
+        anrop["wikidata"] += (len(namn) + 39) // 40
         for b in utan_fakta:
             if b in via and via[b][0]:
                 wp[b] = dict(via[b][0], t=idag, n=idag)
             else:
                 wp[b] = dict(wp.get(b, {}), t=idag, n=idag)
-        for b in utan_genre:
-            if b in via and b not in gn:
-                v = valj_genre(via[b][1])
-                if v:
-                    gn[b] = v
-                    db.setdefault(b, {})["genre_kalla"] = "wikidata-namn"
-        # MusicBrainz-taggar
-        for b in [b for b in band if b not in gn and db.get(b, {}).get("mbid")][:60]:
-            try:
-                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{db[b]['mbid']}?inc=tags+genres&fmt=json")
-            except Exception:  # noqa: BLE001
-                break  # MusicBrainz upptaget, försök nästa körning
-            tagg = sorted((a.get("genres") or []) + (a.get("tags") or []), key=lambda t: -t.get("count", 0))
-            v = valj_genre([t["name"] for t in tagg])
-            if v:
-                gn[b] = v
-                db[b]["genre_kalla"] = "musicbrainz"
-        # Deezer
-        rest = [b for b in band if b not in gn and (db.get(b, {}).get("mb_deezer") or db.get(b, {}).get("deezer_id"))]
-        if rest:
-            lista = {g["id"]: DEEZER_GENRE_SV.get(g["name"], g["name"])
-                     for g in hamta_json("https://api.deezer.com/genre", forsok=2).get("data", [])}
-            for b in rest:
-                did = db[b].get("mb_deezer") or db[b].get("deezer_id")
-                v = deezer_genre(did, lista)
-                if v and v not in ("All", "Alla"):
-                    gn[b] = v
-                    db[b]["genre_kalla"] = "deezer"
-        print(f"Genre: {sum(1 for b in band if b in gn)} av {len(band)} band har genre. "
-              f"Fakta: {sum(1 for b in band if wp.get(b, {}).get('d') or wp.get(b, {}).get('w'))} av {len(band)}.")
+        for i in valda:
+            m = att[i][0]
+            if not kallor[i] and not i.startswith("mb:") and m in via and via[m][1]:
+                kallor[i]["wikidata"] = [(n, 0) for n in via[m][1]]
+        # sammanväg
+        dz_lista = None
+        for i in valda:
+            medl = att[i]
+            k = {s: v for s, v in kallor[i].items() if v}
+            text = genre_text(k)
+            kalla = "+".join(s for s in ("musicbrainz", "wikidata") if k.get(s)) if text else None
+            status = None
+            if text:
+                status = "osaker" if osaker(k) else "ok"
+            elif fel[i] and not k:
+                status = "natfel"
+            else:
+                status = "ingen"
+                # Deezer: sista reserv, bara för artist helt utan genre
+                m0 = next((m for m in medl if not gn.get(m)), None)
+                did = m0 and (db.get(m0, {}).get("mb_deezer") or db.get(m0, {}).get("deezer_id"))
+                if did:
+                    if dz_lista is None:
+                        dz_lista = {g["id"]: DEEZER_GENRE_SV.get(g["name"], g["name"])
+                                    for g in hamta_json("https://api.deezer.com/genre", forsok=2).get("data", [])}
+                        anrop["deezer"] += 1
+                    anrop["deezer"] += 1
+                    v = deezer_genre(did, dz_lista)
+                    if v and v not in ("All", "Alla"):
+                        text, kalla, status = v, "deezer", "osaker"
+            for m in medl:
+                info = db.setdefault(m, {})
+                if status != "natfel":
+                    info["genre_data"] = {"mb": [[n, c] for n, c in (kallor[i].get("musicbrainz") or [])[:20]],
+                                          "wd": [n for n, _ in (kallor[i].get("wikidata") or [])][:10],
+                                          "status": status, "ts": idag}
+                else:
+                    info.setdefault("genre_data", {})["status"] = "natfel"
+                if text and gn.get(m) != text:
+                    if gn.get(m):
+                        korrigerade += 1
+                    else:
+                        nya += 1
+                    gn[m] = text
+                    info["genre_kalla"] = kalla
+        synka_genre(kal, db, band)
+        efter = genre_statistik(kal, db, band)
+        print(f"Genre: {efter['med_genre']} av {len(band)} band har genre (före {fore['med_genre']}), "
+              f"{korrigerade} rättade, {nya} nya, {efter['flera_genrer']} med flera genrer, "
+              f"{efter['osakra_eller_okanda']} osäkra/okända. Prövade {len(valda)} artister, anrop {anrop}, "
+              f"{time.time() - t0:.0f} s. Källor: {efter['kalla']}.")
+        print(f"Fakta: {sum(1 for b in band if wp.get(b, {}).get('d') or wp.get(b, {}).get('w'))} av {len(band)}.")
     except Exception as e:  # noqa: BLE001
         print(f"Genre och reservkällor hoppades över: {e}", file=sys.stderr)
-
-
-# ---------- tydligare genre: en extra, mer specifik genre från Last.fm och MusicBrainz-taggar ----------
-
-VAGA_GENRER = {"hårdrock", "heavy metal", "metal", "rock", "pop", "alternativ rock", "rhythm and blues", "indierock",
-               "pop / rock", "rock / pop", "folk", "blues"}
-# Taggar som räknas som specifika undergenrer (engelska, små bokstäver). Allt annat (länder, årtionden, "seen live") ignoreras.
-SPECIFIKA_TAGGAR = {
-    "thrash metal", "death metal", "melodic death metal", "technical death metal", "brutal death metal", "black metal",
-    "atmospheric black metal", "symphonic black metal", "doom metal", "stoner rock", "stoner metal", "sludge metal",
-    "power metal", "symphonic metal", "gothic metal", "gothic rock", "progressive metal", "progressive rock",
-    "folk metal", "viking metal", "pagan metal", "groove metal", "speed metal", "nu metal", "industrial metal",
-    "alternative metal", "metalcore", "melodic metalcore", "deathcore", "grindcore", "post-hardcore", "hardcore punk",
-    "melodic hardcore", "post-metal", "post-rock", "post-punk", "punk rock", "pop punk", "skate punk", "folk punk",
-    "garage rock", "psychedelic rock", "blues rock", "glam metal", "glam rock", "southern rock", "melodic rock",
-    "noise rock", "grunge", "post-grunge", "emo", "crossover thrash", "heavy psych", "new wave", "indie rock",
-    "industrial", "hardcore", "traditional heavy metal", "hard rock", "alternative rock", "goth rock", "shoegaze",
-}
-TAGG_ALIAS = {"melodeath": "melodic death metal", "prog metal": "progressive metal", "prog rock": "progressive rock",
-              "stoner": "stoner rock", "doom": "doom metal", "thrash": "thrash metal", "folk rock metal": "folk metal",
-              "nwobhm": "traditional heavy metal", "heavy psychedelic rock": "heavy psych", "post hardcore": "post-hardcore",
-              "pop-punk": "pop punk", "gothic": "gothic rock", "goth": "gothic rock", "progressive": "progressive rock"}
-# Hårdrock/heavy metal/vanlig rock räknas inte som "extra" genre; de är redan huvudgenren eller för vaga.
-EJ_EXTRA = {"hard rock", "alternative rock", "traditional heavy metal"}
-
-
-def lastfm_taggar(namn, mbid=None):
-    """[(tagg, räknare 0-100)] från Last.fm artist.getTopTags. Tom lista utan LASTFM_API_KEY eller vid fel."""
-    nyckel = os.environ.get("LASTFM_API_KEY", "").strip()
-    if not nyckel:
-        return []
-    q = {"method": "artist.gettoptags", "api_key": nyckel, "format": "json", "autocorrect": 1}
-    q.update({"mbid": mbid} if mbid else {"artist": namn})
-    try:
-        d = hamta_json("https://ws.audioscrobbler.com/2.0/?" + urllib.parse.urlencode(q), forsok=2)
-        return [(t["name"], int(t.get("count") or 0)) for t in (d.get("toptags") or {}).get("tag", [])]
-    except Exception:  # noqa: BLE001
-        return []
-
-
-def basta_specifika(taggar, antal=1):
-    """Viktad röstning: varje källas räknare normeras mot källans högsta, taggarna normaliseras (alias,
-    gemener) och bara kända undergenrer räknas. Returnerar de bästa svenska namnen, de mest specifika först vid lika."""
-    poang = {}
-    for lista in taggar:  # en lista per källa
-        topp = max([c for _, c in lista] + [1])
-        for namn, c in lista:
-            n = re.sub(r"\s+", " ", namn.strip().lower().replace("music", "")).strip()
-            n = TAGG_ALIAS.get(n, n)
-            if n in SPECIFIKA_TAGGAR and n not in EJ_EXTRA:
-                poang[n] = poang.get(n, 0) + c / topp
-    ranka = sorted(poang, key=lambda n: (-round(poang[n], 2), -len(n)))
-    return [genre_sv(n) for n in ranka[:antal] if poang[n] >= 0.25]
-
-
-def lagg_till_genre(nuv, extra):
-    """'Hårdrock' + 'Thrash metal' -> 'Hårdrock / Thrash metal'. Ingen dubblett om extra redan ingår."""
-    if not extra or extra.lower() in nuv.lower() or nuv.lower() in extra.lower():
-        return extra if nuv.lower() in extra.lower() else nuv
-    return f"{nuv} / {extra}"
-
-
-def forfina_genrer(kal, db, band):
-    """Band med bara en vag genre (Hårdrock, Heavy metal, Rock ...) får en extra specifik genre om Last.fm eller
-    MusicBrainz-taggarna har någon. Det är okej att ett band stannar på Hårdrock om inget bättre finns.
-    Varje band prövas högst en gång per 60 dagar (db[band]['genre_forfinad'])."""
-    idag = dt.date.today()
-    gn = kal.setdefault("GN", {})
-    for b, g in list(gn.items()):
-        if re.search(r"\smusic$", g, re.I):
-            gn[b] = genre_sv(g)  # "Heavy metal music" -> "Heavy metal"
-    kand = []
-    for b in band:
-        g = gn.get(b)
-        if not g or g.lower().strip() not in VAGA_GENRER:
-            continue
-        sent = db.get(b, {}).get("genre_forfinad")
-        if sent and (idag - dt.date.fromisoformat(sent)).days < 60:
-            continue
-        kand.append(b)
-    ny = 0
-    mb_ok = True
-    for b in kand[:80]:
-        info = db.setdefault(b, {})
-        listor = []
-        lf = lastfm_taggar(b, info.get("mbid"))
-        if lf:
-            listor.append(lf)
-        if mb_ok and info.get("mbid"):
-            try:
-                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{info['mbid']}?inc=tags+genres&fmt=json")
-                listor.append([(t["name"], t.get("count", 0)) for t in (a.get("genres") or []) + (a.get("tags") or [])])
-            except Exception:  # noqa: BLE001
-                mb_ok = False  # MusicBrainz upptaget, försök igen nästa körning
-        if not listor or (not lf and not mb_ok):
-            continue
-        extra = basta_specifika(listor)
-        if extra:
-            gn[b] = lagg_till_genre(gn[b], extra[0])
-            info["genre_kalla"] = (info.get("genre_kalla") or "") + "+taggar"
-            ny += 1
-        info["genre_forfinad"] = idag.isoformat()
-    print(f"Genre: {ny} av {len(kand)} vaga genrer fick en extra specifik genre"
-          f"{'' if os.environ.get('LASTFM_API_KEY') else ' (utan Last.fm, ingen LASTFM_API_KEY)'}.")
