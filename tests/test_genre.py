@@ -149,5 +149,23 @@ if shutil.which("node"):
     except Exception as e:  # noqa: BLE001
         kolla(False, f"filtertest kunde inte köras: {e} {r.stderr[:200] if 'r' in dir() else ''}")
 
+# ---------- MusicBrainz-säkring: för många fel i rad stänger av MB så att körningen inte hänger ----------
+import bandinfo, urllib.error  # noqa: E402
+bandinfo.MB_FEL[0] = 0
+bandinfo._musicbrainz = lambda url: (_ for _ in ()).throw(urllib.error.HTTPError(url, 503, "busy", {}, None))
+for _ in range(bandinfo.MB_MAX_FEL):
+    try:
+        bandinfo.musicbrainz("x")
+    except urllib.error.HTTPError:
+        pass
+try:
+    bandinfo.musicbrainz("x")
+    kolla(False, "MB ska vara avstängt efter för många fel")
+except bandinfo.MBUpptaget:
+    pass
+bandinfo.MB_FEL[0] = 0
+bandinfo._musicbrainz = lambda url: {"ok": 1}
+kolla(bandinfo.musicbrainz("x") == {"ok": 1} and bandinfo.MB_FEL[0] == 0, "lyckat anrop nollställer felräknaren")
+
 print("OK" if not fel else f"{len(fel)} FEL")
 sys.exit(1 if fel else 0)
