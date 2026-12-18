@@ -359,7 +359,11 @@
     SX = x;
     const im = K.pic(x);
     $("dpv").innerHTML =
-      '<div class="th" style="--h:' +
+      '<div class="th' +
+      (im ? "" : " ph0") +
+      '" data-i="' +
+      e(K.ini(K.name(x))) +
+      '" style="--h:' +
       K.hue(K.name(x)) +
       '">' +
       (im ? K.thi(im, 0, K.name(x)) : e(K.ini(K.name(x)))) +
@@ -1451,7 +1455,11 @@
       e(day) +
       "</b><i>" +
       wdr +
-      '</i></div><div class="th" style="--h:' +
+      '</i></div><div class="th' +
+      (img ? "" : " ph0") +
+      '" data-i="' +
+      e(K.ini(nm)) +
+      '" style="--h:' +
       K.hue(nm) +
       '">' +
       (img ? K.thi(img, 1, nm) : e(K.ini(nm))) +
@@ -1666,7 +1674,11 @@
             e(K.dayTxt(x)) +
             "</b><i>" +
             K.MO[d.getMonth()] +
-            '</i></span><span class="kp-p" style="--h:' +
+            '</i></span><span class="kp-p' +
+            (im ? "" : " ph0") +
+            '" data-i="' +
+            e(K.ini(nm)) +
+            '" style="--h:' +
             K.hue(nm) +
             (im ? ";background-image:url(" + im + ")" : "") +
             '">' +
@@ -1887,7 +1899,7 @@
       '<div class="dh">' +
       (img
         ? '<img class="dimg" src="' + e(img) + '" alt="" width="132" height="132" decoding="async">'
-        : '<div class="dimg" style="--h:' + K.hue(nm) + '">' + e(K.ini(nm)) + "</div>") +
+        : '<div class="dimg ph0" data-i="' + e(K.ini(nm)) + '" style="--h:' + K.hue(nm) + '">' + e(K.ini(nm)) + "</div>") +
       '<div><div class="kick">' +
       e(kick) +
       '</div><div class="ttl"><h2>' +
@@ -2056,14 +2068,14 @@
       e(q) +
       '">' +
       (tag ? '<span class="ld-tag">' + tag + "</span>" : "") +
-      '<span class="ld-ci"' +
-      (imgU
-        ? bgs(imgU)
-        : ' style="background:radial-gradient(120% 140% at 100% 0%,hsl(' +
-          K.hue(title) +
-          ' 45% 28%),var(--soft))"') +
+      '<span class="ld-ci' +
+      (imgU ? "" : " ph0") +
+      '" data-i="' +
+      e(K.ini(title)) +
+      '"' +
+      bgs(imgU) +
       ">" +
-      (imgU ? "" : e(txt || "")) +
+      (imgU ? "" : e(title)) +
       "</span><span><b>" +
       e(title) +
       "</b><small>" +
@@ -2120,7 +2132,7 @@
               K.pic(x),
               nm,
               x.d + " · " + x.co,
-              (x.b || []).length + " band",
+              (x.b || []).length ? x.b.length + " band" : "Line-up ej släppt",
               "Ny",
               (x.b || [])[0],
             )
@@ -2152,7 +2164,11 @@
       hc = h.c.filter((c) => c.co == "Sverige"),
       first = hc[0] || h.c[0];
     let o =
-      '<div class="ld nw"><div class="ld-hero"' +
+      '<div class="ld nw"><div class="ld-hero' +
+      (K.img(h.a) ? "" : " ph0") +
+      '" data-i="' +
+      e(K.ini(h.a)) +
+      '"' +
       bgs(K.img(h.a)) +
       '><div><span class="ld-lab">Störst i Sverige just nu</span><h2>' +
       e(h.a) +
@@ -2196,7 +2212,11 @@
     const h = L.find((f) => f.co == "Sverige" && K.pic(f)) || L.find((f) => K.pic(f)) || L[0];
     const sp = typeof SP != "undefined" && SP[h.n] && SP[h.n].id;
     let o =
-      '<div class="ld nw"><div class="ld-hero"' +
+      '<div class="ld nw"><div class="ld-hero' +
+      (K.pic(h) ? "" : " ph0") +
+      '" data-i="' +
+      e(K.ini(h.n)) +
+      '"' +
       bgs(K.pic(h)) +
       '><div><span class="ld-lab">' +
       (h.co == "Sverige" ? "Största svenska festivalen" : "Största festivalen") +
