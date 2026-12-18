@@ -106,8 +106,12 @@ def spelning_biljett(url):
         return None
 
 
+LN_SETT = {}  # domän -> antal evenemang som lästes (för källhälsan hos sajter som bara ger festivaler)
+
+
 def hamta_livenation_sajt(sajt):
-    """En Live Nation-sajt (livenation.se eller livenation.dk)."""
+    """En Live Nation-sajt (livenation.se, .dk ...). Med "bara_festivaler" sparas bara festivaler:
+    konserter i de länderna ska inte med, men källan läses och räknas för källhälsan."""
     ut = []
     sida = 1
     while True:
@@ -117,6 +121,7 @@ def hamta_livenation_sajt(sajt):
         for e in docs:
             if e.get("isDeleted"):
                 continue
+            LN_SETT[sajt["domän"]] = LN_SETT.get(sajt["domän"], 0) + 1
             lineup = e.get("lineup") or []
             ven = e.get("venue") or {}
             tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
@@ -139,6 +144,8 @@ def hamta_livenation_sajt(sajt):
                     "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
                     "lank": lank or f"https://www.{sajt['domän']}{e.get('url', '')}",
                 })
+                continue
+            if sajt.get("bara_festivaler"):
                 continue
             ut.append({
                 "kalla": sajt["domän"], "kalla_id": e["id"],
@@ -455,6 +462,7 @@ def geokoda_stader(kal, max_antal=25):
 
 # ---------- kommandon ----------
 
+FEST_ENDAST_NAMN = {}  # källnamn -> domän, för Live Nation-sajter med "bara_festivaler"
 KALLNAMN = {"livenation.se": "Live Nation SE", "livenation.dk": "Live Nation DK", "livenation.no": "Live Nation NO",
             "livenation.fi": "Live Nation FI", "livenation.de": "Live Nation DE", "livenation.nl": "Live Nation NL",
             "livenation.be": "Live Nation BE", "livenation.pl": "Live Nation PL", "livenation.co.uk": "Live Nation UK",
@@ -468,6 +476,9 @@ def kallor_att_hamta(regler):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
     doman = list(dict.fromkeys(s["domän"] for s in regler["livenation"]))
+    FEST_ENDAST_NAMN.clear()
+    FEST_ENDAST_NAMN.update({KALLNAMN.get(s["domän"], s["domän"]): s["domän"]
+                             for s in regler["livenation"] if s.get("bara_festivaler")})
     ut = [(KALLNAMN.get(d, d), lambda r, d=d: [e for s in r["livenation"] if s["domän"] == d
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
@@ -504,8 +515,14 @@ def cmd_hamta(_args):
         if r is None:
             antal[namn] = None
             continue
-        print(f"{namn}: {len(r)} evenemang")
         antal[namn] = len(r)
+        if namn in FEST_ENDAST_NAMN:  # ger bara festivaler: räkna lästa evenemang, 0 festivaler är normalt
+            antal[namn] = LN_SETT.get(FEST_ENDAST_NAMN[namn], 0)
+            print(f"{namn}: {antal[namn]} lästa, {len(r)} sparade")
+            if not antal[namn]:
+                fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
+            continue
+        print(f"{namn}: {len(r)} evenemang")
         if not r:
             fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
         alla += r

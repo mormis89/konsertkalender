@@ -124,6 +124,90 @@
    "domän": "livenation.de",
    "culture": "de-de",
    "genre": "rock"
+  },
+  {
+   "domän": "livenation.co.uk",
+   "culture": "en-gb",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.co.uk",
+   "culture": "en-gb",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.nl",
+   "culture": "nl-nl",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.nl",
+   "culture": "nl-nl",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.be",
+   "culture": "nl-be",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.be",
+   "culture": "nl-be",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.pl",
+   "culture": "pl-pl",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.pl",
+   "culture": "pl-pl",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.cz",
+   "culture": "cs-cz",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.cz",
+   "culture": "cs-cz",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.ee",
+   "culture": "et-ee",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.ee",
+   "culture": "et-ee",
+   "genre": "rock",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.lt",
+   "culture": "lt-lt",
+   "genre": "hard-rock-and-metal",
+   "bara_festivaler": true
+  },
+  {
+   "domän": "livenation.lt",
+   "culture": "lt-lt",
+   "genre": "rock",
+   "bara_festivaler": true
   }
  ],
  "ny_markering_dagar": 21,
