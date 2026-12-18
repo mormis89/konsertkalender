@@ -1,14 +1,13 @@
 """Wikidata/Wikipedia-fakta och genre."""
-import datetime as dt
 import json
-import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error, urllib.parse, urllib.request
-from grund import IDAG, REGLER, UA_BOT, hamta_json, las
+from grund import IDAG, norm, REGLER, UA_BOT, hamta_json, las
 from bandinfo import gammal, musicbrainz
-from genretax import genre_text, osaker, slå_ihop_mb
+from genretax import genre_text, ma_taggar, osaker, slå_ihop_mb
 
 
 WP_PROVA_IGEN_DAGAR = 60  # poster utan träff provas om efter så här många dagar
@@ -237,6 +236,50 @@ GENRE_TTL = {"ok": 90, "osaker": 14, "ingen": 30}  # dagar tills en artist ompr�
 GENRE_MAX_PER_KORNING = 60  # MusicBrainz-uppslag per körning (ett per sekund); resten tas nästa gång
 
 
+MA_SOK = "https://www.metal-archives.com/search/ajax-advanced/searching/bands/?exactBandMatch=1&bandName="
+MA_LAND = {"Sverige": "Sweden", "Norge": "Norway", "Danmark": "Denmark", "Finland": "Finland", "Island": "Iceland",
+           "Tyskland": "Germany", "USA": "United States", "Storbritannien": "United Kingdom", "Australien": "Australia",
+           "Kanada": "Canada", "Nederländerna": "Netherlands", "Österrike": "Austria", "Frankrike": "France",
+           "Italien": "Italy", "Spanien": "Spain", "Polen": "Poland", "Schweiz": "Switzerland", "Belgien": "Belgium",
+           "Brasilien": "Brazil", "Japan": "Japan", "Grekland": "Greece", "Irland": "Ireland",
+           "Nya Zeeland": "New Zealand", "Ukraina": "Ukraine", "Ryssland": "Russia", "Tjeckien": "Czech Republic",
+           "Estland": "Estonia", "Lettland": "Latvia", "Litauen": "Lithuania", "Mexiko": "Mexico", "Chile": "Chile"}
+MA_MJUK = ("metal", "core", "punk", "doom", "grind")  # grov släktskapskontroll när landet är okänt
+_MA_SENAST = [0.0]
+
+
+def ma_traffar(rader, namn, land_en):
+    """Rena urvalsregeln: träffar med exakt samma namn; med känt land måste landet stämma. Returnerar genretexten
+    bara om det finns exakt en sådan träff (hellre ingen än fel band), och om den var landlös: ('ensam', text)."""
+    lika = [r for r in rader if norm(r[0]) == norm(namn)]
+    if land_en:
+        lika = [r for r in lika if r[2].lower() == land_en.lower()]
+        return (lika[0][1], "land") if len(lika) == 1 else (None, None)
+    return (lika[0][1], "ensam") if len(lika) == 1 else (None, None)
+
+
+def ma_genre(namn, land_sv):
+    """Genretext från Metal Archives (söksvar i JSON) för en artist. (text|None, fel). Ett anrop, högst ett per 1,5 s.
+    fel=True vid nätfel/blockering (då sparas inget om artisten)."""
+    vanta = 1.5 - (time.time() - _MA_SENAST[0])
+    if vanta > 0:
+        time.sleep(vanta)
+    _MA_SENAST[0] = time.time()
+    try:  # Cloudflare släpper inte Pythons urllib (403) men släpper curl med vår ärliga User-Agent
+        ut = subprocess.run(["curl", "-s", "-f", "-m", "30", "-A", UA_BOT, MA_SOK + urllib.parse.quote(namn)],
+                            capture_output=True, timeout=45)
+        d = json.loads(ut.stdout.decode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return None, None, True
+    rader = []
+    for r in d.get("aaData", []):
+        m = re.search(r">([^<]+)</a>", r[0])
+        if m and len(r) >= 3:
+            rader.append((m.group(1).strip(), r[1].strip(), r[2].strip()))
+    text, hur = ma_traffar(rader, namn, MA_LAND.get(land_sv))
+    return text, hur, False
+
+
 def artist_id(kal, db, b):
     """Stabil identitet för en artist: MusicBrainz-ID, annars Spotify-ID. Två namn med samma ID är samma artist
     (t.ex. "Tarja" och "Tarja Turunen") och ska ha samma genre."""
@@ -265,7 +308,7 @@ def genre_statistik(kal, db, band):
             "flera_genrer": sum(1 for b in med if " / " in gn[b]),
             "osakra_eller_okanda": sum(1 for b in band if not gn.get(b) or osaker_cache(db.get(b, {})) ),
             "kalla": {k: sum(1 for b in med if (db.get(b, {}).get("genre_kalla") or "").startswith(k))
-                      for k in ("musicbrainz", "wikidata", "deezer")}}
+                      for k in ("musicbrainz", "metalarchives", "wikidata", "deezer")}}
 
 
 def osaker_cache(info):
@@ -304,7 +347,7 @@ def genre_och_reserv(kal, db, band):
     t0 = time.time()
     idag = IDAG.isoformat()
     gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
-    anrop = {"musicbrainz": 0, "wikidata": 0, "deezer": 0}
+    anrop = {"musicbrainz": 0, "wikidata": 0, "deezer": 0, "metal-archives": 0}
     fore = genre_statistik(kal, db, band)
     korrigerade = nya = 0
     try:
@@ -369,13 +412,27 @@ def genre_och_reserv(kal, db, band):
             m = att[i][0]
             if not kallor[i] and not i.startswith("mb:") and m in via and via[m][1]:
                 kallor[i]["wikidata"] = [(n, 0) for n in via[m][1]]
+        # Metal Archives: bara för artister som ser ut som metal/core (eller saknar genre), efter övriga källor
+        ma_fel = {}
+        for i in valda:
+            if fel[i] or anrop["metal-archives"] >= GENRE_MAX_PER_KORNING:
+                continue
+            k0 = {s: v for s, v in kallor[i].items() if v}
+            ord_ = " ".join(n for v in k0.values() for n, _ in v).lower()
+            if k0 and not any(x in ord_ for x in MA_MJUK):
+                continue
+            m = att[i][0]
+            anrop["metal-archives"] += 1
+            text, hur, ma_fel[i] = ma_genre(m, db.get(m, {}).get("land"))
+            if text and (hur == "land" or not k0 or any(x in ord_ and x in text.lower() for x in MA_MJUK)):
+                kallor[i]["metalarchives"] = [(n, 0) for n in ma_taggar(text)]
         # sammanväg
         dz_lista = None
         for i in valda:
             medl = att[i]
             k = {s: v for s, v in kallor[i].items() if v}
             text = genre_text(k)
-            kalla = "+".join(s for s in ("musicbrainz", "wikidata") if k.get(s)) if text else None
+            kalla = "+".join(s for s in ("musicbrainz", "metalarchives", "wikidata") if k.get(s)) if text else None
             status = None
             if text:
                 status = "osaker" if osaker(k) else "ok"
@@ -400,6 +457,7 @@ def genre_och_reserv(kal, db, band):
                 if status != "natfel":
                     info["genre_data"] = {"mb": [[n, c] for n, c in (kallor[i].get("musicbrainz") or [])[:20]],
                                           "wd": [n for n, _ in (kallor[i].get("wikidata") or [])][:10],
+                                          "ma": [n for n, _ in (kallor[i].get("metalarchives") or [])][:6],
                                           "status": status, "ts": idag}
                 else:
                     info.setdefault("genre_data", {})["status"] = "natfel"
