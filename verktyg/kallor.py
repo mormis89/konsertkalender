@@ -651,8 +651,7 @@ def kallor_att_hamta(regler):
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs),
-                 ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",))),
-                 ("Billetto DK", lambda r: hamta_billetto(r, ("billetto.dk",)))]
+                 ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))]
 
 
 def cmd_hamta(_args):
