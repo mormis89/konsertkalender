@@ -265,7 +265,7 @@ jobs:
 
   publicera:
     needs: uppdatera
-    if: always() && (needs.uppdatera.result == 'success' || needs.uppdatera.result == 'skipped')
+    if: always() && (needs.uppdatera.result == 'success' || (github.event_name == 'push' && needs.uppdatera.result == 'skipped'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
