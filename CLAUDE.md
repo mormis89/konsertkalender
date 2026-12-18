@@ -15,7 +15,7 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - `kallor.py` – hämtning: Live Nation, spelning.se, VEGA, Kafé de luxe, All Things Live, festivalsajter (`cmd_hamta`), `festival_match`
 - `bandinfo.py` – `band_db`, SpotAPI-läsning, MusicBrainz/Wikidata-land, lyssnare, bilder, liknande artister
 - `rapport.py` – `sla_ihop`, `cmd_rapport`, `cmd_lagg_till`, `cmd_hoppa`, `cmd_lyssnare`
-- `genre.py` – Wikidata/Wikipedia-fakta, genre (`genre_och_reserv`, `synka_genre`), `genretax.py` (taxonomi, viktat genreval, ren logik)
+- `genre.py` – Wikidata/Wikipedia-fakta, genre (`genre_och_reserv`, `synka_genre`), `genretax.py` (taxonomi, viktat genreval, ren logik); Metal Archives via curl (`ma_genre`)
 - `berika.py` – `cmd_berika`, spellistor, `cmd_festivaler`, `cmd_status`, id-overrides
 - `bygg.py` – `cmd_bygg` (skriver data.js), rensa passerade
 - `auto.py` – avisering/mejl, `cmd_auto` (hela uppdateringen), `cmd_testmejl`

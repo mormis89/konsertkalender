@@ -92,6 +92,7 @@ def falsk_mb(url):
 G.musicbrainz = falsk_mb
 G.wd_genrer = lambda nyck: {}
 G.wd_via_namn = lambda namn: {}
+G.ma_genre = lambda namn, land: (None, None, True)
 G.IDAG = dt.date.today()
 kal = {"GN": {"Mork": "Symfonisk metal", "Tarja": "Symfonisk metal", "Tarja Turunen": "Traditional heavy metal", "Fel": "Hårdrock"},
        "SID": {"Tarja": "sp-t", "Tarja Turunen": "sp-t"}, "WP": {b: {"n": "x"} for b in ["Mork", "Tarja", "Tarja Turunen", "Fel"]}}
@@ -109,6 +110,25 @@ anrop["mb"] = 0
 G.genre_och_reserv(kal, db, band)
 kolla(anrop["mb"] == 1, f"cache: bara nätfelsartisten ska provas igen (fick {anrop['mb']} anrop)")
 shutil.rmtree(tmp)
+
+# ---------- 4b. Metal Archives: tolkning och träffregler (ingen nätåtkomst) ----------
+kolla(T.ma_taggar("Symphonic Black/Death Metal") == ["symphonic black metal", "death metal"], f"MA-parsning: {T.ma_taggar('Symphonic Black/Death Metal')}")
+kolla(T.ma_taggar("Hardcore Punk (early); Atmospheric Sludge/Post-Metal (later)") == ["hardcore punk", "sludge metal", "post-metal"], "MA-parsning med parentes och modifierare")
+kolla(T.ma_taggar("Technical Groove/Thrash Metal (early); Djent (later)")[-1] == "djent", "MA djent")
+rader = [("Mork", "Symphonic Black/Death Metal", "Brazil"), ("Mork", "Black Metal", "Norway")]
+kolla(G.ma_traffar(rader, "Mork", "Norway") == ("Black Metal", "land"), "MA: rätt land ska ge rätt band")
+kolla(G.ma_traffar(rader, "Mork", None) == (None, None), "MA: två namnlika band utan känt land ger ingen träff")
+kolla(G.ma_traffar(rader[1:], "Mork", None) == ("Black Metal", "ensam"), "MA: ensam träff utan land")
+kolla(G.ma_traffar(rader, "Mork", "Sweden") == (None, None), "MA: fel land ger ingen träff")
+kolla(T.valj_genrer({"musicbrainz": [("black metal", 9)], "metalarchives": [("black metal", 0)]}) == ["Black metal"], "MA + MB samma genre")
+# flödet: MA används för metal-artister, nätfel i MA stoppar inget
+G.ma_genre = lambda namn, land: ("Atmospheric/Symphonic Death Metal", "land", False) if namn == "Septicflesh" else (None, None, True)
+k2 = {"GN": {"Septicflesh": "Melodisk death metal"}, "SID": {}, "WP": {"Septicflesh": {"n": "x"}}}
+d2 = {"Septicflesh": {"mbid": "m-sept", "land": "Grekland"}}
+MBSVAR["m-sept"] = {"genres": [{"name": "death metal", "count": 5}], "tags": [{"name": "symphonic death metal", "count": 3}]}
+G.genre_och_reserv(k2, d2, ["Septicflesh"])
+kolla(k2["GN"]["Septicflesh"].startswith("Symfonisk death metal"), f"MA+MB ska rätta Septicflesh: {k2['GN']['Septicflesh']}")
+kolla("metalarchives" in (d2["Septicflesh"]["genre_kalla"] or ""), "genre_kalla ska nämna metalarchives")
 
 # ---------- 5. frontend: undergenrer hamnar i rätt filterkategori, inte 'Annat' ----------
 KAT = [("Black metal / Blackgaze", "Black metal"), ("Symfonisk death metal", "Death metal"), ("Djent", "Progressivt"),
