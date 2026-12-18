@@ -26,7 +26,15 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - Sajten: `index.html` (HTML), `sajt.css`, `sajt-logik.js` (K: gemensam logik), `sajt-app.js` (appen). `data.js` genereras – redigera aldrig för hand.
 - `.github/workflows/`: `uppdatera.yml` (mån/ons/fre: hämta, SpotAPI, auto, bygg, Pages), `test.yml` (röktest, bara manuellt), `lankkoll`, `felvarning`, `stada`, `tagga`, `testmejl`, `sla-pa-igen`.
 
+## Var finns vad i sajten (sök med `grep -n`, radnummer är ungefärliga)
+Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CSS: en deklaration per rad i längre regler), så `grep -n` och `sed -n 'A,Bp'` ger precis rätt stycke. Färger är variabler överst i `sajt.css` (`--ac` accent, `--spotify`, `--stjarna`, `--mu2` m.fl.); byt färg där, inte i reglerna.
+
+**sajt.css** (rubrikkommentarer `/* ... */` med `grep -n '^/\*' sajt.css`): grundstil och sökrad överst (rad 1–300), filterpanel ~313, Nära mig/karta ~452, delningsmeny ~687, "Design 10" (toppbalk, nav, kort) ~905, mobil `@media(max-width:699px)` ~1342, **startsidor (`.ld-*`, fokusbild)** ~1475, platt rad/Lista-Karta ~1694.
+**sajt-app.js** (allt i ett block, funktioner nås med `grep -n "function NAMN"`): sök/filter `panel`, `openFilter`; Nära mig `locate`; delning `shareX`; **kortet för en spelning `row`** (~1343); listan `draw` (~1516); kartan `drawMap`/`loadLeaflet`; detaljpanel desktop `dhead`/`choose`; **startsidor `landC` (konserter), `landF` (festivaler), `landMob`**; öppna post `openItem`.
+**sajt-logik.js**: gemensam logik `K` (filter, datum, städer). **index.html**: bara skelett och inforaden.
+
 ## Testa
+- Vid små färg-/textändringar räcker snabbtestet (`node --check sajt-app.js` + `node tests/smoke.js`). Full mobil-/skärmbildskontroll bara vid större layoutändringar.
 - Statisk kontroll: `python3 -m pyflakes verktyg/*.py` (inga "undefined name").
 - Bygg-regression: `python3 verktyg/konsert.py bygg` ska ge samma data.js (CO-raden kan ändras av geokodning). Återställ sedan: `git checkout data.js kalender.json`.
 - Enhetstest: `python3 tests/test_spotapi_delning.py`.
