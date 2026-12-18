@@ -44,6 +44,18 @@ def ev(i, band, genrer, namn=None, stad="Göteborg", datum="2027-03-10"):
             "spotify": {}, "land": "Sverige", "stad": stad, "arena": f"Scen {i}", "lat": None, "lon": None,
             "genrer": genrer, "status": "Till salu", "pris": None, "lank": f"https://exempel.se/{i}", "biljett": None}
 
+# Samma band samma dag kan spela i olika städer eller på olika arenor.
+samma = ev(100, ["Band"], ["rock"])
+annat_land = {**ev(101, ["Band"], ["rock"], stad="Malmö"), "kalla": "annan"}
+annan_arena = {**ev(102, ["Band"], ["rock"]), "kalla": "annan"}
+samma_arena = {**samma, "kalla": "annan", "kalla_id": "andra", "band": ["Band", "Support"]}
+kolla(len(rapport.sla_ihop([samma, annat_land])) == 2, "olika städer får inte slås ihop")
+kolla(len(rapport.sla_ihop([samma, annan_arena])) == 2, "olika arenor får inte slås ihop")
+dubblett = rapport.sla_ihop([samma, samma_arena])
+kolla(len(dubblett) == 1 and "Support" in dubblett[0]["band"], "samma spelning slås ihop och support behålls")
+flytt = {**samma_arena, "datum": "2027-03-11"}
+kolla(len(rapport.sla_ihop([samma, flytt])) == 2, "olika datum får inte slås ihop")
+
 
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}

@@ -77,7 +77,9 @@ def sla_ihop(evenemang):
         sedda.add((e["kalla"], e["kalla_id"]))
         lista = per_dag.setdefault((e["datum"], norm(e.get("stad"))), [])
         for g in lista:
-            if g[0]["kalla"] != e["kalla"] and samma_band(g[0]["band"][0], e["band"][0]):
+            if (g[0]["kalla"] != e["kalla"] and samma_band(g[0]["band"][0], e["band"][0])
+                    and (not g[0].get("arena") or not e.get("arena")
+                         or norm(g[0]["arena"]) == norm(e["arena"]))):
                 g.append(e)
                 break
         else:
@@ -168,12 +170,6 @@ def cmd_rapport(args):
     k = las(KALLOR)
     if not k:
         sys.exit("Kör 'hamta' först.")
-    i_kalendern = {nyckel(c["a"], c["i"]) for c in kal["C"]}
-    # även support-band räknas, så att en förbandsspelning inte blir en dubblett
-    for c in kal["C"]:
-        for s in re.split(r"\s*,\s*", c.get("s", "")):
-            if s:
-                i_kalendern.add(nyckel(s, c["i"]))
     i_kalendern_band = {norm(c["a"]) for c in kal["C"]}
     sid_per_namn = {norm(b): sid for b, sid in kal["SID"].items()}
     bort_namn = {norm(x) for x in regler["uteslut_band"]}
@@ -187,7 +183,7 @@ def cmd_rapport(args):
     for e in sla_ihop(x for x in k["evenemang"]
                       if x["land"] in regler["lander"] and fran <= x["datum"] <= till):
         sammanslagna += len(e["kallor"]) - 1
-        nk = nyckel(e["band"][0], e["datum"])
+        nk = (nyckel(e["band"][0], e["datum"]), norm(stad(e["stad"])), norm(e.get("arena")))
         if nk not in grupper or KALLRANG.get(e["kalla"], 9) < KALLRANG.get(grupper[nk]["kalla"], 9):
             grupper[nk] = e
     kal_per_dag = {}
@@ -207,12 +203,16 @@ def cmd_rapport(args):
         return max(v) if v else None
 
     for key, e in sorted(grupper.items(), key=lambda kv: kv[1]["datum"]):
-        if key in i_kalendern or any(samma_band(c["a"], e["band"][0]) and norm(stad(c["c"])) == norm(e["stad"])
-                                     for c in kal_per_dag.get(e["datum"], [])):
+        if any(
+            norm(stad(c["c"])) == norm(stad(e["stad"]))
+            and (not c.get("v") or not e.get("arena") or norm(c["v"]) == norm(e["arena"]))
+            and any(samma_band(b, e["band"][0]) for b in [c["a"]] + re.split(r"\s*,\s*", c.get("s", "")) if b)
+            for c in kal_per_dag.get(e["datum"], [])
+        ):
             dubbletter += 1
             bort("redan i kalendern", e)
             continue
-        if key in hoppade:
+        if nyckel(e["band"][0], e["datum"]) in hoppade:
             bort("hoppad av Tim", e)
             continue
         hb = e["band"][0]

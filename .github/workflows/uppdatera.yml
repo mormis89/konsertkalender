@@ -191,6 +191,8 @@ jobs:
         env:
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
         run: python3 -u verktyg/konsert.py auto   # -u: loggen visas direkt, inte först när jobbet är klart
+      - name: Validera kalenderdata före avisering och sparning
+        run: python3 verktyg/validera_data.py
       - name: Skicka nyhetsbrev om nya konserter
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
         # Utan dem skickas i stället ett ärende (issue), så att GitHub mejlar en enkel lista.
@@ -258,6 +260,7 @@ jobs:
               [ "$n" = 4 ] && exit 1
               sleep $((n * 15))
               git pull --rebase --no-edit origin main || exit 1
+              python3 verktyg/validera_data.py || exit 1
             done
           fi
 
@@ -272,6 +275,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - name: Validera kalenderdata före publicering
+        run: python3 verktyg/validera_data.py
       - name: Samla sajtens filer
         run: |
           mkdir _site
