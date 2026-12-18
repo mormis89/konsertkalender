@@ -62,6 +62,7 @@ rapport.REGLER = sk("regler.json", regler)
 rapport.HOPPADE = sk("hoppade.json", [])
 rapport.KAND = os.path.join(tmp, "kand.json")
 rapport.RAPPORT = os.path.join(tmp, "rapport.md")
+rapport.KALLHALSA = sk("kallhalsa.json", [{"datum": "x", "antal": {}}])  # statistiken skrivs hit, inte till repots fil
 rapport.BAND = bandinfo.BAND = grund.BAND = sk("band.json", band_db)
 rapport.deezer_fans = lambda db, b: None
 rapport.spotify_lyssnare_kandidat = lambda db, b, e: None  # inga nätanrop
