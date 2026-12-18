@@ -43,6 +43,31 @@ class Kallsvar(unittest.TestCase):
         self.nat = nat.start()
         self.addCleanup(nat.stop)
 
+    @patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test")
+    @patch("urllib.request.build_opener")
+    def test_billetto_paginering(self, bygg):
+        oppna = bygg.return_value.open
+        for adress in ("https://annan.example/", "//annan.example/", "http://billetto.se/",
+                       "https://billetto.se@annan.example/", "https://billetto.se:8443/"):
+            with self.subTest(adress=adress):
+                oppna.reset_mock()
+                oppna.return_value = jsonsvar({"has_more": True, "next_url": adress})
+                with self.assertRaises(ValueError):
+                    kallor.hamta_billetto({})
+                oppna.assert_called_once()
+
+        oppna.reset_mock()
+        oppna.side_effect = [
+            jsonsvar({"has_more": True, "next_url": "?page=2"}), jsonsvar({}),
+            jsonsvar({"has_more": True, "next_url": "https://billetto.dk/api/v3/public/events?page=2"}),
+            jsonsvar({}),
+        ]
+        kallor.hamta_billetto({})
+        self.assertEqual([anrop.args[0].full_url for anrop in oppna.call_args_list], [
+            f"https://billetto.{land}/api/v3/public/events?{sida}"
+            for land in ("se", "dk") for sida in ("limit=100", "page=2")
+        ])
+
     def test_billetto_band_och_originaltitel(self):
         post = {
             "id": 1, "title": "Horndal | Slaktkyrkan", "startdate": "2099-01-01T20:00:00Z",
