@@ -2,9 +2,22 @@ name: Uppdatera kalendern
 
 on:
   schedule:
-    # Svensk tid 05–06 hela året. GitHub-cron är i UTC, så den körs kl 03 och 04 UTC och jobbet "tid"
-    # släpper bara igenom den körning som ligger på 05 svensk tid. Konserter-jobbet väntar sedan 0–59 min.
-    - cron: "0 3,4 * * *"
+    # Svensk tid ca 05–06 hela året, med en slumpad starttid utan att en runner behöver vänta. GitHub-cron är i UTC.
+    # Det finns sex starttider (var tionde minut) kl 03 och 04 UTC. Jobbet "tid" väljer en av dem per dag
+    # (slumpad av datumet) och släpper bara igenom den körning som ligger på rätt timme för svensk sommar-/vintertid.
+    # De övriga elva körningarna avslutas inom några sekunder.
+    - cron: "0 3 * * *"
+    - cron: "10 3 * * *"
+    - cron: "20 3 * * *"
+    - cron: "30 3 * * *"
+    - cron: "40 3 * * *"
+    - cron: "50 3 * * *"
+    - cron: "0 4 * * *"
+    - cron: "10 4 * * *"
+    - cron: "20 4 * * *"
+    - cron: "30 4 * * *"
+    - cron: "40 4 * * *"
+    - cron: "50 4 * * *"
   workflow_dispatch: {}   # knappen "Run workflow" för att köra när du vill
   push:
     branches: [main]
@@ -30,11 +43,14 @@ jobs:
       kor: ${{ steps.kolla.outputs.kor }}
     steps:
       - id: kolla
+        env:
+          SCHEMA: ${{ github.event.schedule }}
         run: |
           if [ "$(TZ=Europe/Stockholm date +%z)" = "+0200" ]; then mal=3; else mal=4; fi
-          nu=$((10#$(date -u +%H)))
-          if [ "$nu" -eq "$mal" ]; then echo "kor=true" >> "$GITHUB_OUTPUT"; else echo "kor=false" >> "$GITHUB_OUTPUT"; fi
-          echo "UTC-timme $nu, måltimme $mal, kör: $(grep kor= "$GITHUB_OUTPUT" | tail -1)"
+          # Slumpad minut (0, 10, ... 50) som bara beror på datumet, så att alla körningar samma dag är överens.
+          minut=$(( $(date -u +%Y%m%d | cksum | cut -d' ' -f1) % 6 * 10 ))
+          if [ "$SCHEMA" = "$minut $mal * * *" ]; then echo "kor=true" >> "$GITHUB_OUTPUT"; else echo "kor=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Schema '$SCHEMA', dagens tid '$minut $mal * * *', kör: $(grep kor= "$GITHUB_OUTPUT" | tail -1)"
 
   # SpotAPI är inofficiell tredjepartskod. Den körs här för sig: utan hemligheter, bara läsrätt och utan
   # sparade git-uppgifter. Hämtningen delas i fyra parallella jobb (olika servrar, alltså olika IP-adresser hos
@@ -45,14 +61,11 @@ jobs:
     needs: tid
     if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 80   # upp till 60 min slumpad väntan (steget nedan) + insamlingen (några minuter) + marginal
+    timeout-minutes: 15   # själva insamlingen tar några minuter; ingen väntetid ingår längre (starttiden slumpas av schemat)
     continue-on-error: true
     permissions:
       contents: read
     steps:
-      - name: Slumpa starttid (schemalagda körningar, 0–59 min)
-        if: github.event_name == 'schedule'
-        run: sleep $((RANDOM % 3600))
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
