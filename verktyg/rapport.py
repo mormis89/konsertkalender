@@ -109,11 +109,6 @@ def sla_ihop(evenemang):
 
 MAX_SUPPORT_UPPSLAG = 8  # nya Spotify-uppslag per evenemang (supportband efter huvudbandet); redan kända siffror läses alltid från cachen
 
-# Tydlig hård tagg i källan (släpper in små och okända band) och ord som gör taggen osäker (pop, indie, klassiskt m.m.)
-STARK_TAGG = re.compile(r"metal|hardcore|\bcore\b|grind|doom|sludge|stoner|thrash|\bpunk\b|crust|hard.?rock|grunge|goth", re.I)
-MJUK_TAGG = re.compile(r"\bpop\b|indie|classical|klassisk|electronic|dance|singer|folk|jazz|blues|country|tribute|schlager|dansband|reggae|soul|funk", re.I)
-
-
 def ar_tribute(e):
     """Tribute- och coverband: Live Nations tagg arts-and-culture, spelning.se:s tagg tribute eller tribute-ord i namnet."""
     tagg = {g.lower() for g in e.get("genrer") or []}
@@ -189,7 +184,6 @@ def cmd_rapport(args):
 
     kand, saknar, under, dubbletter, smaband = [], {}, 0, 0, 0
     bort_per = {}  # orsak -> {källa: antal}, för källstatistiken i rapporten
-    tagg_liten = 0  # släpptes in trots under 80 000 lyssnare, för att källan taggar metal/punk m.m.
 
     def bort(orsak, e):
         d = bort_per.setdefault(orsak, {})
@@ -231,22 +225,20 @@ def cmd_rapport(args):
             bort("tribute/cover", e)
             continue
         arena_ok = any(a in norm(e["arena"]) for a in alltid)
-        tagg_ok = bool(STARK_TAGG.search(genrer)) and not MJUK_TAGG.search(genrer)  # tydlig metal/punk-tagg, inget mjukt
         # Alla band på evenemanget räknas lika (inte bara huvudbandet). Det högsta talet gäller, aldrig summan.
         # Två olika tal hålls isär: bandets EGET (visas på kortet, sparas i LS) och evenemangets kvalificerande tal
         # (högsta bland alla band, avgör bara om evenemanget tas med).
         namn_alla = unika(list(e.get("namnvarianter") or [hb]) + e["band"])
-        if not arena_ok and (tal_for(namn_alla) is None or (tal_for(namn_alla) < lag and not tagg_ok)):
-            # Utfallet hänger på fler siffror. Uppslag görs bara för de band som saknar siffra (cachen används först),
-            # och bara för huvudbandet när källan redan taggar tydligt metal/punk (då avgör siffran ingenting).
-            kolla = [hb] if tagg_ok else unika([hb] + e["band"][1:1 + MAX_SUPPORT_UPPSLAG])
+        if not arena_ok and (tal_for(namn_alla) is None or tal_for(namn_alla) < lag):
+            # Utfallet hänger på fler siffror. Uppslag görs bara för de band som saknar siffra (cachen används först).
+            kolla = unika([hb] + e["band"][1:1 + MAX_SUPPORT_UPPSLAG])
             saknas = [b for b in kolla if tal_for([b]) is None]
             if samla is not None:  # samlingsläge (spotapi-jobbet): vilka band behöver en lyssnarsiffra?
                 samla.update(saknas)
                 continue
             for b in saknas:  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
                 spotify_lyssnare_kandidat(db, b, e if b == hb else {})
-                if not tagg_ok and (tal_for([b]) or 0) >= lag:
+                if (tal_for([b]) or 0) >= lag:
                     break  # ett kvalificerande band räcker, fler uppslag behövs inte
         elif samla is not None:
             continue
@@ -260,11 +252,6 @@ def cmd_rapport(args):
         if arena_ok or (n is not None and n >= lag):
             kand.append({**e, **eget, "under_grans": (n_hb is not None and n_hb < hog),
                          "arena_undantag": arena_ok and (n is None or n < lag)})
-            continue
-        if tagg_ok:  # källan taggar tydligt metal/punk/hardcore m.m.: små och okända band får vara med
-            tagg_liten += 1
-            kand.append({**e, **eget, "deezer_fans": None, "under_grans": n_hb is not None,
-                         "arena_undantag": False, "metal_tagg": True})
             continue
         if n is not None:  # känd siffra men under 80 000 på samtliga band
             under += 1
@@ -294,7 +281,7 @@ def cmd_rapport(args):
 
     rader = [f"# Konsertrapport {IDAG.isoformat()}", "",
              f"Källor hämtade {k['hamtad']}. {len(grupper)} rock/metal-evenemang i {', '.join(regler['lander'])} "
-             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} har under {lag:,} lyssnare på alla band, {smaband} är små band enligt Deezer och {tagg_liten} små/okända band släpptes in för att källan taggar metal/punk m.m.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
+             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} har under {lag:,} lyssnare på alla band och {smaband} är små band enligt Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
     if k["fel"]:
         rader += ["**Fel vid hämtning:** " + "; ".join(k["fel"]), ""]
     rader += [f"## Nya konserter som klarar gränsen ({len(kand)})", "",
@@ -303,9 +290,7 @@ def cmd_rapport(args):
         kv = ""
         if c.get("kval_band") and c["kval_band"] != c["band"][0]:  # evenemanget kvalificerade via ett annat band
             kv = f" (kval: {c['kval_band']} {c['kval_lyssnare']:,})".replace(",", " ")
-        if c.get("metal_tagg"):
-            ly = "metal-taggad, " + (f"{c['lyssnare']:,}".replace(",", " ") if c["lyssnare"] else "okänd siffra")
-        elif c["arena_undantag"] and c["lyssnare"] is None:
+        if c["arena_undantag"] and c["lyssnare"] is None:
             ly = "undantag (arena)"
         elif c["lyssnare"] is None and c.get("deezer_fans") is not None:
             ly = (f"? (Deezer {c['deezer_fans']:,} fans)".replace(",", " ")

@@ -49,9 +49,9 @@ regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
 kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
     ev(1, ["Okänd Head", "Stor Support"], ["rock"]),                         # huvudbandet okänt, support 200k: med
-    ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # tydlig metal-tagg: med trots okänd siffra
+    ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # metal-tagg räcker inte: okänd siffra, ingen Deezer-träff -> bort (prövas igen nästa körning)
     ev(3, ["Rumours of Fleetwood Mac"], ["arts-and-culture", "rock"], stad="Lund"),  # tribute: bort
-    ev(4, ["Liten Rockare"], ["rock"], stad="Umeå"),                          # känd siffra under 80k, ingen tagg: bort
+    ev(4, ["Liten Rockare"], ["rock", "metal"], stad="Umeå"),                          # känd siffra under 80k, ingen tagg: bort
     ev(5, ["Popstjärna"], ["pop", "rock"], stad="Boden"),                     # pop: bort
     ev(6, ["B1", "B2", "B3", "B4", "B5", "B6", "Sjunde Bandet"], ["rock"], stad="Luleå"),  # 7:e bandet kvalificerar
     ev(7, ["Ghost", "Ghost Bath"], ["metal"], stad="Visby"),
@@ -72,12 +72,14 @@ kolla("Okänd Head" in kand, "stödband på 200k ska kvalificera evenemanget")
 c = kand.get("Okänd Head") or {}
 kolla(c.get("lyssnare") is None and c.get("kval_lyssnare") == 200000 and c.get("kval_band") == "Stor Support",
       f"huvudbandets eget tal får inte ersättas av stödbandets: {c.get('lyssnare')}, {c.get('kval_lyssnare')}")
-kolla("Okänt Metalband" in kand and kand["Okänt Metalband"].get("metal_tagg"), "okänt metalband ska med via taggen")
+kolla("Okänt Metalband" not in kand, "metal-tagg ger inget undantag från 80k-gränsen")
+kolla(not any(c.get("metal_tagg") for c in kand.values()), "inga kandidater ska komma in via tagg")
 kolla("Rumours of Fleetwood Mac" not in kand, "tribute ska bort")
-kolla("Liten Rockare" not in kand, "känd siffra under 80k utan tagg ska bort")
+kolla("Liten Rockare" not in kand, "känd siffra under 80k ska bort, även med metal-tagg")
 kolla("Popstjärna" not in kand, "pop ska bort")
 kolla("B1" in kand and kand["B1"].get("kval_band") == "Sjunde Bandet", "band långt ner i raden ska kunna kvalificera")
-kolla("Ghost" in kand and kand["Ghost"]["band"] == ["Ghost", "Ghost Bath"], "båda banden i Ghost-evenemanget ska bevaras")
+kolla("Ghost" not in kand, "Ghost-evenemanget har okänd siffra och ska inte med utan 80k")
+kolla(unika(["Ghost", "Ghost Bath"]) == ["Ghost", "Ghost Bath"], "båda banden i en line-up ska bevaras")
 # siffran sparas på rätt band när kandidaten läggs in
 rapport.cmd_lagg_till([c["id"]] if c else [])
 kal = json.load(open(rapport.KAL, encoding="utf-8"))
