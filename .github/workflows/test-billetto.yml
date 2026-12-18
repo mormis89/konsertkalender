@@ -18,3 +18,7 @@ jobs:
         env:
           BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
           BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
+      - run: python3 -I verktyg/billetto_probe.py
+        env:
+          BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
+          BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
