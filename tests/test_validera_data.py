@@ -2,10 +2,13 @@
 import copy
 import datetime as dt
 import sys
+import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verktyg"))
+import validera_data
 from validera_data import validera
 
 
@@ -53,6 +56,14 @@ class Validering(unittest.TestCase):
         bas = copy.deepcopy(self.kal)
         bas["F"] = [{"n": "Metal", "i": self.kal["C"][0]["i"], "co": "Sverige", "u": "https://example.org"}]
         self.assertIn("framtida festivaler", " ".join(validera(self.kal, bas)))
+
+    def test_felaktig_datajs_stoppar(self):
+        with tempfile.TemporaryDirectory() as mapp, patch.object(validera_data, "ROT", Path(mapp)):
+            (Path(mapp) / "data.js").write_text("var C = []; var F = [];", encoding="utf-8")
+            self.assertFalse(validera_data.kontrollera_sajt(self.kal))
+            (Path(mapp) / "data.js").write_text("var C = [", encoding="utf-8")
+            with self.assertRaises(validera_data.subprocess.CalledProcessError):
+                validera_data.kontrollera_sajt(self.kal)
 
     def test_tva_arenor_ar_olika_spelningar(self):
         self.kal["C"][1] = dict(self.kal["C"][0], v="Annan scen")
