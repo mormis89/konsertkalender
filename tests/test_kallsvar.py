@@ -68,6 +68,37 @@ class Kallsvar(unittest.TestCase):
             for land in ("se", "dk") for sida in ("limit=100", "page=2")
         ])
 
+    def test_parallella_kallors_festivaler_isoleras_vid_fel(self):
+        import threading
+        barriar = threading.Barrier(2)
+        forsok = []
+
+        def misslyckad(_):
+            kallor._kallresultat.spelning.append({"kalla_id": "fel"})
+            if not getattr(kallor._kallresultat, "testat", False):
+                kallor._kallresultat.testat = True
+                barriar.wait(timeout=3)
+            raise ValueError("fel")
+
+        def lyckad(_):
+            kallor._kallresultat.livenation.append({"kalla": "test", "kalla_id": "ratt"})
+            barriar.wait(timeout=3)
+            return [{"kalla": "test"}]
+
+        # Första försöket kör parallellt med den lyckade källan.
+        def samla(_):
+            with patch.object(kallor, "kallor_att_hamta", return_value=[
+                ("fel", misslyckad), ("lyckad", lyckad)
+            ]), patch.object(kallor, "hamta_festivalsajter", return_value=([], [])), \
+                    patch.object(kallor, "las", return_value={}), \
+                    patch.object(kallor, "skriv", side_effect=lambda _, data: forsok.append(data)), \
+                    patch.object(kallor, "spara_halsa"):
+                kallor.cmd_hamta([])
+
+        samla(None)
+        self.assertEqual(forsok[0]["festivaler"], [{"kalla": "test", "kalla_id": "ratt"}])
+        self.assertEqual(len(forsok[0]["fel"]), 1)
+
     def test_billetto_band_och_originaltitel(self):
         post = {
             "id": 1, "title": "Horndal | Slaktkyrkan", "startdate": "2099-01-01T20:00:00Z",
