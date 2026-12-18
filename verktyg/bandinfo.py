@@ -64,8 +64,33 @@ MB_SENAST = [0.0]
 MB_LAS = threading.Lock()
 
 
+MB_FEL = [0]  # misslyckade anrop i rad (efter alla omförsök)
+MB_MAX_FEL = 4  # därefter är MusicBrainz avstängt resten av körningen (nästa körning provar igen)
+
+
+class MBUpptaget(Exception):
+    """MusicBrainz svarar 503/429/tidsgräns gång på gång: sluta fråga i den här körningen så att den inte hänger."""
+
+
 def musicbrainz(url):
-    """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent."""
+    """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent. Efter MB_MAX_FEL misslyckade anrop
+    i rad (varje med omförsök) stängs MusicBrainz av för resten av körningen; det som saknas tas nästa körning."""
+    if MB_FEL[0] >= MB_MAX_FEL:
+        raise MBUpptaget("MusicBrainz avstängt i den här körningen (för många fel i rad)")
+    try:
+        ut = _musicbrainz(url)
+    except urllib.error.HTTPError as e:
+        if e.code in (429, 503):
+            MB_FEL[0] += 1
+        raise
+    except (ConnectionError, TimeoutError, urllib.error.URLError):
+        MB_FEL[0] += 1
+        raise
+    MB_FEL[0] = 0
+    return ut
+
+
+def _musicbrainz(url):
     with MB_LAS:  # ett anrop per sekund totalt, även när flera trådar frågar
         vanta = 1.1 - (time.time() - MB_SENAST[0])
         if vanta > 0:
