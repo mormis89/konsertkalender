@@ -146,10 +146,14 @@ def stad(namn):
 
 
 def unika(namn):
-    """Tar bort dubbletter som 'Tarja' + 'Tarja Turunen'."""
-    ut = []
+    """Tar bort dubbletter som bara skiljer i stavning eller skiljetecken ('AC/DC' och 'ACDC').
+    Namn som börjar lika räknas INTE som samma band: 'Ghost' och 'Ghost Bath' är olika band,
+    och ett utelämnat band i en line-up är en förlust som inte syns."""
+    ut, sedda = [], set()
     for n in namn:
-        if not any(norm(n).startswith(norm(u)) or norm(u).startswith(norm(n)) for u in ut):
+        k = norm(n) or n
+        if k not in sedda:
+            sedda.add(k)
             ut.append(n)
     return ut
 

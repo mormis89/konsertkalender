@@ -142,6 +142,21 @@
    "Kafé de luxe": 3,
    "All Things Live": 255,
    "Festivalsajter": 23
+  },
+  "statistik": {
+   "datum": "2026-12-18",
+   "kallor": {
+    "spelning.se": {
+     "hamtade": 7,
+     "unika": 7,
+     "kandidater": 4
+    }
+   },
+   "bortfiltrerade": {
+    "tribute/cover": 1,
+    "under 80 000 lyssnare på alla band": 1,
+    "pop/mjuk genre": 1
+   }
   }
  }
 ]
