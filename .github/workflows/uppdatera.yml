@@ -186,7 +186,6 @@ jobs:
       - name: Hämta nya konserter och bygg data.js
         env:
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
         run: python3 verktyg/konsert.py auto
       - name: Skicka nyhetsbrev om nya konserter
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.

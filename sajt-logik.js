@@ -181,16 +181,16 @@ var K = (function () {
     return S.mode == "f" ? F : C;
   }
   var GR = [
-    ["Thrash & groove", /thrash|groove metal/],
+    ["Thrash & groove", /thrash|groove metal|crossover/],
     ["Death metal", /death(?!core)|grind/],
     ["Black metal", /black|viking/],
-    ["Doom, stoner & sludge", /doom|stoner|sludge|postmetal|post-metal/],
+    ["Doom, stoner & sludge", /doom|stoner|sludge|postmetal|post-metal|drone|funeral|desert/],
     ["Power & symfonisk", /power|symfonisk|gothic metal/],
-    ["Progressivt", /progressiv/],
-    ["Metalcore & hardcore", /metalcore|deathcore|hardcore/],
+    ["Progressivt", /progressiv|djent|teknisk metal/],
+    ["Metalcore & hardcore", /metalcore|deathcore|hardcore|mathcore|electronicore|screamo/],
     ["Alternativ, nu & industrial metal", /alternativ metal|nu metal|industrial|neue/],
     ["Punk", /punk/],
-    ["Alternativ, indie & grunge", /alternativ rock|indie|grunge|emo\b|garage/],
+    ["Alternativ, indie & grunge", /alternativ rock|indie|grunge|emo\b|garage|shoegaze/],
     ["Blues- & psykedelisk rock", /blues|psykedelisk|stonerrock/],
     ["Rock", /\brock\b|rock$|new wave/],
   ];
@@ -404,6 +404,8 @@ var K = (function () {
     countries: countries,
     cities: cities,
     genres: genreList,
+    genOf: genOf,
+    genresOf: genres,
     groupMonth: groupMonth,
     newWeek: newWeek,
     share: share,

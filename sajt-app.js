@@ -2024,7 +2024,7 @@
     return +p[2] + " " + NWM[+p[1] - 1];
   };
   const HEAVY =
-      /metal|hård|core|punk|thrash|doom|sludge|grunge|stoner|death|black|heavy|industri|garage|psyk/i,
+      /metal|hård|core|punk|thrash|doom|sludge|grunge|stoner|death|black|heavy|industri|garage|psyk|djent|nwobhm/i,
     SOFT = /pop|rhythm|dance|soul|hip/i;
   function lsn(a) {
     const t = String(

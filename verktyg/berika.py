@@ -9,7 +9,7 @@ from grund import BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudb
 from kallor import festival_match, liknar, spelning_biljett, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
-from genre import forfina_genrer, genre_och_reserv, wikipedia_fakta
+from genre import genre_och_reserv, wikipedia_fakta
 
 
 IDOVERRIDES = os.path.join(MAPP, "id_overrides.json")
@@ -171,10 +171,6 @@ def cmd_berika(_args):
     def fakta():
         wikipedia_fakta(kal, db, hb_lista)
         genre_och_reserv(kal, db, hb_lista)
-        try:
-            forfina_genrer(kal, db, hb_lista)
-        except Exception as e:  # noqa: BLE001
-            print(f"Genreförfining hoppades över: {e}", file=sys.stderr)
     # Stegen använder olika tjänster (MusicBrainz/Deezer, Spotify, Wikidata) och kan gå samtidigt.
     parallellt([lambda: liknande_artister(kal, db, hb_lista), lambda: festival_spellistor(kal), fakta])
     skriv(KAL, kal)
