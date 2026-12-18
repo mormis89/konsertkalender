@@ -44,6 +44,18 @@ def ev(i, band, genrer, namn=None, stad="Göteborg", datum="2027-03-10"):
             "spotify": {}, "land": "Sverige", "stad": stad, "arena": f"Scen {i}", "lat": None, "lon": None,
             "genrer": genrer, "status": "Till salu", "pris": None, "lank": f"https://exempel.se/{i}", "biljett": None}
 
+# Samma band samma dag kan spela i olika städer eller på olika arenor.
+samma = ev(100, ["Band"], ["rock"])
+annat_land = {**ev(101, ["Band"], ["rock"], stad="Malmö"), "kalla": "annan"}
+annan_arena = {**ev(102, ["Band"], ["rock"]), "kalla": "annan"}
+samma_arena = {**samma, "kalla": "annan", "kalla_id": "andra", "band": ["Band", "Support"]}
+kolla(len(rapport.sla_ihop([samma, annat_land])) == 2, "olika städer får inte slås ihop")
+kolla(len(rapport.sla_ihop([samma, annan_arena])) == 2, "olika arenor får inte slås ihop")
+dubblett = rapport.sla_ihop([samma, samma_arena])
+kolla(len(dubblett) == 1 and "Support" in dubblett[0]["band"], "samma spelning slås ihop och support behålls")
+flytt = {**samma_arena, "datum": "2027-03-11"}
+kolla(len(rapport.sla_ihop([samma, flytt])) == 2, "olika datum får inte slås ihop")
+
 
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
@@ -109,6 +121,23 @@ rapport.cmd_lagg_till([c["id"]] if c else [])
 kal = json.load(open(rapport.KAL, encoding="utf-8"))
 kolla("Okänd Head" not in kal["LS"], "stödbandets tal ska inte sparas som huvudbandets lyssnare (LS)")
 kolla(any(x["a"] == "Okänd Head" and x["s"] == "Stor Support" for x in kal["C"]), "evenemanget ska läggas in med sitt stödband")
+
+# Samma band och datum på annan ort eller arena ska finnas kvar.
+rapport.KAL = sk("kal-identitet.json", {
+    "C": [{"a": "Stor Support", "i": "2027-03-10", "c": "Göteborg", "v": "Scen 1", "s": "Förband"}],
+    "F": [], "SID": {}, "LS": {}, "GN": {}, "TT": {}, "IB": {}, "CO": {}, "TS": {}, "CP": {}, "TK": {},
+})
+poster = [
+    {**ev(20, ["Stor Support"], ["rock"]), "arena": "Scen 1"},
+    {**ev(21, ["Stor Support"], ["rock"]), "arena": "Scen 2"},
+    {**ev(22, ["Stor Support"], ["rock"], stad="Malmö"), "arena": "Scen 3"},
+    {**ev(23, ["Förband"], ["rock"]), "arena": "Scen 1"},
+]
+rapport.KALLOR = sk("kallor-identitet.json", {"hamtad": "x", "fel": [], "evenemang": poster})
+rapport.cmd_rapport([])
+resultat = json.load(open(rapport.KAND, encoding="utf-8"))
+kolla({c["arena"] for c in resultat} == {"Scen 2", "Scen 3"},
+      "befintlig konsert och support ska matchas medan andra arenor och städer behålls")
 
 # ---------- cmd_auto: fungerande källor fortsätter när två fallerar ----------
 anrop = []
