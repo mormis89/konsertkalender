@@ -577,7 +577,7 @@ def hamta_billetto(regler):
                 ut.append({
                     "kalla": domän, "kalla_id": f"{domän}-{e['id']}",
                     "datum": datum, "namn": titel,
-                    "band": unika([h.get("name") for h in (e.get("headliners") or {}).get("data") or [] if h.get("name")]),
+                    "band": unika([h.get("name") for h in (e.get("headliners") or {}).get("data") or [] if h.get("name")]) or [titel],
                     "spotify": {},
                     "land": land, "stad": plats.get("city") or "",
                     "arena": plats.get("location_name") or "",
