@@ -1,0 +1,14 @@
+name: Kontrollera möjliga konsertkällor
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kallprov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 verktyg/kallprov.py
