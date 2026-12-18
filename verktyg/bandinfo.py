@@ -1,5 +1,6 @@
 """Bandinfo: SpotAPI-data, MusicBrainz/Wikidata-land, lyssnare, bilder och liknande artister."""
 import datetime as dt
+from artistmetadata import artistnycklar, wd_artister, WD_ANROP
 import json
 import os
 import re
@@ -62,6 +63,14 @@ MB_SENAST = [0.0]
 
 
 MB_LAS = threading.Lock()
+MB_CACHE_LAS = threading.Lock()
+MB_CACHE = {}
+MB_ANROP = [0]
+
+
+def mb_artist_url(mbid):
+    """Ett gemensamt artistuppslag för land, externa länkar och genre."""
+    return f"https://musicbrainz.org/ws/2/artist/{mbid}?inc=url-rels+tags+genres&fmt=json"
 
 
 MB_FEL = [0]  # misslyckade anrop i rad (efter alla omförsök)
@@ -80,20 +89,28 @@ def musicbrainz(url):
     """MusicBrainz tillåter ett anrop per sekund och kräver en egen User-Agent. Ett anrop åt gången (även över trådar),
     Retry-After följs, och efter MB_MAX_FEL misslyckade anrop i rad pausas MusicBrainz i MB_PAUS sekunder
     (anropen under pausen kastar MBUpptaget direkt; det som saknas tas nästa körning)."""
-    if time.time() < MB_STOPP_TILL[0]:
-        raise MBUpptaget("MusicBrainz pausat (för många fel i rad)")
-    t0 = time.time()
-    try:
-        ut = _musicbrainz(url)
-    except urllib.error.HTTPError as e:
-        if e.code in (429, 503):
-            _mb_fel(time.time() - t0)
-        raise
-    except (ConnectionError, TimeoutError, urllib.error.URLError):
-        _mb_fel(time.time() - t0)
-        raise
-    MB_FEL[0] = 0
-    return ut
+    # Låset omfattar även felräknare och kontroll före anropet. Samma lyckade
+    # uppslag (även tomma) kan användas av flera steg utan nya nätanrop.
+    with MB_CACHE_LAS:
+        if url in MB_CACHE:
+            return MB_CACHE[url]
+        if time.time() < MB_STOPP_TILL[0]:
+            raise MBUpptaget("MusicBrainz pausat (för många fel i rad)")
+        t0 = time.monotonic()
+        try:
+            ut = _musicbrainz(url)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503):
+                _mb_fel(time.monotonic() - t0)
+            raise
+        except (ConnectionError, TimeoutError, urllib.error.URLError):
+            _mb_fel(time.monotonic() - t0)
+            raise
+        MB_FEL[0] = 0
+        # Bara verkliga MusicBrainz-URL:er; inte testnycklar eller främmande tjänster.
+        if url.startswith("https://musicbrainz.org/ws/2/"):
+            MB_CACHE[url] = ut
+        return ut
 
 
 def _mb_fel(sekunder=0.0):
@@ -119,6 +136,7 @@ def _musicbrainz(url):
             MB_SENAST[0] = time.time()
             paus = 5 * (n + 1)
             try:
+                MB_ANROP[0] += 1
                 with urllib.request.urlopen(req, timeout=30) as r:
                     return json.load(r)
             except urllib.error.HTTPError as e:
@@ -150,7 +168,7 @@ def deezer_via_musicbrainz(db, band, sid):
             mbid = next((r["artist"]["id"] for r in u.get("relations", []) if r.get("artist")), None)
         if mbid:
             post["mbid"] = mbid
-            a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?inc=url-rels&fmt=json")
+            a = musicbrainz(mb_artist_url(mbid))
             post["mb_land_kod"] = a.get("country") or None  # sparas så att landet inte kräver ett till anrop
             post["mb_omrade"] = (a.get("area") or {}).get("id")
             for r in a.get("relations", []):
@@ -178,43 +196,12 @@ def gammal(datum, dagar):
 
 
 def wikidata_land(sids):
-    """Land och Wikidata-id för många Spotify-ID i ett enda anrop till Wikidatas SPARQL-tjänst
-    (fri data, CC0). Ursprungsland (P495) går före bildad i (P740) och medborgarskap (P27, soloartister).
-    Ger {spotify_id: {"land": "Sverige", "qid": "Q..."}} eller {} om tjänsten inte svarar."""
-    sids = [s for s in sids if s and re.fullmatch(r"[0-9A-Za-z]{22}", s)]
-    if not sids:
+    """Kompatibel wrapper för samlat artistuppslag via Spotify-ID."""
+    try:
+        return wd_artister([(sid, "P1902", sid) for sid in sids if sid])
+    except Exception as e:
+        print(f"Wikidata svarade inte ({e})", file=sys.stderr)
         return {}
-    q = ("SELECT ?sid ?item ?c495 ?c740 ?c27 WHERE { VALUES ?sid { " + " ".join(f'"{s}"' for s in sids) + " }"
-         " ?item wdt:P1902 ?sid ."
-         " OPTIONAL { ?item wdt:P495 ?x . ?x wdt:P297 ?c495 }"
-         " OPTIONAL { ?item wdt:P740 ?z . ?z wdt:P17 ?zc . ?zc wdt:P297 ?c740 }"
-         " OPTIONAL { ?item wdt:P27 ?y . ?y wdt:P297 ?c27 } }")
-    req = urllib.request.Request("https://query.wikidata.org/sparql",
-                                 data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
-                                 headers={"User-Agent": UA_BOT, "Accept": "application/sparql-results+json"})
-    for n in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                rader = json.load(r)["results"]["bindings"]
-            break
-        except Exception as e:  # noqa: BLE001
-            print(f"Wikidata svarade inte ({e})", file=sys.stderr)
-            time.sleep(30 * (n + 1))
-    else:
-        return {}
-    koder = {}
-    for b in rader:
-        v = {k: x["value"].rsplit("/", 1)[-1] for k, x in b.items()}
-        post = koder.setdefault(v["sid"], {"qid": v["item"], "c495": set(), "c740": set(), "c27": set()})
-        for k in ("c495", "c740", "c27"):
-            if v.get(k):
-                post[k].add(v[k])
-    ut = {}
-    for sid, p in koder.items():
-        # Ett entydigt land, i första hand ursprungsland. Flera länder (som Kalandra NO/SE) ger inget.
-        kod = next((min(p[k]) for k in ("c495", "c740", "c27") if len(p[k]) == 1), None)
-        ut[sid] = {"qid": p["qid"], "land": ISOLAND.get(kod, kod) if kod else None}
-    return ut
 
 
 def mb_omrade_land(area):
@@ -279,9 +266,12 @@ def band_land(db, band, sid, wd=None):
     if "land" in post and not gammal(post.get("land_datum"), FORSOK_IGEN_DAGAR):
         return None
     land, kalla = None, None
-    if sid and (wd or {}).get(sid):
-        post["wikidata"] = wd[sid]["qid"]
-        land, kalla = wd[sid]["land"], "wikidata"
+    wdpost = (wd or {}).get(band) or (wd or {}).get(sid)
+    if wdpost:
+        post["wikidata"] = wdpost["qid"]
+        land, kalla = wdpost.get("land"), "wikidata"
+        if wdpost.get("mbid") and not post.get("mbid"):
+            post["mbid"] = wdpost["mbid"]
     try:
         if not land:
             mbid, a = post.get("mbid"), None
@@ -301,7 +291,7 @@ def band_land(db, band, sid, wd=None):
             if mbid and post.get("mb_land_kod"):
                 a = {"country": post["mb_land_kod"]}  # redan hämtad tillsammans med Deezer-länken
             elif mbid:
-                a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{mbid}?fmt=json")
+                a = musicbrainz(mb_artist_url(mbid))
             else:
                 a = mb_namnsok(band)
                 if a:
@@ -309,6 +299,7 @@ def band_land(db, band, sid, wd=None):
             if a:
                 kod = a.get("country") or mb_omrade_land(a.get("area"))
                 if kod:
+                    post["mb_land_kod"] = kod
                     land, kalla = ISOLAND.get(kod, kod), "musicbrainz"
     except Exception as e:  # noqa: BLE001
         print(f"Land för {band}: {e}", file=sys.stderr)
@@ -332,7 +323,11 @@ def spotify_via_musicbrainz(db, band):
                 post["mb_spotify"] = None
                 return None
             post["mbid"] = hit["id"]
-        a = musicbrainz(f"https://musicbrainz.org/ws/2/artist/{post['mbid']}?inc=url-rels&fmt=json")
+        a = musicbrainz(mb_artist_url(post["mbid"]))
+        if a.get("country"):
+            post["mb_land_kod"] = a["country"]
+        if a.get("area"):
+            post["mb_omrade"] = a["area"].get("id")
     except Exception:  # noqa: BLE001
         return None
     sid = next((m.group(1) for r in a.get("relations", [])
@@ -444,13 +439,24 @@ def land_och_lyssnare(kal, db, band):
     """Fyller i land (LB) och månadslyssnare (LS) för banden. Wikidata först i ett samlat anrop,
     sedan MusicBrainz och Music Metrics Vault band för band."""
     kal.setdefault("LB", {})
-    for hb in band:  # Spotify-ID från MusicBrainz för band som saknar det, så att fler källor kan användas
+    t0 = time.monotonic()
+    mb_fore, wd_fore = MB_ANROP[0], WD_ANROP[0]
+    # Använd befintliga ID:n före nya MusicBrainz-anrop; prova även MBID/QID/Deezer-ID.
+    utan_land = [hb for hb in band if not kal["LB"].get(hb) and not db.get(hb, {}).get("land")
+                 and ("land" not in db.get(hb, {}) or gammal(db[hb].get("land_datum"), FORSOK_IGEN_DAGAR))]
+    try:
+        wd = wd_artister([n for hb in utan_land for n in artistnycklar(kal, db, hb)], delresultat=True)
+    except Exception as e:  # nätfel ska inte stoppa berikningen
+        print(f"Wikidata-land: {e}", file=sys.stderr)
+        wd = {}
+    for hb in band:
         if not kal["SID"].get(hb) and not db.get(hb, {}).get("spotify_fel"):
-            sid = spotify_via_musicbrainz(db, hb)
+            # Ett gemensamt ID-uppslag kan ge MBID direkt.
+            if wd.get(hb, {}).get("mbid") and not db.get(hb, {}).get("mbid"):
+                db.setdefault(hb, {})["mbid"] = wd[hb]["mbid"]
+            sid = (wd.get(hb) or {}).get("spotify") or spotify_via_musicbrainz(db, hb)
             if sid:
                 kal["SID"][hb] = sid
-    utan_land = [hb for hb in band if not kal["LB"].get(hb) and not db.get(hb, {}).get("land")]
-    wd = wikidata_land([kal["SID"].get(hb) for hb in utan_land])
     nya_land, nya_ls, anrop = 0, 0, 0
     for hb in band:
         if not kal["LB"].get(hb):
@@ -471,7 +477,9 @@ def land_och_lyssnare(kal, db, band):
             nya_ls += not kal["LS"].get(hb)
             kal["LS"][hb] = lyssnare_text(n)
     print(f"Land: {nya_land} nya ({sum(1 for hb in band if kal['LB'].get(hb))} av {len(band)} band). "
-          f"Lyssnare: {nya_ls} nya ({sum(1 for hb in band if kal['LS'].get(hb))} av {len(band)}), {anrop} hämtningar.")
+          f"Lyssnare: {nya_ls} nya ({sum(1 for hb in band if kal['LS'].get(hb))} av {len(band)}), {anrop} hämtningar. "
+          f"MusicBrainz: {MB_ANROP[0] - mb_fore}, Wikidata: {WD_ANROP[0] - wd_fore} faktiska anrop, "
+          f"{time.monotonic() - t0:.1f} s totalt.")
 
 
 def cmd_land_lyssnare(_args):
