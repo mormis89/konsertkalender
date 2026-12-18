@@ -43,6 +43,28 @@ class Kallsvar(unittest.TestCase):
         self.nat = nat.start()
         self.addCleanup(nat.stop)
 
+    def test_billetto_band_och_originaltitel(self):
+        post = {
+            "id": 1, "title": "Horndal | Slaktkyrkan", "startdate": "2099-01-01T20:00:00Z",
+            "categorization": {"category": "music", "subcategory": "rock"},
+            "location": {"country_code": "SE", "location_name": "Slaktkyrkan"},
+        }
+        with patch.dict("os.environ", BILLETTO_API_KEY="test", BILLETTO_API_SECRET="test"), \
+                patch("urllib.request.build_opener") as oppnare:
+            oppnare.return_value.open.side_effect = [jsonsvar({"data": [post]}), jsonsvar({"data": []})]
+            spelning, = kallor.hamta_billetto({})
+        self.assertEqual(spelning["band"], ["Horndal"])
+        self.assertEqual(spelning["namn"], post["title"])
+        self.assertEqual(spelning["arena"], "Slaktkyrkan")
+
+    def test_billetto_prioriterar_artister_och_bevarar_osakra_namn(self):
+        artister = [{"name": " Band "}, {"name": "Support"}, {"name": "Band"}]
+        self.assertEqual(kallor.billetto_band("Kväll | Scen", "Scen", artister), ["Band", "Support"])
+        self.assertEqual(kallor.billetto_band("A + support: B – SCEN", "Scen", []), ["A", "B"])
+        for titel in ("A & B", "A | B", "A - Tribute", "A+B", "A | Scenen", "Scen"):
+            with self.subTest(titel=titel):
+                self.assertEqual(kallor.billetto_band(titel, "Scen", [{"name": " "}]), [titel])
+
     def test_spelning_paginering_dubblett_festival(self):
         def svar(req, **_):
             url = urlsplit(req.full_url)
