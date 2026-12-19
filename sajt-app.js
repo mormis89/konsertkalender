@@ -1939,6 +1939,10 @@
     $("dt").scrollTop = 0;
     anim($("dt"));
     tabs();
+    if (DESK() && typeof mapOn !== "undefined" && mapOn && MAP) {
+      const p = spots(x)[0];
+      if (p) MAP.flyTo([p[0], p[1]], Math.max(MAP.getZoom(), 12), { duration: 0.6 });
+    }
   }
   $("dt").onclick = (ev) => {
     const b = ev.target.closest("button");
@@ -2247,7 +2251,7 @@
     const rest = se
       .slice(1)
       .concat(pool.filter((b) => se.indexOf(b) < 0))
-      .slice(0, 8);
+      .slice(0, 16);
     if (rest.length)
       o +=
         '<div class="ld-sec m1">Fler stora spelningar</div><div class="ld-cards m1">' +
@@ -2298,7 +2302,7 @@
           '" target="_blank" rel="noopener">Spellista</a>'
         : "") +
       "</div></div>";
-    const rest = L.filter((f) => f !== h).slice(0, 8);
+    const rest = L.filter((f) => f !== h).slice(0, 16);
     if (rest.length)
       o +=
         '<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">' +
