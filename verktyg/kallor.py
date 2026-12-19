@@ -750,6 +750,23 @@ def hamta_billetto(regler, domaner=("billetto.se", "billetto.dk")):
     return ut
 
 
+NORTIC_CACHE = os.path.join(DATA, "nortic_cache.json")
+
+
+def hamta_nortic(_regler):
+    import nortic
+
+    try:
+        cache = las(NORTIC_CACHE, {}) or {}
+    except (OSError, ValueError):
+        cache = {}
+    ut, ny_cache, varningar = nortic.hamta(cache)
+    skriv(NORTIC_CACHE, ny_cache)
+    if hasattr(_kallresultat, "varningar"):
+        _kallresultat.varningar.extend(varningar)
+    return ut
+
+
 def kallor_att_hamta(regler, metalgigs_cache=None):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
@@ -760,6 +777,8 @@ def kallor_att_hamta(regler, metalgigs_cache=None):
     ut = [(KALLNAMN.get(d, d), lambda r, d=d: [e for s in r["livenation"] if s["domän"] == d
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
+    if regler.get("nortic", False):
+        ut.append(("Nortic", hamta_nortic))
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", lambda r: hamta_metalgigs(r, metalgigs_cache)),
                  ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))]
