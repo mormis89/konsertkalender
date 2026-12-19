@@ -1859,3 +1859,33 @@ nav button{position:relative}
   .cntw{gap:1rem;padding-block:.5rem!important;border-bottom:1px solid var(--bd)}
   .cntw .cnt{color:var(--mu);font-size:.85rem}
 }
+
+/* ===== Kort: lika höga, en rad per textrad; avstånd under rubriker ===== */
+.ld-cc b,.ld-cc small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-sec{margin:1.1rem 0 .55rem}
+.ld-cc>span:last-child{flex:0 0 auto;padding:.55rem .7rem .7rem}
+.ld-cc b{line-height:1.3}
+.ld-cc small{line-height:1.35}
+/* ===== Från 1000 px: Lista/Karta överst i listkolumnen, kartan i detaljytan med listan kvar ===== */
+@media(min-width:1000px){
+  :root{--cw:3.4rem}
+  .ms>.cntw{grid-column:1;grid-row:1;position:static;height:var(--cw);box-sizing:border-box;padding:.45rem .4rem .45rem var(--gx)!important;border:0;background:none;margin:0!important;justify-content:flex-start;gap:1rem}
+  .ms>.cntw .vw{order:-1}
+  .ms #out{grid-column:1;grid-row:2;height:calc(100dvh - var(--dtt,14rem) - var(--cw))}
+  .ms #dt{grid-column:2;grid-row:1/3}
+  .ms #map{grid-column:2;grid-row:1/3;margin:0!important;height:calc(100dvh - var(--dtt,14rem))!important;min-height:20rem;border-radius:0;border:0;border-left:1px solid var(--bd)}
+  .mapon .ms{display:grid}
+  .mapon #out{display:block}
+  .mapon #dt{display:none}
+}
+@media(min-width:1200px){
+  .srch .brand .tag{display:block;font-size:.72rem;margin:.2rem 0 0;white-space:nowrap}
+  .srch .brand h1{gap:.25em;letter-spacing:.12em}
+  .srch .brand h1 b{margin-left:0}
+}
+h1{letter-spacing:.14em}
+/* Startsidans rader tar bara den höjd de behöver (annars delas överskottet ut och rubrik/kort får tomrum) */
+@media(min-width:1000px){
+  #dt .ld.nw{align-content:start}
+  .ms #out{padding-top:0}
+}
