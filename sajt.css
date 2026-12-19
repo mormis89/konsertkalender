@@ -1843,3 +1843,16 @@ nav button{position:relative}
 }
 .upd .dk::before{content:" · "}
 @media(min-width:1200px){.srch #src .srcb .upd .dk::before{content:none}}
+@media(min-width:1200px){
+  .srch label{min-width:9rem}
+  .srch input{min-width:0}
+}
+@media(min-width:1200px) and (max-width:1399px){
+  .srch .brand{margin-right:.5rem}
+  .srch .brand h1{font-size:1.4rem;letter-spacing:.08em}
+  .srch #mfav,.srch #nb,.srch #src summary{min-width:3.3rem;padding-inline:.3rem}
+  .srch .cntw{margin-left:.4rem!important;gap:.5rem}
+  .srch label #fb{font-size:0;gap:0;padding:.35rem .6rem}
+  .srch input{padding-right:4.2rem!important}
+  .srch label #qx{right:3.4rem}
+}
