@@ -1974,6 +1974,13 @@ h1 b{display:inline}
   .srch label svg{color:var(--mn-mu)}
   .srch label #fb{border-left-color:var(--mn-bd);color:var(--mn-tx)}
   .srch label #fb.on{border-color:var(--mn-bd)}
+  /* Filter: bara ikonen i vila, texten fälls fram vid hover */
+  .srch label #fb{font-size:0;gap:0;padding:.35rem .6rem;transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease),padding .5s var(--mn-ease),color .2s,background .2s}
+  .srch:hover label #fb,.srch:focus-within label #fb{font-size:.88rem;gap:.35rem;padding:.3rem .65rem}
+  .srch input{padding-right:4.2rem!important;transition:padding-right .5s var(--mn-ease)}
+  .srch label #qx{right:3.4rem;transition:right .5s var(--mn-ease)}
+  .srch:hover input,.srch:focus-within input{padding-right:7.6rem!important}
+  .srch:hover label #qx,.srch:focus-within label #qx{right:6.8rem}
   .srch label{flex:0 1 20rem;max-width:20rem;margin-left:.4rem;transition:flex-basis .5s var(--mn-ease),max-width .5s var(--mn-ease)}
   .srch label:focus-within{flex:1 1 40rem;max-width:44rem}
   .srch nav{margin-left:.2rem}
@@ -1986,7 +1993,7 @@ h1 b{display:inline}
   .srch:hover #mfav,.srch:hover #nb,.srch:hover #src summary,.srch:focus-within #mfav,.srch:focus-within #nb,.srch:focus-within #src summary{color:var(--mn-mu)}
   .srch #mfav,.srch #nb,.srch #src summary{font-size:.82rem;font-weight:700}
   .srch #mfav svg,.srch #nb svg,.srch #src summary svg{transform:translateY(.55rem);transition:transform .5s var(--mn-ease),color .2s,fill .2s}
-  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg{transform:translateY(-.15rem) scale(1.35)}
+  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg{transform:translateY(-.1rem) scale(1.2)}
   .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12!important;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
   .srch #mfav:hover{color:var(--mn-mu)!important;background:none;border-color:transparent}
   .srch #mfav:hover svg{color:#d89a00;fill:#f4b81a;stroke:#d89a00}
@@ -2007,5 +2014,5 @@ h1 b{display:inline}
   .srch:focus-within .logo rect:nth-of-type(2){transform:translateY(-17px)}
 }
 @media(min-width:1200px) and (prefers-reduced-motion:reduce){
-  .srch #mfav svg,.srch #nb svg,.srch #src summary svg,.srch .brand .tag,.srch label,.srch nav button,.srch .logo rect{transition:none}
+  .srch label #fb,.srch input,.srch label #qx,.srch #mfav svg,.srch #nb svg,.srch #src summary svg,.srch .brand .tag,.srch label,.srch nav button,.srch .logo rect{transition:none}
 }
