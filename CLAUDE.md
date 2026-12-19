@@ -38,7 +38,7 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - `delningssidor.js` – delningssidor `s/<slug>.html`; `lankkoll.py` – länkkoll; `bygg_artifact.py` – en-fils-version
 - Data: `regler.json` (källregler), `id_overrides.json`, `biljettlankar.json`, i roten `kalender.json` (källa till data.js), `band.json`, `hoppade.json`, `kallhalsa.json`, `spotapi_ogiltiga.json`, `streamclout_anrop.json`, `favoriter.txt`
 - Sajten: `index.html` (HTML), `sajt.css`, `sajt-logik.js` (K: gemensam logik), `sajt-app.js` (appen). `data.js` genereras – redigera aldrig för hand.
-- `.github/workflows/`: `uppdatera.yml` (mån/ons/fre: hämta, SpotAPI, auto, bygg, Pages), `test.yml` (röktest, bara manuellt), `lankkoll`, `felvarning`, `stada`, `tagga`, `testmejl`, `sla-pa-igen`.
+- `.github/workflows/`: `uppdatera.yml` (dagligen ca kl. 05–06 svensk tid: hämta, SpotAPI, auto, bygg, Pages), `test.yml` (röktest, bara manuellt), `lankkoll`, `felvarning`, `stada`, `tagga`, `testmejl`, `sla-pa-igen`.
 
 ## Var finns vad i sajten (sök med `grep -n`, radnummer är ungefärliga)
 Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CSS: en deklaration per rad i längre regler), så `grep -n` och `sed -n 'A,Bp'` ger precis rätt stycke. Färger är variabler överst i `sajt.css` (`--ac` accent, `--spotify`, `--stjarna`, `--mu2` m.fl.); byt färg där, inte i reglerna.
