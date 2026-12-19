@@ -1997,7 +1997,7 @@ h1 b{display:inline}
   
   .srch label{flex:0 1 20rem;max-width:20rem;margin-left:.4rem;transition:flex-basis .5s var(--mn-ease),max-width .5s var(--mn-ease)}
   
-  .srch label:focus-within{flex:1 1 40rem;max-width:44rem}
+  .srch label:has(input:focus){flex:1 1 40rem;max-width:44rem}
   
   .srch nav{margin-left:.2rem}
   
