@@ -1,9 +1,12 @@
 """Gemensamt: sökvägar, läs/skriv, nätanrop, namnhjälpare."""
 import datetime as dt
+import email.utils
+import math
 import json
 import os
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -69,10 +72,160 @@ UA_HTML = "Mozilla/5.0 (compatible; konsertkalender/1.0; +https://github.com/mor
 VANTA = (3, 10, 30, 60)  # sekunder mellan försöken: tillfälliga fel brukar gå över inom en minut
 
 
+class NatBlockerat(RuntimeError):
+    """En värd har nekat eller bett om för lång paus: gör inga fler anrop under körningen."""
+
+
+class NatUttomt(RuntimeError):
+    """HTTP-hämtningens egna omförsök är uttömda; ladda inte om hela källan."""
+
+
+def retry_after(e):
+    """Sekunder enligt Retry-After (sekunder eller HTTP-datum); förkorta aldrig serverns väntan."""
+    if not isinstance(e, urllib.error.HTTPError) or not e.headers:
+        return None
+    v = e.headers.get("Retry-After")
+    if not v:
+        return None
+    try:
+        v = v.strip()
+        if v.isdigit():
+            return int(v)
+        return max(0, math.ceil(email.utils.parsedate_to_datetime(v).timestamp() - time.time()))
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
+MAX_NAT_VANTA = 120  # längre uttryckliga pauser får vänta till nästa körning
+SPELNING_PAUS = 1.5
+TICKSTER_PAUS = 1.0
+METALGIGS_PAUS = 0.5
+_NAT_LAS = threading.Lock()
+_NAT_VARDAR = {}
+
+
+def _nat_vard(url):
+    """Samla kända alias; inga delsträngsmatchningar av domännamn."""
+    vard = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
+    for doman in ("spelning.se", "tickster.com"):
+        if vard == doman or vard.endswith("." + doman):
+            return doman
+    return vard
+
+
+class _NatVard:
+    def __init__(self):
+        self.las = threading.Lock()
+        self.startlas = threading.Lock()
+        self.senast = None
+        self.vanta_till = 0.0
+        self.blockerad = False
+        self.antal_429 = 0
+
+
+def _nat_tillstand(vard):
+    with _NAT_LAS:
+        return _NAT_VARDAR.setdefault(vard, _NatVard())
+
+
+def nat_vanta(url):
+    """Gemensam paus före anrop till samma värd, även mellan flera trådar.
+
+    Håll bara den aktuella värdens lås vid väntan, så oberoende källor kan gå parallellt.
+    Detta är processlokalt, inte en kvot över separata GitHub-jobb.
+    """
+    vard = _nat_vard(url)
+    paus = {"spelning.se": SPELNING_PAUS, "tickster.com": TICKSTER_PAUS,
+            "metalgigs.se": METALGIGS_PAUS}.get(vard, 0)
+    tillstand = _nat_tillstand(vard)
+    with tillstand.startlas:  # ordna anropsstart, men låt pågående anrop rapportera fel
+        while True:
+            with tillstand.las:
+                if tillstand.blockerad:
+                    raise NatBlockerat(f"{vard}: nätanrop pausade resten av körningen")
+                nu = time.monotonic()
+                vanta_till = tillstand.vanta_till
+                # Avrunda en serverstyrd paus uppåt, aldrig nedåt.
+                kvar = max(0, math.ceil(vanta_till - nu))
+                if tillstand.senast is not None:
+                    kvar = max(kvar, paus - (nu - tillstand.senast))
+            if kvar > 0:
+                time.sleep(kvar)
+            with tillstand.las:
+                if tillstand.blockerad:
+                    raise NatBlockerat(f"{vard}: nätanrop pausade resten av körningen")
+                if tillstand.vanta_till > vanta_till:
+                    continue  # ett annat pågående anrop har fått en ny paus
+                tillstand.senast = time.monotonic()
+                return
+
+
+def spelning_vanta():
+    """Bakåtkompatibel paus; anrop via hamta_url pausar automatiskt."""
+    nat_vanta("https://spelning.se")
+
+
+def _nat_fel(url, e):
+    """Dela en 429/503-paus med andra trådar; 403 eller upprepad 429 avbryter värden."""
+    if e.code not in (403, 429, 503):
+        return
+    tillstand = _nat_tillstand(_nat_vard(url))
+    vanta = retry_after(e)
+    with tillstand.las:
+        if e.code == 429:
+            tillstand.antal_429 += 1
+        if e.code == 403 or tillstand.antal_429 >= 2 or (vanta is not None and vanta > MAX_NAT_VANTA):
+            tillstand.blockerad = True
+        elif e.code == 429 or vanta is not None:
+            tillstand.vanta_till = max(tillstand.vanta_till, time.monotonic() +
+                                       (vanta if vanta is not None else 20))
+        if tillstand.blockerad:
+            raise NatBlockerat(f"{_nat_vard(url)}: HTTP {e.code}; avbryter värden denna körning") from e
+
+
+def hamta_url(req, timeout=30, oppnare=None):
+    """GET med gemensam takthållning. Befintlig urllib-proxy/TLS/cookie-hantering bevaras."""
+    url = req.full_url if isinstance(req, urllib.request.Request) else req
+    nat_vanta(url)
+    try:
+        return (oppnare.open if oppnare is not None else urllib.request.urlopen)(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        # En omdirigering kan ha bytt värd; respektera i så fall värden som svarade.
+        _nat_fel(e.url or url, e)
+        raise
+
+
+def nat_blockerat(e):
+    """Använd i yttre omförsök: åtkomstnekad/rate-limit ska inte starta hela källan igen."""
+    sedda = set()
+    while e is not None and id(e) not in sedda:
+        sedda.add(id(e))
+        if isinstance(e, NatBlockerat) or (isinstance(e, urllib.error.HTTPError)
+                and (e.code in (403, 429) or (e.code == 503 and (retry_after(e) or 0) > MAX_NAT_VANTA))):
+            return True
+        e = e.__cause__
+    return False
+
+
+def nat_slutprovat(e):
+    if nat_blockerat(e):
+        return True
+    sedda = set()
+    while e is not None and id(e) not in sedda:
+        sedda.add(id(e))
+        if isinstance(e, NatUttomt):
+            return True
+        e = e.__cause__
+    return False
+
+
 def tillfalligt(e):
-    """Sant för fel som brukar gå över av sig själva: nätverk, tidsgräns, 5xx och 'för många anrop'."""
+    """Nätverk, tidsgräns, 5xx och ett första kort 429 får provas igen."""
+    if isinstance(e, NatBlockerat):
+        return False
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500 or e.code in (403, 408, 425, 429)
+        return (e.code >= 500 or e.code in (408, 425, 429)) and not (
+            e.code in (429, 503) and (retry_after(e) or 0) > MAX_NAT_VANTA)
     return True
 
 
@@ -80,56 +233,37 @@ DEEZER_FEL = [0]  # fel i rad från Deezer; efter några hoppar vi över Deezer 
 DEEZER_MAX_FEL = 5
 
 
-SPELNING_PAUS = 1.5  # sekunder mellan anrop till spelning.se, så att vi inte får 429 (för många anrop)
-SPELNING_SENAST = [0.0]
-
-
-def spelning_vanta():
-    """Väntar så att det blir minst SPELNING_PAUS sekunder mellan två anrop till spelning.se."""
-    kvar = SPELNING_PAUS - (time.time() - SPELNING_SENAST[0])
-    if kvar > 0:
-        time.sleep(kvar)
-    SPELNING_SENAST[0] = time.time()
-
-
-def retry_after(e):
-    """Sekunder enligt Retry-After-huvudet i ett 429/503-svar (högst 120 s), annars None."""
-    try:
-        v = e.headers.get("Retry-After") if isinstance(e, urllib.error.HTTPError) else None
-        return min(120, max(0, int(v))) if v and v.strip().isdigit() else None
-    except Exception:  # noqa: BLE001
-        return None
-
-
 def hamta_json(url, forsok=4):
-    """JSON från en adress. Tillfälliga fel provas igen med allt längre väntan (3, 10, 30 s).
-    Vid 429 (för många anrop) väntar vi Retry-After om sajten anger det. spelning.se får en paus mellan anropen.
-    Deezer: 403 (blockerad/för många anrop) provas inte om, och efter flera fel i rad pausas Deezer."""
-    deezer = "api.deezer.com" in url
+    """JSON med paus per värd. Tillfälliga fel provas med ökande väntan.
+    Vid 429 eller 503 med Retry-After äger hamta_url pausen (ingen dubbel väntan).
+    Deezer får ingen egen omkörning vid 403/429; övriga värdar provar max ett kort 429 igen.
+    """
+    deezer = _nat_vard(url) == "api.deezer.com"
     if deezer and DEEZER_FEL[0] >= DEEZER_MAX_FEL:
         raise RuntimeError(f"{url}: Deezer hoppas över (för många fel i rad)")
-    req = urllib.request.Request(url, headers={"User-Agent": UA_HTML,
-                                               "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA_HTML, "Accept": "application/json"})
     for n in range(forsok):
-        if "spelning.se" in url:
-            spelning_vanta()
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with hamta_url(req, timeout=30) as r:
                 d = json.load(r)
             if deezer:
                 DEEZER_FEL[0] = 0
             return d
         except Exception as e:  # noqa: BLE001
-            if deezer and isinstance(e, urllib.error.HTTPError) and e.code in (403, 429):
+            if deezer and nat_blockerat(e):
                 DEEZER_FEL[0] += 1
                 raise RuntimeError(f"{url}: {e}") from e
             if deezer and n == forsok - 1:
                 DEEZER_FEL[0] += 1
+            if n == forsok - 1 and n > 0:
+                raise NatUttomt(f"{url}: {e}") from e
             if n == forsok - 1 or not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
-            vanta = VANTA[n]
-            if isinstance(e, urllib.error.HTTPError) and e.code == 429:
-                vanta = max(vanta, retry_after(e) or 0, 20 * (n + 1))
+            vanta = VANTA[min(n, len(VANTA) - 1)]
+            if isinstance(e, urllib.error.HTTPError) and (e.code == 429 or
+                    (e.code == 503 and retry_after(e) is not None)):
+                print(f"  servern begär paus; nytt försök ({e})", file=sys.stderr)
+                continue  # samma väntan delas med värdens övriga trådar
             print(f"  nytt försök om {vanta} s ({e})", file=sys.stderr)
             time.sleep(vanta)
 
@@ -238,3 +372,4 @@ def ar_icke_rock(genre, regler):
     if not g or any(w in g for w in regler.get("rock_genre_skydd", [])):
         return False
     return any(w in g for w in regler.get("icke_rock_genre_ord", []))
+
