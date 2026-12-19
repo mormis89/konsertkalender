@@ -47,7 +47,7 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     const horisontell = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     kolla(!horisontell, `${namn}: ingen sidledes scroll`);
     // sidans nya layout: mörk toppbalk, flikar, sök och Lista/Karta finns
-    kolla(await pg.locator("nav button").count() === 3, `${namn}: flikarna Konserter/Festivaler/Favoriter finns`);
+    kolla(await pg.locator("#mc, #mf, #mfav").count() === 3, `${namn}: flikarna Konserter/Festivaler/Favoriter finns`);
     await pg.click("#mf");
     kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-hero").count() === 1, `${namn}: Festivaler har en startsida med fokusbild`);
     await pg.click("#mc");

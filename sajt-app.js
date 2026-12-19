@@ -581,7 +581,7 @@
         K.MOL[lm.getMonth()] +
         " " +
         lm.getFullYear() +
-        '<span class="dk"> · Nya poster märks Ny i en vecka</span>';
+        '<span class="dk">Nya poster märks Ny i en vecka</span>';
   }
   $("intro").innerHTML =
     C.length +
@@ -1952,19 +1952,53 @@
     }
   };
   matchMedia("(min-width:1000px)").addEventListener("change", () => draw());
+  /* Från 1200 px: allt i en rad i den klibbiga raden (logga, sök med filter, flikar, ikoner för favoriter, nära mig och info).
+     Under 1200 px ligger delarna som förut: logga och flikar i toppen, infoband, sökrad. */
   function placeNav() {
     const d = matchMedia("(min-width:1200px)").matches,
-      n = document.querySelector("header nav") || document.querySelector("#srchb nav"),
-      b = $("srchb");
-    if (!n || !b) return;
+      b = $("srchb"),
+      hd = document.querySelector("header"),
+      info = document.querySelector(".info"),
+      nav = $("mc").parentNode,
+      brand = document.querySelector(".brand") || b.querySelector(".brand"),
+      lab = b.querySelector("label");
+    if (!b || !hd || !info || !brand) return;
     if (d) {
-      if (n.parentNode !== b) b.appendChild(n);
-      n.after($("fb"), $("nb"));
-    } else if (n.parentNode === b) {
-      document.querySelector("header").appendChild(n);
-      document.querySelector("#srchb label").after($("fb"), $("nb"));
+      if (brand.parentNode !== b) b.prepend(brand);
+      lab.after(nav);
+      if (nav.parentNode !== b) b.appendChild(nav);
+      lab.after(nav);
+      lab.appendChild($("fb"));
+      nav.after($("mfav"));
+      $("mfav").after($("nb"));
+      $("nb").after($("src"));
+      const body = $("src").querySelector(".srcb");
+      if ($("upd") && !body.contains($("upd"))) body.prepend($("upd"));
+    } else if (brand.parentNode === b) {
+      hd.prepend(brand);
+      hd.appendChild(nav);
+      nav.appendChild($("mfav"));
+      lab.after($("fb"), $("nb"));
+      info.appendChild($("src"));
+      info.insertBefore($("upd"), $("src"));
+    }
+    if (d !== !!placeNav.d) {
+      placeNav.d = d;
+      dispatchEvent(new Event("resize"));
     }
   }
+  /* Info-rutan (källor) stängs vid klick utanför och med Esc */
+  document.addEventListener("click", (ev) => {
+    const d = $("src");
+    if (d && d.open && !d.contains(ev.target)) d.open = false;
+  });
+  document.addEventListener("keydown", (ev) => {
+    const d = $("src");
+    if (ev.key == "Escape" && d && d.open) {
+      d.open = false;
+      d.querySelector("summary").focus();
+    }
+  });
   function placeCnt() {
     const d = matchMedia("(min-width:1000px)").matches,
       c = $("cntw"),
