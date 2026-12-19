@@ -1967,25 +1967,29 @@ h1 b{display:inline}
   .srch>*{position:relative;z-index:1}
   .srch{--hd:#f1e8d6;--mu2:var(--mn-mu)}
   .srch .brand h1{color:var(--mn-tx)}
-  .srch .brand .tag{display:block;color:var(--mn-mu)!important;max-height:0;opacity:0;margin:0;overflow:hidden;transition:max-height .5s var(--mn-ease),opacity .4s,margin .5s}
-  .srch:hover .brand .tag,.srch:focus-within .brand .tag{max-height:2rem;opacity:1;margin:.15rem 0 0}
+  .srch .brand .tag{display:block;color:var(--mn-mu)!important;max-height:0;opacity:0;margin:0;width:0;min-width:100%;white-space:normal;line-height:1.15;overflow:hidden;transition:max-height .5s var(--mn-ease),opacity .4s,margin .5s}
+  .srch:hover .brand .tag,.srch:focus-within .brand .tag{max-height:2.4rem;opacity:1;margin:.15rem 0 0}
   .srch input{background:var(--mn-in);color:var(--mn-tx)}
   .srch input::placeholder{color:var(--mn-mu)}
   .srch label svg{color:var(--mn-mu)}
   .srch label #fb{border-left-color:var(--mn-bd);color:var(--mn-tx)}
   .srch label #fb.on{border-color:var(--mn-bd)}
-  .srch label{flex:0 1 20rem;max-width:20rem;margin-inline:auto;transition:flex-basis .5s var(--mn-ease),max-width .5s var(--mn-ease)}
+  .srch label{flex:0 1 20rem;max-width:20rem;margin-left:.4rem;transition:flex-basis .5s var(--mn-ease),max-width .5s var(--mn-ease)}
   .srch label:focus-within{flex:1 1 40rem;max-width:44rem}
-  .srch nav button{background:var(--mn-in);color:var(--mn-tx)}
+  .srch nav{margin-left:.2rem}
+  .srch nav button{background:var(--mn-in);color:var(--mn-tx);transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease),background .2s,color .2s,box-shadow .2s}
+  .srch nav button:not(.on):hover{background:#e6d6bb;color:var(--mn-tx);box-shadow:inset 0 0 0 1px var(--mn-bd)}
   .srch nav button.on,.srch nav button.on:hover{background:var(--ac);color:#fff}
-  .srch #mfav,.srch #nb,.srch #src summary{color:var(--mn-mu)}
-  .srch #mfav:hover,.srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{background:color-mix(in srgb,var(--ac) 12%,#f1e8d6)}
+  .srch #mfav,.srch #nb,.srch #src summary{color:var(--mn-mu);font-size:.75rem;gap:.2rem}
+  .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+  .srch #mfav:hover{color:var(--mn-mu);background:none;border-color:transparent}
+  .srch #mfav:hover svg{color:#d89a00;fill:#f4b81a;stroke:#d89a00}
+  .srch label #fb:hover{color:#a63f12;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+  .srch #mfav svg{transition:color .2s,fill .2s}
   .srch #mfav.on,.srch #nb.on{color:var(--ac)}
-  .srch nav button,.srch #nb,.srch #mfav,.srch #src summary{font-size:0;gap:0;transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease)}
-  .srch nav button svg,.srch #nb svg,.srch #mfav svg,.srch #src summary svg{font-size:1.15rem}
+  .srch nav button{font-size:0;gap:0}
+  .srch nav button svg{font-size:1.15rem}
   .srch:hover nav button,.srch:focus-within nav button{font-size:.85rem;gap:.35rem}
-  .srch:hover #nb,.srch:hover #mfav,.srch:hover #src summary,.srch:focus-within #nb,.srch:focus-within #mfav,.srch:focus-within #src summary{font-size:.75rem}
-  .srch #src summary::after{font-size:inherit}
   /* logons reglage: orange står lågt, alla går upp till max */
   .srch .logo path{stroke:#8c7b68}
   .srch .logo rect{fill:var(--mn-tx);transition:transform .7s var(--mn-ease)}
@@ -1997,5 +2001,5 @@ h1 b{display:inline}
   .srch:focus-within .logo rect:nth-of-type(2){transform:translateY(-17px)}
 }
 @media(min-width:1200px) and (prefers-reduced-motion:reduce){
-  .srch .brand .tag,.srch label,.srch nav button,.srch #nb,.srch #mfav,.srch #src summary,.srch .logo rect{transition:none}
+  .srch .brand .tag,.srch label,.srch nav button,.srch .logo rect{transition:none}
 }
