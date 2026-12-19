@@ -1904,7 +1904,7 @@ h1{letter-spacing:.14em}
 /* ===== Putsning: startsidans yta, Lista/Karta i linje, hoppa-upp-pil, slogan ===== */
 @media(min-width:1000px){
   :root{--cw:4rem}
-  .ms>.cntw{padding:.9rem .4rem .35rem calc(var(--gx) + 8px)!important;align-items:flex-start}
+  .ms>.cntw{padding:.9rem .4rem 0 calc(var(--gx) + 8px)!important;align-items:flex-end}
   .tp{left:.9rem}
   .tp.bk{left:4.3rem}
   #dt .ld-ci{height:clamp(84px,11vh,180px)}
