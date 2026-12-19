@@ -236,16 +236,26 @@ h3 span{font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--m
 .nm>span:first-child{overflow:hidden;text-overflow:ellipsis}
 /* Kort accentlinje under namnet i konsert- och festivallistan. */
 .r .nm>span:first-child{
+  position:relative;
   padding-bottom:3px;
-  background:linear-gradient(var(--ac),var(--ac)) left bottom/26px 1px no-repeat;
-  transition:background-size .24s cubic-bezier(.2,.8,.2,1);
+}
+.r .nm>span:first-child::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:26px;
+  max-width:100%;
+  border-bottom:1px solid var(--ac);
+  pointer-events:none;
+  transition:width .24s cubic-bezier(.2,.8,.2,1);
 }
 @media(hover:hover) and (pointer:fine){
-  .r:hover .nm>span:first-child{background-size:52px 1px}
+  .r:hover .nm>span:first-child::after{width:52px}
 }
-.r:focus-visible .nm>span:first-child{background-size:52px 1px}
+.r:focus-visible .nm>span:first-child::after{width:52px}
 @media(prefers-reduced-motion:reduce){
-  .r .nm>span:first-child{transition:none}
+  .r .nm>span:first-child::after{transition:none}
 }
 .nm .ny{
   flex:none;
