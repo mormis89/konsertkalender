@@ -2166,16 +2166,18 @@
       '<div class="ld-tiles"><div><b>' +
       N.length +
       "</b>" +
-      (f ? "nya festivaler" : "nya spelningar") +
-      " senaste veckan</div><div><b>" +
+      (f ? "Nya festivaler senaste veckan" : "Nya spelningar senaste veckan") +
+      "</div><div><b>" +
       tot +
       "</b>" +
-      (f ? "festivaler" : "konserter") +
-      " i kalendern</div><div><b>" +
+      (f ? "Totalt antal festivaler i kalendern" : "Totalt antal konserter i kalendern") +
+      '</div><div><span class="n2"><b>' +
+      new Set(A.map((x) => K.city(x))).size +
+      "</b><small>städer</small><b>" +
       new Set(A.map((x) => x.co)).size +
-      "</b>länder</div><div><b>" +
+      "</b><small>länder</small></span>Olika städer och länder</div><div><b>" +
       K.genres(false).filter((g) => g != "Okänd genre" && g != "Annat").length +
-      "</b>genrer</div></div>";
+      "</b>Olika genrer</div></div>";
     if (!N.length) return o;
     const seen = new Set(),
       cards = [];
@@ -2215,7 +2217,7 @@
     );
   }
   /* Fokusbilden: bilden ligger i ett eget lager (<i class="ld-bg">) så den kan skärpas/färgkorrigeras utan att texten påverkas */
-  const heroBg = (u) => (u ? '<i class="ld-bg"' + bgs(u) + "></i>" : "");
+  const heroBg = (u) => (u ? '<i class="ld-bg"' + bgs(u) + '></i><i class="ld-im"' + bgs(u) + "></i>" : "");
   const ROT = { l: [], i: 0, t: 0 };
   function heroC(h, lab, n, tot) {
     const hc = h.c.filter((c) => c.co == "Sverige"),
@@ -2223,7 +2225,7 @@
       img = K.img(h.a),
       tour = h.c.length > 1,
       info = tour
-        ? "Nästa " + dShort(first.i) + " + " + (h.c.length - 1) + " datum"
+        ? dShort(first.i) + " + " + (h.c.length - 1) + " datum"
         : dShort(first.i) + " · " + first.c;
     let dots = "";
     if (tot > 1) {
@@ -2240,7 +2242,7 @@
         '<div><span class="ld-labs"><span class="ld-lab">' +
         lab +
         "</span>" +
-        (tour ? '<span class="ld-lab t">Turné</span>' : "") +
+        (tour ? '<span class="ld-lab">Turné</span>' : "") +
         "</span><h2>" +
         e(h.a) +
         "</h2><p>" +
