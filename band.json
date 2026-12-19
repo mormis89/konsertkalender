@@ -969,14 +969,28 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "0Ca8QNi2jA2pemnFC6Rydj",
-  "genre": "Progressiv metal (gitarrist)",
+  "genre": "Progressiv metal",
   "mbid": "2819381b-b981-4b71-a744-ce32c0a9f4d6",
   "land": "Österrike",
   "mb_deezer": 59741432,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
-  }
+   "mb": [
+    [
+     "metal",
+     1
+    ],
+    [
+     "progressive metal",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
+  },
+  "genre_kalla": "musicbrainz"
  },
  "Ocean Grove": {
   "lyssnare": 130403,
@@ -1005,14 +1019,44 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "2N0vFuOoMtAQfBmhsRo24e",
-  "genre": "Nordisk folk / art rock",
+  "genre": "Alternativ rock / Folkmetal",
   "mbid": "7c67fb96-7e24-4893-a020-fcc53a1f7814",
   "land": "Norge",
   "mb_deezer": 5396204,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
-  }
+   "mb": [
+    [
+     "folk rock",
+     3
+    ],
+    [
+     "rock",
+     3
+    ],
+    [
+     "folk",
+     2
+    ],
+    [
+     "alternative",
+     2
+    ],
+    [
+     "pop",
+     1
+    ],
+    [
+     "stage & screen",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
+  },
+  "genre_kalla": "musicbrainz"
  },
  "Mallory Knox": {
   "lyssnare": 107697,
@@ -1201,14 +1245,28 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "5P5FTygHyx2G57oszR3Wot",
-  "genre": "Post-grunge / hårdrock",
+  "genre": "Alternativ rock / Hårdrock",
   "mbid": "21e3292e-dac8-4609-b57d-402f926aa41f",
   "land": "USA",
   "mb_deezer": 210761627,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
-  }
+   "mb": [
+    [
+     "alternative rock",
+     5
+    ],
+    [
+     "hard rock",
+     3
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
+  },
+  "genre_kalla": "musicbrainz"
  },
  "Sabaton": {
   "lyssnare": 3051553,
@@ -1302,7 +1360,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "5aYyPjAsLj7UzANzdupwnS",
-  "genre": "Pop-punk",
+  "genre": "Poppunk",
   "mbid": "b267ca80-034e-4dc1-9ed4-ec45f1fed41d",
   "wikidata": "Q485220",
   "land": "USA",
@@ -1311,8 +1369,50 @@
   "mb_deezer": 414427152,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
-  }
+   "mb": [
+    [
+     "pop punk",
+     8
+    ],
+    [
+     "punk",
+     2
+    ],
+    [
+     "punk rock",
+     2
+    ],
+    [
+     "alternative rock",
+     1
+    ],
+    [
+     "emo",
+     1
+    ],
+    [
+     "pop rock",
+     1
+    ],
+    [
+     "post-grunge",
+     1
+    ],
+    [
+     "rock",
+     1
+    ],
+    [
+     "pop and chart",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
+  },
+  "genre_kalla": "musicbrainz"
  },
  "Manowar": {
   "lyssnare": 1069717,
@@ -1669,7 +1769,11 @@
   "mb_deezer": null,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
   }
  },
  "Riddarna": {
@@ -2789,7 +2893,22 @@
   "genre_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "atmospheric black metal",
+     3
+    ],
+    [
+     "black metal",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [
+    "black metal"
+   ],
+   "status": "ok",
+   "ts": "2026-12-19"
   },
   "genre": "Atmosfärisk black metal"
  },
@@ -3230,11 +3349,51 @@
   "lyssnare": 130838,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "genre_kalla": "wikidata",
+  "genre_kalla": "musicbrainz+metalarchives",
   "hamtad": "2026-12-17",
-  "genre": "Postmetal",
+  "genre": "Postmetal / Sludge metal",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "post-metal",
+     9
+    ],
+    [
+     "sludge metal",
+     7
+    ],
+    [
+     "atmospheric sludge metal",
+     6
+    ],
+    [
+     "post metal",
+     4
+    ],
+    [
+     "doom metal",
+     1
+    ],
+    [
+     "post-rock",
+     1
+    ],
+    [
+     "progressive metal",
+     1
+    ],
+    [
+     "sludge",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [
+    "sludge metal",
+    "post-metal"
+   ],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "Svart Katt": {
@@ -4699,7 +4858,22 @@
   "genre_kalla": "musicbrainz",
   "genre": "Death metal",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "death metal",
+     2
+    ],
+    [
+     "bolt thrower worship",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [
+    "death metal"
+   ],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "Remu Aaltonen": {
@@ -4877,12 +5051,49 @@
   "lyssnare": 1409326,
   "datum": "2026-12-17",
   "kalla": "spotapi",
-  "genre_kalla": "musicbrainz+taggar",
+  "genre_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
   "genre_forfinad": "2026-12-17",
-  "genre": "Alternativ rock / Progressiv rock",
+  "genre": "Alternativ rock",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "alternative rock",
+     4
+    ],
+    [
+     "blues rock",
+     1
+    ],
+    [
+     "hard rock",
+     1
+    ],
+    [
+     "indie rock",
+     1
+    ],
+    [
+     "progressive rock",
+     1
+    ],
+    [
+     "rock",
+     1
+    ],
+    [
+     "djent pop",
+     1
+    ],
+    [
+     "heavy indie rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "Tim \"Ripper\" Owens": {
@@ -5231,7 +5442,24 @@
   "hamtad": "2026-12-17",
   "genre": "Postpunk",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "post-punk",
+     2
+    ],
+    [
+     "art pop",
+     1
+    ],
+    [
+     "disco",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "Cashy": {
@@ -5577,7 +5805,11 @@
   "genre_kalla": "deezer",
   "genre_forfinad": "2026-12-17",
   "genre_data": {
-   "status": "natfel"
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
   },
   "genre": "Rock"
  },
@@ -6012,7 +6244,20 @@
   "genre_forfinad": "2026-12-17",
   "genre": "Rock",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "melodifestivalen",
+     1
+    ],
+    [
+     "melodifestivalen 2026",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
   }
  },
  "GNAGS": {
@@ -6242,7 +6487,95 @@
   "land_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
   "genre_kalla": "wikidata-namn",
-  "genre": "Hardcore punk"
+  "genre": "Hardcore punk",
+  "genre_data": {
+   "mb": [
+    [
+     "ambient",
+     1
+    ],
+    [
+     "children's music",
+     1
+    ],
+    [
+     "dream pop",
+     1
+    ],
+    [
+     "lullaby",
+     1
+    ],
+    [
+     "nightcore",
+     1
+    ],
+    [
+     "spoken word",
+     1
+    ],
+    [
+     "ai",
+     1
+    ],
+    [
+     "ai music",
+     1
+    ],
+    [
+     "ai storytelling",
+     1
+    ],
+    [
+     "ai voice",
+     1
+    ],
+    [
+     "ai voice model",
+     1
+    ],
+    [
+     "ai-generated",
+     1
+    ],
+    [
+     "ambient lullaby",
+     1
+    ],
+    [
+     "baby dreamscape",
+     1
+    ],
+    [
+     "baby zeke",
+     1
+    ],
+    [
+     "babycore",
+     1
+    ],
+    [
+     "bedtime stories",
+     1
+    ],
+    [
+     "bedtime vocals",
+     1
+    ],
+    [
+     "calming",
+     1
+    ],
+    [
+     "calming sounds",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
+  }
  },
  "ROSALIE CUNNINGHAM": {
   "deezer_fans": 993,
@@ -6690,7 +7023,24 @@
   "genre_kalla": "musicbrainz",
   "genre": "Punkrock",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "punk",
+     2
+    ],
+    [
+     "punk rock",
+     2
+    ],
+    [
+     "rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "The Brian Jonestown Massacre": {
@@ -7797,9 +8147,42 @@
   "mb_deezer": 1150958,
   "genre_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
-  "genre": "Posthardcore",
+  "genre": "Noiserock / Post-hardcore / Postpunk",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "noise rock",
+     2
+    ],
+    [
+     "post-hardcore",
+     2
+    ],
+    [
+     "post-punk",
+     2
+    ],
+    [
+     "punk rock",
+     2
+    ],
+    [
+     "art punk",
+     1
+    ],
+    [
+     "punk blues",
+     1
+    ],
+    [
+     "post-punk 2k",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
   }
  },
  "When COPENHELL Freezes Over 2027": {
@@ -7820,12 +8203,29 @@
   "land": "Österrike",
   "land_datum": "2026-12-16",
   "land_kalla": "musicbrainz",
-  "genre_kalla": "deezer+taggar",
+  "genre_kalla": "musicbrainz",
   "genre_forfinad": "2026-12-17",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "grunge",
+     1
+    ],
+    [
+     "post-punk",
+     1
+    ],
+    [
+     "rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-19"
   },
-  "genre": "Alternativ rock / Postpunk"
+  "genre": "Grunge / Postpunk"
  },
  "Clap Your Hands Say Yeah": {
   "deezer_fans": 27161,
@@ -8387,7 +8787,11 @@
   "genre_forfinad": "2026-12-17",
   "genre": "Alternativ rock",
   "genre_data": {
-   "status": "natfel"
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
   }
  },
  "Tarja Turunen": {
@@ -8603,7 +9007,20 @@
   "genre_forfinad": "2026-12-17",
   "genre": "Blues",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "blues",
+     1
+    ],
+    [
+     "country blues",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-19"
   }
  },
  "LEGACY - A Pink Floyd Show": {
@@ -10327,6 +10744,37 @@
  "Muteny": {
   "spotify": "5VssJ4w2gmocZCnOBAd1f0",
   "lyssnare": 43,
+  "datum": "2026-12-19",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-19"
+ },
+ "Gunstig Junker": {
+  "spotify": "0cDzvapOb1zGEZBMX8Bnep",
+  "lyssnare": 15,
+  "datum": "2026-12-19",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-19"
+ },
+ "NANNE GRÖNVALLS JUBILEUMSTURNÉ - HÄR ÄR JAG": {
+  "deezer_fans": 0,
+  "deezer_id": null,
+  "deezer_datum": "2026-12-19"
+ },
+ "Ballbreaker": {
+  "deezer_fans": 45,
+  "deezer_id": 4204116,
+  "deezer_datum": "2026-12-19"
+ },
+ "Nepal Death": {
+  "spotify": "7vtUDM2Uf2yIKJ6XSmOBSi",
+  "lyssnare": 575,
+  "datum": "2026-12-19",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-19"
+ },
+ "Division 7": {
+  "spotify": "3z6F8NIRs126ddMywopmfP",
+  "lyssnare": 27896,
   "datum": "2026-12-19",
   "kalla": "spotapi",
   "hamtad": "2026-12-19"

@@ -5067,6 +5067,16 @@
    "s": "Spirit Mother"
   },
   {
+   "ad": "2026-12-19",
+   "a": "Smash Into Pieces",
+   "co": "Sverige",
+   "c": "Arboga",
+   "v": "Medborgarhuset",
+   "d": "19 mars 2027",
+   "i": "2027-03-19",
+   "u": "https://secure.tickster.com/9xlw4w2cejxky1b"
+  },
+  {
    "a": "The Halo Effect",
    "s": "Lacuna Coil, Omnium Gatherum",
    "co": "Sverige",
@@ -5096,6 +5106,16 @@
    "d": "20 mars 2027",
    "i": "2027-03-20",
    "u": "https://www.ticketmaster.de/artist/1476564?venueId=19725&subchannel_id=11945&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-19",
+   "a": "Smash Into Pieces",
+   "co": "Sverige",
+   "c": "Finspång",
+   "v": "Stora Salongen",
+   "d": "20 mars 2027",
+   "i": "2027-03-20",
+   "u": "https://secure.tickster.com/nv0uxe1eauu3w7j"
   },
   {
    "ad": "2026-12-15",
@@ -5128,6 +5148,16 @@
    "i": "2027-03-21",
    "u": "https://www.livenation.se/en/event/the-halo-effect-european-tour-2027-stockholm-tickets-edp1679275",
    "s": "Lacuna Coil, Omnium Gatherum"
+  },
+  {
+   "ad": "2026-12-19",
+   "a": "Smash Into Pieces",
+   "co": "Sverige",
+   "c": "Sala",
+   "v": "Folkets Park Sala",
+   "d": "21 mars 2027",
+   "i": "2027-03-21",
+   "u": "https://secure.tickster.com/nlbd6knb9z3xhal"
   },
   {
    "ad": "2026-12-16",
@@ -5467,6 +5497,16 @@
    "d": "2 apr 2027",
    "i": "2027-04-02",
    "u": "https://secure.tickster.com/43cdup7098bnb49"
+  },
+  {
+   "ad": "2026-12-19",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Katalin And All That Jazz",
+   "d": "2 apr 2027",
+   "i": "2027-04-02",
+   "u": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda"
   },
   {
    "ad": "2026-12-16",
@@ -9026,7 +9066,7 @@
   "Megadeth": "Thrash metal",
   "DragonForce": "Power metal / Speed metal",
   "Weezer": "Indierock / Poppunk / Emo",
-  "Daughtry": "Post-grunge / hårdrock",
+  "Daughtry": "Alternativ rock / Hårdrock",
   "Foo Fighters": "Post-grunge / Alternativ rock / Hårdrock",
   "Scorpions": "Hårdrock",
   "Nickelback": "Post-grunge / Alternativ rock / Hårdrock",
@@ -9051,7 +9091,7 @@
   "Ministry": "Thrash metal / Industrial metal",
   "ZZ Top": "Bluesrock / Hårdrock / Southern rock",
   "The Dead Daisies": "Hårdrock",
-  "Good Charlotte": "Pop-punk",
+  "Good Charlotte": "Poppunk",
   "Manowar": "Power metal / Traditional heavy metal",
   "Moonspell": "Gotisk metal",
   "Memphis May Fire": "Alternativ metal / Metalcore / Nu metal",
@@ -9067,9 +9107,9 @@
   "Editors": "Indierock",
   "Slomosa": "Stonerrock",
   "TX2": "Poppunk / Screamo / Alternativ rock",
-  "Bernth": "Progressiv metal (gitarrist)",
+  "Bernth": "Progressiv metal",
   "Ocean Grove": "Alternativ metal / Nu metal",
-  "Kalandra": "Nordisk folk / art rock",
+  "Kalandra": "Alternativ rock / Folkmetal",
   "Mallory Knox": "Alternativ rock",
   "King Buffalo": "Heavy psych",
   "Wargasm": "Nu metal / punk",
@@ -9120,7 +9160,7 @@
   "Robert Plant": "Bluesrock / Hårdrock / Psykedelisk rock",
   "Iron Savior": "Power metal",
   "Mustasch": "Hårdrock / Stonerrock",
-  "Cult Of Luna": "Postmetal",
+  "Cult Of Luna": "Postmetal / Sludge metal",
   "Saga": "Progressiv rock",
   "Hammerfall": "Epic heavy metal / Power metal",
   "Slash": "Glam metal / Traditional heavy metal / Bluesrock",
@@ -9177,10 +9217,10 @@
   "Afsky": "Atmosfärisk black metal",
   "Chelsea": "Punkrock",
   "Cockney Rejects": "Punkrock",
-  "Dead Poet Society": "Alternativ rock / Progressiv rock",
+  "Dead Poet Society": "Alternativ rock",
   "Frozen Soul": "Death metal",
   "Getdown Services": "Postpunk",
-  "Iceage": "Posthardcore",
+  "Iceage": "Noiserock / Post-hardcore / Postpunk",
   "Lambrini Girls": "Garagepunk",
   "MØL": "Atmosfärisk black metal",
   "Sadness": "Atmosfärisk black metal",
@@ -9215,7 +9255,7 @@
   "ROMES": "Alternativ rock / Hårdrock",
   "Bonafide": "Hårdrock",
   "Korslagda": "Rock",
-  "Beaks": "Alternativ rock / Postpunk",
+  "Beaks": "Grunge / Postpunk",
   "Black River Delta": "Rock",
   "In Color": "Alternativ rock",
   "Kenneth": "Rock",
@@ -10764,6 +10804,18 @@
   "Örnsköldsvik": [
    63.29,
    18.72
+  ],
+  "Arboga": [
+   59.4,
+   15.84
+  ],
+  "Finspång": [
+   58.71,
+   15.77
+  ],
+  "Sala": [
+   59.92,
+   16.61
   ]
  },
  "FC": {
@@ -11884,7 +11936,11 @@
   "Dead By April|2027-04-30": "395 SEK",
   "Sivert Høyem|2027-09-11": "350 SEK",
   "Sivert Høyem|2027-09-12": "350 SEK",
-  "Sabaton|2027-01-29": "545 SEK"
+  "Sabaton|2027-01-29": "545 SEK",
+  "Bloodstain|2027-02-26": "250 SEK",
+  "Siamese|2027-04-19": "225 SEK",
+  "Mustasch|2027-05-01": "395 SEK",
+  "Takida|2027-07-31": "645 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -17160,6 +17216,19 @@
    58.4898,
    15.5015
   ],
-  "Wallenstam Arena|Mölnlycke": null
+  "Wallenstam Arena|Mölnlycke": null,
+  "Folkets Park Sala|Sala": [
+   59.9216,
+   16.5764
+  ],
+  "Katalin And All That Jazz|Uppsala": [
+   59.8599,
+   17.6458
+  ],
+  "Medborgarhuset|Arboga": [
+   59.3952,
+   15.8388
+  ],
+  "Stora Salongen|Finspång": null
  }
 }

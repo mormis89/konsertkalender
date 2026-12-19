@@ -1,0 +1,2215 @@
+{
+ "version": 1,
+ "poster": {
+  "aktiv-dodshjelp-monument-2027-02-19": {
+   "finger": "8d66c4f5a8c668393d3d9e58faeaa6dcd54e7a129f47c5c7ed9c75aa583cdc5b",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "aktiv-dodshjelp-monument-2027-02-19",
+    "datum": "2027-02-19",
+    "namn": "Aktiv Dödshjelp",
+    "band": [
+     "Aktiv Dödshjelp"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/lv3tmd4l492hglr/2027-02-19/aktiv-dodshjelp-19-2",
+    "lank": "https://metalgigs.se/gig/aktiv-dodshjelp-monument-2027-02-19"
+   }
+  },
+  "allt-nojesfabriken-2027-04-02": {
+   "finger": "fe9ffce75b50f6094bfed2604eee8fcc36f358ce9077292e7c3962711dca56f9",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "allt-nojesfabriken-2027-04-02",
+    "datum": "2027-04-02",
+    "namn": "Allt",
+    "band": [
+     "Allt",
+     "Bite Down"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Karlstad",
+    "arena": "Nöjesfabriken",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "350 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/mfx8cnrv8pkult9/2027-04-02/allt-bite-down",
+    "lank": "https://metalgigs.se/gig/allt-nojesfabriken-2027-04-02"
+   }
+  },
+  "angry-by-nature-at-orebro-rockbar-rock-bar-orebro-2027-04-03": {
+   "finger": "8b51e789c5ffd691df8aad7bf6f64c02a9569601db1187df07ed065d524a49e8",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "angry-by-nature-at-orebro-rockbar-rock-bar-orebro-2027-04-03",
+    "datum": "2027-04-03",
+    "namn": "Angry By Nature at Örebro Rockbar",
+    "band": [
+     "Angry By Nature"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Örebro",
+    "arena": "Rock Bar Örebro",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Okänd",
+    "pris": null,
+    "biljett": null,
+    "lank": "https://metalgigs.se/gig/angry-by-nature-at-orebro-rockbar-rock-bar-orebro-2027-04-03"
+   }
+  },
+  "angus-nojesfabriken-2027-01-08": {
+   "finger": "2242cb14667d7d4cb98e1723130f2f1308c228b6c2fdd16e6653f58bd5709c7d",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "angus-nojesfabriken-2027-01-08",
+    "datum": "2027-01-08",
+    "namn": "Angus",
+    "band": [
+     "Angus",
+     "Hetfieldz",
+     "Made In Iron"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Karlstad",
+    "arena": "Nöjesfabriken",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "500 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/33p3kv9ay9pntn8/2027-01-08/tribute-to-the-monsters-of-rock",
+    "lank": "https://metalgigs.se/gig/angus-nojesfabriken-2027-01-08"
+   }
+  },
+  "atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30": {
+   "finger": "c008dfa6cb87b6373ec3b8fbbbaebf3a2315977845a7c96f78e4297888313262",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30",
+    "datum": "2027-01-30",
+    "namn": "Atomic Spitfire Örebro rockbar",
+    "band": [
+     "Atomic Spitfire"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Örebro",
+    "arena": "Rock Bar Örebro",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Okänd",
+    "pris": null,
+    "biljett": null,
+    "lank": "https://metalgigs.se/gig/atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30"
+   }
+  },
+  "avliden-death-metal-gamla-enskede-bryggerie-2026-12-19": {
+   "finger": "0b56e480928e12a89961b58bbaad22a37673ff89aac9426f074df70fa54c1381",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "avliden-death-metal-gamla-enskede-bryggerie-2026-12-19",
+    "datum": "2026-12-19",
+    "namn": "Avliden Death Metal",
+    "band": [
+     "Avliden Death Metal",
+     "Crown of Decay",
+     "After Heart",
+     "Nattas"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Gamla Enskede Bryggerie",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "222 SEK",
+    "biljett": "http://billetto.se",
+    "lank": "https://metalgigs.se/gig/avliden-death-metal-gamla-enskede-bryggerie-2026-12-19"
+   }
+  },
+  "bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20": {
+   "finger": "a72ec84b9296c61de28496772977de65600cae773da61bfcfd399834112063fa",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20",
+    "datum": "2027-02-20",
+    "namn": "Bernth + Charles Berthoud + Mike Dawes + Ola Englund",
+    "band": [
+     "Bernth",
+     "Charles Berthoud",
+     "Mike Dawes",
+     "Ola Englund"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Pustervik",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "370 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/64mlhz0y62bnbbp/2027-02-20/bernth",
+    "lank": "https://metalgigs.se/gig/bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20"
+   }
+  },
+  "bloodstain-backstage-rockbar-2027-03-20": {
+   "finger": "0337c3396062c1e1954010251356db91d30109364568a6f6cad5d92af8825e57",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-backstage-rockbar-2027-03-20",
+    "datum": "2027-03-20",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Trollhättan",
+    "arena": "Backstage Rockbar",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "150 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-backstage-rockbar-2027-03-20"
+   }
+  },
+  "bloodstain-biljardkompaniet-2027-02-20": {
+   "finger": "f06061f81c19f0d4826d42220d8aea4bc7eba2aee07e0ec83e4aeaed68b88884",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-biljardkompaniet-2027-02-20",
+    "datum": "2027-02-20",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Kristianstad",
+    "arena": "Biljardkompaniet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "195 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/x4nbf1m0yd3p1vu/2027-02-20/bloodstain",
+    "lank": "https://metalgigs.se/gig/bloodstain-biljardkompaniet-2027-02-20"
+   }
+  },
+  "bloodstain-bomber-bar-2027-02-27": {
+   "finger": "29d544813d6349115427dc87a419b1ca6d757eab798fe41c48382762aed854b9",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-bomber-bar-2027-02-27",
+    "datum": "2027-02-27",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Motala",
+    "arena": "Bomber Bar",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/f6xttchwmubfb3t/2027-02-27/bloodstain",
+    "lank": "https://metalgigs.se/gig/bloodstain-bomber-bar-2027-02-27"
+   }
+  },
+  "bloodstain-highland-vetlanda-2027-03-05": {
+   "finger": "d0e979cbd6416a18d49759cbc4a5c902e1014dfce9b642eb473f06a628d0fe91",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-highland-vetlanda-2027-03-05",
+    "datum": "2027-03-05",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Vetlanda",
+    "arena": "Highland Vetlanda",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://www.tickster.com/se/en/events/vdn7ar04vp66825/2027-03-05/headbangers-rockklubb-bloodstain-highland-vetlanda",
+    "lank": "https://metalgigs.se/gig/bloodstain-highland-vetlanda-2027-03-05"
+   }
+  },
+  "bloodstain-kafe-de-luxe-2027-02-26": {
+   "finger": "487fe62b881acd42519e52ed924fe83a81809f0279b27bcd0293f59d87d12409",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-kafe-de-luxe-2027-02-26",
+    "datum": "2027-02-26",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Växjö",
+    "arena": "Kafé De Luxe",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-kafe-de-luxe-2027-02-26"
+   }
+  },
+  "bloodstain-lokstallet-2027-03-19": {
+   "finger": "190a16ba504bd836984e861ffd57acfa204fa43f124146ae22c1c453cf45d456",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-lokstallet-2027-03-19",
+    "datum": "2027-03-19",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Skövde",
+    "arena": "Lokstallet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "380 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-lokstallet-2027-03-19"
+   }
+  },
+  "bloodstain-plan-b-2027-02-19": {
+   "finger": "2f608b1c91e37f0a1107e28a29d9c3a19604f174ec4da15b6a2c6f1252de7498",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-plan-b-2027-02-19",
+    "datum": "2027-02-19",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Plan B",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-plan-b-2027-02-19"
+   }
+  },
+  "chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30": {
+   "finger": "c272f18d1279f20c02ff599559dd62610b688036de615ff218c2defb03c28133",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30",
+    "datum": "2027-01-30",
+    "namn": "Chaos Fest IV – Tyrann + Century + Mutation",
+    "band": [
+     "Tyrann",
+     "Century",
+     "Mutation"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "299 SEK",
+    "biljett": "https://kollektivetlivet.se/event/chaos-fest-iv-tyrann-century-mutation/",
+    "lank": "https://metalgigs.se/gig/chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30"
+   }
+  },
+  "charta-77-katalin-and-all-that-jazz-2026-12-19": {
+   "finger": "53dce58720d3b113115f2649698d8128330f9f800fdb490db1a6cfe4ad9940cf",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "charta-77-katalin-and-all-that-jazz-2026-12-19",
+    "datum": "2026-12-19",
+    "namn": "Charta 77",
+    "band": [
+     "Charta 77",
+     "Borta"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin And All That Jazz",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "350 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/1kzcfyap0xvt3cr/2026-12-19/charta-77-bonta-fran-asta-kask",
+    "lank": "https://metalgigs.se/gig/charta-77-katalin-and-all-that-jazz-2026-12-19"
+   }
+  },
+  "darvaza-nekrokraft-riket-club-destroyer-2027-04-10": {
+   "finger": "f83cd34a00b73c86f90ba155c48ccbc660fa0a297e82034d4f0da5c884d53527",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "darvaza-nekrokraft-riket-club-destroyer-2027-04-10",
+    "datum": "2027-04-10",
+    "namn": "Darvaza + Nekrokraft + Riket",
+    "band": [
+     "Darvaza",
+     "Nekrokraft",
+     "Riket"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Sundsvall",
+    "arena": "Club Deströyer",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "325 SEK",
+    "biljett": "https://www.spelning.se/konsert/darvaza-nekrokraft-riket-club-destroyer-10-april",
+    "lank": "https://metalgigs.se/gig/darvaza-nekrokraft-riket-club-destroyer-2027-04-10"
+   }
+  },
+  "darvaza-nekrokraft-riket-kollektivet-livet-2027-04-08": {
+   "finger": "8ae1b95143d358369d7c8aa1b2de2b0a947ea8e46ef998db0d9d5538400e88c9",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "darvaza-nekrokraft-riket-kollektivet-livet-2027-04-08",
+    "datum": "2027-04-08",
+    "namn": "Darvaza + Nekrokraft + Riket",
+    "band": [
+     "Darvaza",
+     "Nekrokraft",
+     "Riket"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "300 SEK",
+    "biljett": "https://kollektivetlivet.se/event/darvaza-nekrokraft-riket/",
+    "lank": "https://metalgigs.se/gig/darvaza-nekrokraft-riket-kollektivet-livet-2027-04-08"
+   }
+  },
+  "darvaza-nekrokraft-riket-sofiehof-underjord-2027-04-09": {
+   "finger": "67df842c2c1232dd33e143b5d86c647e732fbc91e29d28470186a932af64aed4",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "darvaza-nekrokraft-riket-sofiehof-underjord-2027-04-09",
+    "datum": "2027-04-09",
+    "namn": "Darvaza + Nekrokraft + Riket",
+    "band": [
+     "Darvaza",
+     "Nekrokraft",
+     "Riket"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Jönköping",
+    "arena": "Sofiehof underjord",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://www.spelning.se/artister/nekrokraft",
+    "lank": "https://metalgigs.se/gig/darvaza-nekrokraft-riket-sofiehof-underjord-2027-04-09"
+   }
+  },
+  "dead-by-april-memphis-may-fire-seven-blood-debaser-strand-2027-04-30": {
+   "finger": "903c185a2fcdac8ee445e106b606eca3073321f50842543af4932ae04243c085",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dead-by-april-memphis-may-fire-seven-blood-debaser-strand-2027-04-30",
+    "datum": "2027-04-30",
+    "namn": "Dead by April + Memphis May Fire + Seven Blood",
+    "band": [
+     "Dead by April",
+     "Memphis May Fire",
+     "Seven Blood"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Strand",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://debaser.se/events/dead-by-april-x-memphis-may-fire",
+    "lank": "https://metalgigs.se/gig/dead-by-april-memphis-may-fire-seven-blood-debaser-strand-2027-04-30"
+   }
+  },
+  "dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01": {
+   "finger": "9b86e09fbb72268f3e30939dc41d71fbc1862f6b6be3b9dd9fee7a3736fe302e",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01",
+    "datum": "2027-05-01",
+    "namn": "Dead by April + Memphis May Fire + Seven Blood",
+    "band": [
+     "Dead by April",
+     "Memphis May Fire",
+     "Seven Blood"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "435 SEK",
+    "biljett": "https://fkpscorpio.se/evenemang/detail/dead-by-april/",
+    "lank": "https://metalgigs.se/gig/dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01"
+   }
+  },
+  "dead-poet-society-debaser-strand-2027-03-03": {
+   "finger": "39509386f84bd3a7fcc2012902aca9e2d8484d3937217c7a783af8d3edbf2a23",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dead-poet-society-debaser-strand-2027-03-03",
+    "datum": "2027-03-03",
+    "namn": "DEAD POET SOCIETY",
+    "band": [
+     "DEAD POET SOCIETY"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Strand",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "320 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/47h8cwly5njrj5p/2027-03-03/3-3-dead-poet-society-debaser-strand",
+    "lank": "https://metalgigs.se/gig/dead-poet-society-debaser-strand-2027-03-03"
+   }
+  },
+  "elder-temple-fang-kollektivet-livet-2027-02-11": {
+   "finger": "6d6681eb33edf171cb1736cdf591aead4df873fd87020fbb58da074613ca76db",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "elder-temple-fang-kollektivet-livet-2027-02-11",
+    "datum": "2027-02-11",
+    "namn": "Elder + Temple Fang",
+    "band": [
+     "Elder",
+     "Temple Fang"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "390 SEK",
+    "biljett": "https://fkpscorpio.se/evenemang/detail/elder/",
+    "lank": "https://metalgigs.se/gig/elder-temple-fang-kollektivet-livet-2027-02-11"
+   }
+  },
+  "elder-temple-fang-monument-2027-02-08": {
+   "finger": "4f2368a69dc1c5f0f91d1833ac6457f2b18430e6122a6ee08d589b324e063683",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "elder-temple-fang-monument-2027-02-08",
+    "datum": "2027-02-08",
+    "namn": "Elder + Temple Fang",
+    "band": [
+     "Elder",
+     "Temple Fang"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "390 SEK",
+    "biljett": "https://fkpscorpio.se/evenemang/detail/elder/",
+    "lank": "https://metalgigs.se/gig/elder-temple-fang-monument-2027-02-08"
+   }
+  },
+  "eternal-evil-atonement-kollektivet-livet-2027-01-29": {
+   "finger": "2c585f185c78e529d15a74638c3475f939835c1f6120bb4f15a83d42c9825082",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "eternal-evil-atonement-kollektivet-livet-2027-01-29",
+    "datum": "2027-01-29",
+    "namn": "Eternal Evil + Atonement",
+    "band": [
+     "Eternal Evil",
+     "Atonement"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "215 SEK",
+    "biljett": "https://tickets.nortic.se/ticket/event/85671",
+    "lank": "https://metalgigs.se/gig/eternal-evil-atonement-kollektivet-livet-2027-01-29"
+   }
+  },
+  "floor-jansen-pustervik-2027-02-04": {
+   "finger": "894d6fc24b33795d4753919bc263638401f41c9fad0ea83c6d2bd470798dc757",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "floor-jansen-pustervik-2027-02-04",
+    "datum": "2027-02-04",
+    "namn": "Floor Jansen",
+    "band": [
+     "Floor Jansen"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Pustervik",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "540 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/k5ajcm331j2fvn4/2027-02-04/floor-jansen",
+    "lank": "https://metalgigs.se/gig/floor-jansen-pustervik-2027-02-04"
+   }
+  },
+  "frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25": {
+   "finger": "8cd44a29bc82132a10d0359b950e33d3257c4baa155600d85eb15b1bc29032e4",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25",
+    "datum": "2027-02-25",
+    "namn": "Frozen Soul + Darkest Hour + Denial of Life + Dethroned",
+    "band": [
+     "Frozen Soul",
+     "Darkest Hour",
+     "Denial of Life",
+     "Dethroned"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "350 SEK",
+    "biljett": "https://kollektivetlivet.se/event/frozen-soul-darkest-hour-denial-of-life/",
+    "lank": "https://metalgigs.se/gig/frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25"
+   }
+  },
+  "funeral-the-crypt-debaser-nova-2027-01-22": {
+   "finger": "636e7bab57ec7a0cb3d8b9c79729b1abb79e8617b787ee8858dc8aa248d16fc3",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "funeral-the-crypt-debaser-nova-2027-01-22",
+    "datum": "2027-01-22",
+    "namn": "Funeral + The Crypt",
+    "band": [
+     "Funeral",
+     "The Crypt"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Nova",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://debaser.se/events/funeral",
+    "lank": "https://metalgigs.se/gig/funeral-the-crypt-debaser-nova-2027-01-22"
+   }
+  },
+  "geoff-tate-katalin-and-all-that-jazz-2027-02-02": {
+   "finger": "d674b8d33a8d8b51f6f63b61bccc102a7b64485f319720128f9438e7f9e58062",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "geoff-tate-katalin-and-all-that-jazz-2027-02-02",
+    "datum": "2027-02-02",
+    "namn": "Geoff Tate",
+    "band": [
+     "Geoff Tate"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin And All That Jazz",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "465 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/vzxc44bxnwzezdk/2027-02-02/geoff-tate-operation-mindcrime",
+    "lank": "https://metalgigs.se/gig/geoff-tate-katalin-and-all-that-jazz-2027-02-02"
+   }
+  },
+  "horndal-katalin-and-all-that-jazz-2027-04-23": {
+   "finger": "313d3c3ba733b645b42d46326ffd051aaf444ff5c1e8168a99f19db00bb3cc81",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "horndal-katalin-and-all-that-jazz-2027-04-23",
+    "datum": "2027-04-23",
+    "namn": "Horndal",
+    "band": [
+     "Horndal"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin And All That Jazz",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "295 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/ev3r5vt7b3p0pkh/2027-04-23/horndal",
+    "lank": "https://metalgigs.se/gig/horndal-katalin-and-all-that-jazz-2027-04-23"
+   }
+  },
+  "imminence-august-burns-red-house-of-protection-fallan-2027-02-05": {
+   "finger": "70833d6996c78ece35fe2f16af5dd8aefbd58603b1e18355244026f8f13323d5",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "imminence-august-burns-red-house-of-protection-fallan-2027-02-05",
+    "datum": "2027-02-05",
+    "namn": "Imminence + August Burns Red + House of Protection",
+    "band": [
+     "Imminence",
+     "August Burns Red",
+     "House of Protection"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Fållan",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "500 SEK",
+    "biljett": "https://www.eventim.se/event/21721386/?affiliate=FKS",
+    "lank": "https://metalgigs.se/gig/imminence-august-burns-red-house-of-protection-fallan-2027-02-05"
+   }
+  },
+  "imminence-august-burns-red-house-of-protection-filmstudion-2027-01-08": {
+   "finger": "4b372b2afff9820a1bf7ab1fec550d83a1a1d23d0110dca676fcdcb34c7f909d",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "imminence-august-burns-red-house-of-protection-filmstudion-2027-01-08",
+    "datum": "2027-01-08",
+    "namn": "Imminence + August Burns Red + House of Protection",
+    "band": [
+     "Imminence",
+     "August Burns Red",
+     "House of Protection"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "500 SEK",
+    "biljett": "https://www.eventim.se/event/21721386/?affiliate=FKS",
+    "lank": "https://metalgigs.se/gig/imminence-august-burns-red-house-of-protection-filmstudion-2027-01-08"
+   }
+  },
+  "imminence-august-burns-red-house-of-protection-slagthuset-saluhallen-2027-02-06": {
+   "finger": "7834285ac80dbcaf0ec313d33a1b6aebe25942399a8d5ee48785e52dc812476e",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "imminence-august-burns-red-house-of-protection-slagthuset-saluhallen-2027-02-06",
+    "datum": "2027-02-06",
+    "namn": "Imminence + August Burns Red + House of Protection",
+    "band": [
+     "Imminence",
+     "August Burns Red",
+     "House of Protection"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Slagthuset – Saluhallen",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "500 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/2eb18c78whjvlnv/2027-02-06/imminence",
+    "lank": "https://metalgigs.se/gig/imminence-august-burns-red-house-of-protection-slagthuset-saluhallen-2027-02-06"
+   }
+  },
+  "jayler-mejeriet-2027-03-12": {
+   "finger": "fda20c0b7f2892134fa6d21f6e55085a6e9359f74916ab9b56bedf435d653012",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "jayler-mejeriet-2027-03-12",
+    "datum": "2027-03-12",
+    "namn": "Jayler",
+    "band": [
+     "Jayler"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Lund",
+    "arena": "Mejeriet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "195 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/6n1pe40r0w8ba50/2027-03-12/jayler",
+    "lank": "https://metalgigs.se/gig/jayler-mejeriet-2027-03-12"
+   }
+  },
+  "kamelot-filmstudion-2027-03-12": {
+   "finger": "a73bdefcf0f97c54eca8da6657f7d20edafff2e4ae024fb74ee288187914f243",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "kamelot-filmstudion-2027-03-12",
+    "datum": "2027-03-12",
+    "namn": "Kamelot",
+    "band": [
+     "Kamelot"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "460 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/3guehf3pbrl73yp/2027-03-12/kamelot",
+    "lank": "https://metalgigs.se/gig/kamelot-filmstudion-2027-03-12"
+   }
+  },
+  "kamelot-slagthuset-saluhallen-2027-03-11": {
+   "finger": "28eb4d72ca78e3d839da897f72af8ccac36a55e61f086fe0d759a76ad334df0e",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "kamelot-slagthuset-saluhallen-2027-03-11",
+    "datum": "2027-03-11",
+    "namn": "Kamelot",
+    "band": [
+     "Kamelot"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Slagthuset – Saluhallen",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "495 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/h82a81fu5wpype0/2027-03-11/kamelot",
+    "lank": "https://metalgigs.se/gig/kamelot-slagthuset-saluhallen-2027-03-11"
+   }
+  },
+  "korslagda-katalin-and-all-that-jazz-2027-04-02": {
+   "finger": "276fff7fdb18b65da3a60b1b482bfd26cacbe51c76aa527dfd159adea5e4c0d3",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "korslagda-katalin-and-all-that-jazz-2027-04-02",
+    "datum": "2027-04-02",
+    "namn": "Korslagda",
+    "band": [
+     "Korslagda"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin And All That Jazz",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "495 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda",
+    "lank": "https://metalgigs.se/gig/korslagda-katalin-and-all-that-jazz-2027-04-02"
+   }
+  },
+  "korslagda-mejeriet-2027-04-10": {
+   "finger": "71ff60e3277eabf281626a43ebce8fd3403785c4d047b388784076be86cee41b",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "korslagda-mejeriet-2027-04-10",
+    "datum": "2027-04-10",
+    "namn": "Korslagda",
+    "band": [
+     "Korslagda"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Lund",
+    "arena": "Mejeriet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": null,
+    "biljett": "https://www.tickster.com/se/sv/events/zyelmbgtz2k2cy1/2027-04-10/korslagda",
+    "lank": "https://metalgigs.se/gig/korslagda-mejeriet-2027-04-10"
+   }
+  },
+  "lastkaj-14-debaser-strand-2027-01-23": {
+   "finger": "57a2208438a3d4fabcf99316719ac25f0635b35b795823c3e91c68daceea9908",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "lastkaj-14-debaser-strand-2027-01-23",
+    "datum": "2027-01-23",
+    "namn": "LASTKAJ 14",
+    "band": [
+     "LASTKAJ 14"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Strand",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": null,
+    "biljett": "https://www.tickster.com/se/sv/events/xt2pyded93zrbnb/2027-01-23/23-1-lastkaj-14-debaser-strand",
+    "lank": "https://metalgigs.se/gig/lastkaj-14-debaser-strand-2027-01-23"
+   }
+  },
+  "malmo-metal-madness-2027-plan-b-2027-02-13": {
+   "finger": "d1c675825fc77587d017292b42b4ce01570369119c259491cd07cdfec59b2581",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "malmo-metal-madness-2027-plan-b-2027-02-13",
+    "datum": "2027-02-13",
+    "namn": "Malmö Metal Madness 2027",
+    "band": [
+     "Throne of Roaches",
+     "Vanir",
+     "Vittra",
+     "Fearadox",
+     "Sabancaya"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Plan B",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://tickets.nortic.se/ticket/show/366621?fbclid=IwdGRjcAVhbiZjbGNrBWFuHGV4dG4DYWVtAjExAHBkb2YFc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfWB0aAq_su2eCMVryyxINyR6s4Pnrf-xkzmn8tZXl6J33U_33yzuwAmlHPxE_aem_yGyKKgQIMCCNllqzo8BXhw",
+    "lank": "https://metalgigs.se/gig/malmo-metal-madness-2027-plan-b-2027-02-13"
+   }
+  },
+  "mefisto-blood-of-jupiter-encore-music-club-2027-02-06": {
+   "finger": "7aaa28889cc250c15b52d0ebae641071b1b6d8caeb002f5d2c3d4d901dc3c24a",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "mefisto-blood-of-jupiter-encore-music-club-2027-02-06",
+    "datum": "2027-02-06",
+    "namn": "Mefisto + Blood of Jupiter",
+    "band": [
+     "Mefisto",
+     "Blood of Jupiter"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Sundbyberg",
+    "arena": "ENCORE MUSIC CLUB",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "222 SEK",
+    "biljett": "https://www.tickster.com/se/nb/events/n8mhbfc0zg02ntd/2027-02-06/nytt-datum-mefisto-blood-of-jupiter",
+    "lank": "https://metalgigs.se/gig/mefisto-blood-of-jupiter-encore-music-club-2027-02-06"
+   }
+  },
+  "mikkey-dee-mejeriet-2027-05-29": {
+   "finger": "4699d29b88ffff174301f59ceba89d0adca1a6a9fded3bad8b5b3e270d1c6930",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "mikkey-dee-mejeriet-2027-05-29",
+    "datum": "2027-05-29",
+    "namn": "Mikkey Dee",
+    "band": [
+     "Mikkey Dee"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Lund",
+    "arena": "Mejeriet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": null,
+    "biljett": "https://www.tickster.com/se/sv/events/mgetbwht90up1al/2027-05-29/mikkey-dee-with-friends-playing-motorhead-classics",
+    "lank": "https://metalgigs.se/gig/mikkey-dee-mejeriet-2027-05-29"
+   }
+  },
+  "mol-this-gift-is-a-curse-jord-sofiehof-underjord-2027-02-20": {
+   "finger": "feb71a1a9f0488d1c0d3ff18e72f5edd86368109a67db0ab3d3cb7e1cec5048d",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "mol-this-gift-is-a-curse-jord-sofiehof-underjord-2027-02-20",
+    "datum": "2027-02-20",
+    "namn": "Møl + This Gift Is A Curse + Jord",
+    "band": [
+     "Møl",
+     "This Gift Is A Curse",
+     "Jord"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Jönköping",
+    "arena": "Sofiehof underjord",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "350 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/xwtk5pjww5cackv/2027-02-20/m-l-this-gift-is-a-curse-jord",
+    "lank": "https://metalgigs.se/gig/mol-this-gift-is-a-curse-jord-sofiehof-underjord-2027-02-20"
+   }
+  },
+  "moonspell-filmstudion-2027-04-15": {
+   "finger": "589ccf0c4f512d24f205f24651cb777ea798986d53922ed1494022c276757cdd",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "moonspell-filmstudion-2027-04-15",
+    "datum": "2027-04-15",
+    "namn": "Moonspell",
+    "band": [
+     "Moonspell",
+     "Iotunn",
+     "Todomal"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "450 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/23h4efuvm6cwmd8/2027-04-15/moonspell-god-is-a-vampire-tour-gothenburg-15-4",
+    "lank": "https://metalgigs.se/gig/moonspell-filmstudion-2027-04-15"
+   }
+  },
+  "new-wave-of-death-metal-nordic-death-mass-debaser-nova-2027-01-09": {
+   "finger": "8da427d9106fcabfbf17191f6463fb12cf89f25f63ca42624c1dbdb9dfe0162f",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "new-wave-of-death-metal-nordic-death-mass-debaser-nova-2027-01-09",
+    "datum": "2027-01-09",
+    "namn": "New Wave of Death Metal – Nordic Death Mass",
+    "band": [
+     "Impurity",
+     "Xorsist",
+     "Cryptorium",
+     "Malformed",
+     "Azatoth",
+     "Disguised Malignance"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Nova",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://admin.debaser.se/events/new-wave-of-death-metal---impurity-swe-xorsist-swe-cryptorium-swe-malformed-fin-azatoth-fin-disguised-malignance-fin",
+    "lank": "https://metalgigs.se/gig/new-wave-of-death-metal-nordic-death-mass-debaser-nova-2027-01-09"
+   }
+  },
+  "powerwolf-apocalyptica-majestica-hovet-2027-12-18": {
+   "finger": "1cb703d74df07bfe8f26f5b4fca861f23ff49e683481d028965d288e0ef88708",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "powerwolf-apocalyptica-majestica-hovet-2027-12-18",
+    "datum": "2027-12-18",
+    "namn": "Powerwolf + Apocalyptica + Majestica",
+    "band": [
+     "Powerwolf",
+     "Apocalyptica",
+     "Majestica"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Hovet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "915 SEK",
+    "biljett": "https://www.mynewsdesk.com/se/livenation/pressreleases/powerwolf-tar-moral-och-madness-world-tour-till-goeteborg-och-stockholm-2027-3476674",
+    "lank": "https://metalgigs.se/gig/powerwolf-apocalyptica-majestica-hovet-2027-12-18"
+   }
+  },
+  "powerwolf-apocalyptica-majestica-scandinavium-2027-12-12": {
+   "finger": "2a5553395d275e510b8ddd62ba3bfc84c45119cb9f3ea3ad30fa809d68b60f23",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "powerwolf-apocalyptica-majestica-scandinavium-2027-12-12",
+    "datum": "2027-12-12",
+    "namn": "Powerwolf + Apocalyptica + Majestica",
+    "band": [
+     "Powerwolf",
+     "Apocalyptica",
+     "Majestica"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Scandinavium",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "895 SEK",
+    "biljett": "https://www.mynewsdesk.com/se/livenation/pressreleases/powerwolf-tar-moral-och-madness-world-tour-till-goeteborg-och-stockholm-2027-3476674",
+    "lank": "https://metalgigs.se/gig/powerwolf-apocalyptica-majestica-scandinavium-2027-12-12"
+   }
+  },
+  "shonen-knife-debaser-strand-2027-04-29": {
+   "finger": "e2d9d636914108b3aebfb5413853872624ea1cf2c3b12c6171d278c0e5287714",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "shonen-knife-debaser-strand-2027-04-29",
+    "datum": "2027-04-29",
+    "namn": "Shonen Knife",
+    "band": [
+     "Shonen Knife"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Strand",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "275 SEK",
+    "biljett": "https://www.shonenknife.net/live.html",
+    "lank": "https://metalgigs.se/gig/shonen-knife-debaser-strand-2027-04-29"
+   }
+  },
+  "shonen-knife-kulturkvarteret-lilla-salen-2027-04-28": {
+   "finger": "740749410c65f5bc1a0c2fccb2412ed8b6a4c2e295f9818394169d6eb83a34ad",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "shonen-knife-kulturkvarteret-lilla-salen-2027-04-28",
+    "datum": "2027-04-28",
+    "namn": "Shonen Knife",
+    "band": [
+     "Shonen Knife"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Kristianstad",
+    "arena": "Kulturkvarteret (Lilla salen)",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "285 SEK",
+    "biljett": "https://www.kulturkvarteret.com/kalender/shonen-knife/",
+    "lank": "https://metalgigs.se/gig/shonen-knife-kulturkvarteret-lilla-salen-2027-04-28"
+   }
+  },
+  "shonen-knife-monument-2027-05-01": {
+   "finger": "7e36cc62c2345c8ff80c4d575e44601f487984fcf8228401c156289816aaa1ac",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "shonen-knife-monument-2027-05-01",
+    "datum": "2027-05-01",
+    "namn": "Shonen Knife",
+    "band": [
+     "Shonen Knife"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "220 SEK",
+    "biljett": "https://www.shonenknife.net/live.html",
+    "lank": "https://metalgigs.se/gig/shonen-knife-monument-2027-05-01"
+   }
+  },
+  "shonen-knife-plan-b-2027-04-27": {
+   "finger": "dc39868c0f083bdcf5456c23ebe5b998058bef174f5d816f8618cefefdde5903",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "shonen-knife-plan-b-2027-04-27",
+    "datum": "2027-04-27",
+    "namn": "Shonen Knife",
+    "band": [
+     "Shonen Knife"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Plan B",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.shonenknife.net/live.html",
+    "lank": "https://metalgigs.se/gig/shonen-knife-plan-b-2027-04-27"
+   }
+  },
+  "shonen-knife-rio-2027-04-30": {
+   "finger": "426fd3638e7f0159d247fefc42d16e488a6988eeeb29c900b421c25603e345de",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "shonen-knife-rio-2027-04-30",
+    "datum": "2027-04-30",
+    "namn": "Shonen Knife",
+    "band": [
+     "Shonen Knife"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Eskilstuna",
+    "arena": "Rio",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "295 SEK",
+    "biljett": "https://www.shonenknife.net/live.html",
+    "lank": "https://metalgigs.se/gig/shonen-knife-rio-2027-04-30"
+   }
+  },
+  "siamese-monument-2027-04-19": {
+   "finger": "6aa67c797ec9d38eb7e31e24b64c653d10043523dbec1107a87a71e2711242a7",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "siamese-monument-2027-04-19",
+    "datum": "2027-04-19",
+    "namn": "Siamese",
+    "band": [
+     "Siamese"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "225 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/759kz09gmx2n0cd/2027-04-19/siamese",
+    "lank": "https://metalgigs.se/gig/siamese-monument-2027-04-19"
+   }
+  },
+  "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-filmstudion-2027-02-08": {
+   "finger": "44dab12f6becf3fae8ac3f4ea1d30780834f9b6ca3f6d82107573633c9392f59",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-filmstudion-2027-02-08",
+    "datum": "2027-02-08",
+    "namn": "Signs of the Swarm + ten56. + Oceans Ate Alaska + Face Yourself",
+    "band": [
+     "Signs of the Swarm",
+     "ten56.",
+     "Oceans Ate Alaska",
+     "Face Yourself"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "895 SEK",
+    "biljett": "https://biljettshop.se/app/en/event/15323/signs-of-the-swarm-2027-02-08-19-00-goteborg",
+    "lank": "https://metalgigs.se/gig/signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-filmstudion-2027-02-08"
+   }
+  },
+  "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-kollektivet-livet-2027-02-10": {
+   "finger": "8644dea408f53174b15cc2cc61f9629bc3958a2067adc3487ffb16d79d04a7fe",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-kollektivet-livet-2027-02-10",
+    "datum": "2027-02-10",
+    "namn": "Signs of the Swarm + ten56. + Oceans Ate Alaska + Face Yourself",
+    "band": [
+     "Signs of the Swarm",
+     "ten56.",
+     "Oceans Ate Alaska",
+     "Face Yourself"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://tickets.nortic.se/ticket/show/358817",
+    "lank": "https://metalgigs.se/gig/signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-kollektivet-livet-2027-02-10"
+   }
+  },
+  "spirit-possession-monument-2027-04-13": {
+   "finger": "7d0decc3775d8e0abc9ff63dbfbf2146d979564033930454a49004e8291842ff",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "spirit-possession-monument-2027-04-13",
+    "datum": "2027-04-13",
+    "namn": "Spirit Possession",
+    "band": [
+     "Spirit Possession",
+     "Sovereign"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/94rjptdlat4d6ma/2027-04-13/spirit-possession-and-sovereign-13-4",
+    "lank": "https://metalgigs.se/gig/spirit-possession-monument-2027-04-13"
+   }
+  },
+  "stockholm-extreme-sound-2027-slaktkyrkan-2027-03-06": {
+   "finger": "ab0a90a4c930f7067b018f6507045107acd5b20cd1923dc7fbfa662bfddcd552",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "stockholm-extreme-sound-2027-slaktkyrkan-2027-03-06",
+    "datum": "2027-03-06",
+    "namn": "Stockholm Extreme Sound 2027",
+    "band": [
+     "Farsoth"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Slaktkyrkan",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "895 SEK",
+    "biljett": "https://billetto.se/en/e/stockholm-extreme-sounds-biljetter-1941173",
+    "lank": "https://metalgigs.se/gig/stockholm-extreme-sound-2027-slaktkyrkan-2027-03-06"
+   }
+  },
+  "svart-katt-mejeriet-2027-01-22": {
+   "finger": "fccebc7b965a89ae65247ea84518c9e75387321b05bbe794497e55e20e375b73",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "svart-katt-mejeriet-2027-01-22",
+    "datum": "2027-01-22",
+    "namn": "Svart Katt",
+    "band": [
+     "Svart Katt",
+     "Fat Brain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Lund",
+    "arena": "Mejeriet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "225 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/rekxcf47whu04xt/2027-01-22/svart-katt-fat-brain",
+    "lank": "https://metalgigs.se/gig/svart-katt-mejeriet-2027-01-22"
+   }
+  },
+  "taake-svartkonst-kollektivet-livet-2027-02-05": {
+   "finger": "68c39816ea64f77f6d8b78caf89699816962a754142c1d96464e26553cac4f0a",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "taake-svartkonst-kollektivet-livet-2027-02-05",
+    "datum": "2027-02-05",
+    "namn": "Taake + Svartkonst",
+    "band": [
+     "Taake",
+     "Svartkonst"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Kollektivet Livet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "350 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/lbymzf9rrx59nga/2027-02-05/taake-svartkonst",
+    "lank": "https://metalgigs.se/gig/taake-svartkonst-kollektivet-livet-2027-02-05"
+   }
+  },
+  "taake-svartkonst-monument-2027-02-04": {
+   "finger": "1e3c213b396aaa1727f7fe39b0bf4883d23259067186b30a544b0007a4d04f38",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "taake-svartkonst-monument-2027-02-04",
+    "datum": "2027-02-04",
+    "namn": "Taake + Svartkonst",
+    "band": [
+     "Taake",
+     "Svartkonst"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "345 SEK",
+    "biljett": "https://www.tickster.com/se/nb/events/8zpm0zxbvfaj0ff/2027-02-04/taake-svartkonst-4-2",
+    "lank": "https://metalgigs.se/gig/taake-svartkonst-monument-2027-02-04"
+   }
+  },
+  "tarja-turunen-nojesfabriken-2027-02-20": {
+   "finger": "a55b3b26f372da585c199579624d007128442a15b0e9a09aafc2763a60d2b571",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "tarja-turunen-nojesfabriken-2027-02-20",
+    "datum": "2027-02-20",
+    "namn": "Tarja Turunen",
+    "band": [
+     "Tarja Turunen"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Karlstad",
+    "arena": "Nöjesfabriken",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": null,
+    "biljett": "https://www.tickster.com/se/sv/events/u7paxgr171a4t47/2027-02-20/tarja-live-pa-nojesfabriken",
+    "lank": "https://metalgigs.se/gig/tarja-turunen-nojesfabriken-2027-02-20"
+   }
+  },
+  "the-abyss-festival-pre-party-metalucifer-crank-templar-monument-2027-02-18": {
+   "finger": "1237114db99456ded9b3574b3d5abe37947e1a61982e799955b7d6660561714a",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-abyss-festival-pre-party-metalucifer-crank-templar-monument-2027-02-18",
+    "datum": "2027-02-18",
+    "namn": "The Abyss Festival Pre-Party: Metalucifer + Crank + Templar",
+    "band": [
+     "Metalucifer",
+     "Crank",
+     "Templar"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "300 SEK",
+    "biljett": "https://www.tickster.com/se/nb/events/m3hzazgpujcblxy/2027-02-18/the-abyss-festival-pre-party",
+    "lank": "https://metalgigs.se/gig/the-abyss-festival-pre-party-metalucifer-crank-templar-monument-2027-02-18"
+   }
+  },
+  "the-black-dahlia-murder-fuming-mouth-debaser-strand-2027-01-21": {
+   "finger": "e9ccb24a731cd4663a68e34dca3dd14932c26532d84f7ee427591368bae19ae3",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-black-dahlia-murder-fuming-mouth-debaser-strand-2027-01-21",
+    "datum": "2027-01-21",
+    "namn": "The Black Dahlia Murder + Fuming Mouth",
+    "band": [
+     "The Black Dahlia Murder",
+     "Fuming Mouth"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Strand",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "495 SEK",
+    "biljett": "https://www.tickster.com/se/en/events/v168dh5eyfd14v8/2027-01-21/21-1-the-black-dahlia-murder-debaser-strand",
+    "lank": "https://metalgigs.se/gig/the-black-dahlia-murder-fuming-mouth-debaser-strand-2027-01-21"
+   }
+  },
+  "the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23": {
+   "finger": "a5b07e1bf5a372e4c5b56abf44b127bbe94e30be9953867f421a24e1577a388f",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23",
+    "datum": "2027-01-23",
+    "namn": "The Black Dahlia Murder + Fuming Mouth",
+    "band": [
+     "The Black Dahlia Murder",
+     "Fuming Mouth"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "545 SEK",
+    "biljett": "https://www.ticketmaster.se/event/2011869974?brand=se_livenation",
+    "lank": "https://metalgigs.se/gig/the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23"
+   }
+  },
+  "the-crown-the-final-show-monument-2026-12-19": {
+   "finger": "46d8b07dbefab4be5289ecbad3076ca0333c64c0dfcaf26134f7540098758aa1",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-crown-the-final-show-monument-2026-12-19",
+    "datum": "2026-12-19",
+    "namn": "The Crown - The Final Show",
+    "band": [
+     "The Crown"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "325 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/5j42aku129mpyvr/2026-12-19/the-crown-the-final-show",
+    "lank": "https://metalgigs.se/gig/the-crown-the-final-show-monument-2026-12-19"
+   }
+  },
+  "the-flower-kings-katalin-2027-02-17": {
+   "finger": "787f93d261cd3584977f03092e88385e9e2820638ff09c897ec27a2849ddbc2e",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-flower-kings-katalin-2027-02-17",
+    "datum": "2027-02-17",
+    "namn": "The Flower Kings",
+    "band": [
+     "The Flower Kings"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "400 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/5z9e1zak8hnugz5/2027-02-17/the-flower-kings",
+    "lank": "https://metalgigs.se/gig/the-flower-kings-katalin-2027-02-17"
+   }
+  },
+  "the-halo-effect-lacuna-coil-omnium-gatherum-filmstudion-2027-03-20": {
+   "finger": "e1755f7db98a971a94ab5ae058b7e3f67b9edaf07d36ea26573b2fde2df0e6b8",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-filmstudion-2027-03-20",
+    "datum": "2027-03-20",
+    "namn": "The Halo Effect + Lacuna Coil + Omnium Gatherum",
+    "band": [
+     "The Halo Effect",
+     "Lacuna Coil",
+     "Omnium Gatherum"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Filmstudion",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "595 SEK",
+    "biljett": "https://www.livenation.se/event/the-halo-effect-european-tour-2027-g%C3%B6teborg-tickets-edp1679272",
+    "lank": "https://metalgigs.se/gig/the-halo-effect-lacuna-coil-omnium-gatherum-filmstudion-2027-03-20"
+   }
+  },
+  "the-halo-effect-lacuna-coil-omnium-gatherum-nya-cirkus-2027-03-21": {
+   "finger": "6adbf32404e84be80f1e4188241d3e48f08bd79876300042c9cbac3cb5b01595",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-nya-cirkus-2027-03-21",
+    "datum": "2027-03-21",
+    "namn": "The Halo Effect + Lacuna Coil + Omnium Gatherum",
+    "band": [
+     "The Halo Effect",
+     "Lacuna Coil",
+     "Omnium Gatherum"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Nya Cirkus",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "595 SEK",
+    "biljett": "https://www.livenation.se/en/event/the-halo-effect-european-tour-2027-stockholm-tickets-edp1679275",
+    "lank": "https://metalgigs.se/gig/the-halo-effect-lacuna-coil-omnium-gatherum-nya-cirkus-2027-03-21"
+   }
+  },
+  "the-halo-effect-lacuna-coil-omnium-gatherum-slagthuset-2027-02-18": {
+   "finger": "54cfc43fde689c2533aba48cd0d7c261bca20e2b8a8d87af7efe411290724ed1",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-slagthuset-2027-02-18",
+    "datum": "2027-02-18",
+    "namn": "The Halo Effect + Lacuna Coil + Omnium Gatherum",
+    "band": [
+     "The Halo Effect",
+     "Lacuna Coil",
+     "Omnium Gatherum"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Malmö",
+    "arena": "Slagthuset",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "595 SEK",
+    "biljett": "https://www.livenation.se/en/event/the-halo-effect-european-tour-2027-malm%C3%B6-tickets-edp1679269",
+    "lank": "https://metalgigs.se/gig/the-halo-effect-lacuna-coil-omnium-gatherum-slagthuset-2027-02-18"
+   }
+  },
+  "the-pineapple-thief-pustervik-2027-05-28": {
+   "finger": "91c8f9c377fec8806394d3ccd83da3ff9b3c7cdd27c46b4d4dd1e64453953608",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "the-pineapple-thief-pustervik-2027-05-28",
+    "datum": "2027-05-28",
+    "namn": "The Pineapple Thief",
+    "band": [
+     "The Pineapple Thief"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Pustervik",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "380 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/1nbhre3hrrxn8p2/2027-05-28/the-pineapple-thief",
+    "lank": "https://metalgigs.se/gig/the-pineapple-thief-pustervik-2027-05-28"
+   }
+  },
+  "tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03": {
+   "finger": "d9dcba440da44eb9af4194cb5a995f6f445941f1c098f52f43b8bbefe2f39bb8",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03",
+    "datum": "2027-03-03",
+    "namn": "Tim “Ripper” Owens",
+    "band": [
+     "Tim “Ripper” Owens"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Uppsala",
+    "arena": "Katalin And All That Jazz",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "295 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/x5fyc09wam8bfnh/2027-03-03/tim-ripper-owens-us",
+    "lank": "https://metalgigs.se/gig/tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03"
+   }
+  },
+  "trench-dogs-toxic-rose-encore-music-club-2026-12-19": {
+   "finger": "63b12f0f24cb2958e18f14e8f6a69df0e2b471d2e1cedfcdc86a4ede315894ab",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "trench-dogs-toxic-rose-encore-music-club-2026-12-19",
+    "datum": "2026-12-19",
+    "namn": "Trench Dogs + Toxic Rose",
+    "band": [
+     "Trench Dogs",
+     "Toxic Rose"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Sundbyberg",
+    "arena": "ENCORE MUSIC CLUB",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "195 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/h08vp4zcnbkvr2b/2026-12-19/trench-dogs-toxic-rose",
+    "lank": "https://metalgigs.se/gig/trench-dogs-toxic-rose-encore-music-club-2026-12-19"
+   }
+  },
+  "u-d-o-striker-pustervik-2027-02-17": {
+   "finger": "f51e084f13af082447a3097f8838178f94d45dc5e39eba81af2b564bee823fae",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "u-d-o-striker-pustervik-2027-02-17",
+    "datum": "2027-02-17",
+    "namn": "U.D.O. + Striker",
+    "band": [
+     "U.D.O.",
+     "Striker"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Pustervik",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://www.pustervik.nu/evenemang/udo",
+    "lank": "https://metalgigs.se/gig/u-d-o-striker-pustervik-2027-02-17"
+   }
+  },
+  "uncle-acid-and-the-deadbeats-conan-earth-tongue-pustervik-2027-02-18": {
+   "finger": "2506bd3f15153846744747f77037ab50c404884dcf083fa69630e3ef97369bf2",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "uncle-acid-and-the-deadbeats-conan-earth-tongue-pustervik-2027-02-18",
+    "datum": "2027-02-18",
+    "namn": "Uncle Acid And The Deadbeats + Conan + Earth Tongue",
+    "band": [
+     "Uncle Acid And The Deadbeats",
+     "Conan",
+     "Earth Tongue"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Pustervik",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://www.pustervik.nu/evenemang/uncle-acid-and-the-deadbeats-2027",
+    "lank": "https://metalgigs.se/gig/uncle-acid-and-the-deadbeats-conan-earth-tongue-pustervik-2027-02-18"
+   }
+  },
+  "vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-2027-05-01": {
+   "finger": "c076cfff16ec98cdea71a9413de3390f643b183fd12eb561c63d4c65178a0687",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-2027-05-01",
+    "datum": "2027-05-01",
+    "namn": "Vintersorg + Crimson Moonlight + Myhrding",
+    "band": [
+     "Vintersorg",
+     "Crimson Moonlight",
+     "Myhrding"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Jönköping",
+    "arena": "Sofiehof underjord",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://www.spelning.se/konsert/vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-1-maj",
+    "lank": "https://metalgigs.se/gig/vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-2027-05-01"
+   }
+  },
+  "whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24": {
+   "finger": "8c851fa6a552eff106d764ed996d0fbef5e116c006137d32ec49c0c9d7636bb2",
+   "datum": "2026-12-19",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24",
+    "datum": "2027-02-24",
+    "namn": "Whitechapel + 200 Stab Wounds + Sylosis + Tribal Gaze",
+    "band": [
+     "Whitechapel",
+     "200 Stab Wounds",
+     "Sylosis",
+     "Tribal Gaze"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Fållan",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "500 SEK",
+    "biljett": "https://www.eventim.se/event/21411734/?affiliate=FKS",
+    "lank": "https://metalgigs.se/gig/whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24"
+   }
+  }
+ }
+}
