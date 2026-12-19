@@ -1935,5 +1935,5 @@ h1{letter-spacing:.14em}
 .ld-hero p{margin:0 0 .15rem}
 .ld-hero p:last-of-type{margin-bottom:.8rem}
 .n2{display:flex;align-items:baseline;gap:.35rem}
-.n2 small{color:var(--mu);font-size:.85rem;margin-right:.7rem}
+.n2 i{font-style:normal;font-family:Teko,sans-serif;font-size:2rem;line-height:1;color:var(--mu2,var(--mu));font-weight:400}
 #dt .ld.nw>.ld-tiles .n2 b{font-size:2.4rem}
