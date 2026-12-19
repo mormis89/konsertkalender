@@ -1,8 +1,9 @@
-# Nortic – begränsad pilot
+# Nortic – ordinarie källa med begränsad hämtning
 
-Nortic är avstängd som standard (`nortic: false` i `verktyg/regler.json`).
-Aktivera inte förrän användarvillkor, faktisk täckning och belastning har
-utvärderats. Inga interna API:er, checkout-sidor eller nycklar används.
+Nortic är aktiverad enligt Tims beslut (`nortic: true` i
+`verktyg/regler.json`). Publik hämtning med begränsad belastning; följ upp
+faktiska bidrag och körtid vid ordinarie körningar. Inga interna API:er,
+checkout-sidor eller nycklar används.
 Källan läser bara publika robots.txt, sitemap och tillåtna eventsidor på
 tickets.nortic.se. Konsertmarkerade poster och MusicEvent går vidare till
 befintligt urval; festivaler utan sådan markering kan saknas.
@@ -24,7 +25,7 @@ befintligt urval; festivaler utan sådan markering kan saknas.
   timmes paus) sparas i cache. Inga ytterligare försök under pausen.
 - Ingen ändring av schemat, urvalsregler eller kalenderformat.
 - Kallstart är ofullständig, och kön kan växa om inflödet är större än
-  budgeten. Rapportera köstorlek och mät unika bidrag innan aktivering.
+  budgeten. Rapportera köstorlek och mät unika bidrag vid drift.
 
 ## Utförda kontroller
 
