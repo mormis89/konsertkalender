@@ -1626,9 +1626,11 @@
     $("vl").setAttribute("aria-pressed", !m);
     $("vm").setAttribute("aria-pressed", m);
     if (m) {
-      const y =
-        $("map").getBoundingClientRect().top + scrollY - $("srchb").offsetHeight - $("cntw").offsetHeight - 6;
-      scrollTo({ top: y, behavior: "smooth" });
+      if (!DESK()) {
+        const y =
+          $("map").getBoundingClientRect().top + scrollY - $("srchb").offsetHeight - $("cntw").offsetHeight - 6;
+        scrollTo({ top: y, behavior: "smooth" });
+      }
       loadLeaflet(() => {
         lastFit = "";
         drawMap();
@@ -2006,8 +2008,24 @@
     if (!c || !b) return;
     if (c.parentNode === b && !matchMedia("(min-width:1200px)").matches) $("act").after(c);
   }
-  placeCnt();
-  matchMedia("(min-width:1000px)").addEventListener("change", placeCnt);
+  /* Från 1000 px ligger Lista/Karta överst i listkolumnen och kartan i detaljytan (listan syns kvar till vänster) */
+  function placeMs() {
+    const d = matchMedia("(min-width:1000px)").matches,
+      ms = document.querySelector(".ms"),
+      c = $("cntw"),
+      m = $("map");
+    if (!ms || !c || !m) return;
+    if (d) {
+      if (c.parentNode !== ms) ms.prepend(c);
+      if (m.parentNode !== ms) ms.appendChild(m);
+    } else {
+      if (c.parentNode === ms) $("act").after(c);
+      if (m.parentNode === ms) $("land").before(m);
+    }
+    if (MAP) MAP.invalidateSize();
+  }
+  placeMs();
+  matchMedia("(min-width:1000px)").addEventListener("change", placeMs);
   placeNav();
   matchMedia("(min-width:1200px)").addEventListener("change", placeNav);
   function anim(n) {
@@ -2483,7 +2501,7 @@
   const setSh = () => {
     const s = document.documentElement.style;
     s.setProperty("--sh", $("srchb").offsetHeight + "px");
-    s.setProperty("--sh2", $("srchb").offsetHeight + ($("cntw").parentNode === $("srchb") ? 0 : $("cntw").offsetHeight) + "px");
+    s.setProperty("--sh2", $("srchb").offsetHeight + ($("cntw").parentNode === $("srchb") || DESK() ? 0 : $("cntw").offsetHeight) + "px");
   };
   setDtt();
   setSh();
