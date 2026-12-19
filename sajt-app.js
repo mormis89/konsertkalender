@@ -1617,7 +1617,9 @@
     };
     document.head.appendChild(s);
   }
+  let SAVEV = null;
   function setView(m) {
+    if (!m && mapOn && MAP) SAVEV = { c: MAP.getCenter(), z: MAP.getZoom() };
     mapOn = m;
     document.body.classList.toggle("mapon", m);
     $("map").classList.toggle("on", m);
@@ -1632,8 +1634,12 @@
         scrollTo({ top: y, behavior: "smooth" });
       }
       loadLeaflet(() => {
-        lastFit = "";
         drawMap();
+        if (SAVEV && MAP)
+          setTimeout(() => {
+            MAP.invalidateSize();
+            if (SAVEV) MAP.setView(SAVEV.c, SAVEV.z, { animate: false });
+          }, 90);
       });
     }
   }
@@ -1855,6 +1861,7 @@
       MAP.invalidateSize();
       if (key == lastFit) return;
       lastFit = key;
+      SAVEV = null;
       if (NR.o && NR.r) MAP.fitBounds(LL.latLng(NR.o.p).toBounds(NR.r * 2000), { padding: [20, 20] });
       else if (pts.length)
         MAP.fitBounds(NR.o ? pts.concat([NR.o.p]) : pts, { padding: [36, 36], maxZoom: 12 });
@@ -2173,9 +2180,9 @@
       (f ? "Totalt antal festivaler i kalendern" : "Totalt antal konserter i kalendern") +
       '</div><div><span class="n2"><b>' +
       new Set(A.map((x) => K.city(x))).size +
-      "</b><small>städer</small><b>" +
+      '</b><i>/</i><b>' +
       new Set(A.map((x) => x.co)).size +
-      "</b><small>länder</small></span>Olika städer och länder</div><div><b>" +
+      "</b></span>Olika städer och länder</div><div><b>" +
       K.genres(false).filter((g) => g != "Okänd genre" && g != "Annat").length +
       "</b>Olika genrer</div></div>";
     if (!N.length) return o;
@@ -2225,7 +2232,7 @@
       img = K.img(h.a),
       tour = h.c.length > 1,
       info = tour
-        ? dShort(first.i) + " + " + (h.c.length - 1) + " datum"
+        ? dShort(first.i) + " · " + first.c + " + " + (h.c.length - 1) + " datum"
         : dShort(first.i) + " · " + first.c;
     let dots = "";
     if (tot > 1) {
@@ -2343,7 +2350,7 @@
         "</span></span><h2>" +
         e(h.n) +
         "</h2><p>" +
-        e(h.d + " · " + h.pl) +
+        e(h.d + " · " + h.co + ", " + h.pl) +
         "</p><p>" +
         e(h.b.length + " band") +
         " · <b>" +
