@@ -78,7 +78,7 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
   manuella steg. Inga nya kostnader utan Tims uttryckliga godkännande.
 
 ## Regler
-- Claude har enligt tidigare instruktion stående tillåtelse att slå ihop testade, ofarliga ändringar själv. Stora/riskabla ändringar samlas i EN PR. ChatGPT/Codex visar testresultat och väntar på Tims uttryckliga merge-godkännande enligt AGENTS.md.
+- Tim ger både Claude och ChatGPT/Codex stående tillåtelse att merga små och medelstora ändringar med låg risk automatiskt efter relevanta kontroller. Stora, riskabla eller driftkritiska ändringar kräver separat godkännande; stanna vid testfel eller väsentlig osäkerhet. Ändringar av urval, schema och kostnader kräver fortsatt uttryckligt godkännande.
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
 - Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic).
 - PR-text: börja med attributionsraderna som projektet kräver.
