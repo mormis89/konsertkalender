@@ -26,6 +26,8 @@ def jsonsvar(data):
 
 class Kallsvar(unittest.TestCase):
     def setUp(self):
+        grund._NAT_VARDAR.clear()
+        self.addCleanup(grund._NAT_VARDAR.clear)
         for lista in (kallor.FESTIVALER_FRAN_SPELNING, kallor.FESTIVALER_FRAN_LIVENATION):
             lista.clear()
         kallor.LN_SETT.clear()
@@ -156,6 +158,44 @@ class Kallsvar(unittest.TestCase):
                 self.assertIn("1 av 4", kallor._kallresultat.varningar[0])
             finally:
                 del kallor._kallresultat.varningar
+
+    def test_metalgigs_cache_omlasning_och_fallback(self):
+        def startsida(titel="Band", slug="a"):
+            rad = {"slug": slug, "title": titel, "startsAt": "2027-01-01",
+                   "status": "scheduled", "ticketUrl": "https://example.invalid",
+                   "priceMinOre": 10000, "headliners": ["Band"], "support": [],
+                   "venueName": "Arena", "city": "Göteborg"}
+            data = [1, "3:" + json.dumps({"gigs": [rad]})]
+            return '<a href="/gig/a">gig</a><script>self.__next_f.push(' + json.dumps(data) + ')</script>'
+
+        cache = {}
+        with patch.object(kallor, "festival_hamta_text", return_value=startsida()) as start, \
+                patch.object(kallor, "metalgigs_gig", return_value={"kalla_id": "a"}) as gig:
+            self.assertEqual(len(kallor.hamta_metalgigs({}, cache)), 1)
+            self.assertEqual(gig.call_count, 1)
+            self.assertEqual(len(kallor.hamta_metalgigs({}, cache)), 1)
+            self.assertEqual(gig.call_count, 1)
+            start.return_value = startsida("Nytt namn")
+            kallor.hamta_metalgigs({}, cache)
+            self.assertEqual(gig.call_count, 2)
+            cache["poster"]["a"]["datum"] = "2000-01-01"
+            kallor.hamta_metalgigs({}, cache)
+            self.assertEqual(gig.call_count, 3)
+            start.return_value = startsida(slug="annan")
+            kallor.hamta_metalgigs({}, cache)
+            self.assertEqual(gig.call_count, 4)
+            start.return_value = '<a href="/gig/b">gig</a>'
+            kallor.hamta_metalgigs({}, cache)
+            self.assertEqual(set(cache["poster"]), {"b"})
+
+    def test_kallblockering_startar_inte_om_kallan(self):
+        fel = HTTPError("https://example.test", 403, "nej", {}, None)
+        with patch.object(kallor, "kallor_att_hamta", return_value=[("test", lambda r: (_ for _ in ()).throw(fel))]), \
+                patch.object(kallor, "hamta_festivalsajter", return_value=([], [])), \
+                patch.object(kallor, "las", return_value={}), patch.object(kallor, "skriv"), \
+                patch.object(kallor, "spara_halsa"):
+            kallor.cmd_hamta([])
+            self.assertEqual(kallor.spara_halsa.call_args.args[2], {"test": 1})
 
     def test_festival_retry_after(self):
         error = HTTPError("https://example.test", 429, "rate", {"Retry-After": "42"}, None)

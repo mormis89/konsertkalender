@@ -3,7 +3,6 @@ import datetime as dt
 import os
 import re
 import sys
-import time
 import unicodedata
 from grund import mat_steg, BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
 from kallor import festival_match, liknar, spelning_biljett, tickster_status
@@ -426,17 +425,17 @@ def cmd_status(_args):
     att_lasa = [c for c in kal["C"] if "tickster.com" in c.get("u", "")
                 and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt"]
 
-    def tickster_en(c):
-        st = tickster_status(c["u"])
-        time.sleep(1.0)  # lugnt mot Tickster: högst ca 2 anrop/s totalt (3 trådar)
-        return st
-
     from concurrent.futures import ThreadPoolExecutor
+    # En länk kan förekomma flera gånger. Samma biljettstatus ska bara
+    # hämtas en gång; varje HTTP-anrop taktas gemensamt i grund.py.
+    lankar = list(dict.fromkeys(c["u"] for c in att_lasa))
     with ThreadPoolExecutor(max_workers=3) as ex:
-        for c, st in zip(att_lasa, ex.map(tickster_en, att_lasa)):
-            nyck = f"{c['a']}|{c['i']}"
-            if st and kal["TS"].get(nyck) != st:
-                kal["TS"][nyck] = st
-                andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
+        status = dict(zip(lankar, ex.map(tickster_status, lankar)))
+    for c in att_lasa:
+        st = status[c["u"]]
+        nyck = f"{c['a']}|{c['i']}"
+        if st and kal["TS"].get(nyck) != st:
+            kal["TS"][nyck] = st
+            andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
     skriv(KAL, kal)
     print(f"Ändrad status eller länk: {len(andrat)}" + ("\n  " + "\n  ".join(andrat) if andrat else ""))

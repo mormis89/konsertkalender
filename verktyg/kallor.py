@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import datetime as dt
 import threading
 import difflib
+import hashlib
 import json
 import os
 import math
@@ -10,7 +11,7 @@ import re
 import sys
 import time
 import urllib.error, urllib.parse, urllib.request
-from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, las, retry_after, spelning_vanta, norm, skriv, stad, tillfalligt, unika
+from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, hamta_url, nat_slutprovat, NatUttomt, las, retry_after, norm, skriv, stad, tillfalligt, unika
 
 
 def spelning_festival(e):
@@ -94,15 +95,13 @@ def spelning_biljett(url):
         req = urllib.request.Request(url, headers={"User-Agent": UA_HTML})
         html = None
         for n in range(2):  # ett omförsök vid 429, efter Retry-After (eller 30 s)
-            spelning_vanta()
             try:
-                with urllib.request.urlopen(req, timeout=30) as r:
+                with hamta_url(req, timeout=30) as r:
                     html = r.read().decode("utf-8", "replace")
                 break
             except urllib.error.HTTPError as e:
-                if e.code != 429 or n == 1:
+                if e.code != 429 or n == 1 or not tillfalligt(e):
                     raise
-                time.sleep(retry_after(e) or 30)
         if html is None:
             return None
         m = re.search(r'ticketUrl\\?"?:\\?"(https?://[^"\\]+)', html)
@@ -130,12 +129,15 @@ def hamta_livenation_sajt(sajt):
             antal_lasta[sajt["domän"]] = antal_lasta.get(sajt["domän"], 0) + 1
             lineup = e.get("lineup") or []
             ven = e.get("venue") or {}
+            festival = ar_livenation_festival(e["name"], [p["name"] for p in lineup])
+            if sajt.get("bara_festivaler") and not festival:
+                continue
             tickets = [t for t in (e.get("tickets") or []) if t.get("isVisible", True)]
             lank = next((t.get("ticketUrl") or t.get("url") for t in tickets
                          if t.get("ticketUrl") or t.get("url")), None)
             pris = next((f"{t['priceFrom']} {t.get('currencyCode', '')}".strip()
                          for t in tickets if t.get("priceFrom")), None)
-            if ar_livenation_festival(e["name"], [p["name"] for p in lineup]):
+            if festival:
                 band = [p["name"] for p in lineup if norm(p["name"]) != norm(e["name"])]
                 getattr(_kallresultat, "livenation", FESTIVALER_FRAN_LIVENATION).append({
                     "kalla": sajt["domän"], "kalla_id": e["id"], "slug": e.get("url", ""),
@@ -150,8 +152,6 @@ def hamta_livenation_sajt(sajt):
                     "status": {1: "Till salu", 3: "Slutsålt"}.get(e.get("allTicketStatus"), "Okänd"),
                     "lank": lank or f"https://www.{sajt['domän']}{e.get('url', '')}",
                 })
-                continue
-            if sajt.get("bara_festivaler"):
                 continue
             ut.append({
                 "kalla": sajt["domän"], "kalla_id": e["id"],
@@ -305,7 +305,7 @@ def metalgigs_gig(slug):
     html = festival_hamta_text(f"https://metalgigs.se/gig/{slug}")
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if not m:
-        return None
+        raise ValueError("MetalGigs: JSON-LD saknas")
     j = json.loads(m.group(1))
     if j.get("@type") != "MusicEvent" or not j.get("startDate") or "Cancelled" in (j.get("eventStatus") or ""):
         return None
@@ -331,30 +331,83 @@ def metalgigs_gig(slug):
     }
 
 
-def hamta_metalgigs(regler):
-    """metalgigs.se: startsidan listar alla kommande gig (ingen paginering), varje gigsida har JSON-LD.
-    Ca 65 sidor med tre trådar. Enstaka sidor som fallerar hoppas över; fallerar över en fjärdedel räknas källan som trasig."""
+METALGIGS_CACHE_VERSION = 1
+METALGIGS_CACHE_DAGAR = 7
+METALGIGS_CACHE = os.path.join(DATA, "metalgigs_cache.json")
+
+
+def metalgigs_fingeravtryck(html, slugs):
+    """Startsidan har en maskinläsbar giglista. Läs JSON, aldrig JavaScript.
+    Endast komplett, entydig lista får styra cacheträffar; annars vanlig hämtning."""
+    for m in re.finditer(r'self\.__next_f\.push\((\[.*?\])\)</script>', html, re.S):
+        try:
+            data = json.loads(m.group(1))
+            if len(data) < 2 or not isinstance(data[1], str):
+                continue
+            for n in re.finditer(r'"gigs"\s*:\s*\[', data[1]):
+                rader, _ = json.JSONDecoder().raw_decode(data[1][n.end()-1:])
+                poster = {}
+                for rad in rader:
+                    slug = rad["slug"]
+                    if slug in poster or not all(k in rad for k in (
+                            "title", "startsAt", "status", "ticketUrl", "priceMinOre", "headliners",
+                            "support", "venueName", "city")):
+                        raise ValueError("MetalGigs: ofullständig giglista")
+                    poster[slug] = hashlib.sha256(json.dumps(rad, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                if set(slugs) <= poster.keys():
+                    return {slug: poster[slug] for slug in slugs}
+        except (ValueError, TypeError, KeyError, AttributeError):
+            continue
+    return {}
+
+
+def hamta_metalgigs(regler, cache=None):
+    """Startsidans fingerprint används för att återanvända verifierade detaljposter.
+    Nytt, ändrat eller minst sju dagar gammalt läses på nytt. Schemaändring ger full hämtning."""
     html = festival_hamta_text("https://metalgigs.se/")
     slugs = sorted(set(re.findall(r'href="/gig/([^"/]+)"', html)))
+    if not slugs:
+        raise ValueError("MetalGigs: inga giglänkar på startsidan")
+    gamla = cache.get("poster", {}) if isinstance(cache, dict) and cache.get("version") == METALGIGS_CACHE_VERSION else {}
+    finger = metalgigs_fingeravtryck(html, slugs)
+    if not finger:
+        print("MetalGigs: giglista saknas/har ändrats, hämtar detaljsidor som vanligt.")
+    nya_cache = {}
+    datum = IDAG.isoformat()
+    gransen = (IDAG - dt.timedelta(days=METALGIGS_CACHE_DAGAR)).isoformat()
     from concurrent.futures import ThreadPoolExecutor
 
     def en(slug):
+        gammal = gamla.get(slug, {})
+        if (slug in finger and gammal.get("finger") == finger[slug]
+                and "event" in gammal and gransen < gammal.get("datum", "") <= datum):
+            return gammal["event"], None, gammal, True
         try:
-            return metalgigs_gig(slug), None
+            event = metalgigs_gig(slug)
+            return event, None, {"finger": finger.get(slug), "datum": datum, "event": event}, False
         except Exception as e:  # noqa: BLE001
-            return None, e
+            return None, e, gammal, False
 
     with ThreadPoolExecutor(max_workers=3) as ex:
         res = list(ex.map(en, slugs))
-    fel = [e for _, e in res if e]
+    fel = [e for _, e, _, _ in res if e]
     if slugs and len(fel) > len(slugs) / 4:
-        raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})")
+        blockerad = next((e for e in fel if nat_slutprovat(e)), fel[0])
+        raise RuntimeError(f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa ({fel[0]})") from blockerad
     if fel:
         varning = f"metalgigs.se: {len(fel)} av {len(slugs)} gigsidor gick inte att läsa"
         print(f"VARNING {varning}", file=sys.stderr)
         if hasattr(_kallresultat, "varningar"):
             _kallresultat.varningar.append(varning)
-    return [e for e, _ in res if e]
+    for slug, (_, _, post, _) in zip(slugs, res):
+        if post:
+            nya_cache[slug] = post
+    if cache is not None:
+        cache.clear()
+        cache.update({"version": METALGIGS_CACHE_VERSION, "poster": nya_cache})
+    traffar = sum(traff for _, _, _, traff in res)
+    print(f"MetalGigs: {traffar} cacheträffar, {len(slugs)-traffar} detaljposter att läsa")
+    return [e for e, _, _, _ in res if e]
 
 
 # ---------- festivalernas egna sajter ----------
@@ -396,12 +449,16 @@ def festival_hamta_text(url):
                                                "Accept-Language": "en,sv;q=0.8"})
     for n in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with hamta_url(req, timeout=30) as r:
                 return r.read().decode("utf-8", "ignore")
         except Exception as e:  # noqa: BLE001
-            if n == 2 or not tillfalligt(e):
+            if n == 2:
+                raise NatUttomt(f"{url}: {e}") from e
+            if not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(retry_after(e) or VANTA[n])
+            if not (isinstance(e, urllib.error.HTTPError)
+                    and (e.code == 429 or (e.code == 503 and retry_after(e) is not None))):
+                time.sleep(retry_after(e) or VANTA[n])
 
 
 def liknar(n, kanda):
@@ -493,8 +550,10 @@ def tickster_status(url):
     oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     oppnare.addheaders = [("User-Agent", UA_HTML), ("Accept-Language", "sv-SE")]
     try:
-        oppnare.open(f"https://secure.tickster.com/{kod}", timeout=30).read()
-        html = oppnare.open(f"https://secure.tickster.com/sv/{kod}/products", timeout=30).read().decode("utf-8", "replace")
+        with hamta_url(f"https://secure.tickster.com/{kod}", timeout=30, oppnare=oppnare) as svar:
+            svar.read()
+        with hamta_url(f"https://secure.tickster.com/sv/{kod}/products", timeout=30, oppnare=oppnare) as svar:
+            html = svar.read().decode("utf-8", "replace")
     except Exception:  # noqa: BLE001
         return None
     sorter = len(re.findall(r'id="quantity\d+"', html))
@@ -642,7 +701,7 @@ def hamta_billetto(regler, domaner=("billetto.se", "billetto.dk")):
         url = f"https://{domän}/api/v3/public/events?limit=100"
         for _ in range(10):  # högst 1000 evenemang per domän
             req = urllib.request.Request(url, headers={"Api-Keypair": f"{nyckel}:{hemlighet}", "Accept": "application/json"})
-            with opener.open(req, timeout=30) as svar:
+            with hamta_url(req, timeout=30, oppnare=opener) as svar:
                 d = json.loads(svar.read(5_000_001))
             for e in d.get("data") or []:
                 kat = e.get("categorization") or {}
@@ -691,7 +750,7 @@ def hamta_billetto(regler, domaner=("billetto.se", "billetto.dk")):
     return ut
 
 
-def kallor_att_hamta(regler):
+def kallor_att_hamta(regler, metalgigs_cache=None):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
     doman = list(dict.fromkeys(s["domän"] for s in regler["livenation"]))
@@ -702,13 +761,19 @@ def kallor_att_hamta(regler):
                                                 for e in hamta_livenation_sajt(s)])
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
-                 ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs),
+                 ("All Things Live", hamta_allthingslive), ("metalgigs.se", lambda r: hamta_metalgigs(r, metalgigs_cache)),
                  ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))]
 
 
 def cmd_hamta(_args):
     regler = las(REGLER)
     alla, fel, antal, tider, forsok_per = [], [], {}, {}, {}
+    try:
+        metalgigs_cache = las(METALGIGS_CACHE, {}) or {}
+    except (OSError, ValueError, AttributeError):
+        metalgigs_cache = {}
+    if not isinstance(metalgigs_cache, dict):
+        metalgigs_cache = {}
 
     def hamta_kalla(kalla):
         namn, f = kalla
@@ -723,7 +788,7 @@ def cmd_hamta(_args):
                 return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar
             except Exception as e:  # noqa: BLE001
                 tider[namn] = round(time.time() - start, 1)
-                if forsok == 1:
+                if forsok == 1 and not nat_slutprovat(e):
                     print(f"{namn} svarade inte ({e}). Provar igen om {OMFORSOK_KALLA} s.", file=sys.stderr)
                     time.sleep(OMFORSOK_KALLA)
                     continue
@@ -731,7 +796,7 @@ def cmd_hamta(_args):
                 return namn, None, e, [], [], {}, []
 
     from concurrent.futures import ThreadPoolExecutor
-    kallor = kallor_att_hamta(regler)
+    kallor = kallor_att_hamta(regler, metalgigs_cache)
     with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
         resultat = list(ex.map(hamta_kalla, kallor))
     festivaler_spelning, festivaler_livenation = [], []
@@ -768,6 +833,8 @@ def cmd_hamta(_args):
                    "festivaler": festivaler_spelning + list({(f["kalla"], f["kalla_id"]): f for f in festivaler_livenation}.values()),
                    "festivalsajter": sajter, "fest_fel": sajt_fel,
                    "antal": antal})
+    if metalgigs_cache:
+        skriv(METALGIGS_CACHE, metalgigs_cache)
     spara_halsa(antal, tider, forsok_per)
 
 

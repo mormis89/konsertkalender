@@ -11,7 +11,7 @@ redan i band.json/kalender.json och behöver inte hämtas om varje gång.
 Användning: python3 verktyg/spotapi_hamta.py [utfil]
 Innehåll: band (per Spotify-ID: lyssnare, följare, topplåtar, liknande, bild), sok (bandnamn -> ID för
 band utan ID) och spellistor (festival -> kandidater)."""
-import asyncio, datetime as dt, json, os, re, sys, time
+import asyncio, datetime as dt, hashlib, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import konsert as K  # bara hjälpfunktioner (norm, huvudband); gör inga anrop vid import
@@ -36,6 +36,7 @@ def min_del(lista):
 
 
 MAX_KANDIDATER = 250  # första körningen tar flest; funna band sparas i band.json och är sedan klara
+KANDIDATFIL = os.path.join(K.DATA, "spotapi-kandidater.json")
 START = time.time()
 sys.stdout.reconfigure(line_buffering=True)  # loggen visar tid per steg medan jobbet går, inte först i slutet
 
@@ -204,12 +205,50 @@ async def hamta_band(kl, kal, db, ut):
     fas("sökning av band utan ID", t0)
 
 
+def kandidat_underlag():
+    """Kontrollera att kandidaterna beräknats från samma data som det här jobbet använder."""
+    filer = (K.KAL, K.BAND, K.KALLOR, K.REGLER, K.HOPPADE, K.FAVORITER)
+    underlag = {"datum": K.IDAG.isoformat(), "commit": os.environ.get("GITHUB_SHA")}
+    for fil in filer:
+        try:
+            with open(fil, "rb") as f:
+                underlag[os.path.basename(fil)] = hashlib.sha256(f.read()).hexdigest()
+        except FileNotFoundError:
+            underlag[os.path.basename(fil)] = None
+    return underlag
+
+
+def forbered_kandidater():
+    """Beräkna hela listan en gång i källjobbet, utan SpotAPI eller nätanrop."""
+    t0 = time.time()
+    band = sorted(K.cmd_rapport(["--samla"]) or [])
+    K.skriv(KANDIDATFIL, {"version": 1, "underlag": kandidat_underlag(), "band": band})
+    print(f"Gemensam kandidatlista: {len(band)} band på {time.time() - t0:.2f} s.")
+
+
+def kandidatlista():
+    """Använd den delade listan bara om den är giltig; annars beräkna lokalt som tidigare."""
+    try:
+        sparad = K.las(KANDIDATFIL)
+        if sparad is not None:
+            band = sparad.get("band")
+            if (sparad.get("version") == 1 and sparad.get("underlag") == kandidat_underlag()
+                    and isinstance(band, list) and all(isinstance(b, str) and b for b in band)
+                    and band == sorted(set(band))):
+                print(f"Återanvänder gemensam kandidatlista ({len(band)} band).")
+                return band
+            print("Gemensam kandidatlista har fel format eller ändrat underlag; beräknar lokalt.")
+    except (OSError, ValueError, AttributeError) as e:
+        print(f"Gemensam kandidatlista kunde inte läsas; beräknar lokalt ({type(e).__name__}).")
+    return sorted(K.cmd_rapport(["--samla"]) or [])
+
+
 async def hamta_kandidater(kl, kal, db, ut):
     """Nya band från konsertkällorna (inte med i kalendern än): lyssnare från Spotify i stället för Deezer.
     Bandlistan kommer från konsert.py rapport --samla. Resultat: sok (namn -> ID) och band (ID -> data)."""
     try:
-        bandlista = sorted(K.cmd_rapport(["--samla"]) or [])
-    except Exception as e:  # noqa: BLE001  (inga kandidater betyder bara att Deezer används som förut)
+        bandlista = kandidatlista()
+    except (Exception, SystemExit) as e:  # noqa: BLE001  (inga kandidater betyder bara att Deezer används som förut)
         print(f"Kandidatlistan kunde inte tas fram ({type(e).__name__}: {e}); Deezer används för nya band.")
         return
     bandlista = [b for b in bandlista if not db.get(b, {}).get("spotify_fel") and K.norm(b) not in OGILTIGA][:MAX_KANDIDATER]
@@ -332,6 +371,9 @@ async def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--forbered-kandidater"]:
+        forbered_kandidater()
+        sys.exit(0)
     try:
         asyncio.run(main())
     except Exception as e:  # noqa: BLE001  (aldrig fälla jobbet: reservkällorna tar över)

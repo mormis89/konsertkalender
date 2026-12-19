@@ -17,6 +17,7 @@ PYTHON = sys.executable
 TESTER = {
     "ruff": ("ruff", "check", "--select", "F821,F822,F823", "--no-cache", "verktyg", "tests"),
     "kallsvar": (PYTHON, "tests/test_kallsvar.py"),
+    "nat": (PYTHON, "tests/test_nat.py"),
     "urval": (PYTHON, "tests/test_urval.py"),
     "spotapi": (PYTHON, "tests/test_spotapi_delning.py"),
     "genre": (PYTHON, "tests/test_genre.py"),
@@ -28,7 +29,7 @@ TESTER = {
     "actionlint": ("actionlint",),
     "roktest": ("node", "tests/smoke.js"),
 }
-PYTESTER = {"kallsvar", "urval", "spotapi", "genre"}
+PYTESTER = {"kallsvar", "nat", "urval", "spotapi", "genre"}
 
 
 def valj(filer):
