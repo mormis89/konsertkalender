@@ -1986,7 +1986,7 @@ h1 b{display:inline}
   .srch:hover #mfav,.srch:hover #nb,.srch:hover #src summary,.srch:focus-within #mfav,.srch:focus-within #nb,.srch:focus-within #src summary{color:var(--mn-mu)}
   .srch #mfav,.srch #nb,.srch #src summary{font-size:.82rem;font-weight:700}
   .srch #mfav svg,.srch #nb svg,.srch #src summary svg{transform:translateY(.55rem);transition:transform .5s var(--mn-ease),color .2s,fill .2s}
-  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg{transform:translateY(0) scale(1.12)}
+  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg{transform:translateY(-.15rem) scale(1.35)}
   .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12!important;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
   .srch #mfav:hover{color:var(--mn-mu)!important;background:none;border-color:transparent}
   .srch #mfav:hover svg{color:#d89a00;fill:#f4b81a;stroke:#d89a00}
