@@ -1810,10 +1810,10 @@ nav button{position:relative}
 .srcb p{margin:0}
 @media(min-width:1200px){
   header,.info{display:none}
-  .srch{align-items:center;gap:.4rem;padding:.55rem var(--gx);min-height:4rem}
+  .srch{align-items:center;gap:.5rem;padding:.9rem var(--gx);min-height:5.2rem}
   .srch .brand{flex:none;margin-right:1.2rem;gap:.6rem}
-  .srch .logo{width:2rem;height:2rem}
-  .srch .brand h1{display:flex;gap:.4em;font-size:1.6rem;line-height:1;letter-spacing:.16em;white-space:nowrap}
+  .srch .logo{width:2.6rem;height:2.6rem}
+  .srch .brand h1{display:flex;gap:.4em;font-size:2rem;line-height:1;letter-spacing:.16em;white-space:nowrap}
   .srch .brand h1 b{display:inline}
   .srch .brand .tag{display:none}
   .srch label{flex:0 1 24rem}
@@ -1824,7 +1824,6 @@ nav button{position:relative}
   .srch label #fb:hover{color:#fff;background:none;transform:none;box-shadow:none}
   .srch label #fb.on{color:var(--ac);background:none;border-color:#363e48}
   .srch nav{margin-left:.6rem}
-  .srch .cntw{margin:0 0 0 .8rem!important;gap:.8rem;flex:none}
   .srch #mfav{margin-left:auto}
   .srch nav button{background:#222831;margin-left:.2rem}
   .srch nav button.on,.srch nav button.on:hover{background:var(--ac);color:#fff;box-shadow:none}
@@ -1834,7 +1833,8 @@ nav button{position:relative}
   .srch #src summary span{display:none}
   .srch #src summary:hover{text-decoration:none}
   .srch #src summary::after{content:"Info"}
-  .srch #mfav:hover,.srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#fff;background:#222831}
+  .srch #mfav:hover,.srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--hd));border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+  .srch #mfav:hover{color:var(--stjarna);border-color:color-mix(in srgb,var(--stjarna) 45%,transparent);background:color-mix(in srgb,var(--stjarna) 10%,var(--hd))}
   .srch #mfav.on,.srch #nb.on{color:var(--ac);border-color:var(--ac);background:none}
   .srch #src{position:relative;margin:0;font-size:.85rem;color:var(--ink)}
   .srch #src .srcb{position:absolute;right:0;top:calc(100% + .6rem);width:min(30rem,90vw);z-index:40;background:var(--sf);border:1px solid var(--bd);border-radius:.9rem;box-shadow:0 14px 40px rgba(0,0,0,.4);padding:1rem 1.1rem;line-height:1.5;white-space:normal;margin:0}
@@ -1851,8 +1851,11 @@ nav button{position:relative}
   .srch .brand{margin-right:.5rem}
   .srch .brand h1{font-size:1.4rem;letter-spacing:.08em}
   .srch #mfav,.srch #nb,.srch #src summary{min-width:3.3rem;padding-inline:.3rem}
-  .srch .cntw{margin-left:.4rem!important;gap:.5rem}
   .srch label #fb{font-size:0;gap:0;padding:.35rem .6rem}
   .srch input{padding-right:4.2rem!important}
   .srch label #qx{right:3.4rem}
+}
+@media(min-width:1200px){
+  .cntw{gap:1rem;padding-block:.5rem!important;border-bottom:1px solid var(--bd)}
+  .cntw .cnt{color:var(--mu);font-size:.85rem}
 }
