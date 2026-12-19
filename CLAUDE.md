@@ -2,6 +2,13 @@
 
 Sajt: https://mormis89.github.io/konsertkalender/ . Svenska i kod, kommentarer och svar.
 
+## Projektstatus (kort)
+GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/konsertkalender/pulls), [Actions](https://github.com/mormis89/konsertkalender/actions), [main-historiken](https://github.com/mormis89/konsertkalender/commits/main/).
+- Senast verifierad fullkörning: [50496564559](https://github.com/mormis89/konsertkalender/actions/runs/50496564559), publicerad, ca 12 min 25 s (före #197).
+- Pågående/nyligen: #190 (HTTP/cache, delad SpotAPI-kandidatlista), #193 (Nortic med beständig cache), #197 (genreoptimering, Wikidata-budget). Nortic: prioriterar publika listor vid stor kö; sidindelning kan ge upprepade sidor, kontrollen stoppar dem.
+- Nästa: följ upp körtid och nya bokningar efter nästa dagskörning. Undvik ny Nortic-utredning utan konkret driftproblem. Kontrollera om testutkasten #187, #166 och #170 fortfarande behövs.
+- Uppdatera detta avsnitt kort i samma PR vid väsentliga beslut. Duplicera ingen historik som redan finns i GitHub, och gör inga separata statuscommits för ordinarie datakörningar. Ingen del av driften beror på denna fil eller på AI.
+
 ## Spara tokens
 - Läs [PROJEKTSTATUS.md](PROJEKTSTATUS.md) för aktuella beslut och nästa steg. Uppdatera kort i samma PR vid väsentliga ändringar; GitHubs commit- och körhistorik är facit för version och tid.
 - Läs ALDRIG hela stora filer. Använd `grep -n` och `sed -n 'A,Bp'` mot kartan nedan.
