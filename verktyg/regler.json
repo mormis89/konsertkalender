@@ -315,10 +315,10 @@
   {
    "festival": "Summer Breeze",
    "url": "https://www.summer-breeze.de/en/bands/",
-   "val": {
-    "tagg": "h3",
-    "klass": "teaser__title"
-   }
+   "val": [
+    {"tagg": "span", "klass": "teaser__title"},
+    {"tagg": "h3", "klass": "teaser__title"}
+   ]
   },
   {
    "festival": "Download Festival",
