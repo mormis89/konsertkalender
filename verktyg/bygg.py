@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 from grund import DATA, DATAJS, IDAG, KAL, MAN, huvudband, las, skriv
-from kallor import cmd_hamta, geokoda_stader
+from kallor import cmd_hamta, geokoda_arenor, geokoda_stader
 from rapport import cmd_rapport
 from bandinfo import band_db, rensa_bildfiler
 from berika import BILJETTLANKAR, cmd_status
@@ -46,6 +46,7 @@ def cmd_bygg(_args):
     rensa_passerade(kal)
     rensa_bildfiler(kal)
     geokoda_stader(kal)
+    geokoda_arenor(kal)
     db = band_db()
     kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
@@ -59,7 +60,7 @@ def cmd_bygg(_args):
     kal.setdefault("SP", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP"]
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP", "VP"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):

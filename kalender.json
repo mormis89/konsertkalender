@@ -16437,5 +16437,729 @@
    "senast": "2026-12-14",
    "kollad": "2026-12-18"
   }
+ },
+ "VP": {
+  "Alive|Borlänge": null,
+  "Allas Live|Helsinki": [
+   60.1667,
+   24.9588
+  ],
+  "Allianz Arena|München": [
+   48.2188,
+   11.6236
+  ],
+  "Amager Bio|Köpenhamn": [
+   55.6577,
+   12.6095
+  ],
+  "Annexet|Stockholm": [
+   59.294,
+   18.0817
+  ],
+  "Apollo Live Club Helsinki|Helsinki": [
+   60.1687,
+   24.9389
+  ],
+  "Apollo Live Club Turku|Turku": null,
+  "Apollon|Trollhättan": null,
+  "Arbis|Norrköping": [
+   58.59,
+   16.1749
+  ],
+  "Arena Arctica|Kiruna": [
+   67.8222,
+   20.3264
+  ],
+  "Arena Skövde|Skövde": [
+   58.3937,
+   13.8391
+  ],
+  "Arena Varberg|Varberg": null,
+  "Astra Kulturhaus|Berlin": [
+   52.5074,
+   13.4519
+  ],
+  "Aveny|Sundsvall": [
+   62.3862,
+   17.3068
+  ],
+  "Avicii Arena|Stockholm": [
+   59.2936,
+   18.0832
+  ],
+  "BRITA-Arena|Wiesbaden": [
+   50.0713,
+   8.2566
+  ],
+  "Barclays Arena|Hamburg": [
+   53.5894,
+   9.8991
+  ],
+  "Bergenhus festning / plenen|Bergen": null,
+  "Beta|Köpenhamn": [
+   55.6558,
+   12.551
+  ],
+  "Black Box, Helsingin Jäähalli|Helsinki": null,
+  "Blå Forell|Gällivare": null,
+  "Bodens Energi Arena|Boden": null,
+  "Bomber Bar|Motala": [
+   58.5357,
+   15.0375
+  ],
+  "Botaniska trädgården|Uppsala": [
+   59.8515,
+   17.6273
+  ],
+  "Brinova Arena|Karlskrona": [
+   56.1624,
+   15.5762
+  ],
+  "Broken Dreams Auditorium|Borlänge": null,
+  "Börsen|Stockholm": null,
+  "CRAFT arena|Kosta": null,
+  "Carlswerk Victoria|Köln": [
+   50.9649,
+   7.0125
+  ],
+  "Cirkus|Stockholm": [
+   59.3249,
+   18.0999
+  ],
+  "Club Deströyer|Sundsvall": null,
+  "Columbia Theater|Berlin": [
+   52.4847,
+   13.3914
+  ],
+  "Conventum Arena|Örebro": [
+   59.2694,
+   15.205
+  ],
+  "Dalhalla|Rättvik": [
+   60.9484,
+   15.1044
+  ],
+  "Debaser Nova|Stockholm": null,
+  "Debaser Strand|Stockholm": [
+   59.3145,
+   18.0324
+  ],
+  "Den Grå Hal|Köpenhamn": [
+   55.6747,
+   12.6006
+  ],
+  "Destination Gotland Arena|Visby": null,
+  "Domplatz Magdeburg|Magdeburg": [
+   52.1256,
+   11.6348
+  ],
+  "Ekebergsletta|Oslo": [
+   59.8942,
+   10.7802
+  ],
+  "Elmia|Jönköping": [
+   57.7893,
+   14.229
+  ],
+  "Encore|Sundbyberg": null,
+  "Energi Arena Vind|Umeå": null,
+  "Entréhallen Hägglunds Arena|Örnsköldsvik": null,
+  "Falkonersalen|Frederiksberg": null,
+  "Falkonersalen|Köpenhamn": null,
+  "Ferrum Arena|Sandviken": [
+   60.6096,
+   16.7726
+  ],
+  "Festhalle|Frankfurt": [
+   50.1118,
+   8.6509
+  ],
+  "Filadelfia Convention Center|Stockholm": null,
+  "Filipstad Kultur & Konferens|Filipstad": [
+   59.7126,
+   14.1721
+  ],
+  "Filmstudion|Göteborg": [
+   57.7095,
+   11.9332
+  ],
+  "Folkan|Sveg": null,
+  "Folkets hus|Strömsund": [
+   63.8491,
+   15.5597
+  ],
+  "Frannz Club|Berlin": [
+   52.5382,
+   13.4127
+  ],
+  "Frihamnen Arena|Göteborg": [
+   57.7142,
+   11.958
+  ],
+  "Frimis|Örebro": [
+   59.2742,
+   15.21
+  ],
+  "Fållan|Stockholm": [
+   59.292,
+   18.0766
+  ],
+  "Gamla Teatern|Östersund": [
+   63.175,
+   14.6406
+  ],
+  "Gevaliasalen|Gävle": null,
+  "Grand Hall|Västerås": null,
+  "Große Freiheit 36|Hamburg": [
+   53.5511,
+   9.9581
+  ],
+  "Gruenspan|Hamburg": [
+   53.5518,
+   9.9584
+  ],
+  "Gröna Lund|Stockholm": [
+   59.3233,
+   18.0958
+  ],
+  "Gröna Lund - Lilla scen|Stockholm": null,
+  "Gärdehov Arena|Sundsvall": null,
+  "Halmstads Teater|Halmstad": [
+   56.6737,
+   12.863
+  ],
+  "Hamburger Börs|Stockholm": [
+   59.3305,
+   18.0695
+  ],
+  "Hammarö Arena|Hammarö": [
+   59.3319,
+   13.4773
+  ],
+  "Hammarö Arena|Skoghall": [
+   59.3319,
+   13.4773
+  ],
+  "Hanns Martin Schleyer Halle|Stuttgart": [
+   48.794,
+   9.2268
+  ],
+  "Heristo Arena|Halle Westfalen": [
+   52.0633,
+   8.3491
+  ],
+  "Hotel Cecil|Köpenhamn": [
+   55.6793,
+   12.5777
+  ],
+  "Hovet|Stockholm": [
+   59.2949,
+   18.0819
+  ],
+  "Hus 7|Johanneshov": [
+   59.2926,
+   18.0799
+  ],
+  "Hus 7|Stockholm": [
+   59.2926,
+   18.0799
+  ],
+  "Huskvarna Folkets Park|Huskvarna": [
+   57.7843,
+   14.2637
+  ],
+  "Huskvarna Folkets Park|Jönköping": [
+   57.7843,
+   14.2637
+  ],
+  "Huxleys Neue Welt|Berlin": [
+   52.4869,
+   13.4223
+  ],
+  "Hängmattan|Göteborg": [
+   57.6978,
+   11.9306
+  ],
+  "IGA Park|Rostock": [
+   54.1402,
+   12.082
+  ],
+  "Ideal Bar, VEGA|Köpenhamn": null,
+  "Idun|Umeå": [
+   63.8273,
+   20.2649
+  ],
+  "Ilona Tampere|Tampere": [
+   61.4972,
+   23.7675
+  ],
+  "Impact Fusion Events|Göteborg": null,
+  "Jacy'z|Göteborg": [
+   57.7057,
+   11.9934
+  ],
+  "John Dee|Oslo": [
+   59.916,
+   10.75
+  ],
+  "K.B. Hallen|Frederiksberg": [
+   55.6769,
+   12.4949
+  ],
+  "K.B. Hallen|Köpenhamn": [
+   55.6769,
+   12.4949
+  ],
+  "KUNST!RASEN|Bonn": [
+   50.7175,
+   7.1345
+  ],
+  "Kafé De Luxe|Växjö": [
+   56.8778,
+   14.8062
+  ],
+  "Kafé de luxe|Växjö": [
+   56.8778,
+   14.8062
+  ],
+  "Kantine am Berghain|Berlin": null,
+  "Katalin|Uppsala": [
+   59.8599,
+   17.6458
+  ],
+  "Klubb Fredagsmangel|Järfälla": null,
+  "Kollektivet Livet|Stockholm": [
+   59.3193,
+   18.0783
+  ],
+  "Kollektivet Livet, Stadsgårdsterminalen|Stockholm": null,
+  "Konepajahalli|Karkkila": null,
+  "Konsertsalen|Örebro": null,
+  "Kulttuuritalo|Helsinki": [
+   60.1884,
+   24.944
+  ],
+  "Kulturhuset Studion|Stockholm": null,
+  "LANXESS arena|Köln": [
+   50.9385,
+   6.9829
+  ],
+  "LKA Longhorn|Stuttgart": [
+   48.7673,
+   9.2518
+  ],
+  "Lilla Gasklockan|Gävle": [
+   60.678,
+   17.1785
+  ],
+  "Lilla Scen|Stockholm": [
+   59.3231,
+   18.097
+  ],
+  "Lilla salen|Luleå": null,
+  "Lille Sal, Pumpehuset|Köpenhamn": null,
+  "Lille VEGA|Köpenhamn": null,
+  "Liseberg|Göteborg": [
+   57.6945,
+   11.9937
+  ],
+  "Lisebergsteatern|Göteborg": [
+   57.6965,
+   11.9906
+  ],
+  "Live Music Hall|Köln": [
+   50.9493,
+   6.9095
+  ],
+  "Lokverkstan|Motala": null,
+  "Lorensbergsteatern|Göteborg": [
+   57.6982,
+   11.9801
+  ],
+  "Luxor|Köln": [
+   50.9274,
+   6.9394
+  ],
+  "MERKUR SPIEL-ARENA|Düsseldorf": [
+   51.2616,
+   6.7332
+  ],
+  "Makasiinin Baari|Kurikka": null,
+  "Makeriet|Örebro": [
+   59.2721,
+   15.216
+  ],
+  "Malmö Arena|Malmö": [
+   55.5644,
+   12.9763
+  ],
+  "Malmö Live Konserthus|Malmö": [
+   55.6074,
+   12.9936
+  ],
+  "Medborgarhuset|Arvidsjaur": null,
+  "Medley|Malmö": null,
+  "Mejeriet|Lund": [
+   55.6962,
+   13.188
+  ],
+  "Metropol Berlin|Berlin": [
+   52.4989,
+   13.3527
+  ],
+  "Mitsubishi Electric Halle|Düsseldorf": [
+   51.2062,
+   6.8085
+  ],
+  "Monument|Göteborg": [
+   57.7217,
+   11.9768
+  ],
+  "Monument 031|Göteborg": [
+   57.7217,
+   11.9768
+  ],
+  "Moraparken|Mora": [
+   61.0069,
+   14.5183
+  ],
+  "Moriska Paviljongen|Malmö": [
+   55.5937,
+   13.0136
+  ],
+  "Musikverket|Sandviken": null,
+  "Nalen|Stockholm": [
+   59.337,
+   18.0676
+  ],
+  "Nokia Arena|Tampere": [
+   61.4936,
+   23.7739
+  ],
+  "Nova Arena|Trollhättan": null,
+  "Nya Cirkus|Stockholm": [
+   59.3704,
+   18.0045
+  ],
+  "Nöjesfabriken|Karlstad": [
+   59.3796,
+   13.5141
+  ],
+  "Olympiahalle|München": [
+   48.1749,
+   11.55
+  ],
+  "Olympiastadion|Helsinki": [
+   60.187,
+   24.9272
+  ],
+  "Olympiastadion Berlin|Berlin": [
+   52.5146,
+   13.2398
+  ],
+  "On The Rocks|Helsinki": [
+   60.1711,
+   24.9455
+  ],
+  "Oslo Spektrum|Oslo": [
+   59.913,
+   10.7547
+  ],
+  "PSD Bank Dome|Düsseldorf": [
+   51.2721,
+   6.8114
+  ],
+  "PSD Bank Nürnberg ARENA (ehem. Arena Nürnberger Versicherung)|Nürnberg": null,
+  "Palatset|Linköping": [
+   58.409,
+   15.6254
+  ],
+  "Palladium Köln|Köln": [
+   50.969,
+   7.0168
+  ],
+  "Parksnäckan|Uppsala": [
+   59.8514,
+   17.6445
+  ],
+  "Parkstadion, Sommer Im Park|Baunatal": null,
+  "Parkteatret Scene|Oslo": [
+   59.9236,
+   10.7584
+  ],
+  "Partille Arena|Göteborg": [
+   57.7399,
+   12.1171
+  ],
+  "Partille Arena|Partille": [
+   57.7399,
+   12.1171
+  ],
+  "Pato Klubi|Kouvola": [
+   60.9031,
+   26.6513
+  ],
+  "Pipeline Sundsvalls Musikforum|Sundsvall": [
+   62.3898,
+   17.3131
+  ],
+  "Plan B|Malmö": [
+   55.5839,
+   13.0272
+  ],
+  "Platens Bar|Linköping": [
+   58.4119,
+   15.6208
+  ],
+  "Poolen|Köpenhamn": [
+   55.691,
+   12.6223
+  ],
+  "Pumpehuset|Köpenhamn": [
+   55.6773,
+   12.5644
+  ],
+  "Pumpehuset - Kransalen|Köpenhamn": null,
+  "Pumpehuset - Sort sal|Köpenhamn": null,
+  "Pustervik|Göteborg": [
+   57.7015,
+   11.9539
+  ],
+  "QUARTERBACK Immobilien ARENA|Leipzig": [
+   51.3429,
+   12.3547
+  ],
+  "Ravintola Musine|Salo": [
+   60.3864,
+   23.1299
+  ],
+  "Ringströms Restaurang|Alingsås": null,
+  "Rockefeller|Oslo": [
+   59.9161,
+   10.7503
+  ],
+  "Rotundan|Säffle": null,
+  "Royal Arena|Köpenhamn": [
+   55.6254,
+   12.5737
+  ],
+  "Saab Arena|Linköping": [
+   58.4174,
+   15.6356
+  ],
+  "Saluhallen|Malmö": [
+   55.7017,
+   13.1946
+  ],
+  "Sandviken Ferrum Arena|Sandviken": null,
+  "Scandinavium|Göteborg": [
+   57.6993,
+   11.9877
+  ],
+  "Scenen @ Tolv Stockholm|Stockholm": null,
+  "Schloss Salem|Salem": null,
+  "Sentrum Scene|Oslo": [
+   59.9155,
+   10.7518
+  ],
+  "Skråen i Nordkraft|Aalborg": null,
+  "Slagthuset|Malmö": [
+   55.6112,
+   13.0019
+  ],
+  "Slagthuset Saluhallen|Malmö": null,
+  "Slagthuset – Saluhallen|Malmö": null,
+  "Slaktkyrkan|Johanneshov": [
+   59.2924,
+   18.0801
+  ],
+  "Slaktkyrkan|Stockholm": [
+   59.2924,
+   18.0801
+  ],
+  "Sofiehof Underjord|Jönköping": null,
+  "Sofiehof underjord|Jönköping": null,
+  "Sparbanken Skåne Arena|Lund": [
+   55.6975,
+   13.1801
+  ],
+  "SparkassenPark|Mönchengladbach": [
+   51.1783,
+   6.3896
+  ],
+  "Sporthalle Hamburg|Hamburg": [
+   53.6027,
+   10.0021
+  ],
+  "Sportpark Hannover|Hannover": [
+   52.3247,
+   9.6931
+  ],
+  "Stadionpark|Nürnberg": [
+   49.4251,
+   11.1234
+  ],
+  "Stage|Umeå": null,
+  "Stora Hjortstorps gård|Örebro": null,
+  "Stora Salen|Stockholm": null,
+  "Stora Scen|Göteborg": null,
+  "Stora Scen|Stockholm": [
+   59.3231,
+   18.097
+  ],
+  "Stora Scenen|Göteborg": [
+   57.6964,
+   11.9939
+  ],
+  "Stora salen|Uppsala": null,
+  "Store VEGA|Köpenhamn": null,
+  "Strawberry Arena|Solna": [
+   59.3725,
+   18.0017
+  ],
+  "Sverresborg Museum|Trondheim": [
+   63.4198,
+   10.3589
+  ],
+  "Swiss Life Hall|Hannover": [
+   52.357,
+   9.73
+  ],
+  "Tavara-asema|Tampere": [
+   61.4998,
+   23.7753
+  ],
+  "Tavastia|Helsinki": [
+   60.1685,
+   24.933
+  ],
+  "Technikum|München": [
+   48.1235,
+   11.6066
+  ],
+  "Tegera Arena|Leksand": [
+   60.735,
+   14.9864
+  ],
+  "Tempodrom|Berlin": [
+   52.5016,
+   13.3812
+  ],
+  "The Tivoli|Helsingborg": [
+   56.0453,
+   12.6907
+  ],
+  "Theaterplatz vor der Semperoper|Dresden": null,
+  "Toppilan Klubi|Oulu": null,
+  "Train|Århus C": [
+   56.1493,
+   10.2112
+  ],
+  "Trädgår'n|Göteborg": [
+   57.7044,
+   11.9757
+  ],
+  "Tulisuudelma|Vantaa": [
+   60.2907,
+   25.0419
+  ],
+  "Tullikamarin Pakkahuone|Tampere": [
+   61.4983,
+   23.7767
+  ],
+  "Tullisali|Oulu": [
+   64.9935,
+   25.4574
+  ],
+  "Täljehallen|Södertälje": [
+   59.199,
+   17.6366
+  ],
+  "UFO im Velodrom|Berlin": null,
+  "Uber Arena|Berlin": [
+   52.5064,
+   13.4438
+  ],
+  "Uber Eats Music Hall|Berlin": [
+   52.5049,
+   13.4431
+  ],
+  "Uddevalla Folkets Hus|Uddevalla": [
+   58.3469,
+   11.9312
+  ],
+  "Umeå Energi Arena Vind|Umeå": null,
+  "Unity Arena|Oslo": [
+   59.9031,
+   10.6239
+  ],
+  "VEGA|Köpenhamn": [
+   55.6681,
+   12.5441
+  ],
+  "Valbyparken|Köpenhamn": [
+   55.6401,
+   12.5213
+  ],
+  "Vasateatern|Stockholm": [
+   59.3341,
+   18.0559
+  ],
+  "Veikkaus Arena|Helsinki": [
+   60.2055,
+   24.9291
+  ],
+  "Velodrom Berlin|Berlin": [
+   52.5307,
+   13.4511
+  ],
+  "Volvo CE Arena|Eskilstuna": null,
+  "Voxhall|Århus C": [
+   56.1558,
+   10.1988
+  ],
+  "Värdshuset Flottaren|Vansbro": [
+   60.5093,
+   14.234
+  ],
+  "Vävenscenen|Umeå": null,
+  "Yuca|Köln": [
+   50.9517,
+   6.9162
+  ],
+  "ZAG Arena|Hannover": [
+   52.3224,
+   9.8165
+  ],
+  "Östersund Arena|Östersund": [
+   63.196,
+   14.6609
+  ],
+  "TRACK|Aarhus": null,
+  "Tivoli Friheden|Aarhus": [
+   56.1363,
+   10.1979
+  ],
+  "VoxHall|Aarhus": [
+   56.1558,
+   10.1988
+  ],
+  "Zenith München|München": [
+   48.1947,
+   11.6079
+  ],
+  "Zitadelle|Berlin": [
+   52.5377,
+   13.2175
+  ],
+  "Train|Aarhus": [
+   56.1493,
+   10.2112
+  ],
+  "Vreta kloster bryggeri|Ljungsbro": [
+   58.4898,
+   15.5015
+  ],
+  "Wallenstam Arena|Mölnlycke": null
  }
 }

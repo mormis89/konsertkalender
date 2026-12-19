@@ -5,6 +5,7 @@ import threading
 import difflib
 import json
 import os
+import math
 import re
 import sys
 import time
@@ -530,6 +531,57 @@ def geokoda_stader(kal, max_antal=25):
         fil = las(KAL)
         fil["CO"] = kal["CO"]
         skriv(KAL, fil)
+
+
+def _arena_pos(arena, stad, kod, mitt):
+    """Första försöket: "arena, ort". Andra: bara arenans namn inom ca 0,3 grader från orten (ortsnamn skiljer
+    sig ofta mellan svenska och OpenStreetMap, till exempel Köpenhamn/København)."""
+    sok = [{"q": f"{arena}, {stad}"}]
+    if mitt:
+        d = 0.3
+        sok.append({"q": arena, "bounded": 1,
+                    "viewbox": f"{mitt[1] - d},{mitt[0] + d / 2},{mitt[1] + d},{mitt[0] - d / 2}"})
+    for extra in sok:
+        q = urllib.parse.urlencode(dict(extra, format="json", limit=1, countrycodes=kod))
+        svar = hamta_json(f"https://nominatim.openstreetmap.org/search?{q}", forsok=1)
+        time.sleep(1.1)
+        if svar:
+            lat, lon = float(svar[0]["lat"]), float(svar[0]["lon"])
+            if not mitt or math.hypot((lat - mitt[0]) * 111, (lon - mitt[1]) * 111 * math.cos(math.radians(lat))) <= 40:
+                return [round(lat, 4), round(lon, 4)]
+    return None
+
+
+def geokoda_arenor(kal, max_antal=40, igen=False):
+    """Koordinater (VP, nyckel "arena|ort") per arena via OpenStreetMap (Nominatim), så att kartan kan skilja
+    spelningar på olika arenor i samma stad. Träffen måste ligga högst 40 km från ortens koordinater (CO),
+    annars sparas null och arenan placeras på orten. Högst en fråga per sekund enligt Nominatims regler.
+    igen=True prövar även arenor som tidigare fått null."""
+    fil = las(KAL)
+    vp = fil.setdefault("VP", {})
+    saknas = sorted({(c["v"], c["c"], c["co"]) for c in fil["C"]
+                     if c.get("v") and (f"{c['v']}|{c['c']}" not in vp or (igen and not vp[f"{c['v']}|{c['c']}"]))
+                     and not re.search(r"flera|se orten|från |tba", c["c"] + c["v"], re.I)})
+    nya = 0
+    for arena, stad, land in saknas[:max_antal]:
+        kod = next((k.lower() for k, v in ISOLAND.items() if v == land), "")
+        try:
+            pos = _arena_pos(arena, stad, kod, fil["CO"].get(stad))
+        except Exception:  # noqa: BLE001
+            time.sleep(1.1)
+            continue  # nätfel: försök igen nästa körning
+        vp[f"{arena}|{stad}"] = pos
+        nya += 1
+    if nya:
+        print(f"Arenakoordinater: {nya} behandlade ({sum(1 for v in vp.values() if v)} med träff av {len(vp)})")
+        skriv(KAL, fil)
+    kal["VP"] = fil["VP"]
+
+
+def cmd_arenor(_args):
+    """Koordinater för alla arenor som saknar dem (körs vid bygg i omgångar om 40)."""
+    kal = las(KAL)
+    geokoda_arenor(kal, max_antal=10**6, igen=True)
 
 
 # ---------- kommandon ----------
