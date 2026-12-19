@@ -74,17 +74,25 @@ jobs:
           python-version: "3.12"
       - name: Hämta konserter (en gång, delarna nedan delar på resultatet)
         # Går det fel hämtar uppdateringen konserterna själv, och nya band kontrolleras mot Deezer.
+        id: konsertdata
         continue-on-error: true
         env:
           BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
           BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
         run: python3 verktyg/konsert.py hamta
+      - name: Beräkna kandidatband en gång för alla SpotAPI-delar
+        if: steps.konsertdata.outcome == 'success'
+        # Ingen SpotAPI-installation eller nycklar behövs. Vid fel räknar delarna själva.
+        continue-on-error: true
+        run: python3 verktyg/spotapi_hamta.py --forbered-kandidater
       - uses: actions/upload-artifact@v7
         with:
           name: konserter
           path: |
             kallor.json
             kallhalsa.json
+            metalgigs_cache.json
+            spotapi-kandidater.json
           if-no-files-found: ignore
           retention-days: 3
 
@@ -165,6 +173,7 @@ jobs:
             spotapi.json
             kallor.json
             kallhalsa.json
+            metalgigs_cache.json
           if-no-files-found: ignore
           retention-days: 3
 
