@@ -1908,12 +1908,11 @@ h1{letter-spacing:.14em}
   .srch .brand>div{display:inline-flex;flex-direction:column}
   .srch .brand .tag{width:0;min-width:100%;margin:0;line-height:1.1;white-space:normal;text-align:justify;text-align-last:justify}
 }
-/* ===== Fokusbild: skärpt/färgkorrigerad bild i eget lager, korn, rotation ===== */
+/* ===== Fokusbild: bilden i eget lager, rotation ===== */
 .ld-hero{background-image:none}
-.ld-bg{position:absolute;inset:0;z-index:0;background:var(--soft) center 25%/cover;filter:url(#sharp) contrast(1.07) saturate(1.1);transition:opacity .22s}
+.ld-bg{position:absolute;inset:0;z-index:0;background:var(--soft) center 25%/cover;transition:opacity .22s}
 .ld-hero:before{z-index:1}
 .ld-hero>div{z-index:2}
-.ld-hero:not(.ph0):after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 .ld-hero>div,.ld-hero .ld-dots{transition:opacity .22s}
 .ld-hero.sw>div,.ld-hero.sw .ld-bg,.ld-hero.sw .ld-dots{opacity:0}
 .ld-dots{position:absolute;right:1rem;top:1rem;z-index:3;display:flex;gap:.4rem}
@@ -1931,3 +1930,7 @@ h1{letter-spacing:.14em}
 #dt .ld.nw>.ld-tiles{flex-wrap:nowrap}
 .ld-btn{vertical-align:top;box-sizing:border-box;min-height:2.3rem}
 .ld-btn.g{padding:calc(.5rem - 1px) calc(.85rem - 1px)}
+.ld-labs{display:flex;gap:.4rem;flex-wrap:wrap}
+.ld-lab.t{background:transparent;border:1px solid rgba(255,255,255,.55)}
+.ld-hero p{margin:0 0 .15rem}
+.ld-hero p:last-of-type{margin-bottom:.8rem}

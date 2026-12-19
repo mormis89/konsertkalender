@@ -2221,10 +2221,10 @@
     const hc = h.c.filter((c) => c.co == "Sverige"),
       first = hc[0] || h.c[0],
       img = K.img(h.a),
-      info =
-        h.c.length > 1
-          ? "Turné · nästa " + dShort(first.i) + " + " + (h.c.length - 1) + " datum"
-          : dShort(first.i) + " · " + first.c;
+      tour = h.c.length > 1,
+      info = tour
+        ? "Nästa " + dShort(first.i) + " + " + (h.c.length - 1) + " datum"
+        : dShort(first.i) + " · " + first.c;
     let dots = "";
     if (tot > 1) {
       dots = '<span class="ld-dots">';
@@ -2237,12 +2237,16 @@
       ini: K.ini(h.a),
       html:
         heroBg(img) +
-        '<div><span class="ld-lab">' +
+        '<div><span class="ld-labs"><span class="ld-lab">' +
         lab +
+        "</span>" +
+        (tour ? '<span class="ld-lab t">Turné</span>' : "") +
         "</span><h2>" +
         e(h.a) +
         "</h2><p>" +
-        e([info, GN[h.a], lsTxt(h.a)].filter(Boolean).join(" · ")) +
+        e(info) +
+        "</p><p>" +
+        e([GN[h.a], lsTxt(h.a)].filter(Boolean).join(" · ")) +
         "</p>" +
         '<a class="ld-btn" href="' +
         K.safe(first.u) +
@@ -2317,47 +2321,72 @@
         "</div>";
     return o + landNew("c") + ldHint("spelning") + "</div>";
   }
+  function heroF(h, lab, n, tot) {
+    const sp = typeof SP != "undefined" && SP[h.n] && SP[h.n].id,
+      img = K.pic(h);
+    let dots = "";
+    if (tot > 1) {
+      dots = '<span class="ld-dots">';
+      for (let j = 0; j < tot; j++)
+        dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
+      dots += "</span>";
+    }
+    return {
+      img: img,
+      ini: K.ini(h.n),
+      html:
+        heroBg(img) +
+        '<div><span class="ld-labs"><span class="ld-lab">' +
+        lab +
+        "</span></span><h2>" +
+        e(h.n) +
+        "</h2><p>" +
+        e(h.d + " · " + h.pl) +
+        "</p><p>" +
+        e(h.b.length + " band") +
+        " · <b>" +
+        e(h.b[0]) +
+        "</b>" +
+        e(
+          h.b
+            .slice(1, 4)
+            .map((x) => " · " + x)
+            .join(""),
+        ) +
+        (h.b.length > 4 ? " och många fler" : "") +
+        "</p>" +
+        '<button class="ld-btn" data-nq="f" data-q="' +
+        e(h.n) +
+        '">Se hela line-upen</button>' +
+        (sp
+          ? '<a class="ld-btn g" href="https://open.spotify.com/playlist/' +
+            e(sp) +
+            '" target="_blank" rel="noopener">' +
+            SPOT +
+            "Spellista</a>"
+          : "") +
+        "</div>" +
+        dots,
+    };
+  }
   function landF() {
     const L = F.filter((f) => (f.b || []).length).sort((p, q) => q.b.length - p.b.length);
     if (!L.length) return EMPTY;
-    const h = L.find((f) => f.co == "Sverige" && K.pic(f)) || L.find((f) => K.pic(f)) || L[0];
-    const sp = typeof SP != "undefined" && SP[h.n] && SP[h.n].id;
+    const h = L.find((f) => f.co == "Sverige" && K.pic(f)) || L.find((f) => K.pic(f)) || L[0],
+      tops = [h].concat(L.filter((f) => f !== h && K.pic(f))).slice(0, 3);
+    ROT.l = tops.map((t, j) => heroF(t, t.co == "Sverige" ? "Största svenska festivalen" : "Stor festival", j, tops.length));
+    ROT.i = 0;
+    rotStart();
+    const f0 = ROT.l[0];
     let o =
       '<div class="ld nw"><div class="ld-hero' +
-      (K.pic(h) ? "" : " ph0") +
-      '" data-i="' +
-      e(K.ini(h.n)) +
+      (f0.img ? "" : " ph0") +
+      '" data-rot="1" data-i="' +
+      e(f0.ini) +
       '">' +
-      heroBg(K.pic(h)) +
-      '<div><span class="ld-lab">' +
-      (h.co == "Sverige" ? "Största svenska festivalen" : "Största festivalen") +
-      "</span><h2>" +
-      e(h.n) +
-      "</h2><p>" +
-      e(h.d + " · " + h.pl + " · " + h.b.length + " band") +
-      "<br><b>" +
-      e(h.b[0]) +
-      "</b>" +
-      e(
-        h.b
-          .slice(1, 4)
-          .map((x) => " · " + x)
-          .join(""),
-      ) +
-      (h.b.length > 4 ? " och många fler" : "") +
-      "</p>" +
-      '<button class="ld-btn" data-nq="f" data-q="' +
-      e(h.n) +
-      '">Se hela line-upen</button>' +
-      (sp
-        ? '<a class="ld-btn g" href="https://open.spotify.com/playlist/' +
-          e(sp) +
-          '" target="_blank" rel="noopener">' +
-          SPOT +
-          "Spellista</a>"
-        : "") +
-      "</div></div>";
-    const rest = L.filter((f) => f !== h).slice(0, 16);
+      f0.html +
+      "</div>";
+    const rest = L.filter((f) => tops.indexOf(f) < 0).slice(0, 16);
     if (rest.length)
       o +=
         '<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">' +
