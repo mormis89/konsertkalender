@@ -1908,3 +1908,26 @@ h1{letter-spacing:.14em}
   .srch .brand>div{display:inline-flex;flex-direction:column}
   .srch .brand .tag{width:0;min-width:100%;margin:0;line-height:1.1;white-space:normal;text-align:justify;text-align-last:justify}
 }
+/* ===== Fokusbild: skärpt/färgkorrigerad bild i eget lager, korn, rotation ===== */
+.ld-hero{background-image:none}
+.ld-bg{position:absolute;inset:0;z-index:0;background:var(--soft) center 25%/cover;filter:url(#sharp) contrast(1.07) saturate(1.1);transition:opacity .22s}
+.ld-hero:before{z-index:1}
+.ld-hero>div{z-index:2}
+.ld-hero:not(.ph0):after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.ld-hero>div,.ld-hero .ld-dots{transition:opacity .22s}
+.ld-hero.sw>div,.ld-hero.sw .ld-bg,.ld-hero.sw .ld-dots{opacity:0}
+.ld-dots{position:absolute;right:1rem;top:1rem;z-index:3;display:flex;gap:.4rem}
+.ld-dots button{width:.6rem;height:.6rem;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);cursor:pointer}
+.ld-dots button.on{background:#fff}
+.ld-btn svg{color:var(--spotify);flex:none}
+@media(prefers-reduced-motion:reduce){.ld-bg,.ld-hero>div,.ld-hero .ld-dots{transition:none}}
+@media(min-width:1000px){
+  #dt .ld-sec{margin-top:1.6rem}
+  #dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 590px - 2*(clamp(84px,11vh,180px) - 84px)),460px)}
+}
+@media(min-width:1000px) and (max-height:900px){
+  #dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 270px),340px)}
+}
+#dt .ld.nw>.ld-tiles{flex-wrap:nowrap}
+.ld-btn{vertical-align:top;box-sizing:border-box;min-height:2.3rem}
+.ld-btn.g{padding:calc(.5rem - 1px) calc(.85rem - 1px)}
