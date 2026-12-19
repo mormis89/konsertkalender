@@ -4,7 +4,8 @@ import json, os, sys, tempfile
 
 HAR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HAR), "verktyg"))
-import grund, bandinfo, rapport, auto  # noqa: E402
+import grund, bandinfo, rapport, auto, berika  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 from grund import norm, unika, huvudband  # noqa: E402
 
 fel = []
@@ -160,6 +161,16 @@ anrop.clear()
 auto.KALLOR = sk("kallor-tom.json", {"hamtad": "x", "fel": ["A: nere"], "fest_fel": [], "evenemang": []})
 auto.cmd_auto([])
 kolla("cmd_rapport" not in anrop and "cmd_bygg" in anrop, f"utan några evenemang ska inget läggas till men bygget köras: {anrop}")
+
+# ---------- status: samma Tickster-länk hämtas en gång ----------
+lank = "https://secure.tickster.com/abcdef123456"
+kal = {"C": [{"a": "A", "i": "2027-01-01", "u": lank},
+             {"a": "B", "i": "2027-01-02", "u": lank}], "TS": {}, "CP": {}}
+with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}]), \
+        patch.object(berika, "skriv"), patch.object(berika, "tickster_status", return_value="Få biljetter kvar") as tick:
+    berika.cmd_status([])
+    kolla(tick.call_count == 1, "samma Tickster-länk får bara läsas en gång")
+    kolla(len(kal["TS"]) == 2, "båda konserterna ska få biljettstatus")
 
 print("OK urval" if not fel else f"{len(fel)} FEL")
 sys.exit(1 if fel else 0)
