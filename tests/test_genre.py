@@ -108,7 +108,11 @@ kolla(db["Mork"]["genre"] == kal["GN"]["Mork"] == "Black metal", "band.json och 
 kolla(db["Mork"]["genre_data"]["status"] in ("ok", "osaker") and db["Mork"]["genre_data"]["ts"], "genre_data ska sparas med verifieringsdatum")
 anrop["mb"] = 0
 G.genre_och_reserv(kal, db, band)
-kolla(anrop["mb"] == 1, f"cache: bara nätfelsartisten ska provas igen (fick {anrop['mb']} anrop)")
+kolla(anrop["mb"] == 0, f"cache: nätfelsartisten ska inte provas samma dag (fick {anrop['mb']} anrop)")
+kolla(not G.genre_behov(db, "Fel", True, G.IDAG.isoformat()), "nätfel har beständig paus")
+kolla(G.genre_behov(db, "Fel", True, (G.IDAG + dt.timedelta(days=1)).isoformat()), "prova igen efter första pausen")
+G.genre_natfel(db["Fel"], (G.IDAG + dt.timedelta(days=1)).isoformat())
+kolla(db["Fel"]["genre_data"]["prova_igen"] == (G.IDAG + dt.timedelta(days=3)).isoformat(), "nästa paus två dagar")
 shutil.rmtree(tmp)
 
 # ---------- 4b. Metal Archives: tolkning och träffregler (ingen nätåtkomst) ----------
@@ -129,6 +133,37 @@ MBSVAR["m-sept"] = {"genres": [{"name": "death metal", "count": 5}], "tags": [{"
 G.genre_och_reserv(k2, d2, ["Septicflesh"])
 kolla(k2["GN"]["Septicflesh"].startswith("Symfonisk death metal"), f"MA+MB ska rätta Septicflesh: {k2['GN']['Septicflesh']}")
 kolla("metalarchives" in (d2["Septicflesh"]["genre_kalla"] or ""), "genre_kalla ska nämna metalarchives")
+
+# ---------- 4c. prioritering, negativ cache och tidig avslutning ----------
+from unittest.mock import patch
+idag = G.IDAG.isoformat()
+gamla = {f"Känd{i}": {"genre_data": {"status": "ok", "ts": "2000-01-01"}, "mbid": "m-mork"}
+         for i in range(10)}
+# Olika ID för underhållsgrupper, annars skulle de avsiktligt slås ihop.
+for i, b in enumerate(gamla):
+    gamla[b]["mbid"] = f"m-gammal{i}"
+d3 = {**gamla, "Ny": {"mbid": "m-ny"}, "Okänd": {"genre_data": {"status": "ingen", "ts": idag}}}
+k3 = {"GN": {b: "Black metal" for b in gamla}, "WP": {}, "SID": {}}
+with patch.object(G, "musicbrainz", return_value={"genres": [{"name": "black metal", "count": 9}]}) as mbprov, \
+     patch.object(G, "wd_genrer", return_value={}) as wdprov, \
+     patch.object(G, "ma_genre", return_value=(None, None, False)) as maprov:
+    G.genre_och_reserv(k3, d3, list(d3))
+    kolla(mbprov.call_count == 1 and k3["GN"].get("Ny") == "Black metal", "ny artist får genre direkt; äldre väntar")
+    kolla(wdprov.call_count == maprov.call_count == 0, "stark genre från MB räcker; inget reservanrop")
+    mbprov.reset_mock()
+    G.genre_och_reserv(k3, d3, list(d3))
+    kolla(mbprov.call_count == G.GENRE_UNDERHALL_MAX, "högst fem äldre grupper på lugn dag")
+kolla(not G.genre_behov(d3, "Okänd", False, idag), "negativ cache för okänd genre")
+# Wikidatas fria namnfrågor ska inte upprepa ett känt nätfel.
+import artistmetadata as AM
+with patch.object(AM, "_sparql", side_effect=TimeoutError("timeout")) as sparql, \
+     patch.object(AM, "WD_ANROP", [0]), patch.object(AM, "WD_AV", [False]):
+    for _ in range(2):
+        try:
+            AM.wd_fraga("prov")
+        except (TimeoutError, RuntimeError):
+            pass
+    kolla(sparql.call_count == 1 and AM.WD_ANROP[0] == 1, "Wikidata stopp efter timeout, även för nästa namnfråga")
 
 # ---------- 5. frontend: undergenrer hamnar i rätt filterkategori, inte 'Annat' ----------
 KAT = [("Black metal / Blackgaze", "Black metal"), ("Symfonisk death metal", "Death metal"), ("Djent", "Progressiv metal"),
