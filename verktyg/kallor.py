@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.error, urllib.parse, urllib.request
 from grund import DATA, IDAG, ISOLAND, KAL, KALLOR, LANDNAMN, REGLER, UA_HTML, VANTA, hamta_json, las, retry_after, spelning_vanta, norm, skriv, stad, tillfalligt, unika
+import nortic
 
 
 def spelning_festival(e):
@@ -703,7 +704,21 @@ def kallor_att_hamta(regler):
           for d in doman]
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", hamta_metalgigs),
-                 ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))]
+                 ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))] + (
+                     [("Nortic", hamta_nortic)] if regler.get("nortic", False) else [])
+
+
+def hamta_nortic(regler):
+    tidigare = (las(KALLOR, {}) or {}).get("nortic_cache", {})
+    ut, cache, varningar = nortic.hamta(tidigare)
+    _kallresultat.nortic_cache = cache
+    _kallresultat.varningar.extend(varningar)
+    # Nortic blandar genre, scen och kategori bland taggarna. Skicka bara
+    # taggar som våra befintliga genreord känner igen (ingen ny urvalsregel).
+    ordlista = [g.lower() for nyckel in ("genre_ord", "hard_genre_ord", "mjuka_genre_ord",
+                                         "icke_rock_genre_ord") for g in regler.get(nyckel, [])]
+    return [{**e, "genrer": [g for g in e["genrer"] if any(o in g.lower() for o in ordlista)]}
+            for e in ut]
 
 
 def cmd_hamta(_args):
@@ -717,10 +732,11 @@ def cmd_hamta(_args):
             forsok_per[namn] = forsok
             tider[namn] = None
             _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar = [], [], {}, []
+            _kallresultat.nortic_cache = None
             try:
                 ut = f(regler)
                 tider[namn] = round(time.time() - start, 1)
-                return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar
+                return namn, ut, None, _kallresultat.spelning, _kallresultat.livenation, _kallresultat.ln_sett, _kallresultat.varningar, _kallresultat.nortic_cache
             except Exception as e:  # noqa: BLE001
                 tider[namn] = round(time.time() - start, 1)
                 if forsok == 1:
@@ -728,14 +744,17 @@ def cmd_hamta(_args):
                     time.sleep(OMFORSOK_KALLA)
                     continue
                 print(f"FEL {namn}: {e}", file=sys.stderr)
-                return namn, None, e, [], [], {}, []
+                return namn, None, e, [], [], {}, [], None
 
     from concurrent.futures import ThreadPoolExecutor
     kallor = kallor_att_hamta(regler)
     with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
         resultat = list(ex.map(hamta_kalla, kallor))
     festivaler_spelning, festivaler_livenation = [], []
-    for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett, varningar in resultat:
+    nortic_cache = (las(KALLOR, {}) or {}).get("nortic_cache")
+    for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett, varningar, cache in resultat:
+        if cache is not None:
+            nortic_cache = cache
         fel.extend(varningar)
         LN_SETT.update(ln_sett)
         festivaler_spelning.extend(spelning_festivaler)
@@ -767,7 +786,7 @@ def cmd_hamta(_args):
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
                    "festivaler": festivaler_spelning + list({(f["kalla"], f["kalla_id"]): f for f in festivaler_livenation}.values()),
                    "festivalsajter": sajter, "fest_fel": sajt_fel,
-                   "antal": antal})
+                   "antal": antal, **({"nortic_cache": nortic_cache} if nortic_cache is not None else {})})
     spara_halsa(antal, tider, forsok_per)
 
 
