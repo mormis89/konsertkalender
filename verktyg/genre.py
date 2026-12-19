@@ -1,4 +1,5 @@
 """Wikidata/Wikipedia-fakta och genre."""
+import datetime as dt
 import json
 import re
 import subprocess
@@ -7,26 +8,15 @@ import time
 import urllib.error, urllib.parse, urllib.request
 from grund import IDAG, norm, REGLER, UA_BOT, hamta_json, las
 from bandinfo import gammal, musicbrainz, mb_artist_url, MB_ANROP
-from artistmetadata import artistnycklar, wd_artister, WD_ANROP
-from genretax import genre_text, ma_taggar, osaker, slå_ihop_mb
+from artistmetadata import artistnycklar, wd_artister, wd_fraga, WD_ANROP
+from genretax import ALLMANNA, genre_text, kanon, ma_taggar, osaker, slå_ihop_mb
 
 
 WP_PROVA_IGEN_DAGAR = 60  # poster utan träff provas om efter så här många dagar
 WP_MAX_PER_KORNING = 150  # nya poster per körning; resten tas nästa gång (allt sparas, så det går fort sedan)
-WD_SPARQL = "https://query.wikidata.org/sparql"
-
-
+# Samma tidsgräns, anropsbudget och felstopp som övriga Wikidata-frågor.
 def wd_sparql(q):
-    req = urllib.request.Request(WD_SPARQL, data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
-                                 headers={"User-Agent": UA_BOT, "Accept": "application/sparql-results+json"})
-    for n in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)["results"]["bindings"]
-        except Exception as e:  # noqa: BLE001
-            if n == 2:
-                raise
-            time.sleep(10 * (n + 1))
+    return wd_fraga(q)
 
 
 def wd_post(b):
@@ -203,8 +193,9 @@ def deezer_genre(did, genrer):
 
 # ---------- genre: flera källor, viktade, cachade ----------
 
-GENRE_TTL = {"ok": 90, "osaker": 14, "ingen": 30}  # dagar tills en artist omprövas; nätfel provas om vid nästa körning
-GENRE_MAX_PER_KORNING = 60  # MusicBrainz-uppslag per körning (ett per sekund); resten tas nästa gång
+GENRE_TTL = {"ok": 180, "osaker": 60, "ingen": 30}
+GENRE_MAX_PER_KORNING = 60  # totalt antal artistgrupper
+GENRE_UNDERHALL_MAX = 5  # endast när dagens saknade genrer har prioriterats
 
 
 MA_SOK = "https://www.metal-archives.com/search/ajax-advanced/searching/bands/?exactBandMatch=1&bandName="
@@ -263,12 +254,24 @@ def artist_id(kal, db, b):
 
 
 def genre_behov(db, b, har_genre, idag):
-    """True om artistens genre ska hämtas/omprövas: saknas, aldrig verifierad, eller cachen har gått ut.
-    Verifierade genrer ligger längre i cachen än osäkra eller okända."""
-    d = db.get(b, {}).get("genre_data")
-    if not har_genre or not d or d.get("status") == "natfel" or not d.get("ts"):
+    """Respektera även negativ cache och beständig paus efter nätfel."""
+    d = db.get(b, {}).get("genre_data") or {}
+    if d.get("prova_igen"):
+        return d["prova_igen"] <= idag
+    if not d or d.get("status") == "natfel" or not d.get("ts"):
         return True
-    return gammal(d["ts"], GENRE_TTL.get(d.get("status"), 30))
+    if not har_genre and d.get("status") != "ingen":
+        return True
+    return d["ts"] < (dt.date.fromisoformat(idag) - dt.timedelta(days=GENRE_TTL.get(d.get("status"), 30))).isoformat()
+
+
+def genre_natfel(info, idag, *, status="natfel"):
+    """Behåll gamla taggar och datum; vänta 1, 2, 4, 8, 14 dagar vid upprepade fel."""
+    d = info.get("genre_data") or {}
+    info["genre_data"] = d
+    antal = min(5, d.get("felantal", 0) + 1)
+    d.update({"status": status, "felantal": antal,
+              "prova_igen": (dt.date.fromisoformat(idag) + dt.timedelta(days=min(14, 2 ** (antal - 1)))).isoformat()})
 
 
 def genre_statistik(kal, db, band):
@@ -313,8 +316,8 @@ def genre_och_reserv(kal, db, band):
     Källor: 1. MusicBrainz (genrer + taggar med röstantal, räknade en gång), 2. Wikidata via Spotify-/MusicBrainz-ID
     (annars exakt namn, bara entydiga träffar), 3. Deezer bara om inget annat finns. Källorna viktas i genretax.py
     (upp till tre genrer). Råtaggar, källa och verifieringsdatum sparas i band.json (genre_data) så att en artist inte
-    slås upp igen i onödan: verifierade genrer omprövas efter 90 dagar, osäkra efter 14, okända efter 30; nätfel
-    räknas inte som 'ingen genre'. Omprövningen sker successivt (högst GENRE_MAX_PER_KORNING per körning)."""
+    slås upp igen i onödan: verifierade genrer omprövas efter 180 dagar, osäkra efter 60, okända efter 30.
+    Saknade genrer prioriteras; befintlig genre underhålls i små omgångar på lugna dagar."""
     t0 = time.time()
     idag = IDAG.isoformat()
     gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
@@ -328,8 +331,7 @@ def genre_och_reserv(kal, db, band):
             grupper.setdefault(artist_id(kal, db, b) or "n:" + b, []).append(b)
         att = {}
         for i, medl in grupper.items():
-            har = all(gn.get(m) for m in medl)
-            if any(genre_behov(db, m, bool(gn.get(m)), idag) for m in medl) or not har:
+            if any(genre_behov(db, m, bool(gn.get(m)), idag) for m in medl):
                 att[i] = medl
         # saknade först, sedan aldrig verifierade, sedan äldst verifierade
         def prio(i):
@@ -337,55 +339,78 @@ def genre_och_reserv(kal, db, band):
             d = max((db.get(m, {}).get("genre_data") or {} for m in medl), key=lambda x: x.get("ts") or "")
             return (0 if not any(gn.get(m) for m in medl) else 1 if not d else 2, d.get("ts") or "")
         ordning = sorted(att, key=prio)
-        mb_lista = [i for i in ordning if i.startswith("mb:")][:GENRE_MAX_PER_KORNING]
-        _v = set(mb_lista) | {i for i in ordning if not i.startswith("mb:")}
-        valda = [i for i in ordning if i in _v]
+        nya_artister = [i for i in ordning if not all(gn.get(m) for m in att[i])]
+        valda = (nya_artister[:GENRE_MAX_PER_KORNING] if nya_artister
+                 else ordning[:GENRE_UNDERHALL_MAX])
+        mb_lista = [i for i in valda if i.startswith("mb:")]
+        print(f"Genre: {len(nya_artister)} utan komplett genre, "
+              f"{len(ordning) - len(nya_artister)} för underhåll; {len(valda)} valda.")
         kallor = {i: {} for i in valda}
         fel = {i: False for i in valda}
-        # Wikidata i omgångar (ett anrop per 80 ID)
-        nyck = [n for i in valda for m in att[i][:1] for n in artistnycklar(kal, db, m, i)]
-        try:
-            for i, g in (wd_genrer(nyck) if nyck else {}).items():
-                kallor[i]["wikidata"] = [(n, 0) for n in g]
-        except Exception as e:  # noqa: BLE001
-            print(f"Genre: Wikidata otillgängligt ({e}); MusicBrainz används.", file=sys.stderr)
-        # MusicBrainz (huvudkälla)
+        def tillracklig(i):
+            k = kallor[i]
+            text = genre_text(k)
+            # Vid ändring av befintlig genre används fortfarande kompletterande
+            # källor. En tydlig genre för ett nytt band behöver inte fler anrop.
+            return bool(text and not osaker(k)
+                        and any(kanon(g) not in ALLMANNA for g in text.split(" / "))
+                        and all(not gn.get(m) or gn[m] == text for m in att[i]))
+
+        # MusicBrainz först; samma URL återanvänder svar från land/metadata.
         for n, i in enumerate(mb_lista):
             m = att[i][0]
             try:
                 a = musicbrainz(mb_artist_url(db[m]["mbid"]))
                 kallor[i]["musicbrainz"] = slå_ihop_mb(a.get("genres"), a.get("tags"))
-            except Exception:  # noqa: BLE001
+            except Exception:
                 for j in mb_lista[n:]:
-                    fel[j] = True  # MusicBrainz upptaget: nätfel, inte 'ingen genre'
+                    fel[j] = True
                 break
-        # fakta (WP) och Wikidata via exakt namn för artister utan ID eller utan träff
-        utan_fakta = [b for b in band if not (wp.get(b, {}).get("d") or wp.get(b, {}).get("w")) and not wp.get(b, {}).get("n")]
-        utan_ingen = [att[i][0] for i in valda if not kallor[i] and not i.startswith("mb:")]
-        namn = sorted(set(utan_fakta) | set(utan_ingen))
-        via = wd_via_namn(namn) if namn else {}
-        anrop["wikidata"] += (len(namn) + 39) // 40
-        for b in utan_fakta:
-            if b in via and via[b][0]:
-                wp[b] = dict(via[b][0], t=idag, n=idag)
-            else:
-                wp[b] = dict(wp.get(b, {}), t=idag, n=idag)
-        for i in valda:
+        # Bara de artister som fortfarande behöver stöd går vidare till Wikidata.
+        behov_wd = [i for i in valda if not tillracklig(i)]
+        nyck = [n for i in behov_wd for m in att[i][:1] for n in artistnycklar(kal, db, m, i)]
+        try:
+            for i, g in (wd_genrer(nyck) if nyck else {}).items():
+                kallor[i]["wikidata"] = [(n, 0) for n in g]
+        except Exception as e:
+            for i in behov_wd:
+                fel[i] = True
+            print(f"Genre: Wikidata otillgängligt ({e}); tidigare data behålls vid fel.", file=sys.stderr)
+        # Exakt namn endast för valda artister som fortfarande saknar träff.
+        utan_ingen = [i for i in behov_wd if not genre_text(kallor[i]) and not i.startswith("mb:")]
+        namn = sorted({att[i][0] for i in utan_ingen})
+        try:
+            via = wd_via_namn(namn) if namn else {}
+        except Exception as e:
+            via = {}
+            for i in utan_ingen:
+                fel[i] = True
+            print(f"Genre: Wikidata-namnuppslag hoppades över ({e})", file=sys.stderr)
+        for i in utan_ingen:
             m = att[i][0]
-            if not kallor[i] and not i.startswith("mb:") and m in via and via[m][1]:
-                kallor[i]["wikidata"] = [(n, 0) for n in via[m][1]]
-        # Metal Archives: bara för artister som ser ut som metal/core (eller saknar genre), efter övriga källor
-        ma_fel = {}
+            if m in via:
+                post, genrer = via[m]
+                if post and not (wp.get(m, {}).get("d") or wp.get(m, {}).get("w")):
+                    wp[m] = dict(post, t=idag, n=idag)
+                if genrer:
+                    kallor[i]["wikidata"] = [(n, 0) for n in genrer]
+        # Metal Archives som reserv, inte ett obligatoriskt uppslag för alla metalband.
+        ma_stopp = False
         for i in valda:
-            if fel[i] or anrop["metal-archives"] >= GENRE_MAX_PER_KORNING:
+            if tillracklig(i):
                 continue
             k0 = {s: v for s, v in kallor[i].items() if v}
             ord_ = " ".join(n for v in k0.values() for n, _ in v).lower()
-            if k0 and not any(x in ord_ for x in MA_MJUK):
+            if genre_text(k0) and not any(x in ord_ for x in MA_MJUK):
+                continue
+            if ma_stopp or anrop["metal-archives"] >= GENRE_MAX_PER_KORNING:
+                fel[i] = True
                 continue
             m = att[i][0]
             anrop["metal-archives"] += 1
-            text, hur, ma_fel[i] = ma_genre(m, db.get(m, {}).get("land"))
+            text, hur, ma_stopp = ma_genre(m, db.get(m, {}).get("land"))
+            if ma_stopp:
+                fel[i] = True
             if text and (hur == "land" or not k0 or any(x in ord_ and x in text.lower() for x in MA_MJUK)):
                 kallor[i]["metalarchives"] = [(n, 0) for n in ma_taggar(text)]
         # sammanväg
@@ -398,7 +423,7 @@ def genre_och_reserv(kal, db, band):
             status = None
             if text:
                 status = "osaker" if osaker(k) else "ok"
-            elif fel[i] and not k:
+            elif fel[i]:
                 status = "natfel"
             else:
                 status = "ingen"
@@ -417,12 +442,19 @@ def genre_och_reserv(kal, db, band):
             for m in medl:
                 info = db.setdefault(m, {})
                 if status != "natfel":
+                    tidigare = info.get("genre_data") or {}
+                    if fel[i] and not tillracklig(i) and tidigare.get("ts") and gn.get(m):
+                        genre_natfel(info, idag)
+                        continue
                     info["genre_data"] = {"mb": [[n, c] for n, c in (kallor[i].get("musicbrainz") or [])[:20]],
                                           "wd": [n for n, _ in (kallor[i].get("wikidata") or [])][:10],
                                           "ma": [n for n, _ in (kallor[i].get("metalarchives") or [])][:6],
                                           "status": status, "ts": idag}
+                    if fel[i] and not tillracklig(i):
+                        info["genre_data"]["felantal"] = tidigare.get("felantal", 0)
+                        genre_natfel(info, idag, status="osaker")
                 else:
-                    info.setdefault("genre_data", {})["status"] = "natfel"
+                    genre_natfel(info, idag)
                 if text and gn.get(m) != text:
                     if gn.get(m):
                         korrigerade += 1
