@@ -198,6 +198,16 @@ class Kallsvar(unittest.TestCase):
             kallor.cmd_hamta([])
             self.assertEqual(kallor.spara_halsa.call_args.args[2], {"test": 1})
 
+    def test_summer_breeze_ny_och_gammal_tag(self):
+        regler = grund.las(grund.REGLER)
+        k = next(x for x in regler["festivalsajter"] if x["festival"] == "Summer Breeze")
+        html = ('<span class="teaser__title">Band A</span>'
+                '<h3 class="teaser__title">Band B</h3>'
+                '<span class="annan">Inte ett band</span>')
+        with patch.object(kallor, "festival_hamta_text", return_value=html) as hamta:
+            self.assertEqual(kallor.festival_namn_fran_sajt(k), ["Band A", "Band B"])
+            hamta.assert_called_once_with(k["url"])
+
     def test_festival_retry_after(self):
         error = HTTPError("https://example.test", 429, "rate", {"Retry-After": "42"}, None)
         with patch("urllib.request.urlopen", side_effect=[error, io.BytesIO(b"ok")]), \
@@ -365,10 +375,11 @@ class NorticSvar(unittest.TestCase):
         self.assertTrue(any("429" in v for v in varningar))
 
     def test_budget_och_robots(self):
-        (_, cache, varningar), antal = self.hamta({}, [self.robots, self.sitemap(tva=True),
-                                                       self.html()], max_detaljer=1)
-        self.assertEqual((len(cache["poster"]), antal), (1, 3))
-        self.assertTrue(any("1 poster väntar" in v for v in varningar))
+        with patch("sys.stdout", new_callable=io.StringIO) as logg:
+            (_, cache, varningar), antal = self.hamta({}, [self.robots, self.sitemap(tva=True),
+                                                           self.html()], max_detaljer=1)
+        self.assertEqual((len(cache["poster"]), antal, varningar), (1, 3, []))
+        self.assertIn("1 poster väntar", logg.getvalue())
         (_, cache2, _), antal = self.hamta(cache, [b"User-agent: *\nDisallow: /\n"])
         self.assertEqual((cache2, antal), (cache, 1))
 

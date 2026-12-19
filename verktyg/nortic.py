@@ -242,7 +242,9 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
                     varningar.append(f"Nortic: tre detaljfel; avbryter ({e})")
                     break
         kvar = len(granska) - antal + fel
+        if fel:
+            varningar.append(f"Nortic: {fel} detaljsidor kunde inte läsas")
         if kvar:
-            varningar.append(f"Nortic: {kvar} poster väntar på kontroll (begränsad hämtning)")
+            print(f"Nortic: {kvar} poster väntar på kontroll (begränsad hämtning)")
         print(f"Nortic: {len(karta)} länkar, {antal} detaljanrop, {len(poster)} cacheposter, {kvar} kvar")
     return resultat()
