@@ -1,4 +1,4 @@
-"""Nortic: publik webbplatskarta och JSON-LD, med beständig, begränsad cache."""
+"""Nortic: kategorier, publik webbplatskarta och JSON-LD med begränsad cache."""
 import datetime as dt
 import json
 import re
@@ -13,6 +13,11 @@ from grund import IDAG, LANDNAMN, UA_BOT, retry_after, stad, unika
 
 VARD = "https://tickets.nortic.se"
 SITEMAP = VARD + "/sitemap-events.xml"
+KATEGORIVARD = "https://www.nortic.se"
+KATEGORIER = ("konsert", "festival")
+KATEGORI_MIN_KO = 30
+KATEGORI_SEKUNDER = 20
+KATEGORI_MAX_SIDOR = 3  # per kategori och körning, inklusive första sidan
 MAX_DETALJER = 180
 MAX_SEKUNDER = 150
 MAX_BYTE = 5_000_000
@@ -69,6 +74,32 @@ def las_sitemap(xml):
     if not poster:
         raise ValueError("Nortic: inga evenemang i sitemap")
     return poster
+
+
+class _Kategori(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.lankar = set()
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            url = dict(attrs).get("href", "")
+            if EVENT_URL.fullmatch(url):
+                self.lankar.add(url)
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+def las_kategori(html, sida):
+    """Kontrollera att servern faktiskt levererar den begärda resultatsidan."""
+    p = _Kategori()
+    p.feed(html)
+    m = re.search(r"Sida\s+(\d+)\s+av\s+(\d+)", " ".join(p.text))
+    if not p.lankar or (m and int(m[1]) != sida) or (not m and sida != 1):
+        raise ValueError(f"Nortic: kategorisida {sida} saknas eller upprepas")
+    return p.lankar, int(m[2]) if m else 1
 
 
 def las_evenemang(html, url):
@@ -147,6 +178,11 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
               and isinstance(p.get("events"), list)
               and all(isinstance(e, dict) and isinstance(e.get("datum"), str) for e in p["events"])}
     varningar = []
+    kategorisidor = cache.get("kategorisidor", {})
+    if not isinstance(kategorisidor, dict):
+        kategorisidor = {}
+    else:
+        kategorisidor = dict(kategorisidor)
     start = time.monotonic()
     idag = IDAG.isoformat()
     try:
@@ -157,6 +193,8 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
     def resultat():
         ut = [e for p in poster.values() for e in p["events"] if e["datum"] >= idag]
         ny = {"version": CACHE_VERSION, "poster": poster}
+        if kategorisidor:
+            ny["kategorisidor"] = kategorisidor
         if vila_till > time.time():
             ny["vila_till"] = vila_till
         return ut, ny, varningar
@@ -217,7 +255,63 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
                 alder = 9999
             if not p or p.get("lastmod") != mod or alder >= (30 if mod else 7):
                 granska.append(u)
-        nya = sorted(granska, key=lambda u: karta[u], reverse=True)
+        # Kategorierna ger en snabb signal om relevans. De är inte ett
+        # urvalsfilter: hela sitemap-kön finns kvar, även felmärkta event.
+        prioritet = set()
+        if (len(granska) >= KATEGORI_MIN_KO and max_detaljer >= KATEGORI_MIN_KO
+                and max_sekunder > KATEGORI_SEKUNDER
+                and time.monotonic() - start < KATEGORI_SEKUNDER):
+            detaljpaus = paus
+            try:
+                katrobot = urllib.robotparser.RobotFileParser()
+                katrobot.parse(las(KATEGORIVARD + "/robots.txt").decode("utf-8").splitlines())
+                takt = katrobot.request_rate(UA_BOT)
+                katpaus = max(paus, katrobot.crawl_delay(UA_BOT) or 0,
+                              takt.seconds / takt.requests if takt and takt.requests else 0)
+                if katpaus >= KATEGORI_SEKUNDER:
+                    raise ValueError("Nortic: kategoriernas robots-paus överstiger budgeten")
+                paus = katpaus
+                for kategori in KATEGORIER:
+                    bas = f"{KATEGORIVARD}/kategorier/live/{kategori}"
+                    sida, totalt, sedda = 1, 1, set()
+                    for _ in range(KATEGORI_MAX_SIDOR):
+                        if time.monotonic() - start + paus >= KATEGORI_SEKUNDER:
+                            break
+                        url = bas if sida == 1 else f"{bas}?page={sida}"
+                        if not katrobot.can_fetch(UA_BOT, url):
+                            break
+                        try:
+                            lankar, totalt = las_kategori(las(url).decode("utf-8", "replace"), sida)
+                            if not lankar - sedda:
+                                raise ValueError("Nortic: upprepad kategorisida")
+                        except ValueError as e:
+                            print(f"Nortic: {kategori}: {e}; sitemap används")
+                            kategorisidor[kategori] = 2
+                            break
+                        prioritet.update(lankar)
+                        sedda.update(lankar)
+                        if totalt <= 1:
+                            kategorisidor.pop(kategori, None)
+                            break
+                        if sida == 1:
+                            nasta = kategorisidor.get(kategori, 2)
+                            sida = nasta if type(nasta) is int and 2 <= nasta <= totalt else 2
+                        else:
+                            sida = sida + 1 if sida < totalt else 2
+                            if sida == 2:
+                                kategorisidor[kategori] = sida
+                                break
+                        kategorisidor[kategori] = sida
+            except Exception as e:
+                registrera_vila(e)
+                print(f"Nortic: kategorier ej tillgängliga ({e}); sitemap används")
+                if vila_till > time.time():
+                    varningar.append("Nortic: kategorihämtning nekad; avbryter till nästa körning")
+                    return resultat()
+            finally:
+                paus = detaljpaus
+            print(f"Nortic: {len(prioritet.intersection(granska))} väntande poster prioriterade via kategorier")
+        nya = sorted(granska, key=lambda u: (u in prioritet, karta[u]), reverse=True)
         gamla = sorted(granska, key=lambda u: poster.get(u, {}).get("kontrollerad", ""), reverse=False)
         # Varva nyast ändrade med tidigare okontrollerade.
         ko = list(dict.fromkeys(u for par in zip(nya, gamla) for u in par))

@@ -3,6 +3,7 @@
 Sajt: https://mormis89.github.io/konsertkalender/ . Svenska i kod, kommentarer och svar.
 
 ## Spara tokens
+- Läs [PROJEKTSTATUS.md](PROJEKTSTATUS.md) för aktuella beslut och nästa steg. Uppdatera kort i samma PR vid väsentliga ändringar; GitHubs commit- och körhistorik är facit för version och tid.
 - Läs ALDRIG hela stora filer. Använd `grep -n` och `sed -n 'A,Bp'` mot kartan nedan.
 - Rör/läs inte `kalender.json` (360 kB), `data.js` (300 kB), `band.json`, `kallor.json` – de är genererade/data. Titta med `python3 -c` eller `jq` på en liten del.
 - Testkommandon med kort utdata: `python3 -m pyflakes verktyg/*.py | grep -i undefined` och `python3 tests/test_spotapi_delning.py 2>&1 | tail -3`.

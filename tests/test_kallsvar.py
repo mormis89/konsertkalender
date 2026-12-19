@@ -410,6 +410,46 @@ class NorticSvar(unittest.TestCase):
                                          [self.robots, self.sitemap(), self.html()])
         self.assertEqual((len(cache["poster"]), antal), (1, 3))
 
+    def kategori(self, url, sida=1, totalt=1):
+        return f'<a href="{url}">Testband</a><p>Sida {sida} av {totalt}</p>'.encode()
+
+    def test_kategoriparser(self):
+        lankar, totalt = nortic.las_kategori(self.kategori(self.url, 1, 44).decode(), 1)
+        self.assertEqual((lankar, totalt), ({self.url}, 44))
+        with self.assertRaises(ValueError):
+            nortic.las_kategori(self.kategori(self.url, 1, 44).decode(), 2)
+
+    def test_kategorier_prioriterar_men_utesluter_inte_sitemap(self):
+        # url1 är först i den ordinarie kön, url2 finns på konsertsidan.
+        with patch.object(nortic, "KATEGORI_MIN_KO", 1):
+            (_, cache, varningar), antal = self.hamta({}, [
+                self.robots, self.sitemap(tva=True), self.robots,
+                self.kategori(self.url2, 1, 2),
+                self.kategori(self.url2, 1, 2),  # felaktig page=2
+                self.kategori(self.url2), self.html()], max_detaljer=1)
+            self.assertEqual((set(cache["poster"]), antal, varningar), ({self.url2}, 7, []))
+            (_, cache, varningar), antal = self.hamta(cache, [
+                self.robots, self.sitemap(tva=True), self.robots,
+                self.kategori(self.url2), self.kategori(self.url2), self.html()])
+            self.assertEqual((len(cache["poster"]), antal, varningar), (2, 6, []))
+            (_, _, varningar), antal = self.hamta(cache, [self.robots, self.sitemap(tva=True)])
+            self.assertEqual((antal, varningar), (2, []))
+
+    def test_kategori_429_respekterar_vila(self):
+        fel = HTTPError(nortic.KATEGORIVARD, 429, "rate", {"Retry-After": "7200"}, None)
+        with patch.object(nortic, "KATEGORI_MIN_KO", 1):
+            (_, cache, varningar), antal = self.hamta({}, [
+                self.robots, self.sitemap(), self.robots, fel])
+        self.assertEqual(antal, 4)
+        self.assertTrue(varningar)
+        self.assertGreaterEqual(cache["vila_till"], nortic.time.time() + 7199)
+
+    def test_kategorirobots_fallback(self):
+        with patch.object(nortic, "KATEGORI_MIN_KO", 1):
+            (_, cache, varningar), antal = self.hamta({}, [
+                self.robots, self.sitemap(), b"User-agent: *\nDisallow: /\n", self.html()])
+        self.assertEqual((len(cache["poster"]), antal, varningar), (1, 4, []))
+
 
 if __name__ == "__main__":
     unittest.main()
