@@ -1451,7 +1451,9 @@
       k +
       '" aria-expanded="false"><div class="d' +
       (day.length > 3 ? " w" : "") +
-      '"><b>' +
+      '"><span class="dm">' +
+      e(K.MO[d.getMonth()]) +
+      "</span><b>" +
       e(day) +
       "</b><i>" +
       wdr +
