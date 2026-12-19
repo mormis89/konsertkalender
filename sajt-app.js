@@ -1489,7 +1489,7 @@
           IC.tk +
           (f ? tkBtn(x).t : "Biljetter") +
           "</a>") +
-      (f ? "" : '<a href="' + K.sp(x.a) + '" target="_blank" rel="noopener">Spotify</a>') +
+      (f ? "" : '<a class="spl" href="' + K.sp(x.a) + '" target="_blank" rel="noopener">' + SPOT + "Spotify</a>") +
       (f && W[x.n] && K.safe(W[x.n]) != K.safe(tkBtn(x).u)
         ? '<a href="' +
           K.safe(W[x.n]) +
@@ -2173,7 +2173,9 @@
       (f ? "festivaler" : "konserter") +
       " i kalendern</div><div><b>" +
       new Set(A.map((x) => x.co)).size +
-      "</b>länder</div></div>";
+      "</b>länder</div><div><b>" +
+      K.genres(false).filter((g) => g != "Okänd genre" && g != "Annat").length +
+      "</b>genrer</div></div>";
     if (!N.length) return o;
     const seen = new Set(),
       cards = [];
@@ -2212,53 +2214,104 @@
       "</div>"
     );
   }
+  /* Fokusbilden: bilden ligger i ett eget lager (<i class="ld-bg">) så den kan skärpas/färgkorrigeras utan att texten påverkas */
+  const heroBg = (u) => (u ? '<i class="ld-bg"' + bgs(u) + "></i>" : "");
+  const ROT = { l: [], i: 0, t: 0 };
+  function heroC(h, lab, n, tot) {
+    const hc = h.c.filter((c) => c.co == "Sverige"),
+      first = hc[0] || h.c[0],
+      img = K.img(h.a),
+      info =
+        h.c.length > 1
+          ? "Turné · nästa " + dShort(first.i) + " + " + (h.c.length - 1) + " datum"
+          : dShort(first.i) + " · " + first.c;
+    let dots = "";
+    if (tot > 1) {
+      dots = '<span class="ld-dots">';
+      for (let j = 0; j < tot; j++)
+        dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
+      dots += "</span>";
+    }
+    return {
+      img: img,
+      ini: K.ini(h.a),
+      html:
+        heroBg(img) +
+        '<div><span class="ld-lab">' +
+        lab +
+        "</span><h2>" +
+        e(h.a) +
+        "</h2><p>" +
+        e([info, GN[h.a], lsTxt(h.a)].filter(Boolean).join(" · ")) +
+        "</p>" +
+        '<a class="ld-btn" href="' +
+        K.safe(first.u) +
+        '" target="_blank" rel="noopener">Biljetter</a><button class="ld-btn g" data-nq="c" data-q="' +
+        e(h.a) +
+        '">' +
+        (h.c.length > 1 ? "Visa turnén" : "Visa spelningen") +
+        "</button></div>" +
+        dots,
+    };
+  }
+  function rotTo(i) {
+    const el = document.querySelector(".ld-hero[data-rot]");
+    if (!el || ROT.l.length < 2) return;
+    ROT.i = (i + ROT.l.length) % ROT.l.length;
+    const s = ROT.l[ROT.i];
+    el.classList.add("sw");
+    setTimeout(() => {
+      el.classList.toggle("ph0", !s.img);
+      el.dataset.i = s.ini;
+      el.innerHTML = s.html;
+      el.classList.remove("sw");
+    }, 220);
+  }
+  function rotStart() {
+    clearInterval(ROT.t);
+    ROT.t = setInterval(() => {
+      const el = document.querySelector(".ld-hero[data-rot]");
+      if (!el || el.matches(":hover") || document.hidden) return;
+      rotTo(ROT.i + 1);
+    }, 7000);
+  }
   function landC(full) {
     const B = landBands(),
       H = B.filter((b) => heavy(b.a)),
       pool = H.length >= 5 ? H : B,
       se = pool.filter((b) => b.c.some((c) => c.co == "Sverige"));
     if (!pool.length) return EMPTY;
-    const h = se[0] || pool[0],
-      hc = h.c.filter((c) => c.co == "Sverige"),
-      first = hc[0] || h.c[0];
+    const all = se.concat(pool.filter((b) => se.indexOf(b) < 0)),
+      tops = all.slice(0, 3);
+    ROT.l = tops.map((h, j) =>
+      heroC(h, se.indexOf(h) > -1 ? "Störst i Sverige just nu" : "Stort just nu", j, tops.length),
+    );
+    ROT.i = 0;
+    rotStart();
+    const f0 = ROT.l[0];
     let o =
       '<div class="ld nw"><div class="ld-hero' +
-      (K.img(h.a) ? "" : " ph0") +
-      '" data-i="' +
-      e(K.ini(h.a)) +
-      '"' +
-      bgs(K.img(h.a)) +
-      '><div><span class="ld-lab">Störst i Sverige just nu</span><h2>' +
-      e(h.a) +
-      "</h2><p>" +
-      e(
-        [
-          h.c.length > 1 ? h.c.length + " datum från " + dShort(h.c[0].i) : dShort(first.i) + " · " + first.c,
-          GN[h.a],
-          lsTxt(h.a),
-        ]
-          .filter(Boolean)
-          .join(" · "),
-      ) +
-      "</p>" +
-      '<a class="ld-btn" href="' +
-      K.safe(first.u) +
-      '" target="_blank" rel="noopener">Biljetter</a><button class="ld-btn g" data-nq="c" data-q="' +
-      e(h.a) +
+      (f0.img ? "" : " ph0") +
+      '" data-rot="1" data-i="' +
+      e(f0.ini) +
       '">' +
-      (h.c.length > 1 ? "Visa turnén" : "Visa spelningen") +
-      "</button></div></div>";
-    const rest = se
-      .slice(1)
-      .concat(pool.filter((b) => se.indexOf(b) < 0))
-      .slice(0, 16);
+      f0.html +
+      "</div>";
+    const rest = all.slice(3, 19);
     if (rest.length)
       o +=
         '<div class="ld-sec m1">Fler stora spelningar</div><div class="ld-cards m1">' +
         rest
           .map((b) => {
             const c = b.c.find((x) => x.co == "Sverige") || b.c[0];
-            return ldCard(b.a, "c", K.img(b.a), b.a, dShort(c.i) + " · " + c.c, lsTxt(b.a));
+            return ldCard(
+              b.a,
+              "c",
+              K.img(b.a),
+              b.a,
+              dShort(c.i) + " · " + c.c + (b.c.length > 1 ? " + " + (b.c.length - 1) + " datum" : ""),
+              lsTxt(b.a),
+            );
           })
           .join("") +
         "</div>";
@@ -2274,9 +2327,9 @@
       (K.pic(h) ? "" : " ph0") +
       '" data-i="' +
       e(K.ini(h.n)) +
-      '"' +
-      bgs(K.pic(h)) +
-      '><div><span class="ld-lab">' +
+      '">' +
+      heroBg(K.pic(h)) +
+      '<div><span class="ld-lab">' +
       (h.co == "Sverige" ? "Största svenska festivalen" : "Största festivalen") +
       "</span><h2>" +
       e(h.n) +
@@ -2299,7 +2352,9 @@
       (sp
         ? '<a class="ld-btn g" href="https://open.spotify.com/playlist/' +
           e(sp) +
-          '" target="_blank" rel="noopener">Spellista</a>'
+          '" target="_blank" rel="noopener">' +
+          SPOT +
+          "Spellista</a>"
         : "") +
       "</div></div>";
     const rest = L.filter((f) => f !== h).slice(0, 16);
@@ -2376,6 +2431,12 @@
     $("bk").hidden = false;
   }
   document.addEventListener("click", (ev) => {
+    const d = ev.target.closest(".ld-dots button");
+    if (d) {
+      rotTo(+d.dataset.rt);
+      rotStart();
+      return;
+    }
     const b = ev.target.closest(".nw [data-nq]");
     if (!b) return;
     openItem(b.dataset.nq, b.dataset.q);
