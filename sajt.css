@@ -1980,13 +1980,17 @@ h1 b{display:inline}
   .srch nav button{background:var(--mn-in);color:var(--mn-tx);transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease),background .2s,color .2s,box-shadow .2s}
   .srch nav button:not(.on):hover{background:#e6d6bb;color:var(--mn-tx);box-shadow:inset 0 0 0 1px var(--mn-bd)}
   .srch nav button.on,.srch nav button.on:hover{background:var(--ac);color:#fff}
-  .srch #mfav,.srch #nb,.srch #src summary{color:var(--mn-mu);font-size:.75rem;gap:.2rem}
-  .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
-  .srch #mfav:hover{color:var(--mn-mu);background:none;border-color:transparent}
+  /* högergruppen: texten fälls in vid hover utan att ikonerna flyttar sig (platsen är reserverad) */
+  .srch #mfav,.srch #nb,.srch #src summary{color:transparent;font-size:.75rem;gap:.2rem;transition:color .45s var(--mn-ease),background .2s,border-color .2s}
+  .srch #mfav svg,.srch #nb svg,.srch #src summary svg{color:var(--mn-mu)}
+  .srch:hover #mfav,.srch:hover #nb,.srch:hover #src summary,.srch:focus-within #mfav,.srch:focus-within #nb,.srch:focus-within #src summary{color:var(--mn-mu)}
+  .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12!important;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+  .srch #mfav:hover{color:var(--mn-mu)!important;background:none;border-color:transparent}
   .srch #mfav:hover svg{color:#d89a00;fill:#f4b81a;stroke:#d89a00}
   .srch label #fb:hover{color:#a63f12;background:color-mix(in srgb,var(--ac) 14%,transparent)}
-  .srch #mfav svg{transition:color .2s,fill .2s}
-  .srch #mfav.on,.srch #nb.on{color:var(--ac)}
+  .srch #mfav svg,.srch #nb svg,.srch #src summary svg{transition:color .2s,fill .2s}
+  .srch #nb:hover svg,.srch #src summary:hover svg,.srch #src[open] summary svg{color:#a63f12}
+  .srch #mfav.on,.srch #nb.on,.srch #mfav.on svg,.srch #nb.on svg{color:var(--ac)}
   .srch nav button{font-size:0;gap:0}
   .srch nav button svg{font-size:1.15rem}
   .srch:hover nav button,.srch:focus-within nav button{font-size:.85rem;gap:.35rem}
