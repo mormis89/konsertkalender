@@ -40,6 +40,18 @@ def _sparql(q):
         return json.load(r)["results"]["bindings"]
 
 
+def wd_fraga(q):
+    """Gemensam budget och stopp för även namn- och festivalfrågor."""
+    if WD_AV[0] or WD_ANROP[0] >= WD_MAX_ANROP:
+        raise RuntimeError("Wikidata: budget slut eller källan otillgänglig")
+    WD_ANROP[0] += 1
+    try:
+        return _sparql(q)
+    except Exception:
+        WD_AV[0] = True
+        raise
+
+
 # UNION istället för många OPTIONAL: land, genrer och länkar multiplicerar inte varandra.
 FALT = {
     "c495": "?item wdt:P495/wdt:P297 ?value",
@@ -126,9 +138,8 @@ def wd_artister(nycklar, *, delresultat=False):
                 break
             raise RuntimeError("Wikidata: artistbudget slut eller källan otillgänglig")
         delgrupp = saknas[a:a + WD_BATCH]
-        WD_ANROP[0] += 1
         try:
-            svar = _tolka(_sparql(_fraga(delgrupp)), delgrupp)
+            svar = _tolka(wd_fraga(_fraga(delgrupp)), delgrupp)
         except Exception:
             WD_AV[0] = True
             if delresultat:
