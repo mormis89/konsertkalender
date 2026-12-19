@@ -226,13 +226,13 @@ def skriv_mejl_html():
     if d["fest"]:
         ingress.append(f"{len(d['fest'])} nya festivaler")
     html = f"""<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&amp;family=Teko:wght@500;600&amp;display=swap" rel="stylesheet"><title>Konsertkalendern – Nyhetsbrev</title></head>
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&amp;family=Teko:wght@500;600&amp;display=swap" rel="stylesheet"><title>Riffkalendern – Nyhetsbrev</title></head>
 <body bgcolor="#1a1d22" style="margin:0;padding:0;background:#1a1d22">
 <div style="display:none;max-height:0;overflow:hidden">{_h(", ".join(ingress))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1a1d22"><tr><td align="center" style="padding:20px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">
 <tr><td style="background:#12141a;border:1px solid #3a424b;border-bottom:3px solid #e0652f;border-radius:16px;padding:22px 24px;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2f2f2">
-<div style="font-family:Teko,'Arial Narrow',Impact,Arial,sans-serif;font-size:44px;font-weight:600;line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#f2f2f2">KONSERT<br><span style="color:#e0652f">KALENDERN</span></div>
+<div style="font-family:Teko,'Arial Narrow',Impact,Arial,sans-serif;font-size:44px;font-weight:600;line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#f2f2f2">RIFF<span style="color:#e0652f">KALENDERN</span></div>
 <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#e0652f;margin-top:12px">NYHETSBREV</div>
 <div style="font-size:18px;font-weight:800;margin-top:4px">Nytt i kalendern</div>
 <div style="font-size:14px;margin-top:4px;color:#b4bcc6">{_h(datum)} &middot; {_h(", ".join(ingress))}</div>
@@ -343,7 +343,7 @@ def cmd_testmejl(_args):
     ovriga = [post(c) for c in sv if norm(c["a"]) not in fav][:3]
     skriv(AVISERING_JSON, {"fav": favposter, "sv": ovriga, "fest": ["Exempelfestivalen"]})
     skriv_mejl_html()
-    body = {"from": "Konsertkalendern – Nyhetsbrev <onboarding@resend.dev>", "to": [till],
+    body = {"from": "Riffkalendern – Nyhetsbrev <onboarding@resend.dev>", "to": [till],
             "subject": "TESTMEJL: Nytt i kalendern",
             "html": open(AVISERING_HTML, encoding="utf-8").read()}
     req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(),

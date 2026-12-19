@@ -1,4 +1,4 @@
-# Konsertkalender
+# Riffkalendern (repo: konsertkalender)
 
 Rock- och metalkonserter och festivaler i Sverige och Europa samlade på ett ställe: https://mormis89.github.io/konsertkalender/
 

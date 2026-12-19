@@ -1937,3 +1937,13 @@ h1{letter-spacing:.14em}
 .n2{display:flex;align-items:baseline;gap:.35rem}
 .n2 i{font-style:normal;font-family:Teko,sans-serif;font-size:2rem;line-height:1;color:var(--mu2,var(--mu));font-weight:400}
 #dt .ld.nw>.ld-tiles .n2 b{font-size:2.4rem}
+/* ===== Riffkalendern: ett ord ===== */
+h1 b{display:inline}
+.srch .brand h1{gap:0}
+@media(min-width:1200px){
+  .srch .brand .tag{font-size:.62rem;white-space:nowrap;margin-top:.15rem}
+}
+@media(min-width:1200px){
+  .srch .brand h1{letter-spacing:.18em}
+  .srch .brand .tag{font-size:.6rem}
+}
