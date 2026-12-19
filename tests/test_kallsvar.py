@@ -16,6 +16,7 @@ ROT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROT / "verktyg"))
 import grund
 import kallor
+import nortic
 
 SVAR = json.loads((Path(__file__).parent / "fixtures/kallsvar.json").read_text(encoding="utf-8"))
 
@@ -263,6 +264,69 @@ class Kallsvar(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 kallor.hamta_spelning({"spelning_genrer": ["metal"]})
         self.assertEqual(self.nat.call_count, 5)
+
+
+class NorticSvar(unittest.TestCase):
+    url = nortic.VARD + "/ticket/event/12345"
+    url2 = nortic.VARD + "/ticket/event/67890"
+    robots = b"User-agent: *\nDisallow: /api\n"
+
+    def sitemap(self, mod="2026-12-19", tva=False):
+        extra = f"<url><loc>{self.url2}</loc><lastmod>{mod}</lastmod></url>" if tva else ""
+        return (f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                f"<url><loc>{self.url}</loc><lastmod>{mod}</lastmod></url>{extra}</urlset>").encode()
+
+    def html(self, titel="Testband + Supportband", tagg="Konsert", status="EventScheduled"):
+        j = {"@type": "Event", "name": titel, "startDate": "2099-01-01T20:00",
+             "eventStatus": status,
+             "location": {"name": "Testarena - Stockholm", "address":
+                          {"addressLocality": "Stockholm", "addressCountry": "Sweden"}},
+             "offers": {"price": "123", "priceCurrency": "SEK", "availability": "InStock"}}
+        return (f'<a class="n-chip no-function">{tagg}</a><a class="n-chip">Metal</a>'
+                f'<script type="application/ld+json">{json.dumps([j])}</script>').encode()
+
+    def hamta(self, cache, svar, **kwargs):
+        with patch("urllib.request.build_opener") as bygg, patch("time.sleep"):
+            oppna = bygg.return_value.open
+            oppna.side_effect = [io.BytesIO(x) if isinstance(x, bytes) else x for x in svar]
+            resultat = nortic.hamta(cache, **kwargs)
+            return resultat, oppna.call_count
+
+    def test_parser(self):
+        e, = nortic.las_evenemang(self.html().decode(), self.url)
+        self.assertEqual(e["band"], ["Testband", "Supportband"])
+        self.assertEqual(e["arena"], "Testarena")
+        self.assertEqual(e["land"], "Sverige")
+        self.assertEqual(e["biljett"], self.url)
+        self.assertEqual(nortic.las_evenemang(self.html(tagg="Teater").decode(), self.url), [])
+        self.assertEqual(nortic.las_evenemang(self.html(status="EventCancelled").decode(), self.url), [])
+        e, = nortic.las_evenemang(self.html(titel="Test & Test").decode(), self.url)
+        self.assertEqual(e["band"], ["Test & Test"])
+
+    def test_oforandrad_cache_och_andring(self):
+        (ut, cache, varningar), antal = self.hamta({}, [self.robots, self.sitemap(), self.html()])
+        self.assertEqual((len(ut), antal, varningar), (1, 3, []))
+        (ut2, _, varningar), antal = self.hamta(cache, [self.robots, self.sitemap()])
+        self.assertEqual((ut2, antal, varningar), (ut, 2, []))
+        (ut3, _, _), antal = self.hamta(cache, [self.robots, self.sitemap("2026-12-20"),
+                                                 self.html(titel="Nytt band")])
+        self.assertEqual((ut3[0]["band"], antal), (["Nytt band"], 3))
+
+    def test_429_bevarar_cache_och_avbryter(self):
+        (_, cache, _), _ = self.hamta({}, [self.robots, self.sitemap(), self.html()])
+        fel = HTTPError(self.url, 429, "rate", {"Retry-After": "600"}, None)
+        (ut, nycache, varningar), antal = self.hamta(cache, [self.robots,
+            self.sitemap("2026-12-20", tva=True), fel])
+        self.assertEqual((len(ut), antal, nycache), (1, 3, cache))
+        self.assertTrue(any("429" in v for v in varningar))
+
+    def test_budget_och_robots(self):
+        (_, cache, varningar), antal = self.hamta({}, [self.robots, self.sitemap(tva=True),
+                                                       self.html()], max_detaljer=1)
+        self.assertEqual((len(cache["poster"]), antal), (1, 3))
+        self.assertTrue(any("1 poster väntar" in v for v in varningar))
+        (_, cache2, _), antal = self.hamta(cache, [b"User-agent: *\nDisallow: /\n"])
+        self.assertEqual((cache2, antal), (cache, 1))
 
 
 if __name__ == "__main__":
