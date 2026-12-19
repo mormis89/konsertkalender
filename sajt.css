@@ -1816,19 +1816,24 @@ nav button{position:relative}
   .srch .brand h1{display:flex;gap:.4em;font-size:1.6rem;line-height:1;letter-spacing:.16em;white-space:nowrap}
   .srch .brand h1 b{display:inline}
   .srch .brand .tag{display:none}
-  .srch label{flex:1 1 auto;max-width:40rem}
+  .srch label{flex:0 1 24rem}
   .srch input{padding-right:7.6rem!important}
   .srch label #qx{right:6.8rem}
   .srch label #fb{position:absolute;right:.3rem;top:50%;translate:0 -50%;min-height:0;padding:.3rem .65rem;border:0;border-left:1px solid #363e48;border-radius:0 .45rem .45rem 0;background:none;color:var(--mu2);font-size:.88rem;gap:.35rem}
   .srch label #fb svg{position:static;translate:none;width:1.05rem;color:inherit}
   .srch label #fb:hover{color:#fff;background:none;transform:none;box-shadow:none}
   .srch label #fb.on{color:var(--ac);background:none;border-color:#363e48}
-  .srch nav{margin-left:auto}
+  .srch nav{margin-left:.6rem}
+  .srch .cntw{margin:0 0 0 .8rem!important;gap:.8rem;flex:none}
+  .srch #mfav{margin-left:auto}
   .srch nav button{background:#222831;margin-left:.2rem}
   .srch nav button.on,.srch nav button.on:hover{background:var(--ac);color:#fff;box-shadow:none}
-  .srch #mfav,.srch #nb,.srch #src summary{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid transparent;border-radius:.6rem;background:none;color:var(--mu2);font-size:0;gap:0;cursor:pointer;margin:0}
-  .srch #mfav svg,.srch #nb svg,.srch #src summary svg{width:1.3rem;height:1.3rem;margin:0}
-  .srch #nbt,.srch #src summary span{display:none}
+  .srch #mfav,.srch #nb,.srch #src summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-width:4rem;height:auto;padding:.35rem .5rem;border:1px solid transparent;border-radius:.6rem;background:none;color:var(--mu2);font:600 .68rem/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;margin:0;white-space:nowrap}
+  .srch #mfav svg,.srch #nb svg,.srch #src summary svg{width:1.3rem;height:1.3rem;margin:0;flex:none}
+  .srch #mfav{margin-left:auto}
+  .srch #src summary span{display:none}
+  .srch #src summary:hover{text-decoration:none}
+  .srch #src summary::after{content:"Info"}
   .srch #mfav:hover,.srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#fff;background:#222831}
   .srch #mfav.on,.srch #nb.on{color:var(--ac);border-color:var(--ac);background:none}
   .srch #src{position:relative;margin:0;font-size:.85rem;color:var(--ink)}

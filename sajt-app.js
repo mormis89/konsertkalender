@@ -1969,7 +1969,8 @@
       if (nav.parentNode !== b) b.appendChild(nav);
       lab.after(nav);
       lab.appendChild($("fb"));
-      nav.after($("mfav"));
+      nav.after($("cntw"));
+      $("cntw").after($("mfav"));
       $("mfav").after($("nb"));
       $("nb").after($("src"));
       const body = $("src").querySelector(".srcb");
@@ -1978,6 +1979,7 @@
       hd.prepend(brand);
       hd.appendChild(nav);
       nav.appendChild($("mfav"));
+      $("act").after($("cntw"));
       lab.after($("fb"), $("nb"));
       info.appendChild($("src"));
       info.insertBefore($("upd"), $("src"));
@@ -2004,7 +2006,7 @@
       c = $("cntw"),
       b = $("srchb");
     if (!c || !b) return;
-    if (c.parentNode === b) $("act").after(c);
+    if (c.parentNode === b && !matchMedia("(min-width:1200px)").matches) $("act").after(c);
   }
   placeCnt();
   matchMedia("(min-width:1000px)").addEventListener("change", placeCnt);
@@ -2483,7 +2485,7 @@
   const setSh = () => {
     const s = document.documentElement.style;
     s.setProperty("--sh", $("srchb").offsetHeight + "px");
-    s.setProperty("--sh2", $("srchb").offsetHeight + $("cntw").offsetHeight + "px");
+    s.setProperty("--sh2", $("srchb").offsetHeight + ($("cntw").parentNode === $("srchb") ? 0 : $("cntw").offsetHeight) + "px");
   };
   setDtt();
   setSh();
