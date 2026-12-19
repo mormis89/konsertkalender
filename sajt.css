@@ -1963,56 +1963,93 @@ h1 b{display:inline}
 @media(min-width:1200px){
   .srch{--mn-tx:#2b211a;--mn-mu:#6c5d4f;--mn-in:#faf4e8;--mn-bd:#d8c9ad;--mn-ease:cubic-bezier(.22,.9,.3,1);
     background:transparent;border-bottom:0;box-sizing:border-box;min-height:0;height:5.4rem;padding:1.1rem calc(var(--gx) + .8rem) .6rem;color:var(--mn-tx)}
+  
   .srch::before{content:"";position:absolute;z-index:0;top:.5rem;bottom:0;left:.8rem;right:.8rem;background:#f1e8d6;border:1px solid var(--mn-bd);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+  
   .srch>*{position:relative;z-index:1}
+  
   .srch{--hd:#f1e8d6;--mu2:var(--mn-mu)}
+  
   .srch .brand h1{color:var(--mn-tx)}
-  .srch .brand .tag{display:block;color:var(--mn-mu)!important;max-height:0;opacity:0;margin:0;width:0;min-width:100%;white-space:normal;line-height:1.15;overflow:hidden;transition:max-height .5s var(--mn-ease),opacity .4s,margin .5s}
-  .srch:hover .brand .tag,.srch:focus-within .brand .tag{max-height:2.4rem;opacity:1;margin:.15rem 0 0}
+  
+  .srch .brand .tag{display:block;color:var(--mn-mu)!important;max-height:0;opacity:0;margin:0;width:max-content;white-space:nowrap;overflow:hidden;transition:max-height .5s var(--mn-ease),opacity .4s,margin .5s}
+  .srch:hover .brand .tag,.srch:focus-within .brand .tag,html:has(#sh:not([hidden])) .srch .brand .tag{max-height:2.4rem;opacity:1;margin:.15rem 0 0}
+  
   .srch input{background:var(--mn-in);color:var(--mn-tx)}
+  
   .srch input::placeholder{color:var(--mn-mu)}
+  
   .srch label svg{color:var(--mn-mu)}
+  
   .srch label #fb{border-left-color:var(--mn-bd);color:var(--mn-tx)}
+  
   .srch label #fb.on{border-color:var(--mn-bd)}
   /* Filter: bara ikonen i vila, texten fälls fram vid hover */
+  
   .srch label #fb{font-size:0;gap:0;padding:.35rem .6rem;transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease),padding .5s var(--mn-ease),color .2s,background .2s}
-  .srch:hover label #fb,.srch:focus-within label #fb{font-size:.88rem;gap:.35rem;padding:.3rem .65rem}
+  .srch:hover label #fb,.srch:focus-within label #fb,html:has(#sh:not([hidden])) .srch label #fb{font-size:.88rem;gap:.35rem;padding:.3rem .65rem}
+  
   .srch input{padding-right:4.2rem!important;transition:padding-right .5s var(--mn-ease)}
+  
   .srch label #qx{right:3.4rem;transition:right .5s var(--mn-ease)}
-  .srch:hover input,.srch:focus-within input{padding-right:7.6rem!important}
-  .srch:hover label #qx,.srch:focus-within label #qx{right:6.8rem}
+  .srch:hover input,.srch:focus-within input,html:has(#sh:not([hidden])) .srch input{padding-right:7.6rem!important}
+  .srch:hover label #qx,.srch:focus-within label #qx,html:has(#sh:not([hidden])) .srch label #qx{right:6.8rem}
+  
   .srch label{flex:0 1 20rem;max-width:20rem;margin-left:.4rem;transition:flex-basis .5s var(--mn-ease),max-width .5s var(--mn-ease)}
+  
   .srch label:focus-within{flex:1 1 40rem;max-width:44rem}
+  
   .srch nav{margin-left:.2rem}
+  
   .srch nav button{background:var(--mn-in);color:var(--mn-tx);transition:font-size .5s var(--mn-ease),gap .5s var(--mn-ease),background .2s,color .2s,box-shadow .2s}
+  
   .srch nav button:not(.on):hover{background:#e6d6bb;color:var(--mn-tx);box-shadow:inset 0 0 0 1px var(--mn-bd)}
+  
   .srch nav button.on,.srch nav button.on:hover{background:var(--ac);color:#fff}
   /* högergruppen: texten fälls in vid hover utan att ikonerna flyttar sig (platsen är reserverad) */
+  
   .srch #mfav,.srch #nb,.srch #src summary{color:transparent;font-size:.75rem;gap:.2rem;transition:color .45s var(--mn-ease),background .2s,border-color .2s}
+  
   .srch #mfav svg,.srch #nb svg,.srch #src summary svg{color:var(--mn-mu)}
-  .srch:hover #mfav,.srch:hover #nb,.srch:hover #src summary,.srch:focus-within #mfav,.srch:focus-within #nb,.srch:focus-within #src summary{color:var(--mn-mu)}
+  .srch:hover #mfav,.srch:hover #nb,.srch:hover #src summary,.srch:focus-within #mfav,.srch:focus-within #nb,.srch:focus-within #src summary,html:has(#sh:not([hidden])) .srch #mfav,html:has(#sh:not([hidden])) .srch #nb,html:has(#sh:not([hidden])) .srch #src summary{color:var(--mn-mu)}
+  
   .srch #mfav,.srch #nb,.srch #src summary{font-size:.82rem;font-weight:700}
+  
   .srch #mfav svg,.srch #nb svg,.srch #src summary svg{transform:translateY(.55rem);transition:transform .5s var(--mn-ease),color .2s,fill .2s}
-  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg{transform:translateY(-.1rem) scale(1.2)}
+  .srch:hover #mfav svg,.srch:hover #nb svg,.srch:hover #src summary svg,.srch:focus-within #mfav svg,.srch:focus-within #nb svg,.srch:focus-within #src summary svg,html:has(#sh:not([hidden])) .srch #mfav svg,html:has(#sh:not([hidden])) .srch #nb svg,html:has(#sh:not([hidden])) .srch #src summary svg{transform:translateY(-.1rem) scale(1.2)}
+  
   .srch #nb:hover,.srch #src summary:hover,.srch #src[open] summary{color:#a63f12!important;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+  
   .srch #mfav:hover{color:var(--mn-mu)!important;background:none;border-color:transparent}
+  
   .srch #mfav:hover svg{color:#d89a00;fill:#f4b81a;stroke:#d89a00}
+  
   .srch label #fb:hover{color:#a63f12;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+  
   .srch #nb:hover svg,.srch #src summary:hover svg,.srch #src[open] summary svg{color:#a63f12}
+  
   .srch #mfav.on,.srch #nb.on,.srch #mfav.on svg,.srch #nb.on svg{color:var(--ac)}
+  
   .srch nav button{font-size:0;gap:0}
+  
   .srch nav button svg{font-size:1.15rem}
-  .srch:hover nav button,.srch:focus-within nav button{font-size:.85rem;gap:.35rem}
+  .srch:hover nav button,.srch:focus-within nav button,html:has(#sh:not([hidden])) .srch nav button{font-size:.85rem;gap:.35rem}
   /* logons reglage: orange står lågt, alla går upp till max */
+  
   .srch .logo path{stroke:#8c7b68}
+  
   .srch .logo rect{fill:var(--mn-tx);transition:transform .7s var(--mn-ease)}
+  
   .srch .logo rect[fill="#e0652f"]{fill:#e0652f;transform:translateY(38px)}
-  .srch:hover .logo rect,.srch:focus-within .logo rect{transform:translateY(0)}
+  .srch:hover .logo rect,.srch:focus-within .logo rect,html:has(#sh:not([hidden])) .srch .logo rect{transform:translateY(0)}
+  
   .srch:hover .logo rect:nth-of-type(1){transform:translateY(-25px)}
+  
   .srch:hover .logo rect:nth-of-type(2){transform:translateY(-17px)}
-  .srch:focus-within .logo rect:nth-of-type(1){transform:translateY(-25px)}
-  .srch:focus-within .logo rect:nth-of-type(2){transform:translateY(-17px)}
+  .srch:focus-within .logo rect:nth-of-type(1),html:has(#sh:not([hidden])) .srch .logo rect:nth-of-type(1){transform:translateY(-25px)}
+  .srch:focus-within .logo rect:nth-of-type(2),html:has(#sh:not([hidden])) .srch .logo rect:nth-of-type(2){transform:translateY(-17px)}
 }
 @media(min-width:1200px) and (prefers-reduced-motion:reduce){
+  
   .srch label #fb,.srch input,.srch label #qx,.srch #mfav svg,.srch #nb svg,.srch #src summary svg,.srch .brand .tag,.srch label,.srch nav button,.srch .logo rect{transition:none}
 }
