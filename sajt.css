@@ -1889,3 +1889,22 @@ h1{letter-spacing:.14em}
   #dt .ld.nw{align-content:start}
   .ms #out{padding-top:0}
 }
+/* ===== Putsning: startsidans yta, Lista/Karta i linje, hoppa-upp-pil, slogan ===== */
+@media(min-width:1000px){
+  :root{--cw:4rem}
+  .ms>.cntw{padding:.9rem .4rem .35rem calc(var(--gx) + 8px)!important;align-items:flex-start}
+  .tp{left:.9rem}
+  .tp.bk{left:4.3rem}
+  #dt .ld-ci{height:clamp(84px,11vh,180px)}
+  #dt .ld-cards{grid-template-columns:repeat(auto-fill,minmax(clamp(175px,11vw,230px),1fr))}
+  #dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 550px - 2*(clamp(84px,11vh,180px) - 84px)),460px)}
+  #dt .ld-sec{font-size:clamp(1.25rem,2vh,1.6rem)}
+}
+@media(min-width:1000px) and (max-height:900px){
+  #dt .ld-ci{height:clamp(64px,9vh,84px)}
+  #dt .ld.nw{--hh:clamp(200px,calc(100dvh - var(--dtt,14rem) - 255px),340px)}
+}
+@media(min-width:1200px){
+  .srch .brand>div{display:inline-flex;flex-direction:column}
+  .srch .brand .tag{width:0;min-width:100%;margin:0;line-height:1.1;white-space:normal;text-align:justify;text-align-last:justify}
+}
