@@ -1969,8 +1969,7 @@
       if (nav.parentNode !== b) b.appendChild(nav);
       lab.after(nav);
       lab.appendChild($("fb"));
-      nav.after($("cntw"));
-      $("cntw").after($("mfav"));
+      nav.after($("mfav"));
       $("mfav").after($("nb"));
       $("nb").after($("src"));
       const body = $("src").querySelector(".srcb");
@@ -1979,7 +1978,6 @@
       hd.prepend(brand);
       hd.appendChild(nav);
       nav.appendChild($("mfav"));
-      $("act").after($("cntw"));
       lab.after($("fb"), $("nb"));
       info.appendChild($("src"));
       info.insertBefore($("upd"), $("src"));
