@@ -220,7 +220,7 @@ jobs:
           if [ -n "$RESEND_API_KEY" ] && [ -n "$MAIL_TILL" ] && [ -f nya-i-sverige.html ]; then
             python3 - "$RUBRIK" > mejl.json <<'PY'
           import json, sys, os
-          print(json.dumps({"from": "Konsertkalendern – Nyhetsbrev <onboarding@resend.dev>",
+          print(json.dumps({"from": "Riffkalendern – Nyhetsbrev <onboarding@resend.dev>",
                             "to": [os.environ["MAIL_TILL"]], "subject": sys.argv[1],
                             "html": open("nya-i-sverige.html", encoding="utf-8").read(),
                             "text": open("nya-i-sverige.md", encoding="utf-8").read()}))
