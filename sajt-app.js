@@ -1641,6 +1641,8 @@
   $("vm").onclick = () => setView(true);
   function spots(x) {
     if (x.n && FC[x.n]) return FC[x.n].map((p) => [p[0], p[1], p[2] || K.city(x)]);
+    const vp = x.v && typeof VP != "undefined" ? VP[x.v + "|" + x.c] : null;
+    if (vp) return [[vp[0], vp[1], x.v + ", " + K.city(x)]];
     const p = where(x);
     return p ? [[p[0], p[1], K.city(x)]] : [];
   }
@@ -1807,7 +1809,7 @@
             ev.preventDefault();
             if (a.dataset.c == "all") {
               const q = GR.map((g) => [g.p[0], g.p[1]]);
-              if (q.length) MAP.fitBounds(q, { padding: [36, 36], maxZoom: 9 });
+              if (q.length) MAP.fitBounds(q, { padding: [36, 36], maxZoom: 12 });
             } else $("nb").click();
           };
           return d;
@@ -1855,7 +1857,7 @@
       lastFit = key;
       if (NR.o && NR.r) MAP.fitBounds(LL.latLng(NR.o.p).toBounds(NR.r * 2000), { padding: [20, 20] });
       else if (pts.length)
-        MAP.fitBounds(NR.o ? pts.concat([NR.o.p]) : pts, { padding: [36, 36], maxZoom: 9 });
+        MAP.fitBounds(NR.o ? pts.concat([NR.o.p]) : pts, { padding: [36, 36], maxZoom: 12 });
     }, 60);
   }
   function go() {
