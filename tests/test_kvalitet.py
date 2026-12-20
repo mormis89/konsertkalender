@@ -1,0 +1,77 @@
+"""Offline-test av identitet, databevarande och verifierade rättningar."""
+import copy
+import os
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../verktyg"))
+import kvalitet as K  # noqa: E402
+
+
+def rad(artist="Band", datum="2027-01-01", ort="Malmö", arena="A", url="https://secure.tickster.com/abcdef123456", **extra):
+    return {"a": artist, "i": datum, "c": ort, "v": arena, "u": url, "co": "Sverige", "ad": "2026-12-19", **extra}
+
+
+class Kvalitet(unittest.TestCase):
+    def setUp(self):
+        p = patch.object(K, "fixregister", return_value=[])
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_event_id(self):
+        self.assertTrue(K.samma_event("https://secure.tickster.com/sv/abcdef123456/products",
+                                     "https://www.tickster.com/se/sv/events/abcdef123456/2027-01-01/band"))
+        self.assertTrue(K.samma_event("https://www.ticketmaster.dk/event/band/123?language=da",
+                                     "https://www.ticketmaster.dk/event/123"))
+        self.assertTrue(K.samma_event("https://tickets.nortic.se/ticket/event/123",
+                                     "https://nortic.se/ticket/event/123"))
+        self.assertFalse(K.samma_event("https://www.ticketmaster.dk/artist/123",
+                                       "https://www.ticketmaster.dk/artist/123"))
+        self.assertFalse(K.samma_event("https://tickets.nortic.se/ticket/show/123",
+                                       "https://nortic.se/ticket/event/123"))
+        self.assertFalse(K.samma_event("https://evil.invalid/event/123", "https://evil.invalid/event/123"))
+        self.assertFalse(K.samma_event("https://www.ticketmaster.se/event/123", "https://www.ticketmaster.dk/event/123"))
+
+    def test_bevara_separata(self):
+        a = rad()
+        rader = [a, rad(datum="2027-01-02"), rad(ort="Lund"), rad(co="Danmark"),
+                 rad(artist="Annat band"), rad(url="https://secure.tickster.com/abcdef123457")]
+        k = {"C": rader, "VP": {}, "CO": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)
+        self.assertCountEqual([tuple(sorted(r.items())) for r in rader],
+                              [tuple(sorted(r.items())) for r in k["C"]])
+
+    def test_stadsalias(self):
+        a = rad(ort="Göteborg", arena="Partille Arena")
+        b = rad(ort="Partille", arena="Partille Arena", s="Support", ad="2026-12-16")
+        k = {"C": [a, b], "VP": {}, "CO": {}}
+        self.assertEqual(K.rensa_kalender(k), 1)
+        self.assertEqual(k["C"][0]["s"], "Support")
+        self.assertEqual(k["C"][0]["ad"], "2026-12-16")
+        fore = copy.deepcopy(k)
+        self.assertEqual(K.rensa_kalender(k), 0)
+        self.assertEqual(k, fore)
+
+    def test_verifierad_fix_och_ny_dubblett(self):
+        a = rad(arena="A")
+        b = rad(arena="B", url="https://www.ticketmaster.se/event/987")
+        f = {"rader": [K._radnyckel(a), K._radnyckel(b)],
+             "satt": {"v": "C", "u": b["u"]}}
+        k = {"C": [a, b], "VP": {}, "CO": {}}
+        with patch.object(K, "fixregister", return_value=[f]):
+            self.assertEqual(K.rensa_kalender(k), 1)
+            k["C"].append(rad(arena="D", url=b["u"], s="Ny Support"))
+            self.assertEqual(K.rensa_kalender(k), 1)
+            self.assertEqual(k["C"][0]["s"], "Ny Support")
+
+    def test_kartcache(self):
+        k = {"C": [rad(arena="Saluhallen")], "CO": {},
+             "VP": {"Saluhallen|Malmö": [55.7017, 13.1946], "Slagthuset|Malmö": [55.6112, 13.0019],
+                    "Saluhallen|Lund": [55.7017, 13.1946]}}
+        K.rensa_kalender(k)
+        self.assertEqual(k["VP"][K.SALUHALLEN + "|Malmö"], [55.6112, 13.0019])
+        self.assertEqual(k["VP"]["Saluhallen|Lund"], [55.7017, 13.1946])
+
+if __name__ == "__main__":
+    unittest.main()
