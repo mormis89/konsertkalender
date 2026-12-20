@@ -302,6 +302,9 @@ jobs:
             mkdir -p _site/design
             cp design/index.html design/varianter.js _site/design/
           fi
+      - name: Samla experimentella Design Lab
+        continue-on-error: true
+        run: if [ -f design/lab/publicera.sh ]; then bash design/lab/publicera.sh _site; fi
       - id: pages
         uses: actions/configure-pages@v5
       - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)
