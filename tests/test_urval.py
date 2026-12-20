@@ -58,6 +58,39 @@ flytt = {**samma_arena, "datum": "2027-03-11"}
 kolla(len(rapport.sla_ihop([samma, flytt])) == 2, "olika datum får inte slås ihop")
 
 
+# Malmös Saluhallen är en del av Slagthuset; en evenemangskod bekräftar
+# att olika lokalnamn faktiskt avser samma spelning.
+kod = "abcdef123456789"
+direkt = "https://secure.tickster.com/" + kod
+publik = "https://www.tickster.com/se/sv/events/" + kod + "/2027-03-10/band"
+malmo = {**samma, "stad": "Malmö", "arena": "Slagthuset", "biljett": direkt}
+saluhall = {**samma_arena, "stad": "Malmö", "arena": "Saluhallen", "biljett": publik}
+ihop = rapport.sla_ihop([malmo, saluhall])
+kolla(len(ihop) == 1 and ihop[0]["arena"] == rapport.SALUHALLEN
+      and "Support" in ihop[0]["band"], "Saluhallen: samma Tickster-kod och support bevaras")
+kolla(len(rapport.sla_ihop([malmo, {**saluhall, "biljett": direkt + "x"}])) == 2,
+      "Saluhallen: olika Tickster-koder får inte slå ihop Slagthusets scener")
+kolla(rapport.saluhallen_namn("Saluhallen", "Lund") == "Saluhallen",
+      "Saluhallen i Lund påverkas inte")
+kal_test = {"C": [
+    {"a": "Band", "c": "Malmö", "v": "Slagthuset", "i": "2027-03-10", "ad": "2026-12-16", "u": direkt},
+    {"a": "Band", "c": "Malmö", "v": "Saluhallen", "i": "2027-03-10", "ad": "2026-12-18", "u": publik, "s": "Support"},
+    {"a": "Band", "c": "Malmö", "v": "Slagthuset", "i": "2027-03-10", "ad": "2026-12-18", "u": direkt + "x"},
+    {"a": "Band", "c": "Lund", "v": "Saluhallen", "i": "2027-03-10", "ad": "2026-12-18", "u": direkt},
+], "VP": {"Saluhallen|Malmö": [55.7017, 13.1946], "Slagthuset|Malmö": [55.6112, 13.0019],
+          "Saluhallen|Lund": [55.7017, 13.1946]}}
+rapport.rensa_saluhallen(kal_test)
+kolla(len(kal_test["C"]) == 3 and kal_test["C"][0]["v"] == rapport.SALUHALLEN
+      and kal_test["C"][0]["s"] == "Support" and kal_test["C"][0]["ad"] == "2026-12-16",
+      "Saluhallen: befintliga dubbletter sammanslås utan förlorad support")
+kolla(kal_test["VP"][rapport.SALUHALLEN + "|Malmö"] == [55.6112, 13.0019]
+      and kal_test["VP"]["Saluhallen|Lund"] == [55.7017, 13.1946]
+      and "Saluhallen|Malmö" not in kal_test["VP"], "Saluhallen: felaktig Malmö-cache tas bort")
+fore = json.dumps(kal_test, sort_keys=True)
+rapport.rensa_saluhallen(kal_test)
+kolla(fore == json.dumps(kal_test, sort_keys=True), "Saluhallen: rättningen är idempotent")
+
+
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
 band_db.update({"Angus": {"lyssnare": 297203, "spotify": "namne-id"},
