@@ -4,3 +4,29 @@ Utgå från aktuell produktionsdesign, inte generiska nya mallar. Behåll identi
 
 ## Teknik och tester
 Studion hämtar originalets HTML från samma publicerade sajt och visar den i en iframe med sandbox och tillfällig lagring. Den använder befintlig CSS, JavaScript och genererad data; externa länkar är avstängda i förhandsvisningen. Varianter väljs i varianter.js och kan länkas med ?variant=6. Test: node tests/designstudio.js (Playwright), samt tests/smoke.js för originalet. GitHub Actions testar designändringar i PR och sparar skärmbilder för jämförelse.
+
+## Roadmap – Studio 2.0 (2026-12-20)
+
+Alla etapper är godkända för utveckling. Separata testade PR:er; produktionen
+förblir oförändrad tills Tim uttryckligen godkänner designbyte. Inga nya bilder,
+datakällor, kostnader eller ändringar av insamlingsschemat.
+
+1. Navigering (pilar/tangentbord), favoriter, betyg, kommentarer, avvisa/arkivera/
+   återställ, helskärm och tio genomarbetade, tydligt skilda koncept.
+2. Jämför två designer eller originalet sida vid sida; dator, surfplatta, mobil.
+3. Interaktiv redigerare: färger, typsnitt, textstorlek, knappar, mellanrum,
+   hörn och komponentplacering; ångra/återställ och extrahera färg från befintlig bild.
+4. Byggare: kombinera återanvändbara komponenter, flytta/visa/dölj sektioner,
+   spara egna varianter, slumpa kombinationer, lås valda egenskaper.
+5. Versioner; import/export av design och feedback, punktkommentarer,
+   automatiska tillgänglighetskontroller, prestandajämförelser, publiceringskandidater.
+
+### Etapp 1 – teknikbeslut
+
+Originalet (index 0) är skyddad referens. Index 1–10 behålls och arkiveras som
+standard; gamla länkar fortsätter att fungera. Nya koncept får index 11–20.
+Studion använder samma sandboxade iframe och befintliga kalenderfunktioner.
+Feedback lagras lokalt i webbläsaren under riffstudio.feedback.v2, separat från
+produktion; den synkas inte till GitHub automatiskt (export/import planeras).
+Designförslag och gemensam feedback dokumenteras här och i FEEDBACK.md.
+Ingen ny runtime-dependency. Publicering sker via befintlig Pages-adress.
