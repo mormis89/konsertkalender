@@ -16,3 +16,7 @@
 
 - Etapp 2 (2026-12-20). Tim vill kunna jämföra två valfria koncept eller
   använda produktionsdesignen som referens på dator, surfplatta och mobil.
+
+- Tim vill att feedback kan läsas från GitHub utan manuella filexporter.
+  Kostnadsfri GitHub App med separat backend och säker inloggning godkänd
+  för förberedelse. Lokal feedback och export ska finnas kvar som reserv.

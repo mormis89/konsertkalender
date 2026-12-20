@@ -42,3 +42,12 @@ Automatisk bredd följer hela studion. Fasta bredder är 1440, 820 och 390 CSS-p
 Båda ramarna skalas efter layout, med höjd anpassad till tillgänglig yta.
 Vid högst 720 px staplas panelerna. Byte över 1000 px laddar om respektive
 förhandsvisning och återställer dess tillfälliga kalenderläge.
+
+### Feedbackutbyggnad
+
+Översikt med sortering, komponentbetyg, åtgärdsstatus och punktkommentarer
+kopplade till element i vy A. Import/export av JSON; nyare lokal feedback
+bevaras vid import. Punktval använder befintlig sandbox med meddelanden
+från rätt iframe. Backend för opt-in GitHub App-synk är förberedd under
+design/backend/README.md. Synk aktiveras först efter att ägaren konfigurerat
+GitHub App och kostnadsfri Worker; före dess fungerar feedback lokalt.

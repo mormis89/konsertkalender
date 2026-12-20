@@ -48,6 +48,19 @@
     #feedback-panel textarea{width:100%;resize:vertical;min-height:90px}
     #feedback-panel small{display:block;color:#bec6d2;margin:8px 0}
     #feedback-panel h2{margin:0;font-size:15px}
+    #feedback-panel details{margin:12px 0;border-top:1px solid #465162;padding-top:10px}
+    .component{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+    .component select{min-width:76px}
+    .note{padding:10px 0;border-bottom:1px solid #465162;overflow-wrap:anywhere}
+    .note p{white-space:pre-wrap;margin:6px 0}
+    dialog{background:#202733;color:inherit;border:1px solid #465162;border-radius:12px;width:min(900px,95vw);max-height:90dvh;padding:18px}
+    dialog::backdrop{background:#0009}
+    dialog h2{margin:0;font-size:18px}
+    #overview-list{display:grid;gap:8px;margin:12px 0}
+    .review-row{border:1px solid #465162;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+    .review-row p{margin:8px 0;white-space:pre-wrap}
+    #point-target{color:#ebc58b}
+    #pick-hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;padding:10px;border:1px solid #eebd66;background:#202733;border-radius:8px;max-width:95vw}
     .rating{display:flex;gap:4px}.rating button{font-size:18px;padding:5px 9px}
     @media(max-width:600px){header{padding:7px;gap:5px}.brand{flex:1}#variant{max-width:none}#counter{white-space:nowrap}#description{display:none}.navigation{flex-basis:100%}#feedback-panel{top:155px;max-height:calc(100dvh - 170px)}}
   </style>
@@ -69,6 +82,7 @@
       </div>
       <button id="favorite" aria-label="Favorit" aria-pressed="false">☆</button>
       <button id="feedback" aria-expanded="false" aria-controls="feedback-panel">Feedback</button>
+      <button id="overview">Översikt</button>
       <button id="compare" aria-pressed="false" aria-controls="right">Jämför</button>
       <select id="size" aria-label="Skärmbredd för förhandsvisning">
         <option value="auto">Automatisk</option>
@@ -84,9 +98,29 @@
     <div class="bar"><h2 class="grow" id="feedback-title">Feedback</h2><button id="close-feedback" aria-label="Stäng feedback">×</button></div>
     <label>Betyg</label><div class="rating" role="group" aria-label="Betyg"></div>
     <label for="comment">Kommentar</label><textarea id="comment" placeholder="Vad fungerar? Vad bör ändras?"></textarea>
+    <label for="review-status">Åtgärdsstatus</label>
+    <select id="review-status"><option value="open">Ej åtgärdad</option><option value="doing">Pågående</option><option value="done">Åtgärdad</option></select>
+    <details><summary>Komponentbetyg</summary><div id="components"></div></details>
+    <details id="point-details"><summary>Punktkommentarer</summary>
+      <button id="pick-point">Välj element i förhandsvisningen</button>
+      <p id="point-target"></p>
+      <div id="point-editor" hidden><label for="point-text">Kommentera elementet</label><textarea id="point-text" maxlength="500"></textarea><button id="save-point">Spara punkt</button><button id="cancel-point">Avbryt</button></div>
+      <div id="point-list"></div>
+    </details>
     <small id="save-status">Sparas i den här webbläsaren.</small>
     <div class="bar"><button id="archive">Arkivera</button><button id="reject">Avvisa</button><button id="restore">Återställ</button></div>
   </section>
+  <div id="pick-hint" hidden>Välj ett element i vy A. <button id="stop-pick">Avbryt</button></div>
+  <dialog id="overview-dialog">
+    <div class="bar"><h2 class="grow">Feedbacköversikt</h2><button id="close-overview">Stäng</button></div>
+    <p id="review-summary"></p>
+    <div class="bar"><select id="review-sort" aria-label="Sortera feedback"><option value="rating">Högst betyg</option><option value="recent">Senast ändrad</option><option value="name">Designordning</option></select>
+      <button id="export-feedback">Exportera JSON</button><button id="import-feedback">Importera JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="sync-status" role="status">Feedback sparas lokalt. GitHub-synk är ännu inte aktiverad.</p>
+    <div class="bar"><button id="connect-sync" disabled>Anslut GitHub</button><button id="disconnect-sync" hidden>Koppla från</button><button id="retry-sync" hidden>Synka nu</button><a id="sync-issue" hidden target="_blank" rel="noopener">Visa feedback på GitHub ↗</a></div>
+    <div id="overview-list"></div>
+  </dialog>
   <main id="stage">
     <section class="pane" aria-label="Vald design">
       <div class="caption"><b>A</b><strong id="primary-name"></strong></div>
@@ -111,7 +145,9 @@
       const raw = JSON.parse(localStorage.getItem(storageKey) || '{}');
       if (raw && typeof raw === 'object' && !Array.isArray(raw)) feedback = raw;
     } catch { storageOK = false; }
-    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', ...feedback[i]});
+    const componentNames = {layout:'Layout',colors:'Färger',type:'Typografi',navigation:'Navigation',cards:'Konsertkort',festival:'Festivaler'};
+    const statusNames = {open:'Ej åtgärdad',doing:'Pågående',done:'Åtgärdad'};
+    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', action:'open', components:{}, points:[], ...feedback[i]});
     let visible = [];
     let selected = Number(new URLSearchParams(location.search).get('variant') ?? 11);
     if (!Number.isInteger(selected) || selected < 0 || selected >= variants.length) selected = 11;
@@ -122,14 +158,16 @@
       $('save-status').textContent = storageOK ? 'Sparat i den här webbläsaren.' : 'Lagring otillgänglig – ändringar är tillfälliga.';
     }
     function update(patch) {
-      feedback[selected] = {...meta(selected), ...patch};
+      feedback[selected] = {...meta(selected), ...patch, updated:new Date().toISOString()};
       save();
+      queueSync(selected);
     }
     function filtered(i) {
       const m = meta(i), filter = $('filter').value;
       return filter === 'all' || (filter === 'favorite' ? m.favorite : m.state === filter);
     }
     function render() {
+      if(picking)stopPick();
       visible = variants.map((_,i)=>i).filter(filtered);
       if (!visible.includes(selected)) selected = visible[0] ?? 0;
       s.replaceChildren(...visible.map(i=>new Option(variants[i][0],i)));
@@ -143,6 +181,7 @@
       $('favorite').setAttribute('aria-pressed',String(m.favorite));
       $('description').textContent = variants[selected][2] || (selected === 0 ? 'Produktionsdesign – oförändrad referens.' : 'Tidigare designförslag.');
       $('comment').value = m.comment;
+      renderDetails(m);
       $('archive').disabled = selected === 0 || m.state === 'archived';
       $('reject').disabled = selected === 0 || m.state === 'rejected';
       $('restore').disabled = selected === 0 || m.state === 'active';
@@ -172,6 +211,7 @@
       render();
     }
     function toggleFeedback(on) {
+      if (!on) stopPick();
       $('feedback-panel').hidden = !on;
       $('feedback').setAttribute('aria-expanded',String(on));
     }
@@ -188,6 +228,109 @@
     $('feedback').onclick=()=>toggleFeedback($('feedback-panel').hidden);
     $('close-feedback').onclick=()=>{toggleFeedback(false);$('feedback').focus();};
     $('comment').oninput=()=>update({comment:$('comment').value});
+    $('review-status').onchange=()=>update({action:$('review-status').value});
+    $('comment').maxLength=4000;
+    for (const [key,label] of Object.entries(componentNames)) {
+      const row=document.createElement('label');row.className='component';row.textContent=label;
+      const select=document.createElement('select');select.id='rating-'+key;select.setAttribute('aria-label',label+' betyg');
+      for(let i=0;i<=5;i++) select.add(new Option(i?i+' / 5':'–',i));
+      select.onchange=()=>update({components:{...meta(selected).components,[key]:Number(select.value)}});
+      row.append(select);$('components').append(row);
+    }
+    let pendingPoint=null, picking=false;
+    function stopPick(){
+      picking=false;$('pick-hint').hidden=true;
+      f.contentWindow?.postMessage({type:'designstudio-pick',on:false},'*');
+    }
+    function renderDetails(m) {
+      $('review-status').value=m.action;
+      for(const key of Object.keys(componentNames)) $('rating-'+key).value=m.components?.[key]||0;
+      pendingPoint=null;$('point-editor').hidden=true;$('point-target').textContent='';
+      $('point-list').replaceChildren();
+      for(const [i,point] of (m.points||[]).entries()){
+        const row=document.createElement('div');row.className='note';
+        const title=document.createElement('strong');title.textContent=point.target;
+        const text=document.createElement('p');text.textContent=point.text;
+        const select=document.createElement('select');select.setAttribute('aria-label','Åtgärdsstatus för punkt '+(i+1));
+        for(const [key,label] of Object.entries(statusNames)) select.add(new Option(label,key));
+        select.value=point.action||'open';
+        select.onchange=()=>{update({points:meta(selected).points.map((p,n)=>n===i?{...p,action:select.value}:p)});};
+        const remove=document.createElement('button');remove.textContent='Ta bort';remove.onclick=()=>{update({points:meta(selected).points.filter((_,n)=>n!==i)});renderDetails(meta(selected));};
+        row.append(title,text,select,remove);$('point-list').append(row);
+      }
+    }
+    $('pick-point').onclick=()=>{
+      if (!primary.ready) return;
+      toggleFeedback(false);picking=true;$('pick-hint').hidden=false;
+      f.contentWindow.postMessage({type:'designstudio-pick',on:true},'*');
+    };
+    $('stop-pick').onclick=()=>{stopPick();toggleFeedback(true);};
+    $('cancel-point').onclick=()=>renderDetails(meta(selected));
+    $('save-point').onclick=()=>{
+      const text=$('point-text').value.trim();
+      if(!pendingPoint||!text)return;
+      if(meta(selected).points.length>=20){$('point-target').textContent='Högst 20 punkter per design.';return;}
+      update({points:[...meta(selected).points,{target:pendingPoint,text,action:'open'}]});
+      renderDetails(meta(selected));
+    };
+    function cleanFeedback(raw){
+      if(!raw||typeof raw!=='object'||Array.isArray(raw)) throw Error('Ogiltig feedback');
+      const clean={};
+      const rating=n=>Number.isInteger(n)&&n>=0&&n<=5?n:0;
+      const action=a=>Object.hasOwn(statusNames,a)?a:'open';
+      for(const [key,value] of Object.entries(raw)){
+        const i=Number(key);
+        if(!Number.isInteger(i)||i<0||i>=variants.length||!value||typeof value!=='object')continue;
+        clean[i]={state:i!==0&&['active','archived','rejected'].includes(value.state)?value.state:'active',
+          rating:rating(value.rating),favorite:value.favorite===true,comment:String(value.comment||'').slice(0,4000),action:action(value.action),
+          components:Object.fromEntries(Object.keys(componentNames).map(k=>[k,rating(value.components?.[k])])),
+          points:Array.isArray(value.points)?value.points.slice(0,20).filter(p=>p&&typeof p.target==='string'&&typeof p.text==='string').map(p=>({target:p.target.slice(0,160),text:p.text.slice(0,500),action:action(p.action)})):[],
+          updated:typeof value.updated==='string'?value.updated.slice(0,40):''};
+      }
+      return clean;
+    }
+    feedback=cleanFeedback(feedback);
+    function showOverview(){
+      let rows=Object.keys(feedback).map(Number);
+      const order=$('review-sort').value;
+      rows.sort((a,b)=>order==='rating'?meta(b).rating-meta(a).rating||a-b:order==='recent'?(meta(b).updated||'').localeCompare(meta(a).updated||''):a-b);
+      $('review-summary').textContent=rows.length+' bedömda designer · '+rows.filter(i=>meta(i).favorite).length+' favoriter · '+rows.filter(i=>meta(i).action==='done').length+' åtgärdade';
+      $('overview-list').replaceChildren();
+      for(const i of rows){
+        const m=meta(i),row=document.createElement('article');row.className='review-row';
+        const head=document.createElement('div');head.className='bar';
+        const name=document.createElement('strong');name.className='grow';name.textContent=variants[i][0]+(m.favorite?' ★':'');
+        const open=document.createElement('button');open.textContent='Visa';open.onclick=()=>{selected=i;$('filter').value='all';$('overview-dialog').close();render();toggleFeedback(true);};
+        head.append(name,open);
+        const info=document.createElement('p');info.textContent=(m.rating?m.rating+'/5':'Ej betygsatt')+' · '+statusNames[m.action]+' · '+({active:'Aktiv',archived:'Arkiverad',rejected:'Avvisad'}[m.state]||'');
+        const comment=document.createElement('p');comment.textContent=m.comment;
+        const components=document.createElement('p');components.textContent=Object.entries(m.components).filter(([,n])=>n).map(([k,n])=>componentNames[k]+' '+n+'/5').join(' · ');
+        const points=document.createElement('p');points.textContent=m.points.map(p=>p.target+' – '+p.text+' ('+statusNames[p.action]+')').join('\n');
+        row.append(head,info,comment,components,points);$('overview-list').append(row);
+      }
+    }
+    $('overview').onclick=()=>{toggleFeedback(false);showOverview();$('overview-dialog').showModal();};
+    $('close-overview').onclick=()=>$('overview-dialog').close();
+    $('review-sort').onchange=showOverview;
+    $('export-feedback').onclick=()=>{
+      const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,feedback},null,2)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='riffstudio-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    $('import-feedback').onclick=()=>$('import-file').click();
+    $('import-file').onchange=async()=>{
+      try{
+        const file=$('import-file').files[0];if(!file)return;
+        if(file.size>2000000)throw Error('Filen är för stor');
+        const imported=JSON.parse(await file.text());
+        if(imported.version!==2)throw Error('Okänt filformat');
+        const clean=cleanFeedback(imported.feedback);
+        for(const [key,value] of Object.entries(clean)){
+          if(!feedback[key]||(value.updated&&value.updated>(feedback[key].updated||''))){feedback[key]=value;queueSync(Number(key));}
+        }
+        save();render();showOverview();$('review-summary').textContent+=' · Import klar (senaste ändring per design bevarad)';
+      }catch(error){$('review-summary').textContent='Import misslyckades: '+error.message;}
+      finally{$('import-file').value='';}
+    };
     $('archive').onclick=()=>changeState('archived');
     $('reject').onclick=()=>changeState('rejected');
     $('restore').onclick=()=>changeState('active');
@@ -280,12 +423,92 @@
       const view = [primary,secondary].find(v => v && v.frame.contentWindow === event.source);
       if (!view) return;
       if (event.data?.type === 'designstudio-key' && [-1,1].includes(event.data.delta)) move(event.data.delta);
+      if (view===primary && picking && event.data?.type==='designstudio-point' && typeof event.data.target==='string') {
+        stopPick();toggleFeedback(true);
+        pendingPoint=event.data.target.slice(0,160);
+        $('point-details').open=true;$('point-target').textContent=pendingPoint;
+        $('point-text').value='';$('point-editor').hidden=false;$('point-text').focus();
+      }
       if (event.data?.type === 'designstudio-ready') {
         view.ready = true;
         status.textContent = event.data.ok ? '' : 'Kalendern kunde inte renderas.';
         apply(view);
       }
     });
+    // Sätt till den verifierade backendens HTTPS-origin efter driftsättning.
+    const syncOrigin = '';
+    const syncKey = 'riffstudio.sync.pending.v1', sessionKey = 'riffstudio.sync.session.v1';
+    let queued = {}, session='', syncTimer, syncing=false;
+    try{queued=cleanFeedback(JSON.parse(localStorage.getItem(syncKey)||'{}'));session=sessionStorage.getItem(sessionKey)||'';}catch{}
+    function persistQueue(){
+      try{localStorage.setItem(syncKey,JSON.stringify(queued));}catch{}
+    }
+    function queueSync(index){
+      queued[index]=meta(index);persistQueue();
+      if(session){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,2500);}
+    }
+    function syncMessage(text){$('sync-status').textContent=text;}
+    function setupSync(){
+      if(!syncOrigin)return;
+      $('connect-sync').disabled=false;
+      $('connect-sync').onclick=()=>{
+        // Offentlig feedback publiceras först när ägaren uttryckligen ansluter.
+        if(!confirm('Synkronisera din feedback till ett publikt GitHub-ärende? Skriv inga privata uppgifter i feedbacken.'))return;
+        const nonce=crypto.randomUUID();
+        try{sessionStorage.setItem('riffstudio.sync.nonce',nonce);}
+        catch{syncMessage('Inloggning kräver sessionslagring.');return;}
+        location.assign(syncOrigin+'/login?nonce='+encodeURIComponent(nonce));
+      };
+      const fragment=new URLSearchParams(location.hash.slice(1));
+      if(fragment.has('riffstudio-session')){
+        history.replaceState(null,'',location.pathname+location.search);
+        try{
+          const nonce=sessionStorage.getItem('riffstudio.sync.nonce');
+          sessionStorage.removeItem('riffstudio.sync.nonce');
+          if(nonce&&fragment.get('nonce')===nonce){
+            session=fragment.get('riffstudio-session');
+            sessionStorage.setItem(sessionKey,session);
+            for(const i of Object.keys(feedback))queueSync(Number(i));
+          }
+        }catch{session='';}
+      }
+      $('disconnect-sync').onclick=()=>{
+        session='';try{sessionStorage.removeItem(sessionKey);}catch{}
+        clearTimeout(syncTimer);syncControls();syncMessage('Frånkopplad. Feedback och osynkade ändringar finns kvar lokalt.');
+      };
+      $('retry-sync').onclick=syncNow;
+      addEventListener('online',()=>{if(session)syncNow();});
+      syncControls();if(session)syncNow();
+    }
+    function syncControls(){
+      $('connect-sync').hidden=!!session;$('disconnect-sync').hidden=!session;$('retry-sync').hidden=!session;
+    }
+    async function syncNow(){
+      if(!syncOrigin||!session||syncing)return;
+      if(!Object.keys(queued).length){syncMessage('Ansluten · inga osynkade ändringar.');return;}
+      syncing=true;clearTimeout(syncTimer);
+      const current=session, batch={};
+      const encoder=new TextEncoder();
+      for(const [key,value] of Object.entries(queued)){
+        batch[key]=value;
+        if(encoder.encode(JSON.stringify({version:2,feedback:batch})).length>40000){delete batch[key];break;}
+      }
+      if(!Object.keys(batch).length){syncing=false;syncMessage('En design har för mycket feedback för GitHub. Exportera som reserv.');return;}
+      syncMessage('Synkroniserar…');
+      try{
+        const res=await fetch(syncOrigin+'/feedback',{method:'POST',headers:{Authorization:'Bearer '+current,'Content-Type':'application/json'},
+          body:JSON.stringify({version:2,feedback:batch})});
+        if(res.status===401){if(session===current){session='';try{sessionStorage.removeItem(sessionKey);}catch{}syncControls();}throw Error('Logga in igen');}
+        if(!res.ok)throw Error('HTTP '+res.status);
+        const result=await res.json();
+        if(typeof result.url!=='string'||!result.url.startsWith('https://github.com/mormis89/konsertkalender/issues/'))throw Error('Ogiltigt svar');
+        for(const key of Object.keys(batch))if(JSON.stringify(queued[key])===JSON.stringify(batch[key]))delete queued[key];
+        persistQueue();$('sync-issue').href=result.url;$('sync-issue').hidden=false;
+        syncMessage('Synkad '+new Date().toLocaleTimeString('sv-SE'));
+      }catch(error){syncMessage('Synk pausad – '+error.message+'. Feedbacken finns kvar lokalt.');}
+      finally{syncing=false;if(session&&Object.keys(queued).length&&Object.keys(batch).some(k=>!queued[k]||queued[k].updated!==batch[k].updated))syncTimer=setTimeout(syncNow,2500);}
+    }
+    setupSync();
     render();
     async function init() {
       try {
@@ -298,6 +521,7 @@
         doc.head.prepend(baseEl);
         const bridge = doc.createElement('script');
         bridge.textContent = `
+          (()=>{
           // Ogenomskinlig sandbox-origin: ingen åtkomst till originalets sparade data.
           const previewStore = new Map();
           Object.defineProperty(window, 'localStorage', {value:{
@@ -313,6 +537,24 @@
             style.textContent=e.data.css;
             dispatchEvent(new Event('resize'));
           });
+          let pick=false, highlight=null;
+          function stopHighlight(){if(highlight)highlight.style.removeProperty('outline');highlight=null;}
+          addEventListener('message',e=>{
+            if(e.source!==parent||e.data?.type!=='designstudio-pick')return;
+            pick=e.data.on===true;document.documentElement.style.cursor=pick?'crosshair':'';if(!pick)stopHighlight();
+          });
+          document.addEventListener('pointerover',e=>{
+            if(!pick)return;stopHighlight();highlight=e.target.closest('button,a,.r,.ld-hero,.ld-card,header,nav,.srch,.info,#out,#dt,#land')||e.target;
+            highlight.style.setProperty('outline','2px solid #eebd66','important');
+          });
+          document.addEventListener('click',e=>{
+            if(!pick)return;
+            e.preventDefault();e.stopImmediatePropagation();
+            const el=e.target.closest('button,a,.r,.ld-hero,.ld-card,header,nav,.srch,.info,#out,#dt,#land')||e.target;
+            const selector=el.id?'#'+el.id:el.tagName.toLowerCase()+[...el.classList].slice(0,2).map(c=>'.'+c).join('');
+            const label=(el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,80);
+            pick=false;stopHighlight();parent.postMessage({type:'designstudio-point',target:selector+' · '+label},'*');
+          },true);
           document.addEventListener('keydown', e => {
             if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('input,textarea,select,button,[contenteditable], [role="dialog"]')) return;
             if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -323,6 +565,7 @@
             if(e.target.closest?.('a')) e.preventDefault();
           }, true);
           addEventListener('load', () => parent.postMessage({type:'designstudio-ready',ok:!!document.querySelector('#out .r')}, '*'));
+          })();
         `;
         doc.head.append(bridge);
         source = '<!doctype html>' + doc.documentElement.outerHTML;
