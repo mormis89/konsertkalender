@@ -7,30 +7,163 @@
   <title>Riffkalendern – designstudio</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#12141a;color:#eee;font:14px system-ui}
-    header{display:flex;align-items:center;gap:12px;padding:10px;flex-wrap:wrap;border-bottom:1px solid #3a424b}
-    select,button{font:inherit;background:#252a31;color:white;border:1px solid #555;padding:8px;border-radius:6px}
+    :root{color-scheme:dark;font:14px system-ui}
+    body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#11141a;color:#f3f5f8}
+    header{padding:10px 14px;border-bottom:1px solid #353d49;background:#191e27;display:grid;gap:8px;z-index:2}
+    .bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .brand{font-weight:750;letter-spacing:-.03em;margin-right:8px}
+    .grow{flex:1}
+    select,button,textarea{font:inherit;background:#262d39;color:#f3f5f8;border:1px solid #465162;padding:8px;border-radius:6px;min-height:36px}
+    button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+    button[aria-pressed=true]{background:#eebd66;color:#19130a;border-color:#eebd66}
+    button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #eebd66;outline-offset:2px}
+    .navigation{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+    #variant{min-width:0;flex:1;max-width:320px}
+    #counter,#status,#description{color:#bec6d2;font-size:12px}
+    #description{margin:0}
     iframe{display:block;border:0;width:100%;flex:1;min-height:0;margin:auto;background:#1a1d22}
     iframe.mobile{max-width:390px}
-    a{color:#f0a07c}
+    a{color:#ebc58b}
+    #feedback-panel{position:fixed;right:12px;top:104px;width:min(350px,calc(100% - 24px));max-height:calc(100dvh - 120px);overflow:auto;background:#202733;border:1px solid #465162;border-radius:10px;padding:14px;box-shadow:0 12px 40px #0008;z-index:4}
+    #feedback-panel[hidden]{display:none}
+    #feedback-panel label{display:block;margin:10px 0 4px;color:#d4dbe5}
+    #feedback-panel textarea{width:100%;resize:vertical;min-height:90px}
+    #feedback-panel small{display:block;color:#bec6d2;margin:8px 0}
+    #feedback-panel h2{margin:0;font-size:15px}
+    .rating{display:flex;gap:4px}.rating button{font-size:18px;padding:5px 9px}
+    @media(max-width:600px){header{padding:7px;gap:5px}.brand{flex:1}#variant{max-width:none}#counter{white-space:nowrap}#description{display:none}.navigation{flex-basis:100%}#feedback-panel{top:155px;max-height:calc(100dvh - 170px)}}
   </style>
 </head>
 <body>
   <header>
-    <strong>Designstudio</strong>
-    <select id="variant" aria-label="Designvariant"></select>
-    <button id="mobile" type="button" aria-pressed="false">Mobilvy</button>
-    <a href="../" target="_blank" rel="noopener">Original i ny flik</a>
-    <span id="status" role="status">Laddar kalendern…</span>
+    <div class="bar">
+      <strong class="brand">Riffkalendern Studio</strong>
+      <select id="filter" aria-label="Visa designförslag">
+        <option value="active">Aktiva</option><option value="favorite">Favoriter</option>
+        <option value="archived">Arkiv</option><option value="rejected">Avvisade</option>
+        <option value="all">Alla</option>
+      </select>
+      <div class="navigation">
+        <button id="prev" title="Föregående (←)" aria-label="Föregående design">←</button>
+        <select id="variant" aria-label="Designvariant"></select>
+        <button id="next" title="Nästa (→)" aria-label="Nästa design">→</button>
+        <span id="counter" aria-live="polite"></span>
+      </div>
+      <button id="favorite" aria-label="Favorit" aria-pressed="false">☆</button>
+      <button id="feedback" aria-expanded="false" aria-controls="feedback-panel">Feedback</button>
+      <button id="mobile" type="button" aria-pressed="false">Mobilvy</button>
+      <button id="fullscreen" type="button" aria-pressed="false">Helskärm</button>
+    </div>
+    <div class="bar"><p id="description" class="grow"></p><span id="status" role="status">Laddar kalendern…</span><a href="../" target="_blank" rel="noopener">Original ↗</a></div>
   </header>
+  <section id="feedback-panel" aria-label="Designfeedback" hidden>
+    <div class="bar"><h2 class="grow" id="feedback-title">Feedback</h2><button id="close-feedback" aria-label="Stäng feedback">×</button></div>
+    <label>Betyg</label><div class="rating" role="group" aria-label="Betyg"></div>
+    <label for="comment">Kommentar</label><textarea id="comment" placeholder="Vad fungerar? Vad bör ändras?"></textarea>
+    <small id="save-status">Sparas i den här webbläsaren.</small>
+    <div class="bar"><button id="archive">Arkivera</button><button id="reject">Avvisa</button><button id="restore">Återställ</button></div>
+  </section>
   <iframe id="preview" title="Förhandsvisning av Riffkalendern" sandbox="allow-scripts"></iframe>
   <script src="varianter.js"></script>
   <script>
-    const f = document.querySelector('#preview'), s = document.querySelector('#variant');
-    const status = document.querySelector('#status'), mobile = document.querySelector('#mobile');
-    for (const [i,v] of variants.entries()) s.add(new Option(v[0], i));
-    const requested = Number(new URLSearchParams(location.search).get('variant'));
-    if (Number.isInteger(requested) && requested >= 0 && requested < variants.length) s.value = requested;
+    const $ = id => document.getElementById(id);
+    const f = $('preview'), s = $('variant'), status = $('status'), mobile = $('mobile');
+    const storageKey = 'riffstudio.feedback.v2';
+    let feedback = {};
+    let storageOK = true;
+    try {
+      const raw = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) feedback = raw;
+    } catch { storageOK = false; }
+    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', ...feedback[i]});
+    let visible = [];
+    let selected = Number(new URLSearchParams(location.search).get('variant') ?? 11);
+    if (!Number.isInteger(selected) || selected < 0 || selected >= variants.length) selected = 11;
+    if (meta(selected).state !== 'active') $('filter').value = meta(selected).state;
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(feedback)); storageOK = true; }
+      catch { storageOK = false; }
+      $('save-status').textContent = storageOK ? 'Sparat i den här webbläsaren.' : 'Lagring otillgänglig – ändringar är tillfälliga.';
+    }
+    function update(patch) {
+      feedback[selected] = {...meta(selected), ...patch};
+      save();
+    }
+    function filtered(i) {
+      const m = meta(i), filter = $('filter').value;
+      return filter === 'all' || (filter === 'favorite' ? m.favorite : m.state === filter);
+    }
+    function render() {
+      visible = variants.map((_,i)=>i).filter(filtered);
+      if (!visible.includes(selected)) selected = visible[0] ?? 0;
+      s.replaceChildren(...visible.map(i=>new Option(variants[i][0],i)));
+      s.value = String(selected);
+      $('counter').textContent = visible.length ? (visible.indexOf(selected)+1) + ' / ' + visible.length : 'Inga förslag';
+      s.disabled = !visible.length;
+      $('prev').disabled = $('next').disabled = visible.length < 2;
+      $('favorite').disabled = $('feedback').disabled = !visible.length;
+      const m = meta(selected);
+      $('favorite').textContent = m.favorite ? '★' : '☆';
+      $('favorite').setAttribute('aria-pressed',String(m.favorite));
+      $('feedback-title').textContent = variants[selected][0];
+      $('description').textContent = variants[selected][2] || (selected === 0 ? 'Produktionsdesign – oförändrad referens.' : 'Tidigare designförslag.');
+      $('comment').value = m.comment;
+      $('archive').disabled = selected === 0 || m.state === 'archived';
+      $('reject').disabled = selected === 0 || m.state === 'rejected';
+      $('restore').disabled = selected === 0 || m.state === 'active';
+      for(const button of document.querySelectorAll('.rating button')) {
+        const on = Number(button.dataset.rating) <= m.rating && m.rating > 0;
+        button.setAttribute('aria-pressed',String(on));
+      }
+      if (!visible.length) toggleFeedback(false);
+      if (visible.length) {
+        const url = new URL(location.href);
+        url.searchParams.set('variant', selected);
+        history.replaceState(null, '', url);
+      }
+      apply();
+    }
+    function move(delta) {
+      if(visible.length < 2) return;
+      selected = visible[(visible.indexOf(selected)+delta+visible.length)%visible.length];
+      render();
+    }
+    function toggleFeedback(on) {
+      $('feedback-panel').hidden = !on;
+      $('feedback').setAttribute('aria-expanded',String(on));
+    }
+    function changeState(state) { if(selected !== 0) {update({state});render();} }
+    for(let i=1;i<=5;i++) {
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent='★';btn.dataset.rating=i;btn.setAttribute('aria-label',i+' av 5');
+      btn.onclick=()=>{update({rating:meta(selected).rating===i?0:i});render();};
+      document.querySelector('.rating').append(btn);
+    }
+    $('filter').onchange=render;
+    $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+    $('favorite').onclick=()=>{update({favorite:!meta(selected).favorite});render();};
+    $('feedback').onclick=()=>toggleFeedback($('feedback-panel').hidden);
+    $('close-feedback').onclick=()=>{toggleFeedback(false);$('feedback').focus();};
+    $('comment').oninput=()=>update({comment:$('comment').value});
+    $('archive').onclick=()=>changeState('archived');
+    $('reject').onclick=()=>changeState('rejected');
+    $('restore').onclick=()=>changeState('active');
+    function navigateKey(e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target?.closest?.('input,textarea,select,button,[contenteditable]')) return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}
+    }
+    addEventListener('keydown',navigateKey);
+    $('fullscreen').onclick=async()=>{
+      try {
+        if(document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch { status.textContent='Helskärm stöds inte i denna webbläsare.'; }
+    };
+    document.addEventListener('fullscreenchange',()=>{
+      const on=!!document.fullscreenElement;
+      $('fullscreen').setAttribute('aria-pressed',String(on));
+      $('fullscreen').textContent=on?'Avsluta helskärm':'Helskärm';
+    });
     let ready = false, source = "", desktop = null;
     // Originalappen bygger vissa startsidesdelar först vid sidladdning.
     // Ladda om endast vid byte över dess 1000 px-brytpunkt, med samma cachade HTML.
@@ -43,14 +176,10 @@
       desktop = next;
     }).observe(f);
     function apply() {
-      if (ready) f.contentWindow.postMessage({type:'designstudio-css', css:variants[Number(s.value)][1]}, '*');
+      if (ready) f.contentWindow.postMessage({type:'designstudio-css', css:variants[selected][1]}, '*');
     }
-    s.addEventListener('change', () => {
-      const url = new URL(location.href);
-      url.searchParams.set('variant', s.value);
-      history.replaceState(null, '', url);
-      apply();
-    });
+    s.addEventListener('change', () => { selected=Number(s.value);render(); });
+    render();
     mobile.addEventListener('click', () => {
       const on = f.classList.toggle('mobile');
       mobile.setAttribute('aria-pressed', String(on));
@@ -58,6 +187,7 @@
     });
     addEventListener('message', event => {
       if (event.source !== f.contentWindow || event.origin !== 'null') return;
+      if (event.data?.type === 'designstudio-key' && [-1,1].includes(event.data.delta)) move(event.data.delta);
       if (event.data?.type === 'designstudio-ready') {
         ready = true;
         status.textContent = event.data.ok ? '' : 'Kalendern kunde inte renderas.';
@@ -89,6 +219,12 @@
             if(!style){style=document.createElement('style');style.id='designstudio-css';document.head.append(style);}
             style.textContent=e.data.css;
             dispatchEvent(new Event('resize'));
+          });
+          document.addEventListener('keydown', e => {
+            if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('input,textarea,select,button,[contenteditable], [role="dialog"]')) return;
+            if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+              e.preventDefault();parent.postMessage({type:'designstudio-key',delta:e.key==='ArrowLeft'?-1:1},'*');
+            }
           });
           document.addEventListener('click', e => {
             if(e.target.closest?.('a')) e.preventDefault();
