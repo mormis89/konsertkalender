@@ -31,7 +31,17 @@
     for (const [i,v] of variants.entries()) s.add(new Option(v[0], i));
     const requested = Number(new URLSearchParams(location.search).get('variant'));
     if (Number.isInteger(requested) && requested >= 0 && requested < variants.length) s.value = requested;
-    let ready = false;
+    let ready = false, source = "", desktop = null;
+    // Originalappen bygger vissa startsidesdelar först vid sidladdning.
+    // Ladda om endast vid byte över dess 1000 px-brytpunkt, med samma cachade HTML.
+    new ResizeObserver(() => {
+      const next = f.clientWidth >= 1000;
+      if (desktop !== null && desktop !== next && source) {
+        ready = false;
+        f.srcdoc = source;
+      }
+      desktop = next;
+    }).observe(f);
     function apply() {
       if (ready) f.contentWindow.postMessage({type:'designstudio-css', css:variants[Number(s.value)][1]}, '*');
     }
@@ -86,7 +96,9 @@
           addEventListener('load', () => parent.postMessage({type:'designstudio-ready',ok:!!document.querySelector('#out .r')}, '*'));
         `;
         doc.head.append(bridge);
-        f.srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
+        source = '<!doctype html>' + doc.documentElement.outerHTML;
+        desktop = f.clientWidth >= 1000;
+        f.srcdoc = source;
       } catch (error) {
         status.textContent = 'Kunde inte ladda kalendern: ' + error.message;
       }
