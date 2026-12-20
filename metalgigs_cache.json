@@ -144,37 +144,6 @@
     "lank": "https://metalgigs.se/gig/atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30"
    }
   },
-  "avliden-death-metal-gamla-enskede-bryggerie-2026-12-19": {
-   "finger": "0b56e480928e12a89961b58bbaad22a37673ff89aac9426f074df70fa54c1381",
-   "datum": "2026-12-19",
-   "event": {
-    "kalla": "metalgigs.se",
-    "kalla_id": "avliden-death-metal-gamla-enskede-bryggerie-2026-12-19",
-    "datum": "2026-12-19",
-    "namn": "Avliden Death Metal",
-    "band": [
-     "Avliden Death Metal",
-     "Crown of Decay",
-     "After Heart",
-     "Nattas"
-    ],
-    "spotify": {},
-    "land": "Sverige",
-    "stad": "Stockholm",
-    "arena": "Gamla Enskede Bryggerie",
-    "lat": null,
-    "lon": null,
-    "genrer": [
-     "metal",
-     "rock",
-     "punk"
-    ],
-    "status": "Till salu",
-    "pris": "222 SEK",
-    "biljett": "http://billetto.se",
-    "lank": "https://metalgigs.se/gig/avliden-death-metal-gamla-enskede-bryggerie-2026-12-19"
-   }
-  },
   "bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20": {
    "finger": "a72ec84b9296c61de28496772977de65600cae773da61bfcfd399834112063fa",
    "datum": "2026-12-19",
@@ -430,35 +399,6 @@
     "pris": "299 SEK",
     "biljett": "https://kollektivetlivet.se/event/chaos-fest-iv-tyrann-century-mutation/",
     "lank": "https://metalgigs.se/gig/chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30"
-   }
-  },
-  "charta-77-katalin-and-all-that-jazz-2026-12-19": {
-   "finger": "53dce58720d3b113115f2649698d8128330f9f800fdb490db1a6cfe4ad9940cf",
-   "datum": "2026-12-19",
-   "event": {
-    "kalla": "metalgigs.se",
-    "kalla_id": "charta-77-katalin-and-all-that-jazz-2026-12-19",
-    "datum": "2026-12-19",
-    "namn": "Charta 77",
-    "band": [
-     "Charta 77",
-     "Borta"
-    ],
-    "spotify": {},
-    "land": "Sverige",
-    "stad": "Uppsala",
-    "arena": "Katalin And All That Jazz",
-    "lat": null,
-    "lon": null,
-    "genrer": [
-     "metal",
-     "rock",
-     "punk"
-    ],
-    "status": "Till salu",
-    "pris": "350 SEK",
-    "biljett": "https://www.tickster.com/se/sv/events/1kzcfyap0xvt3cr/2026-12-19/charta-77-bonta-fran-asta-kask",
-    "lank": "https://metalgigs.se/gig/charta-77-katalin-and-all-that-jazz-2026-12-19"
    }
   },
   "darvaza-nekrokraft-riket-club-destroyer-2027-04-10": {
@@ -1860,34 +1800,6 @@
     "lank": "https://metalgigs.se/gig/the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23"
    }
   },
-  "the-crown-the-final-show-monument-2026-12-19": {
-   "finger": "46d8b07dbefab4be5289ecbad3076ca0333c64c0dfcaf26134f7540098758aa1",
-   "datum": "2026-12-19",
-   "event": {
-    "kalla": "metalgigs.se",
-    "kalla_id": "the-crown-the-final-show-monument-2026-12-19",
-    "datum": "2026-12-19",
-    "namn": "The Crown - The Final Show",
-    "band": [
-     "The Crown"
-    ],
-    "spotify": {},
-    "land": "Sverige",
-    "stad": "Göteborg",
-    "arena": "Monument",
-    "lat": null,
-    "lon": null,
-    "genrer": [
-     "metal",
-     "rock",
-     "punk"
-    ],
-    "status": "Till salu",
-    "pris": "325 SEK",
-    "biljett": "https://www.tickster.com/se/sv/events/5j42aku129mpyvr/2026-12-19/the-crown-the-final-show",
-    "lank": "https://metalgigs.se/gig/the-crown-the-final-show-monument-2026-12-19"
-   }
-  },
   "the-flower-kings-katalin-2027-02-17": {
    "finger": "787f93d261cd3584977f03092e88385e9e2820638ff09c897ec27a2849ddbc2e",
    "datum": "2026-12-19",
@@ -2060,35 +1972,6 @@
     "pris": "295 SEK",
     "biljett": "https://www.tickster.com/se/sv/events/x5fyc09wam8bfnh/2027-03-03/tim-ripper-owens-us",
     "lank": "https://metalgigs.se/gig/tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03"
-   }
-  },
-  "trench-dogs-toxic-rose-encore-music-club-2026-12-19": {
-   "finger": "63b12f0f24cb2958e18f14e8f6a69df0e2b471d2e1cedfcdc86a4ede315894ab",
-   "datum": "2026-12-19",
-   "event": {
-    "kalla": "metalgigs.se",
-    "kalla_id": "trench-dogs-toxic-rose-encore-music-club-2026-12-19",
-    "datum": "2026-12-19",
-    "namn": "Trench Dogs + Toxic Rose",
-    "band": [
-     "Trench Dogs",
-     "Toxic Rose"
-    ],
-    "spotify": {},
-    "land": "Sverige",
-    "stad": "Sundbyberg",
-    "arena": "ENCORE MUSIC CLUB",
-    "lat": null,
-    "lon": null,
-    "genrer": [
-     "metal",
-     "rock",
-     "punk"
-    ],
-    "status": "Till salu",
-    "pris": "195 SEK",
-    "biljett": "https://www.tickster.com/se/sv/events/h08vp4zcnbkvr2b/2026-12-19/trench-dogs-toxic-rose",
-    "lank": "https://metalgigs.se/gig/trench-dogs-toxic-rose-encore-music-club-2026-12-19"
    }
   },
   "u-d-o-striker-pustervik-2027-02-17": {

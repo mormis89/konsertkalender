@@ -10778,5 +10778,52 @@
   "datum": "2026-12-19",
   "kalla": "spotapi",
   "hamtad": "2026-12-19"
+ },
+ "Gerd": {
+  "deezer_fans": 93,
+  "deezer_id": 190283697,
+  "deezer_datum": "2026-12-20"
+ },
+ "Smokie": {
+  "spotify": "5rIqOJspxDq89aBBCUda1X",
+  "lyssnare": 1813426,
+  "datum": "2026-12-20",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-20",
+  "mbid": "165e2705-abf7-4f1b-8971-4ceed8769c4d",
+  "mb_land_kod": "GB",
+  "land": "Storbritannien",
+  "land_datum": "2026-12-20",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "rock",
+     4
+    ],
+    [
+     "glam rock",
+     2
+    ],
+    [
+     "soft rock",
+     2
+    ],
+    [
+     "pop",
+     1
+    ],
+    [
+     "pop rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-20"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Glamrock"
  }
 }

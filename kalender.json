@@ -8067,6 +8067,16 @@
    "u": "https://www.ticketmaster.se/event/till-lindemann-%7C-world-tour-2027-biljetter/451852340"
   },
   {
+   "ad": "2026-12-20",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Jönköping Konsert & Kongress",
+   "v": "Hammarskjöldsalen",
+   "d": "8 okt 2027",
+   "i": "2027-10-08",
+   "u": "https://tickets.nortic.se/ticket/event/90016"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
@@ -9045,7 +9055,8 @@
   "Ian Paice": "2gNdXbhyIbXHWvurrlrUAq",
   "Pendulum": "7MqnCTCAX6SsIYYdJCQj9B",
   "Cyhra": "6tkhw6PSVw7b2M7h5fLBLE",
-  "Killswitch Engage & Arch Enemy": "37394IP6uhnjIpsawpMu4l"
+  "Killswitch Engage & Arch Enemy": "37394IP6uhnjIpsawpMu4l",
+  "Smokie": "5rIqOJspxDq89aBBCUda1X"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -9272,7 +9283,8 @@
   "Nekrogoblikon": "Melodisk death metal / Folkmetal",
   "Sportlov": "Black metal",
   "Thorbjørn Risager": "Rock",
-  "Bullet For My Valentine": "Melodisk metalcore / Screamo / Emo"
+  "Bullet For My Valentine": "Melodisk metalcore / Screamo / Emo",
+  "Smokie": "Glamrock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -10378,6 +10390,11 @@
    "Tears Don't Fall",
    "Your Betrayal",
    "All These Things I Hate (Revolve Around Me)"
+  ],
+  "Smokie": [
+   "Living Next Door to Alice",
+   "Have You Ever Seen the Rain",
+   "Lay Back in the Arms of Someone"
   ]
  },
  "CO": {
@@ -11324,7 +11341,8 @@
   "NECKBREAKKER": "cirka 11 000",
   "Nekrogoblikon": "cirka 143 000",
   "Mikkey Dee": "cirka 1 000",
-  "Bullet For My Valentine": "cirka 6,2 miljoner"
+  "Bullet For My Valentine": "cirka 6,2 miljoner",
+  "Smokie": "cirka 1,8 miljoner"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -11626,7 +11644,8 @@
   "The Good The Bad and The Zugly": "https://cdn-images.dzcdn.net/images/artist/f61f276f1e949a480dd42151f83e8667/500x500-000000-80-0-0.jpg",
   "The Headlines": "https://cdn-images.dzcdn.net/images/artist/90ef48d3b838a05a80cd0f084c83df8e/500x500-000000-80-0-0.jpg",
   "Thorbjørn Risager": "https://cdn-images.dzcdn.net/images/artist/811d3f3562e0368829ebeb1f1e712c90/500x500-000000-80-0-0.jpg",
-  "Bullet For My Valentine": "https://i.scdn.co/image/ab6761610000e5eb2920e1ec5d3798d9be3b3f18"
+  "Bullet For My Valentine": "https://i.scdn.co/image/ab6761610000e5eb2920e1ec5d3798d9be3b3f18",
+  "Smokie": "https://i.scdn.co/image/ab6761610000e5eba0495eb6e0bd697154bed51a"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -11940,7 +11959,10 @@
   "Bloodstain|2027-02-26": "250 SEK",
   "Siamese|2027-04-19": "225 SEK",
   "Mustasch|2027-05-01": "395 SEK",
-  "Takida|2027-07-31": "645 SEK"
+  "Takida|2027-07-31": "645 SEK",
+  "Smash Into Pieces|2027-03-19": "345 SEK",
+  "Smash Into Pieces|2027-03-20": "380 SEK",
+  "Smash Into Pieces|2027-03-21": "345 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -12161,7 +12183,8 @@
   "The Headlines": "Sverige",
   "Nekrogoblikon": "USA",
   "Thorbjørn Risager": "Danmark",
-  "Bullet For My Valentine": "Storbritannien"
+  "Bullet For My Valentine": "Storbritannien",
+  "Smokie": "Storbritannien"
  },
  "RA": {
   "Afsky": [
@@ -13928,6 +13951,14 @@
    "Escape the Fate",
    "Bring Me The Horizon",
    "I Prevail"
+  ],
+  "Smokie": [
+   "Suzi Quatro",
+   "Chris Norman",
+   "Frankie Miller",
+   "Racey",
+   "Clout",
+   "Middle Of The Road"
   ]
  },
  "RA_datum": {
@@ -14162,7 +14193,8 @@
   "The Good The Bad and The Zugly": "2026-12-18",
   "The Headlines": "2026-12-18",
   "Thorbjørn Risager": "2026-12-18",
-  "Bullet For My Valentine": "2026-12-18"
+  "Bullet For My Valentine": "2026-12-18",
+  "Smokie": "2026-12-20"
  },
  "WP": {
   "Afsky": {
@@ -17229,6 +17261,7 @@
    59.3952,
    15.8388
   ],
-  "Stora Salongen|Finspång": null
+  "Stora Salongen|Finspång": null,
+  "Hammarskjöldsalen|Jönköping Konsert & Kongress": null
  }
 }
