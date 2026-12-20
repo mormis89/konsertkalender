@@ -54,6 +54,13 @@
     .editor-row input{min-width:0;width:100%;accent-color:#eebd66}
     .editor-row input[type=color]{height:32px;border:0;background:none}
     .editor-row small{color:#bec6d2;font-size:10px}
+    #builder-section{border-top:1px solid #465162;padding-top:12px;margin:12px 0}
+    #builder-section summary{cursor:pointer;font-weight:650}
+    .builder-part{display:grid;grid-template-columns:1fr 30px;gap:4px;margin:8px 0}
+    .builder-part label:first-child{grid-column:1/-1;color:#d4dbe5}
+    .builder-part select{min-width:0;width:100%}
+    #save-design-name{display:block;width:100%;margin:6px 0;background:#262d39;color:inherit;border:1px solid #465162;border-radius:6px;padding:8px;font:inherit}
+    #builder-status{display:block;margin:6px 0;color:#ebc58b}
     #palette{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
     @media(max-width:600px){#design-editor{top:155px;max-height:calc(100dvh - 170px)}}
     #feedback-panel details{margin:12px 0;border-top:1px solid #465162;padding-top:10px}
@@ -80,7 +87,7 @@
       <select id="filter" aria-label="Visa designförslag">
         <option value="active">Aktiva</option><option value="favorite">Favoriter</option>
         <option value="archived">Arkiv</option><option value="rejected">Avvisade</option>
-        <option value="all">Alla</option>
+        <option value="custom">Egna designer</option><option value="all">Alla</option>
       </select>
       <div class="navigation">
         <button id="prev" title="Föregående (←)" aria-label="Föregående design">←</button>
@@ -124,6 +131,16 @@
     <p id="editor-summary"></p>
     <div class="bar"><button id="undo-edit">Ångra</button><button id="reset-edit">Återställ</button></div>
     <div id="editor-fields"></div>
+    <details id="builder-section"><summary>Designbyggare</summary>
+      <p>Välj delar från andra koncept. Lås delarna som ska bevaras vid slumpning.</p>
+      <div id="builder-parts"></div>
+      <button id="random-combination">Slumpa kombination</button>
+      <label class="editor-row"><span>Sektionsordning</span><select id="section-order"><option value="base">Konceptets ordning</option><option value="stats">Statistik först</option><option value="cards">Kort först</option></select></label>
+      <div class="bar" id="section-visibility"></div>
+      <label for="save-design-name">Namn på egen design</label><input id="save-design-name" maxlength="80" placeholder="Min design">
+      <button id="save-design">Spara som ny design</button>
+      <small id="builder-status"></small>
+    </details>
     <p><button id="extract-colors">Färgpalett från artistbild</button></p><div id="palette"></div>
     <small id="editor-status" role="status">Ändringar sparas lokalt i vy A. B visar grundkonceptet.</small>
   </section>
@@ -155,6 +172,122 @@
   <script>
     const $ = id => document.getElementById(id);
     const f = $('preview'), s = $('variant'), status = $('status');
+    const editorFields={
+      accent:{label:'Accent',type:'color',default:'#e0652f',var:'--ac'},
+      background:{label:'Bakgrund',type:'color',default:'#1a1d22',var:'--bg'},
+      surface:{label:'Kort',type:'color',default:'#252a31',var:'--sf'},
+      text:{label:'Text',type:'color',default:'#f2f2f2',var:'--ink'},
+      header:{label:'Sidhuvud',type:'color',default:'#12141a',var:'--hd'},
+      font:{label:'Typsnitt',values:{base:'Konceptets typsnitt',system:'System',serif:'Serif',mono:'Monospace',condensed:'Smal sans'},default:'base'},
+      size:{label:'Textstorlek',min:13,max:23,default:18,unit:'px'},
+      radius:{label:'Kortradie',min:0,max:32,default:14,unit:'px'},
+      spacing:{label:'Avstånd',min:4,max:28,default:10,unit:'px'},
+      buttons:{label:'Knappar',values:{base:'Konceptets stil',rounded:'Rundade',square:'Kantiga',outline:'Kontur'},default:'base'},
+      placement:{label:'Listplacering · dator',values:{base:'Konceptets layout',left:'Lista vänster',right:'Lista höger'},default:'base'}
+    };
+    const fonts={system:'system-ui,sans-serif',serif:'Georgia,serif',mono:'ui-monospace,monospace',condensed:'"Arial Narrow",Arial,sans-serif'};
+    function cleanDraft(raw){
+      const result={};
+      for(const [key,field] of Object.entries(editorFields)){
+        const value=raw?.[key];
+        if(field.type==='color'&&typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value))result[key]=value;
+        else if(field.values&&Object.hasOwn(field.values,value)&&value!=='base')result[key]=value;
+        else if(field.min!==undefined&&Number.isInteger(value)&&value>=field.min&&value<=field.max)result[key]=value;
+      }
+      return result;
+    }
+    function settingsCss(d){
+      const vars=[],rules=[];
+      for(const [key,field] of Object.entries(editorFields))if(field.var&&d[key])vars.push(field.var+':'+d[key]+'!important');
+      if(d.accent){vars.push('--acx:'+d.accent+'!important');rules.push('button.on,.ld-btn:not(.g){background:'+d.accent+'!important;color:'+contrastText(d.accent)+'!important}');}
+      if(d.header)rules.push('header,.srch{background:'+d.header+'!important}');
+      if(d.font)rules.push('body,button,input,select,h1,h2,h3,h4{font-family:'+fonts[d.font]+'!important}');
+      if(d.size)rules.push('html{font-size:'+d.size+'px!important}');
+      if(d.radius!==undefined)rules.push('.r,.ld-cc,.ld-hero,.ld-card,.ld-tiles>div{border-radius:'+d.radius+'px!important}');
+      if(d.spacing)rules.push('.r{padding:'+d.spacing+'px!important;gap:'+d.spacing+'px!important}.ld-cards{gap:'+d.spacing+'px!important}');
+      if(d.buttons==='rounded'||d.buttons==='square')rules.push('button,.ld-btn{border-radius:'+(d.buttons==='rounded'?'999px':'2px')+'!important}');
+      if(d.buttons==='outline')rules.push('button.on,.ld-btn:not(.g),.fb{background:transparent!important;color:var(--ac)!important;border:1px solid var(--ac)!important}');
+      if(d.placement) {
+        const right=d.placement==='right',list=right?2:1,detail=right?1:2;
+        rules.push('@media(min-width:1000px){.ms{display:grid!important;grid-template-columns:'+(right?'1fr minmax(26rem,34rem)':'minmax(26rem,34rem) 1fr')+'!important}.ms>#out,.ms>.cntw{grid-column:'+list+'!important}.ms>#dt,.ms>#map{grid-column:'+detail+'!important}}');
+      }
+      return (vars.length?':root{'+vars.join(';')+'}':'')+rules.join('\n');
+    }
+    function contrastText(hex){
+      const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+      return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#111':'#fff';
+    }
+    const builtinCount=variants.length;
+    const libraryKey='riffstudio.library.v1';
+    const groupNames={palette:'Färgpalett',typography:'Typografi',navigation:'Navigation',cards:'Kort och lista',hero:'Fokusbild'};
+    // Kopiera deklarationer från de faktiska koncepten. Endast kända grupper
+    // och ursprungliga källvarianter kan ingå i ett sparat recept.
+    const componentCache=new Map();
+    function componentCss(index,group){
+      if(index===0||!variants[index])return '';
+      const cacheKey=index+':'+group;if(componentCache.has(cacheKey))return componentCache.get(cacheKey);
+      const sheet=new CSSStyleSheet();sheet.replaceSync(variants[index][1]);
+      const selectors={
+        navigation:/(^|[\s>+~])(?:header|nav|\.brand|\.srch|\.fb|\.logo|#mc|#mf|#mfav|\.info)(?=$|[\s.:#>+~\[])/,
+        cards:/(^|[\s>+~])(?:\.r|\.th|\.ld-cc|\.ld-cards|\.ld-btn|\.ld-sec)(?=$|[\s.:#>+~\[])/,
+        hero:/(^|[\s>+~])\.ld-hero(?=$|[\s.:#>+~\[])/
+      };
+      function collect(rules){
+        const result=[];
+        for(const rule of rules){
+          if(rule.selectorText&&rule.style){
+            let choices=rule.selectorText.split(',').map(s=>s.trim());
+            if(group==='palette')choices=choices.filter(s=>s===':root');
+            else if(group!=='typography')choices=choices.filter(s=>selectors[group]?.test(s));
+            if(!choices.length)continue;
+            const properties=[...rule.style].filter(p=>group==='palette'?p.startsWith('--'):group==='typography'?/^(font($|-)|letter-spacing|text-transform)/.test(p):true);
+            if(properties.length)result.push(choices.join(',')+'{'+properties.map(p=>p+':'+rule.style.getPropertyValue(p)+(rule.style.getPropertyPriority(p)?'!important':'')).join(';')+'}');
+          }else if(rule.cssRules&&rule.conditionText) {
+            const inner=collect(rule.cssRules);if(inner)result.push(rule.cssText.slice(0,rule.cssText.indexOf('{'))+'{'+inner+'}');
+          }
+        }
+        return result.join('\n');
+      }
+      const css=collect(sheet.cssRules);componentCache.set(cacheKey,css);return css;
+    }
+    function cleanBuilder(value){
+      const parts={};
+      for(const group of Object.keys(groupNames)){
+        const n=value?.parts?.[group];
+        if(Number.isInteger(n)&&n>=0&&n<builtinCount)parts[group]=n;
+      }
+      return {parts,locks:Object.keys(groupNames).filter(k=>value?.locks?.includes?.(k)),
+        order:['base','stats','cards'].includes(value?.order)?value.order:'base',
+        hidden:['hero','stats','cards'].filter(k=>value?.hidden?.includes?.(k))};
+    }
+    function builderCss(value){
+      const b=cleanBuilder(value),out=[];
+      for(const [group,index] of Object.entries(b.parts))out.push(componentCss(index,group));
+      if(b.order!=='base'){
+        const cards=b.order==='cards';
+        out.push('#dt .ld.nw,#land .ld.nw{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}#dt:has(.ld.nw){overflow:auto!important}#dt .ld.nw>.ld-hero,#land .ld.nw>.ld-hero{order:2!important;min-height:220px!important}#dt .ld.nw>.ld-tiles,#land .ld.nw>.ld-tiles{order:'+(cards?3:0)+'!important}#dt .ld.nw>.ld-sec,#dt .ld.nw>.ld-cards,#land .ld.nw>.ld-sec,#land .ld.nw>.ld-cards{order:'+(cards?0:3)+'!important}');
+      }
+      if(b.hidden.includes('hero'))out.push('.ld.nw>.ld-hero{display:none!important}');
+      if(b.hidden.includes('stats'))out.push('.ld.nw>.ld-tiles{display:none!important}');
+      if(b.hidden.includes('cards'))out.push('.ld.nw>.ld-sec,.ld.nw>.ld-cards{display:none!important}');
+      return out.join('\n');
+    }
+    function cleanRecipe(value){
+      if(!value||typeof value!=='object'||!Number.isInteger(value.base)||value.base<1||value.base>=builtinCount||typeof value.name!=='string'||!value.name.trim()||typeof value.id!=='string'||!/^[a-f0-9-]{36}$/.test(value.id))return null;
+      return {id:value.id,name:value.name.trim().slice(0,80),base:value.base,settings:cleanDraft(value.settings),builder:cleanBuilder(value.builder),created:typeof value.created==='string'?value.created.slice(0,40):''};
+    }
+    function installRecipe(recipe){
+      const i=variants.length;
+      variants.push([recipe.name,variants[recipe.base][1]+builderCss(recipe.builder)+settingsCss(recipe.settings),'Egen design · bas: '+variants[recipe.base][0]]);
+      return i;
+    }
+    let library=[];
+    try{
+      const data=JSON.parse(localStorage.getItem(libraryKey)||'[]');
+      if(Array.isArray(data))library=data.slice(0,100).map(cleanRecipe).filter(Boolean);
+    }catch{}
+    for(const recipe of library)installRecipe(recipe);
+    function variantKey(index){return index<builtinCount?'concept-'+index:library[index-builtinCount]?.id||'local-'+index;}
     const storageKey = 'riffstudio.feedback.v2';
     let feedback = {};
     let storageOK = true;
@@ -164,7 +297,7 @@
     } catch { storageOK = false; }
     const componentNames = {layout:'Layout',colors:'Färger',type:'Typografi',navigation:'Navigation',cards:'Konsertkort',festival:'Festivaler'};
     const statusNames = {open:'Ej åtgärdad',doing:'Pågående',done:'Åtgärdad'};
-    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', action:'open', components:{}, points:[], ...feedback[i]});
+    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', action:'open', components:{}, points:[], ...feedback[i], variantKey:variantKey(i), variantName:variants[i][0]});
     let visible = [];
     let selected = Number(new URLSearchParams(location.search).get('variant') ?? 11);
     if (!Number.isInteger(selected) || selected < 0 || selected >= variants.length) selected = 11;
@@ -181,7 +314,7 @@
     }
     function filtered(i) {
       const m = meta(i), filter = $('filter').value;
-      return filter === 'all' || (filter === 'favorite' ? m.favorite : m.state === filter);
+      return filter === 'all' || (filter === 'custom' ? i>=builtinCount : filter === 'favorite' ? m.favorite : m.state === filter);
     }
     function render() {
       if(picking)stopPick();
@@ -297,13 +430,16 @@
       const rating=n=>Number.isInteger(n)&&n>=0&&n<=5?n:0;
       const action=a=>Object.hasOwn(statusNames,a)?a:'open';
       for(const [key,value] of Object.entries(raw)){
-        const i=Number(key);
+        let i=Number(key);
+        if(typeof value?.variantKey==='string'){
+          i=variants.findIndex((_,n)=>variantKey(n)===value.variantKey);
+        }
         if(!Number.isInteger(i)||i<0||i>=variants.length||!value||typeof value!=='object')continue;
         clean[i]={state:i!==0&&['active','archived','rejected'].includes(value.state)?value.state:'active',
           rating:rating(value.rating),favorite:value.favorite===true,comment:String(value.comment||'').slice(0,4000),action:action(value.action),
           components:Object.fromEntries(Object.keys(componentNames).map(k=>[k,rating(value.components?.[k])])),
           points:Array.isArray(value.points)?value.points.slice(0,20).filter(p=>p&&typeof p.target==='string'&&typeof p.text==='string').map(p=>({target:p.target.slice(0,160),text:p.text.slice(0,500),action:action(p.action)})):[],
-          updated:typeof value.updated==='string'?value.updated.slice(0,40):''};
+          updated:typeof value.updated==='string'?value.updated.slice(0,40):'',variantKey:variantKey(i),variantName:variants[i][0]};
       }
       return clean;
     }
@@ -398,7 +534,7 @@
     }
     function apply(view) {
       if (!view.ready) return;
-      const css=variants[view.index][1]+(view===primary&&view.index!==0?draftCss(view.index):'');
+      const css=view===primary&&view.index!==0?draftCss(view.index):variants[view.index][1];
       if(view.applied===css)return;
       view.frame.contentWindow.postMessage({type:'designstudio-css', css}, '*');
       view.applied=css;
@@ -536,75 +672,36 @@
       finally{syncing=false;if(session&&Object.keys(queued).length&&Object.keys(batch).some(k=>!queued[k]||queued[k].updated!==batch[k].updated))syncTimer=setTimeout(syncNow,2500);}
     }
     const draftKey='riffstudio.drafts.v1';
-    const editorFields={
-      accent:{label:'Accent',type:'color',default:'#e0652f',var:'--ac'},
-      background:{label:'Bakgrund',type:'color',default:'#1a1d22',var:'--bg'},
-      surface:{label:'Kort',type:'color',default:'#252a31',var:'--sf'},
-      text:{label:'Text',type:'color',default:'#f2f2f2',var:'--ink'},
-      header:{label:'Sidhuvud',type:'color',default:'#12141a',var:'--hd'},
-      font:{label:'Typsnitt',values:{base:'Konceptets typsnitt',system:'System',serif:'Serif',mono:'Monospace',condensed:'Smal sans'},default:'base'},
-      size:{label:'Textstorlek',min:13,max:23,default:18,unit:'px'},
-      radius:{label:'Kortradie',min:0,max:32,default:14,unit:'px'},
-      spacing:{label:'Avstånd',min:4,max:28,default:10,unit:'px'},
-      buttons:{label:'Knappar',values:{base:'Konceptets stil',rounded:'Rundade',square:'Kantiga',outline:'Kontur'},default:'base'},
-      placement:{label:'Listplacering · dator',values:{base:'Konceptets layout',left:'Lista vänster',right:'Lista höger'},default:'base'}
-    };
-    const fonts={system:'system-ui,sans-serif',serif:'Georgia,serif',mono:'ui-monospace,monospace',condensed:'"Arial Narrow",Arial,sans-serif'};
-    function cleanDraft(raw){
-      const result={};
-      for(const [key,field] of Object.entries(editorFields)){
-        const value=raw?.[key];
-        if(field.type==='color'&&typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value))result[key]=value;
-        else if(field.values&&Object.hasOwn(field.values,value)&&value!=='base')result[key]=value;
-        else if(field.min!==undefined&&Number.isInteger(value)&&value>=field.min&&value<=field.max)result[key]=value;
-      }
-      return result;
-    }
-    let drafts={},undoHistory={},baseValues={};
+    let drafts={},undoHistory={},baseValues={},builders={};
+    try{const data=JSON.parse(localStorage.getItem('riffstudio.builder.v1')||'{}');for(const [key,value] of Object.entries(data))if(Number(key)>0&&Number(key)<variants.length)builders[key]=cleanBuilder(value);}catch{}
     try{
       const data=JSON.parse(localStorage.getItem(draftKey)||'{}');
       for(const [key,value] of Object.entries(data))if(Number(key)>0&&Number(key)<variants.length)drafts[key]=cleanDraft(value);
     }catch{}
-    function draftCss(index){
-      const d=drafts[index]||{},vars=[],rules=[];
-      for(const [key,field] of Object.entries(editorFields))if(field.var&&d[key])vars.push(field.var+':'+d[key]+'!important');
-      if(d.accent){vars.push('--acx:'+d.accent+'!important');rules.push('button.on,.ld-btn:not(.g){background:'+d.accent+'!important;color:'+contrastText(d.accent)+'!important}');}
-      if(d.header)rules.push('header,.srch{background:'+d.header+'!important}');
-      if(d.font)rules.push('body,button,input,select,h1,h2,h3,h4{font-family:'+fonts[d.font]+'!important}');
-      if(d.size)rules.push('html{font-size:'+d.size+'px!important}');
-      if(d.radius!==undefined)rules.push('.r,.ld-cc,.ld-hero,.ld-card,.ld-tiles>div{border-radius:'+d.radius+'px!important}');
-      if(d.spacing)rules.push('.r{padding:'+d.spacing+'px!important;gap:'+d.spacing+'px!important}.ld-cards{gap:'+d.spacing+'px!important}');
-      if(d.buttons==='rounded'||d.buttons==='square')rules.push('button,.ld-btn{border-radius:'+(d.buttons==='rounded'?'999px':'2px')+'!important}');
-      if(d.buttons==='outline')rules.push('button.on,.ld-btn:not(.g),.fb{background:transparent!important;color:var(--ac)!important;border:1px solid var(--ac)!important}');
-      if(d.placement) {
-        const right=d.placement==='right',list=right?2:1,detail=right?1:2;
-        rules.push('@media(min-width:1000px){.ms{display:grid!important;grid-template-columns:'+(right?'1fr minmax(26rem,34rem)':'minmax(26rem,34rem) 1fr')+'!important}.ms>#out,.ms>.cntw{grid-column:'+list+'!important}.ms>#dt,.ms>#map{grid-column:'+detail+'!important}}');
-      }
-      return (vars.length?':root{'+vars.join(';')+'}':'')+rules.join('\n');
-    }
-    function contrastText(hex){
-      const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
-      return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#111':'#fff';
-    }
+    const savedRecipe=index=>library[index-builtinCount];
+    const effectiveBuilder=index=>cleanBuilder(builders[index]??savedRecipe(index)?.builder);
+    const effectiveSettings=index=>({...savedRecipe(index)?.settings,...drafts[index]});
+    function draftCss(index){return variants[savedRecipe(index)?.base??index][1]+builderCss(effectiveBuilder(index))+settingsCss(effectiveSettings(index));}
     function persistDrafts(){
-      try{localStorage.setItem(draftKey,JSON.stringify(drafts));$('editor-status').textContent='Utkast sparat lokalt.';}
+      try{localStorage.setItem(draftKey,JSON.stringify(drafts));localStorage.setItem('riffstudio.builder.v1',JSON.stringify(builders));$('editor-status').textContent='Utkast sparat lokalt.';}
       catch{$('editor-status').textContent='Lagring otillgänglig. Utkast sparas tillfälligt.';}
     }
     function snapshotDraft(){
-      const stack=undoHistory[selected]??=[];stack.push({...drafts[selected]});if(stack.length>50)stack.shift();
+      const stack=undoHistory[selected]??=[];stack.push({settings:{...drafts[selected]},builder:builders[selected]?cleanBuilder(builders[selected]):null});if(stack.length>50)stack.shift();
     }
     function setDraft(key,value){
       const draft={...drafts[selected],[key]:value};
       drafts[selected]=cleanDraft(draft);persistDrafts();apply(primary);renderEditor();
     }
     function renderEditor(){
-      const d=drafts[selected]||{},base=baseValues[selected]||{};
+      const d=effectiveSettings(selected),base=baseValues[selected]||{};
       $('edit-design').disabled=selected===0||!visible.length;
       if(selected===0||!visible.length)$('design-editor').hidden=true;
       if($('editor-title').textContent!==variants[selected][0])$('palette').replaceChildren();
       $('editor-title').textContent=variants[selected][0];
       $('undo-edit').disabled=!undoHistory[selected]?.length;
-      $('reset-edit').disabled=!Object.keys(d).length;
+      $('reset-edit').disabled=!Object.keys(drafts[selected]||{}).length&&!builders[selected];
+      renderBuilder();
       for(const [key,field] of Object.entries(editorFields)){
         const control=$('edit-'+key);control.value=d[key]??base[key]??field.default;
         const out=$('value-'+key);out.textContent=field.unit?control.value+field.unit:Object.hasOwn(d,key)?'Anpassad':'';
@@ -639,9 +736,52 @@
     $('close-editor').onclick=()=>{$('design-editor').hidden=true;};
     $('undo-edit').onclick=()=>{
       if(!undoHistory[selected]?.length)return;
-      drafts[selected]=undoHistory[selected].pop();persistDrafts();apply(primary);renderEditor();
+      const previous=undoHistory[selected].pop();drafts[selected]=previous.settings;if(previous.builder)builders[selected]=previous.builder;else delete builders[selected];persistDrafts();apply(primary);renderEditor();
     };
-    $('reset-edit').onclick=()=>{snapshotDraft();delete drafts[selected];persistDrafts();apply(primary);renderEditor();};
+    $('reset-edit').onclick=()=>{snapshotDraft();delete drafts[selected];delete builders[selected];persistDrafts();apply(primary);renderEditor();};
+    function renderBuilder(){
+      const b=effectiveBuilder(selected);
+      for(const k of Object.keys(groupNames)){$('part-'+k).value=String(b.parts[k]??-1);$('lock-'+k).checked=b.locks.includes(k);}
+      $('section-order').value=b.order;
+      for(const k of ['hero','stats','cards'])$('show-'+k).checked=!b.hidden.includes(k);
+    }
+    function changeBuilder(mutator,withUndo=true){
+      if(withUndo)snapshotDraft();
+      const b=effectiveBuilder(selected);mutator(b);builders[selected]=cleanBuilder(b);
+      persistDrafts();apply(primary);renderEditor();
+    }
+    for(const [group,name] of Object.entries(groupNames)){
+      const row=document.createElement('div');row.className='builder-part';
+      const label=document.createElement('label');label.textContent=name;label.htmlFor='part-'+group;
+      const select=document.createElement('select');select.id='part-'+group;select.add(new Option('Behåll grundkoncept',-1));
+      for(let i=11;i<builtinCount;i++)select.add(new Option(variants[i][0],i));
+      select.onchange=()=>changeBuilder(b=>{if(Number(select.value)<0)delete b.parts[group];else b.parts[group]=Number(select.value);});
+      const lock=document.createElement('input');lock.type='checkbox';lock.id='lock-'+group;lock.title='Lås '+name;lock.setAttribute('aria-label','Lås '+name);
+      lock.onchange=()=>changeBuilder(b=>{b.locks=b.locks.filter(k=>k!==group);if(lock.checked)b.locks.push(group);},false);
+      row.append(label,select,lock);$('builder-parts').append(row);
+    }
+    $('random-combination').onclick=()=>changeBuilder(b=>{
+      for(const group of Object.keys(groupNames))if(!b.locks.includes(group))b.parts[group]=11+Math.floor(Math.random()*(builtinCount-11));
+    });
+    $('section-order').onchange=()=>changeBuilder(b=>b.order=$('section-order').value);
+    for(const [key,label] of Object.entries({hero:'Fokusbild',stats:'Statistik',cards:'Kort'})){
+      const wrapper=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.id='show-'+key;input.setAttribute('aria-label','Visa '+label);
+      input.onchange=()=>changeBuilder(b=>{b.hidden=b.hidden.filter(k=>k!==key);if(!input.checked)b.hidden.push(key);});
+      wrapper.append(input,label);$('section-visibility').append(wrapper);
+    }
+    $('save-design').onclick=()=>{
+      const name=$('save-design-name').value.trim();
+      if(!name||library.length>=100){$('builder-status').textContent=name?'Biblioteket är fullt.':'Ge designen ett namn.';return;}
+      const existing=selected>=builtinCount?library[selected-builtinCount]:null;
+      const current=effectiveBuilder(selected);
+      const recipe=cleanRecipe({id:crypto.randomUUID(),name,base:existing?.base??selected,
+        settings:effectiveSettings(selected),builder:current,created:new Date().toISOString()});
+      if(!recipe)return;
+      try{localStorage.setItem(libraryKey,JSON.stringify([...library,recipe]));}
+      catch{$('builder-status').textContent='Kunde inte spara designen.';return;}
+      library.push(recipe);selected=installRecipe(recipe);reference.add(new Option(variants[selected][0],selected));
+      $('filter').value='all';$('save-design-name').value='';$('builder-status').textContent='Ny design sparad i biblioteket.';render();
+    };
     $('extract-colors').onclick=()=>{
       $('editor-status').textContent='Hämtar färger från artistbilden…';
       f.contentWindow.postMessage({type:'designstudio-image'},'*');
