@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const base = new URL('../', location.href);
 const key = 'riffstudio.grapeslab.v1';
 const widths = {Dator:1440, Surfplatta:820, Mobil:390};
-let editor, sourceHtml, busy = false, original = {}, projects = {}, activeDevice = "Dator";
+let editor, sourceHtml, busy = false, original = {}, projects = {}, activeDevice = "Dator", artistImages = new Set();
 const status = text => $('status').textContent = text;
 
 // Kör bara den befintliga kalenderkoden i en ogenomskinlig sandbox, aldrig i editorn.
@@ -86,6 +86,8 @@ async function createOriginal() {
   for(const [device,width] of Object.entries(widths)){
     const doc=clean(await snapshot(width));
     if(!doc.querySelector('#out .r')||!doc.querySelector(device==='Dator'?'#dt .ld-hero':'#land .ld-hero'))throw Error('Kalenderns innehåll kunde inte läsas in för '+device+'.');
+    for(const img of doc.images)if(img.src.startsWith('http'))artistImages.add(img.src);
+    for(const el of doc.querySelectorAll('[style]'))for(const match of el.getAttribute('style').matchAll(/url\(["']?(https?:[^"')]+)["']?\)/g))artistImages.add(match[1]);
     result[device]=doc.body.innerHTML;
   }
   $('source').srcdoc='';
@@ -149,7 +151,8 @@ async function init(){
     editor=grapesjs.init({
       container:'#gjs',height:'100%',width:'auto',storageManager:false,allowScripts:false,noticeOnUnload:false,
       components:original.Dator,selectorManager:{componentFirst:true},
-      panels:{defaults:[]},styleManager:{appendTo:'#styles'},layerManager:{appendTo:'#layers'},
+      panels:{defaults:[]},styleManager:{appendTo:'#styles'},traitManager:{appendTo:'#traits'},layerManager:{appendTo:'#layers'},
+      plugins:[window['gjs-blocks-basic']],
       canvas:{frameStyle:'',styles:[new URL('sajt.css',base).href,'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Teko:wght@600&display=swap']},
       deviceManager:{devices:Object.entries(widths).map(([name,width])=>({id:name,name,width:width+'px',...(name==='Dator'?{}:{widthMedia:width+'px'})}))},
       blockManager:{appendTo:'#blocks',blocks:[
@@ -168,6 +171,7 @@ async function init(){
     });
     try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.version===2){projects=saved.projects;activeDevice=Object.hasOwn(widths,saved.activeDevice)?saved.activeDevice:'Dator';$('lab-device').value=activeDevice;if(projects[activeDevice])editor.loadProjectData(projects[activeDevice]);}}
     catch{status('Lokalt utkast kunde inte läsas. Originalkopian visas.');}
+    editor.AssetManager.add([...artistImages]);
     editor.UndoManager.clear();setDevice();
     for(const id of ['undo','redo','preview','save','export'])$(id).disabled=false;
     status('Separata utkast per skärmstorlek · 20 konsert­rader · Klicka på ett element för att redigera.');
@@ -181,6 +185,28 @@ $('lab-device').addEventListener('change',setDevice);
 $('undo').onclick=()=>editor.UndoManager.undo();
 $('redo').onclick=()=>editor.UndoManager.redo();
 $('save').onclick=save;$('export').onclick=exportProject;
+$('assets').onclick=()=>editor?.AssetManager.open();
+$('code').onclick=()=>{if(!editor)return;$('html-code').value=editor.getHtml();$('css-code').value=editor.getCss();$('code-dialog').showModal();};
+$('close-code').onclick=()=>$('code-dialog').close();
+$('apply-code').onclick=()=>{
+  const html=$('html-code').value, css=$('css-code').value;
+  if(/<\s*(script|iframe|object|embed|style|link|meta|base|svg|math)\b|\son[a-z]+\s*=|javascript\s*:/i.test(html)||/@import|javascript\s*:|expression\s*\(/i.test(css)){status('Koden innehåller element eller instruktioner som inte stöds.');return;}
+  const doc=clean(html);editor.setComponents(doc.body.innerHTML);editor.setStyle(css);$('code-dialog').close();status('HTML och CSS har uppdaterats i den aktuella vyn.');
+};
+$('import').onclick=()=>$('import-file').click();
+$('import-file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    if(file.size>5000000)throw Error('Filen är för stor.');
+    const data=JSON.parse(await file.text());
+    if(data.version!==2||!data.projects||!Object.hasOwn(widths,data.activeDevice))throw Error('Filen är inte en export från Design Lab.');
+    const raw=JSON.stringify(data.projects);
+    if(/<\s*(script|iframe|object|embed|style|link|meta|base)\b|javascript\s*:|"script"\s*:|"on[a-z]+"\s*:|"tagName"\s*:\s*"(script|iframe|object|embed|style|link|meta|base)"/i.test(raw))throw Error('Filen innehåller kod som inte stöds.');
+    if(!confirm('Importera utkastet? Aktuella osparade ändringar ersätts.'))return;
+    projects=data.projects;activeDevice=data.activeDevice;$('lab-device').value=activeDevice;
+    editor.loadProjectData(projects[activeDevice]);editor.UndoManager.clear();setDevice();status('Utkast importerat. Välj Spara lokalt för att behålla det.');
+  }catch(error){status('Importen misslyckades: '+error.message);}
+};
 $('reset').onclick=async()=>{
   if(!editor||busy||!confirm('Skapa en ny kopia av originalet? Ditt lokalt sparade utkast skrivs inte över förrän du sparar.'))return;
   busy=true;
