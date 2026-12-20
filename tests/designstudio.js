@@ -49,6 +49,7 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#variant").inputValue(),"11");
     await frame.locator("body").click({position:{x:1,y:1}});
     await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(()=>document.querySelector("#variant").value==="12");
     assert.equal(await page.locator("#variant").inputValue(),"12");
     await page.click("#prev");
     assert.equal(await page.locator("#variant").inputValue(),"11");
@@ -87,7 +88,7 @@ const server = createServer((req,res) => {
     for(const mobile of [false,true]) {
       if(mobile) {
         await page.setViewportSize({width:390,height:844});
-        await page.click("#mobile");
+        await page.selectOption("#size","390");
         await frame.locator("#land .ld-hero").waitFor();
       }
       for(let i=0;i<21;i++) {
@@ -111,7 +112,63 @@ const server = createServer((req,res) => {
       await frame.locator("#mc").click();
       assert.equal(await frame.locator("#mc.on").count(),1);
     }
+    // Jämför och byt referens utan att flytta sparad feedback.
+    await page.setViewportSize({width:1440,height:1000});
+    await page.selectOption("#variant","11");
+    await page.selectOption("#size","auto");
+    await page.click("#compare");
+    const ref = page.frameLocator("#secondary iframe");
+    async function checkPair(width, a, b) {
+      for (const [pane,index] of [[frame,a],[ref,b]]) {
+        const css = await page.evaluate(i => variants[i][1],index);
+        await pane.locator(width>=1000?"#dt .ld-hero":"#land .ld-hero").waitFor({timeout:4000});
+        await pane.locator("body").evaluate((body,expected) => new Promise((resolve,reject) => {
+          const until = Date.now()+3000;
+          function check() {
+            if (document.querySelector("#designstudio-css")?.textContent === expected) resolve();
+            else if (Date.now()>until) reject(Error("Fel design i jämförelsen"));
+            else requestAnimationFrame(check);
+          }
+          check();
+        }),css);
+        assert.equal(await pane.locator("body").evaluate(()=>innerWidth),width);
+      }
+      assert.ok(await page.locator("iframe").evaluateAll(frames=>frames.every(f=>{
+        const box=f.parentElement.getBoundingClientRect(), rect=f.getBoundingClientRect();
+        return rect.left>=box.left-1 && rect.right<=box.right+1 && rect.width>=Math.min(box.width,f.clientWidth)-1;
+      })), "Båda vyerna ska rymmas utan beskärning");
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await ref.locator("#designstudio-css").waitFor({state:"attached"});
+    await checkPair(1440,11,0);
+    await page.selectOption("#reference","12");
+    await page.click("#swap");
+    await page.click("#feedback");
+    assert.equal(await page.inputValue("#comment"),"");
+    await page.click("#close-feedback");
+    await page.selectOption("#size","820");
+    await page.reload();
+    await checkPair(820,12,11);
+    await page.click("#swap");
+    await page.click("#feedback");
+    assert.equal(await page.inputValue("#comment"),"Testkommentar");
+    await page.click("#close-feedback");
+    await page.click("#original");
+    await page.selectOption("#size","1440");
+    await page.waitForFunction(()=>document.querySelector("#preview").clientWidth===1440);
+    await checkPair(1440,11,0);
+    const dir=process.env.DESIGN_SCREENSHOTS;
+    if(dir) await page.screenshot({path:path.join(dir,"jamfor-dator.png")});
+    await page.selectOption("#size","390");
+    await page.setViewportSize({width:390,height:844});
+    await checkPair(390,11,0);
+    await ref.locator("#mf").click();
+    assert.equal(await frame.locator("#mc.on").count(),1);
+    if(dir) await page.screenshot({path:path.join(dir,"jamfor-mobil.png")});
+    await page.click("#compare");
+    assert.equal(await page.locator("iframe").count(),1);
+    assert.ok(!new URL(page.url()).searchParams.has("compare"));
     assert.deepEqual(errors,[]);
-    console.log("OK: 21 versioner i dator och mobil, feedback, navigering, flikar och isolerad lagring.");
+    console.log("OK: 21 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
   } finally { if(browser) await browser.close();server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
