@@ -9233,8 +9233,8 @@
   "Getdown Services": "Postpunk",
   "Iceage": "Noiserock / Post-hardcore / Postpunk",
   "Lambrini Girls": "Garagepunk",
-  "MØL": "Atmosfärisk black metal",
-  "Sadness": "Atmosfärisk black metal",
+  "MØL": "Post-black metal / Shoegaze",
+  "Sadness": "Post-black metal",
   "YONAKA": "Alternativ rock / Indierock",
   "Boundaries": "Metal",
   "Sparzanza": "Stonermetal",
@@ -9252,7 +9252,7 @@
   "She Wants Revenge": "Gotisk rock / Indierock / New wave",
   "Karnivool": "Alternativ metal / Alternativ rock / Progressiv metal",
   "Northlane": "Hardcore punk",
-  "Marilyn Manson": "Alternativ metal",
+  "Marilyn Manson": "Industrial / Alternativ metal / Industrial metal",
   "The Animals": "Bluesrock / Psykedelisk rock",
   "Wolf Parade": "Indierock",
   "Stand Atlantic": "Poppunk",
@@ -16198,6 +16198,14 @@
    "o": "Bridgend",
    "w": "https://sv.wikipedia.org/wiki/Bullet_for_My_Valentine",
    "t": "2026-12-18"
+  },
+  "Smokie": {
+   "q": "Q815849",
+   "d": "Brittiskt rockband",
+   "sv": true,
+   "y": 1965,
+   "w": "https://sv.wikipedia.org/wiki/Smokie",
+   "t": "2026-12-20"
   }
  },
  "SP": {
