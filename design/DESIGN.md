@@ -30,3 +30,15 @@ Feedback lagras lokalt i webbläsaren under riffstudio.feedback.v2, separat frå
 produktion; den synkas inte till GitHub automatiskt (export/import planeras).
 Designförslag och gemensam feedback dokumenteras här och i FEEDBACK.md.
 Ingen ny runtime-dependency. Publicering sker via befintlig Pages-adress.
+
+### Etapp 2 – jämförelse
+
+A följer befintlig navigering och feedback. B är en oberoende referens med
+egen tillfällig lagring och skapas bara vid jämförelse. Byt plats med ⇄ för
+att bedöma B. Original är alltid variant 0. Exempel på delbar länk
+`?variant=11&compare=0&width=820`. Feedback följer aldrig med i länken.
+
+Automatisk bredd följer hela studion. Fasta bredder är 1440, 820 och 390 CSS-px.
+Båda ramarna skalas efter layout, med höjd anpassad till tillgänglig yta.
+Vid högst 720 px staplas panelerna. Byte över 1000 px laddar om respektive
+förhandsvisning och återställer dess tillfälliga kalenderläge.
