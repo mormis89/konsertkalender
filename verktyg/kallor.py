@@ -536,6 +536,12 @@ def hamta_festivalsajter(regler, kal):
 
 
 
+def tickster_kod(url):
+    """Hämta evenemangskoden på samma sätt som statusanropet."""
+    m = re.search(r"tickster\.com/(?:[a-z]{2}/)?([a-z0-9]{10,})", url or "")
+    return m.group(1) if m else None
+
+
 def tickster_status(url):
     """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
 
@@ -543,10 +549,9 @@ def tickster_status(url):
     Ger "Slutsålt" när alla biljettsorter är slutsålda, "Få biljetter kvar" när Tickster
     skriver det, annars None."""
     import http.cookiejar
-    m = re.search(r"tickster\.com/(?:[a-z]{2}/)?([a-z0-9]{10,})", url or "")
-    if not m:
+    kod = tickster_kod(url)
+    if not kod:
         return None
-    kod = m.group(1)
     oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     oppnare.addheaders = [("User-Agent", UA_HTML), ("Accept-Language", "sv-SE")]
     try:

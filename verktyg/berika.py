@@ -5,7 +5,7 @@ import re
 import sys
 import unicodedata
 from grund import mat_steg, BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
-from kallor import festival_match, liknar, spelning_biljett, tickster_status
+from kallor import festival_match, liknar, spelning_biljett, tickster_kod, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
 from genre import genre_och_reserv, wikipedia_fakta
@@ -426,11 +426,34 @@ def cmd_status(_args):
                 and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt"]
 
     from concurrent.futures import ThreadPoolExecutor
-    # En länk kan förekomma flera gånger. Samma biljettstatus ska bara
-    # hämtas en gång; varje HTTP-anrop taktas gemensamt i grund.py.
-    lankar = list(dict.fromkeys(c["u"] for c in att_lasa))
+    # Återanvänd bara ett faktiskt statussvar. None kan även betyda nätfel,
+    # så senare länkvarianter måste då fortfarande få ett eget försök.
+    per_kod = {}
+    for url in dict.fromkeys(c["u"] for c in att_lasa):
+        per_kod.setdefault(tickster_kod(url) or url, []).append(url)
+
+    def las_varianter(lankar):
+        svar, lyckat, anrop, aterbruk = {}, None, 0, 0
+        for url in lankar:
+            if lyckat:
+                svar[url] = lyckat
+                aterbruk += 1
+            else:
+                svar[url] = tickster_status(url)
+                anrop += 1
+            if svar[url]:
+                lyckat = svar[url]
+        return svar, anrop, aterbruk
+
     with ThreadPoolExecutor(max_workers=3) as ex:
-        status = dict(zip(lankar, ex.map(tickster_status, lankar)))
+        resultat = list(ex.map(las_varianter, per_kod.values()))
+    status = {url: st for grupp, _, _ in resultat for url, st in grupp.items()}
+    anrop = sum(n for _, n, _ in resultat)
+    aterbruk = sum(n for _, _, n in resultat)
+    # None betyder både normalt svar utan status och fel; de kan inte skiljas här.
+    utan_status = sum(st is None for st in status.values())
+    print(f"Tickster: {len(per_kod)} koder/länkar, {anrop} kontroller, "
+          f"{aterbruk} återbrukade, {utan_status} utan statussvar (även möjliga fel)")
     for c in att_lasa:
         st = status[c["u"]]
         nyck = f"{c['a']}|{c['i']}"

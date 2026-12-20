@@ -9,6 +9,8 @@ GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/
 - Nästa: följ upp körtid och nya bokningar efter nästa dagskörning. Undvik ny Nortic-utredning utan konkret driftproblem. Kontrollera om testutkasten #187, #166 och #170 fortfarande behövs.
 - Uppdatera detta avsnitt kort i samma PR vid väsentliga beslut. Duplicera ingen historik som redan finns i GitHub, och gör inga separata statuscommits för ordinarie datakörningar. Ingen del av driften beror på denna fil eller på AI.
 
+- Nortic prioriterar nyupptäckta och ändrade länkar i halva kön, med fortsatt utrymme för äldre väntande. Tickster återanvänder endast erhållen status för samma evenemangskod; vid utebliven status prövas nästa länkvariant. Körtidsvinst återstår att mäta.
+
 ## Driftoptimeringar (aktiva beslut)
 - [#190](https://github.com/mormis89/konsertkalender/pull/190): MetalGigs cachar detaljresultat med listpostens hash (ny/ändrad eller minst 7 dagar gammal läses om); fallback vid ofullständig lista. Tickster-status dedupliceras per länk; gemensam hosttakt och Retry-After. SpotAPI-kandidater beräknas en gång; fyra parallella jobb och säker fallback kvar. Live Nation UK behåller festivalurval och full sidindelning; ETag-provet gav ingen tydlig tidsvinst. Byt inte HTTP-transport utan test av TLS, proxy, cookies, redirect och nycklar.
 - [#193](https://github.com/mormis89/konsertkalender/pull/193) och [#198](https://github.com/mormis89/konsertkalender/pull/198): Nortic använder tillåtna publika kategorier/sitemap/eventsidor, prioriterar relevanta poster utan att utesluta sitemap-kön. Konsertmarkerade poster/MusicEvent går vidare till befintligt urval; felkategoriserade festivaler kan saknas. Max 180 detaljanrop/150 s startbudget, minst 1 s paus enligt robots, avbrott och beständig Retry-After vid 403/429/503. Lastmod och kontrolltid cachas, omkontroll efter 30 dagar (7 utan lastmod) när budget räcker. Kallstart är ofullständig; kölogg är information, faktiska källfel larmas. Inga interna API:er eller nycklar. Källa/cache och MetalGigs-cache följer artifact-stegen i uppdatera.yml och sparas i repot; tillfällig kallor.json är ignorerad.
@@ -82,3 +84,4 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
 - Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic).
 - PR-text: börja med attributionsraderna som projektet kräver.
+

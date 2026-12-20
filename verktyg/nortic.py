@@ -178,6 +178,14 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
               and isinstance(p.get("events"), list)
               and all(isinstance(e, dict) and isinstance(e.get("datum"), str) for e in p["events"])}
     varningar = []
+    # En tidigare sitemap skiljer nyupptäckta länkar från den äldre kön.
+    # Saknas den (äldre cache), behandlas första körningen som baslinje.
+    snapshot = cache.get("sitemap_lankar")
+    snapshot = set(snapshot) if isinstance(snapshot, list) and all(
+        isinstance(u, str) and EVENT_URL.fullmatch(u) for u in snapshot) else None
+    nyposter = cache.get("nya_lankar", [])
+    nyposter = set(nyposter) if isinstance(nyposter, list) and all(
+        isinstance(u, str) and EVENT_URL.fullmatch(u) for u in nyposter) else set()
     kategorisidor = cache.get("kategorisidor", {})
     if not isinstance(kategorisidor, dict):
         kategorisidor = {}
@@ -193,6 +201,10 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
     def resultat():
         ut = [e for p in poster.values() for e in p["events"] if e["datum"] >= idag]
         ny = {"version": CACHE_VERSION, "poster": poster}
+        if snapshot is not None:
+            ny["sitemap_lankar"] = sorted(snapshot)
+        if nyposter:
+            ny["nya_lankar"] = sorted(nyposter)
         if kategorisidor:
             ny["kategorisidor"] = kategorisidor
         if vila_till > time.time():
@@ -246,6 +258,11 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
         # Varje URL finns kvar tills den faktiskt har kontrollerats. En halv
         # kvot går till de äldsta väntande för att gammal backlog inte ska svälta.
         poster = {u: p for u, p in poster.items() if u in karta}
+        aktuella = set(karta)
+        if snapshot is not None:
+            nyposter.update(aktuella - snapshot)
+        nyposter.intersection_update(aktuella)
+        snapshot = aktuella
         granska = []
         for u, mod in karta.items():
             p = poster.get(u, {})
@@ -311,7 +328,11 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
             finally:
                 paus = detaljpaus
             print(f"Nortic: {len(prioritet.intersection(granska))} väntande poster prioriterade via kategorier")
-        nya = sorted(granska, key=lambda u: (u in prioritet, karta[u]), reverse=True)
+        # Halva kön reserveras fortsatt för äldre väntande; nya och ändrade
+        # får företräde inom den andra halvan, även med tomma lastmod-värden.
+        nya = sorted(granska, key=lambda u: (
+            u in nyposter or (u in poster and poster[u].get("lastmod") != karta[u]),
+            u in prioritet, karta[u]), reverse=True)
         gamla = sorted(granska, key=lambda u: poster.get(u, {}).get("kontrollerad", ""), reverse=False)
         # Varva nyast ändrade med tidigare okontrollerade.
         ko = list(dict.fromkeys(u for par in zip(nya, gamla) for u in par))
@@ -326,6 +347,7 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
             try:
                 events = las_evenemang(las(url).decode("utf-8", "replace"), url)
                 poster[url] = {"lastmod": karta[url], "kontrollerad": idag, "events": events}
+                nyposter.discard(url)
             except Exception as e:
                 fel += 1
                 registrera_vila(e)
@@ -340,5 +362,6 @@ def hamta(cache, max_detaljer=MAX_DETALJER, max_sekunder=MAX_SEKUNDER):
             varningar.append(f"Nortic: {fel} detaljsidor kunde inte läsas")
         if kvar:
             print(f"Nortic: {kvar} poster väntar på kontroll (begränsad hämtning)")
-        print(f"Nortic: {len(karta)} länkar, {antal} detaljanrop, {len(poster)} cacheposter, {kvar} kvar")
+        print(f"Nortic: {len(karta)} länkar, {antal} detaljanrop, {len(poster)} cacheposter, "
+              f"{kvar} kvar, {fel} detaljfel, {time.monotonic() - start:.1f} s")
     return resultat()
