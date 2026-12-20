@@ -21,8 +21,26 @@
     #variant{min-width:0;flex:1;max-width:320px}
     #counter,#status,#description{color:#bec6d2;font-size:12px}
     #description{margin:0}
-    iframe{display:block;border:0;width:100%;flex:1;min-height:0;margin:auto;background:#1a1d22}
-    iframe.mobile{max-width:390px}
+    main{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+    main.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px 10px}
+    .pane{display:flex;flex-direction:column;min-width:0}
+    .pane[hidden],main:not(.split) .caption{display:none}
+    .caption{display:flex;gap:8px;align-items:center;height:48px}
+    .caption b{background:#eebd66;color:#19130a;border-radius:5px;padding:3px 7px}
+    #right b{background:#abcffa}
+    #primary-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    #reference{min-width:0;flex:1;max-width:320px}
+    .screen{position:relative;overflow:hidden;flex:1;min-height:0}
+    iframe{display:block;position:absolute;left:50%;transform-origin:top left;border:0;background:#1a1d22}
+    @media(max-width:720px){
+      main.split{grid-template-columns:minmax(0,1fr);padding:0 6px 6px;gap:0}
+      .caption{height:42px}
+      header button,header select{font-size:12px;padding:5px}
+      header .bar{gap:4px}
+      main.split .caption{font-size:12px}
+      header:has(#compare[aria-pressed=true]) .bar:last-child:has(#status:empty){display:none}
+      #size{max-width:135px}
+    }
     a{color:#ebc58b}
     #feedback-panel{position:fixed;right:12px;top:104px;width:min(350px,calc(100% - 24px));max-height:calc(100dvh - 120px);overflow:auto;background:#202733;border:1px solid #465162;border-radius:10px;padding:14px;box-shadow:0 12px 40px #0008;z-index:4}
     #feedback-panel[hidden]{display:none}
@@ -51,7 +69,13 @@
       </div>
       <button id="favorite" aria-label="Favorit" aria-pressed="false">☆</button>
       <button id="feedback" aria-expanded="false" aria-controls="feedback-panel">Feedback</button>
-      <button id="mobile" type="button" aria-pressed="false">Mobilvy</button>
+      <button id="compare" aria-pressed="false" aria-controls="right">Jämför</button>
+      <select id="size" aria-label="Skärmbredd för förhandsvisning">
+        <option value="auto">Automatisk</option>
+        <option value="1440">Dator · 1440 px</option>
+        <option value="820">Surfplatta · 820 px</option>
+        <option value="390">Mobil · 390 px</option>
+      </select>
       <button id="fullscreen" type="button" aria-pressed="false">Helskärm</button>
     </div>
     <div class="bar"><p id="description" class="grow"></p><span id="status" role="status">Laddar kalendern…</span><a href="../" target="_blank" rel="noopener">Original ↗</a></div>
@@ -63,11 +87,23 @@
     <small id="save-status">Sparas i den här webbläsaren.</small>
     <div class="bar"><button id="archive">Arkivera</button><button id="reject">Avvisa</button><button id="restore">Återställ</button></div>
   </section>
-  <iframe id="preview" title="Förhandsvisning av Riffkalendern" sandbox="allow-scripts"></iframe>
+  <main id="stage">
+    <section class="pane" aria-label="Vald design">
+      <div class="caption"><b>A</b><strong id="primary-name"></strong></div>
+      <div class="screen"><iframe id="preview" title="A – vald design" sandbox="allow-scripts"></iframe></div>
+    </section>
+    <section class="pane" id="right" aria-label="Referens" hidden>
+      <div class="caption"><b>B</b><select id="reference" aria-label="Jämför med"></select>
+        <button id="original">Original</button>
+        <button id="swap" aria-label="Byt plats på designerna" title="Byt plats för att ge feedback på B">⇄</button>
+      </div>
+      <div class="screen" id="secondary"></div>
+    </section>
+  </main>
   <script src="varianter.js"></script>
   <script>
     const $ = id => document.getElementById(id);
-    const f = $('preview'), s = $('variant'), status = $('status'), mobile = $('mobile');
+    const f = $('preview'), s = $('variant'), status = $('status');
     const storageKey = 'riffstudio.feedback.v2';
     let feedback = {};
     let storageOK = true;
@@ -105,7 +141,6 @@
       const m = meta(selected);
       $('favorite').textContent = m.favorite ? '★' : '☆';
       $('favorite').setAttribute('aria-pressed',String(m.favorite));
-      $('feedback-title').textContent = variants[selected][0];
       $('description').textContent = variants[selected][2] || (selected === 0 ? 'Produktionsdesign – oförändrad referens.' : 'Tidigare designförslag.');
       $('comment').value = m.comment;
       $('archive').disabled = selected === 0 || m.state === 'archived';
@@ -116,12 +151,20 @@
         button.setAttribute('aria-pressed',String(on));
       }
       if (!visible.length) toggleFeedback(false);
+      $('compare').disabled = !visible.length;
+      if (!visible.length) comparing = false;
+      $('primary-name').textContent = variants[selected][0];
+      $('feedback-title').textContent = (comparing ? 'A · ' : '') + variants[selected][0];
       if (visible.length) {
         const url = new URL(location.href);
         url.searchParams.set('variant', selected);
+        if (comparing) url.searchParams.set('compare', reference.value);
+        else url.searchParams.delete('compare');
+        if (size.value === 'auto') url.searchParams.delete('width');
+        else url.searchParams.set('width', size.value);
         history.replaceState(null, '', url);
       }
-      apply();
+      layout();
     }
     function move(delta) {
       if(visible.length < 2) return;
@@ -164,36 +207,86 @@
       $('fullscreen').setAttribute('aria-pressed',String(on));
       $('fullscreen').textContent=on?'Avsluta helskärm':'Helskärm';
     });
-    let ready = false, source = "", desktop = null;
-    // Originalappen bygger vissa startsidesdelar först vid sidladdning.
-    // Ladda om endast vid byte över dess 1000 px-brytpunkt, med samma cachade HTML.
-    new ResizeObserver(() => {
-      const next = f.clientWidth >= 1000;
-      if (desktop !== null && desktop !== next && source) {
-        ready = false;
-        f.srcdoc = source;
+    const size = $('size'), reference = $('reference');
+    const params = new URLSearchParams(location.search);
+    if ([...size.options].some(o => o.value === params.get('width'))) size.value = params.get('width');
+    variants.forEach(([name], i) => reference.add(new Option(name, i)));
+    let comparing = [...reference.options].some(o => o.value === params.get('compare'));
+    reference.value = comparing ? params.get('compare') : selected === 0 ? '11' : '0';
+    let source = '';
+    const primary = {frame:f};
+    let secondary = null;
+
+    // Skala efter layouten så att även halva fönstret får riktiga datorbrytpunkter.
+    function fit(view, index, width) {
+      const frame = view.frame, box = frame.parentElement;
+      if (!width || !box.clientWidth || !box.clientHeight) return;
+      const scale = Math.min(1, box.clientWidth / width);
+      frame.style.width = width + 'px';
+      frame.style.height = Math.ceil(box.clientHeight / scale) + 'px';
+      frame.style.transform = 'scale(' + scale + ') translateX(-50%)';
+      view.index = index;
+      const desktop = width >= 1000;
+      if (source && view.desktop !== desktop) {
+        view.desktop = desktop;
+        view.ready = false;
+        view.applied = null;
+        frame.srcdoc = source;
       }
-      desktop = next;
-    }).observe(f);
-    function apply() {
-      if (ready) f.contentWindow.postMessage({type:'designstudio-css', css:variants[selected][1]}, '*');
+      apply(view);
     }
-    s.addEventListener('change', () => { selected=Number(s.value);render(); });
-    render();
-    mobile.addEventListener('click', () => {
-      const on = f.classList.toggle('mobile');
-      mobile.setAttribute('aria-pressed', String(on));
-      mobile.textContent = on ? 'Datorvy' : 'Mobilvy';
-    });
+    function apply(view) {
+      if (!view.ready || view.applied === view.index) return;
+      view.frame.contentWindow.postMessage({type:'designstudio-css', css:variants[view.index][1]}, '*');
+      view.applied = view.index;
+    }
+    function layout() {
+      $('stage').classList.toggle('split', comparing);
+      $('compare').setAttribute('aria-pressed',String(comparing));
+      $('right').hidden = !comparing;
+      if (comparing && !secondary) {
+        const frame = document.createElement('iframe');
+        frame.title = 'B – referensdesign';
+        frame.setAttribute('sandbox','allow-scripts');
+        $('secondary').append(frame);
+        secondary = {frame};
+      } else if (!comparing && secondary) {
+        secondary.frame.remove();
+        secondary = null;
+      }
+      const width = Number(size.value) || $('stage').clientWidth;
+      fit(primary, selected, width);
+      if (secondary) fit(secondary, Number(reference.value), width);
+    }
+    const observer = new ResizeObserver(layout);
+    for (const box of document.querySelectorAll('.screen')) observer.observe(box);
+    s.onchange = () => { selected=Number(s.value);render(); };
+    size.onchange = reference.onchange = render;
+    $('compare').onclick = () => {
+      comparing = !comparing;
+      if (comparing && Number(reference.value) === selected) reference.value = selected === 0 ? '11' : '0';
+      render();
+    };
+    $('original').onclick = () => { reference.value = '0'; render(); };
+    $('swap').onclick = () => {
+      const next = Number(reference.value);
+      reference.value = String(selected);
+      selected = next;
+      if (!filtered(selected)) $('filter').value = 'all';
+      render();
+    };
     addEventListener('message', event => {
-      if (event.source !== f.contentWindow || event.origin !== 'null') return;
+      if (event.origin !== 'null') return;
+      const view = [primary,secondary].find(v => v && v.frame.contentWindow === event.source);
+      if (!view) return;
       if (event.data?.type === 'designstudio-key' && [-1,1].includes(event.data.delta)) move(event.data.delta);
       if (event.data?.type === 'designstudio-ready') {
-        ready = true;
+        view.ready = true;
         status.textContent = event.data.ok ? '' : 'Kalendern kunde inte renderas.';
-        apply();
+        apply(view);
       }
     });
+    render();
     async function init() {
       try {
         const base = new URL('../', location.href);
@@ -233,8 +326,7 @@
         `;
         doc.head.append(bridge);
         source = '<!doctype html>' + doc.documentElement.outerHTML;
-        desktop = f.clientWidth >= 1000;
-        f.srcdoc = source;
+        layout();
       } catch (error) {
         status.textContent = 'Kunde inte ladda kalendern: ' + error.message;
       }
