@@ -93,6 +93,22 @@ async function createOriginal() {
   $('source').srcdoc='';
   return result;
 }
+
+function colorHex(value){
+  const rgb=value.match(/\d+/g);return rgb&&rgb.length>=3?'#'+rgb.slice(0,3).map(v=>Number(v).toString(16).padStart(2,'0')).join(''):'#000000';
+}
+function readQuickControls(){
+  const doc=editor?.Canvas.getDocument();if(!doc)return;
+  const win=doc.defaultView, menu=doc.querySelector('#srchb'),tour=doc.querySelector('.tur'),card=doc.querySelector('.ld-cc small'),tag=doc.querySelector('.ld-tag');
+  if(menu){const pseudo=win.getComputedStyle(menu,'::before');const value=pseudo.content!=='none'?pseudo.backgroundColor:win.getComputedStyle(menu).backgroundColor;$('menu-color').value=colorHex(value);}
+  if(tour)$('tour-color').value=colorHex(win.getComputedStyle(tour).color);
+  if(card)$('card-size').value=Math.round(parseFloat(win.getComputedStyle(card).fontSize));
+  if(tag){$('new-color').value=colorHex(win.getComputedStyle(tag).backgroundColor);$('new-text-color').value=colorHex(win.getComputedStyle(tag).color);}
+}
+function quickRule(selectors,style){
+  editor.Css.setRule(selectors,style,{addStyles:true});
+  status('Ändringen gäller den valda vyn. Välj Spara lokalt för att behålla den.');
+}
 function measureCanvas(){
   const doc=editor?.Canvas.getDocument();
   if(!doc)return;
@@ -121,7 +137,7 @@ function setDevice() {
   }
   editor.setDevice(next);
   zoomCanvas();
-  setTimeout(measureCanvas,350);
+  setTimeout(()=>{measureCanvas();readQuickControls();},350);
 }
 function resetEditor() {
   projects={};
@@ -177,6 +193,22 @@ async function init(){
     status('Separata utkast per skärmstorlek · 20 konsert­rader · Klicka på ett element för att redigera.');
   }catch(error){status(error.message+' Ladda om sidan för att försöka igen.');}
 }
+
+$('menu-color').addEventListener('input',e=>{
+  const color=e.target.value;
+  editor.Css.setRule('#srchb',{'background-color':color+' !important'},{atRuleType:'media',atRuleParams:'(max-width: 1199px)',addStyles:true});
+  quickRule('#srchb::before',{'background-color':color+' !important'});
+});
+$('tour-color').addEventListener('input',e=>quickRule('.tur',{'color':e.target.value+' !important'}));
+$('card-size').addEventListener('change',e=>{
+  const size=Number(e.target.value);if(!Number.isFinite(size)||size<8||size>72)return;
+  quickRule('.ld-cc b, .ld-cc small',{'font-size':size+'px !important'});
+});
+$('card-font').addEventListener('change',e=>{
+  if(e.target.value)quickRule('.ld-cc, .ld-cc b, .ld-cc small',{'font-family':e.target.value+' !important'});
+});
+$('new-color').addEventListener('input',e=>quickRule('.ld-tag',{'background-color':e.target.value+' !important'}));
+$('new-text-color').addEventListener('input',e=>quickRule('.ld-tag',{'color':e.target.value+' !important'}));
 addEventListener('resize',zoomCanvas);
 document.querySelectorAll('[data-panel]').forEach(button=>button.onclick=()=>{
   document.querySelectorAll('[data-panel]').forEach(b=>{b.setAttribute('aria-pressed',String(b===button));$(b.dataset.panel).hidden=b!==button;});

@@ -32,6 +32,28 @@ const server=createServer((req,res)=>{
     assert(await canvas.locator('#dt .ld-hero').count()>0,'Desktop hero');
     assert(await canvas.locator('#srchb .brand').count()>0,'Desktop navigation');
     assert.equal(await canvas.locator('script,[onclick]').count(),0);
+    assert(await canvas.locator('#dt .ld-tag').count()>0,'NY-märkning finns');
+    await page.locator('#menu-color').fill('#126543');
+    assert.equal(await canvas.locator('#srchb').evaluate(el=>getComputedStyle(el,'::before').backgroundColor),'rgb(18, 101, 67)');
+    await page.locator('#tour-color').fill('#136897');
+    assert.equal(await canvas.locator('.tur').first().evaluate(el=>getComputedStyle(el).color),'rgb(19, 104, 151)');
+    await page.locator('#card-size').fill('24');
+    await page.locator('#card-size').dispatchEvent('change');
+    assert.equal(await canvas.locator('#dt .ld-cc small').first().evaluate(el=>getComputedStyle(el).fontSize),'24px');
+    await page.selectOption('#card-font','Georgia, serif');
+    assert((await canvas.locator('#dt .ld-cc small').first().evaluate(el=>getComputedStyle(el).fontFamily)).includes('Georgia'));
+    await page.locator('#new-color').fill('#428651');
+    assert.equal(await canvas.locator('#dt .ld-tag').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(66, 134, 81)');
+    await page.locator('#new-text-color').fill('#123456');
+    assert.equal(await canvas.locator('#dt .ld-tag').first().evaluate(el=>getComputedStyle(el).color),'rgb(18, 52, 86)');
+    // Ett kort i ett nytt block ska behålla sitt textutseende.
+    await page.evaluate(()=>{
+      const wrapper=editor.getWrapper(),card=wrapper.find('#dt .ld-cc')[0],block=wrapper.append({tagName:'section'})[0];
+      block.append(card);
+    });
+    assert.equal(await canvas.locator('section .ld-cc small').first().evaluate(el=>getComputedStyle(el).fontSize),'24px');
+    assert((await canvas.locator('section .ld-cc small').first().evaluate(el=>getComputedStyle(el).fontFamily)).includes('Georgia'));
+
     await page.evaluate(()=>{localStorage.setItem('fav','original-test');editor.select(editor.getWrapper().find('h1')[0]);editor.getSelected().addStyle({color:'rgb(12, 144, 99)'});});
     assert.equal(await canvas.locator('h1').evaluate(el=>getComputedStyle(el).color),'rgb(12, 144, 99)');
     await page.click('#undo');
@@ -57,11 +79,17 @@ const server=createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('importerat'));
     await page.reload();
     await page.waitForFunction(()=>!document.querySelector('#save').disabled,{},{timeout:45000});
+    assert.equal(await canvas.locator('#srchb').evaluate(el=>getComputedStyle(el,'::before').backgroundColor),'rgb(18, 101, 67)');
+    assert.equal(await canvas.locator('section .ld-cc small').first().evaluate(el=>getComputedStyle(el).fontSize),'24px');
     assert.equal(await canvas.locator('h1').evaluate(el=>getComputedStyle(el).color),'rgb(12, 144, 99)');
     await page.selectOption('#lab-device','Mobil');
     await page.waitForFunction(()=>document.querySelector('.gjs-frame').clientWidth===390);
     await canvas.locator('#land .ld-hero').waitFor({state:'visible'});
     assert(await canvas.locator('header .brand').count()>0,'Mobile navigation');
+    await page.locator('#menu-color').fill('#543210');
+    assert.equal(await canvas.locator('#srchb').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(84, 50, 16)');
+    await page.locator('#new-color').fill('#653421');
+    assert.equal(await canvas.locator('#land .ld-tag').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(101, 52, 33)');
     await page.click('[data-panel=blocks]');
     assert(await page.locator('#blocks').getByText('Sektion').isVisible());
     await page.click('[data-panel=layers]');
