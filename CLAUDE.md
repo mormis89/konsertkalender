@@ -4,9 +4,9 @@ Sajt: https://mormis89.github.io/konsertkalender/ . Svenska i kod, kommentarer o
 
 ## Projektstatus (kort)
 GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/konsertkalender/pulls), [Actions](https://github.com/mormis89/konsertkalender/actions), [main-historiken](https://github.com/mormis89/konsertkalender/commits/main/).
-- Senast verifierad fullkörning: [50496564559](https://github.com/mormis89/konsertkalender/actions/runs/50496564559), publicerad, ca 12 min 25 s (före #197).
-- Pågående/nyligen: #190 (HTTP/cache, delad SpotAPI-kandidatlista), #193 (Nortic med beständig cache), #197 (genreoptimering, Wikidata-budget). Nortic: prioriterar publika listor vid stor kö; sidindelning kan ge upprepade sidor, kontrollen stoppar dem.
-- Nästa: följ upp körtid och nya bokningar efter nästa dagskörning. Undvik ny Nortic-utredning utan konkret driftproblem. Kontrollera om testutkasten #187, #166 och #170 fortfarande behövs.
+- Senast verifierad fullkörning: [50585014024](https://github.com/mormis89/konsertkalender/actions/runs/50585014024), 9 min 44 s, före dessa ändringar.
+- Beslut 2026-12-20: Nortic avstängd i ordinarie hämtning; kod och cache finns kvar. Spotify-lyssnare avgör popularitet, inga Deezer-fans som reserv i konserturvalet. Arena- och supportundantag kvar; okända siffror prövas igen. Deezer kan fortfarande användas för metadata.
+- Tickster återanvänder verifierade kontroller per kod med 1/3/7 dagars intervall efter konsertdatum; fel cachas inte som framgång. Beständig tickster_cache.json sparas via ordinarie git-steg. Jämför tider och nya kandidater efter nästa dagskörning.
 - Uppdatera detta avsnitt kort i samma PR vid väsentliga beslut. Duplicera ingen historik som redan finns i GitHub, och gör inga separata statuscommits för ordinarie datakörningar. Ingen del av driften beror på denna fil eller på AI.
 
 ## Driftoptimeringar (aktiva beslut)
