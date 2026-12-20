@@ -1,17 +1,12 @@
-# Konsertrapport 2026-12-19
+# Konsertrapport 2026-12-20
 
-Källor hämtade 2026-12-19T14:07. 2176 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 149 dubbletter mellan källor slogs ihop, 517 finns redan i kalendern, 233 har under 80 000 lyssnare på alla band och 116 är små band enligt Deezer.
+Källor hämtade 2026-12-20T05:18. 2281 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 153 dubbletter mellan källor slogs ihop, 521 finns redan i kalendern, 233 har under 80 000 lyssnare på alla band och 116 är små band enligt Deezer.
 
-**Fel vid hämtning:** Nortic: 2210 poster väntar på kontroll (begränsad hämtning)
-
-## Nya konserter som klarar gränsen (4)
+## Nya konserter som klarar gränsen (1)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-03-19 | Smash Into Pieces | Arboga | Medborgarhuset | 1 016 484 | Till salu | spelning.se |
-| K2 | 2027-03-20 | Smash Into Pieces | Finspång | Stora Salongen | 1 016 484 | Till salu | spelning.se |
-| K3 | 2027-03-21 | Smash Into Pieces | Sala | Folkets Park Sala | 1 016 484 | Till salu | spelning.se |
-| K4 | 2027-04-02 | Korslagda | Uppsala | Katalin And All That Jazz | 328 351 | Till salu | metalgigs.se |
+| K1 | 2027-10-08 | Smokie | Jönköping Konsert & Kongress | Hammarskjöldsalen | 1 813 426 | Till salu | nortic.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
@@ -24,27 +19,24 @@ Banden hittades varken på Spotify eller Deezer. Ta med dem som verkar vara rock
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 48 | 40 | 0 |
+| allthingslive.se | 232 | 188 | 0 |
+| billetto.se | 47 | 39 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 125 | 100 | 0 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 106 | 97 | 0 |
 | livenation.se | 124 | 42 | 0 |
-| metalgigs.se | 72 | 29 | 1 |
-| nortic.se | 27 | 26 | 0 |
-| spelning.se | 1418 | 1254 | 3 |
+| metalgigs.se | 72 | 29 | 0 |
+| nortic.se | 136 | 130 | 1 |
+| spelning.se | 1420 | 1253 | 0 |
 | vega.dk | 45 | 37 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 940; redan i kalendern 517; under 80 000 lyssnare på alla band 233; ingen rock/metal-genre i källan 206; litet band enligt Deezer 116; uteslutet band 85; tribute/cover 38; hoppad av Tim 37
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 940; redan i kalendern 521; ingen rock/metal-genre i källan 310; under 80 000 lyssnare på alla band 233; litet band enligt Deezer 116; uteslutet band 85; tribute/cover 38; hoppad av Tim 37
 
 
-## Körning 2026-12-19T14:12
+## Körning 2026-12-20T05:24
 
-Inlagda automatiskt: 4. Festivalspelningar som hoppades över: 0.
-- 2027-03-19 Smash Into Pieces, Arboga (Medborgarhuset)
-- 2027-03-20 Smash Into Pieces, Finspång (Stora Salongen)
-- 2027-03-21 Smash Into Pieces, Sala (Folkets Park Sala)
-- 2027-04-02 Korslagda, Uppsala (Katalin And All That Jazz)
+Inlagda automatiskt: 1. Festivalspelningar som hoppades över: 0.
+- 2027-10-08 Smokie, Jönköping Konsert & Kongress (Hammarskjöldsalen)
 Nya festivaler: inga. Utökad line-up: ingen.
