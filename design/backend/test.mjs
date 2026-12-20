@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+const env={CLIENT_ID:'mock',CLIENT_SECRET:'mock-secret',SESSION_KEY:Buffer.alloc(32,7).toString('base64url'),OWNER_LOGIN:'mormis89',FEEDBACK_ISSUE:'999'};
+const base='https://studio-test.example', origin='https://mormis89.github.io';
+const nonce='00000000-0000-4000-8000-000000000001';
+let login='mormis89', writes=0, fail=false;
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async (url,options)=>{
+  if(url.endsWith('/access_token'))return Response.json({access_token:'not-a-real-token',expires_in:3600});
+  assert.equal(options.headers.Authorization,'Bearer not-a-real-token');
+  if(url.endsWith('/user'))return Response.json({login});
+  assert.equal(url,'https://api.github.com/repos/mormis89/konsertkalender/issues/999/comments');
+  writes++;
+  const body=JSON.parse(options.body).body;
+  assert.ok(body.includes('\\u0060'));
+  assert.ok(!body.includes('not-a-real-token'));
+  return fail?new Response('',{status:500}):Response.json({html_url:'https://github.com/mormis89/konsertkalender/issues/999#issuecomment-1'});
+};
+try{
+  const req=(path,options)=>worker.fetch(new Request(base+path,options),env);
+  const auth=await req('/login?nonce='+nonce);
+  assert.equal(auth.status,302);
+  const state=new URL(auth.headers.get('Location')).searchParams.get('state');
+  assert.equal((await req('/callback?code=mock&state=bad')).status,400);
+  login='another';
+  assert.equal((await req('/callback?code=mock&state='+encodeURIComponent(state))).status,403);
+  login='mormis89';
+  const callback=await req('/callback?code=mock&state='+encodeURIComponent(state));
+  assert.equal(callback.status,303);
+  const target=new URL(callback.headers.get('Location'));
+  assert.equal(target.origin,origin);
+  assert.ok(!target.href.includes('not-a-real-token'));
+  const session=new URLSearchParams(target.hash.slice(1)).get('riffstudio-session');
+  const feedback={version:2,feedback:{11:{state:'active',rating:5,favorite:true,comment:'Test ```',points:[]}}};
+  const post=(token,originArg=origin,data=feedback)=>req('/feedback',{method:'POST',headers:{Origin:originArg,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  assert.equal((await post(session,'https://other.example')).status,403);
+  assert.equal((await post('bad')).status,401);
+  assert.equal((await post(session,origin,{bad:true})).status,400);
+  assert.equal(writes,0);
+  assert.equal((await post(session)).status,200);
+  assert.equal(writes,1);
+  fail=true;
+  assert.equal((await post(session)).status,502);
+  console.log('OK: autentisering, ägarvalidering, ursprung, validering, krypterad session och GitHub-fel.');
+}finally{globalThis.fetch=originalFetch;}
