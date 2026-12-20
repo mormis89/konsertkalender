@@ -83,3 +83,7 @@ namn på synliga kontroller och alt-attribut. Den visar även DOM-storlek,
 CSS-överlagring och observerad frameladdtid i A/B. Inte en fullständig
 WCAG-granskning eller ett reproducerbart prestandabenchmark; nät och cache
 kan skilja sig. Inga extra runtime-beroenden eller ändringar av produktion.
+
+### Redigerbar originalkopia
+
+Original 0 är fortsatt skyddad. Redigera kopia skapar en lokal variant med bas 0, öppnar redigeraren och lämnar produktionsdesignen oförändrad. Kopian kan återställas och sparas som en ny variant.
