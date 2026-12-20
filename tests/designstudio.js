@@ -45,6 +45,7 @@ const server = createServer((req,res) => {
       if(mobile) {
         await page.setViewportSize({width:390,height:844});
         await page.click("#mobile");
+        await frame.locator("#land .ld-hero").waitFor();
       }
       for(let i=0;i<11;i++) {
         await page.selectOption("#variant",String(i));
