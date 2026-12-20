@@ -2,7 +2,8 @@
 import re
 import sys
 from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
-from kallor import KALLHALSA, spelning_biljett, tickster_kod
+from kallor import KALLHALSA, spelning_biljett
+from kvalitet import event_id, samma_event, ortnyckel, SALUHALLEN
 from bandinfo import band_db, band_lyssnare, spotapi, spotapi_band
 
 
@@ -65,7 +66,6 @@ def basta_biljett(grupp):
     return None
 
 
-SALUHALLEN = "Slagthuset – Saluhallen"
 
 
 def saluhallen_namn(arena, ort):
@@ -75,57 +75,15 @@ def saluhallen_namn(arena, ort):
     return arena
 
 
-def saluhallen_biljett(url):
-    # Publika Tickster-eventsidor och direktlänkar använder samma evenemangskod.
-    m = re.match(r"https://(?:www\.)?tickster\.com/[a-z]{2}/[a-z]{2}/events/([a-z0-9]{10,})(?:/|$)", url or "")
-    return m.group(1) if m else tickster_kod(url)
-
-
 def samma_arena(a, b, ort, lank_a=None, lank_b=None):
     a, b = saluhallen_namn(a, ort), saluhallen_namn(b, ort)
-    if not a or not b or norm(a) == norm(b):
-        return True
-    if norm(ort) == "malmo" and {norm(a), norm(b)} == {"slagthuset", norm(SALUHALLEN)}:
-        kod = saluhallen_biljett(lank_a)
-        return bool(kod and kod == saluhallen_biljett(lank_b))
-    return False
-
-
-def rensa_saluhallen(kal):
-    """Rätta befintliga poster endast vid samma band, datum, ort och Tickster-kod."""
-    ut, grupper = [], {}
-    for c in kal["C"]:
-        arena = saluhallen_namn(c.get("v"), c.get("c"))
-        if norm(c.get("c")) != "malmo" or norm(arena) not in {"slagthuset", norm(SALUHALLEN)}:
-            ut.append(c)
-            continue
-        c = dict(c, v=arena)
-        kod = saluhallen_biljett(c.get("u"))
-        if not kod:
-            ut.append(c)
-            continue
-        nyckel = (norm(c["a"]), c["i"], kod)
-        if nyckel not in grupper:
-            grupper[nyckel] = c
-            ut.append(c)
-            continue
-        bas = grupper[nyckel]
-        if arena == SALUHALLEN:
-            bas["v"] = arena
-        bas["ad"] = min(bas["ad"], c["ad"])
-        band = unika([b for x in (bas, c) for b in re.split(r"\s*,\s*", x.get("s", "")) if b])
-        if band:
-            bas["s"] = ", ".join(band)
-        for k, v in c.items():
-            if k not in bas:
-                bas[k] = v
-    kal["C"] = ut
-    vp = kal.setdefault("VP", {})
-    # Saluhallen ligger i Slagthuset, vars befintliga kartpunkt är i Malmö.
-    if vp.get("Slagthuset|Malmö"):
-        vp[f"{SALUHALLEN}|Malmö"] = vp["Slagthuset|Malmö"]
-        for alias in ("Saluhallen", "Slagthuset Saluhallen"):
-            vp.pop(f"{alias}|Malmö", None)
+    x, y = event_id(lank_a), event_id(lank_b)
+    if x and y:
+        if x == y:
+            return True
+        if x[0] == y[0]:
+            return False  # två olika ID:n hos samma säljare kan vara separata föreställningar
+    return not a or not b or norm(a) == norm(b)
 
 
 def sla_ihop(evenemang):
@@ -139,9 +97,11 @@ def sla_ihop(evenemang):
             continue
         sedda.add((e["kalla"], e["kalla_id"]))
         e = {**e, "arena": saluhallen_namn(e.get("arena"), e.get("stad"))}
-        lista = per_dag.setdefault((e["datum"], norm(e.get("stad"))), [])
+        lista = per_dag.setdefault((e["datum"], norm(e.get("land")), ortnyckel(e.get("stad"), e.get("arena"))), [])
         for g in lista:
-            if (g[0]["kalla"] != e["kalla"] and samma_band(g[0]["band"][0], e["band"][0])
+            if ((g[0]["kalla"] != e["kalla"] or samma_event(g[0].get("biljett") or g[0].get("lank"),
+                                                               e.get("biljett") or e.get("lank")))
+                    and samma_band(g[0]["band"][0], e["band"][0])
                     and samma_arena(g[0].get("arena"), e.get("arena"), e.get("stad"),
                                     g[0].get("biljett") or g[0].get("lank"), e.get("biljett") or e.get("lank"))):
                 g.append(e)
@@ -249,7 +209,8 @@ def cmd_rapport(args):
     for e in sla_ihop(x for x in k["evenemang"]
                       if x["land"] in regler["lander"] and fran <= x["datum"] <= till):
         sammanslagna += len(e["kallor"]) - 1
-        nk = (nyckel(e["band"][0], e["datum"]), norm(stad(e["stad"])), norm(e.get("arena")))
+        nk = (nyckel(e["band"][0], e["datum"]), norm(stad(e["stad"])), norm(e.get("arena")),
+              event_id(e.get("biljett") or e.get("lank")))
         if nk not in grupper or KALLRANG.get(e["kalla"], 9) < KALLRANG.get(grupper[nk]["kalla"], 9):
             grupper[nk] = e
     kal_per_dag = {}
@@ -270,7 +231,8 @@ def cmd_rapport(args):
 
     for key, e in sorted(grupper.items(), key=lambda kv: kv[1]["datum"]):
         if any(
-            norm(stad(c["c"])) == norm(stad(e["stad"]))
+            (not c.get("co") or norm(c.get("co")) == norm(e.get("land")))
+            and ortnyckel(c["c"], c.get("v")) == ortnyckel(e["stad"], e.get("arena"))
             and samma_arena(c.get("v"), e.get("arena"), e.get("stad"), c.get("u"), e.get("biljett") or e.get("lank"))
             and any(samma_band(b, e["band"][0]) for b in [c["a"]] + re.split(r"\s*,\s*", c.get("s", "")) if b)
             for c in kal_per_dag.get(e["datum"], [])

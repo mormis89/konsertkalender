@@ -19,6 +19,8 @@ TESTER = {
     "kallsvar": (PYTHON, "tests/test_kallsvar.py"),
     "nat": (PYTHON, "tests/test_nat.py"),
     "urval": (PYTHON, "tests/test_urval.py"),
+    "kvalitet": (PYTHON, "tests/test_kvalitet.py"),
+    "datavalidering": (PYTHON, "tests/test_validera_data.py"),
     "spotapi": (PYTHON, "tests/test_spotapi_delning.py"),
     "genre": (PYTHON, "tests/test_genre.py"),
     "genretax": (PYTHON, "verktyg/genre_filter.py", "--check"),
@@ -29,7 +31,7 @@ TESTER = {
     "actionlint": ("actionlint",),
     "roktest": ("node", "tests/smoke.js"),
 }
-PYTESTER = {"kallsvar", "nat", "urval", "spotapi", "genre"}
+PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre"}
 
 
 def valj(filer):
@@ -55,6 +57,8 @@ def valj(filer):
             valda.update({"genre", "urval", "spotapi"})
         elif fil in {"verktyg/spotapi_hamta.py", "verktyg/spotapi_ihop.py"}:
             valda.update({"spotapi", "urval"})
+        elif fil in {"verktyg/kvalitet.py", "verktyg/kvalitetsfixar.json", "verktyg/validera_data.py"}:
+            valda.update({"kvalitet", "urval", "datavalidering"})
         elif fil in {"verktyg/rapport.py", "verktyg/auto.py", "verktyg/berika.py"}:
             valda.update({"urval", "genre", "spotapi"})
         elif fil in {"verktyg/bygg.py", "verktyg/bygg_artifact.py", "verktyg/konsert.py"}:
