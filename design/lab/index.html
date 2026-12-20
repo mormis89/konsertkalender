@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riffkalendern · Design Lab</title>
+<link rel="stylesheet" href="grapes.min.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="grapes.min.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header class="toolbar">
+  <div class="brand"><strong>RIFF<span>KALENDERN</span></strong><small>Design Lab · GrapesJS</small></div>
+  <div class="actions">
+    <select id="lab-device" aria-label="Skärmstorlek"><option value="Dator">Dator</option><option value="Surfplatta">Surfplatta</option><option value="Mobil">Mobil</option></select>
+    <button id="undo" disabled>Ångra</button><button id="redo" disabled>Gör om</button>
+    <button id="preview" disabled>Testvy: original</button>
+    <button id="save" disabled>Spara lokalt</button><button id="export" disabled>Exportera</button>
+    <button id="reset">Ny originalkopia</button>
+    <a href="../design/">Ordinarie studio ↗</a>
+  </div>
+</header>
+<div class="notice"><span id="status" role="status">Läser in originaldesignen…</span><span>Endast lokal kopia · Ingen publicering</span></div>
+<div class="workspace"><div id="gjs"></div><aside class="inspector">
+  <div class="tabs" role="group" aria-label="Redigeringsverktyg">
+    <button data-panel="styles" aria-pressed="true">Stil</button><button data-panel="layers" aria-pressed="false">Lager</button><button data-panel="blocks" aria-pressed="false">Block</button>
+  </div>
+  <div class="inspector-content" id="styles"></div><div class="inspector-content" id="layers" hidden></div><div class="inspector-content" id="blocks" hidden></div>
+</aside></div>
+<div id="test-view" hidden><div class="test-toolbar"><strong>Interaktivt original – utan strukturändringar från redigeraren</strong><button id="close-preview">Tillbaka till redigering</button></div><iframe title="Interaktiv originalkopia" id="live" sandbox="allow-scripts"></iframe></div>
+<iframe id="source" title="Källa för designkopian" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"></iframe>
+</body></html>

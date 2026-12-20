@@ -87,3 +87,23 @@ kan skilja sig. Inga extra runtime-beroenden eller ändringar av produktion.
 ### Redigerbar originalkopia
 
 Original 0 är fortsatt skyddad. Redigera kopia skapar en lokal variant med bas 0, öppnar redigeraren och lämnar produktionsdesignen oförändrad. Kopian kan återställas och sparas som en ny variant.
+
+### Separat experiment – Design Lab (GrapesJS)
+
+Tim vill pröva en färdig visuell redigerare innan Studio byggs vidare.
+Labbet publiceras på `/design-lab/` utan att ersätta `/design/` eller
+produktionssajten. Källfiler finns under design/lab/. Originalets kalender
+renderas i en separat sandbox och blir en statisk, redigerbar kopia med samma
+artistbilder och CSS (de första 20 konsertraderna för snabb redigering; testvyn har full kalender). Dator, surfplatta och mobil har egna utkast eftersom
+originalets JavaScript flyttar komponenter vid olika brytpunkter. Lokal
+lagring och export (projektdata, HTML och CSS för aktiv vy) skriver aldrig till
+GitHub. Testvyn kör originalets kalenderfunktioner isolerat; struktur- och
+stiländringar i editorn överförs inte dit eller till produktion. Ingen import
+av godtycklig HTML eller JavaScript. Labbet är ett experiment, inte en ersättare
+för nuvarande Studio eller en färdig publiceringsprocess.
+
+GrapesJS Core 0.23.9 (BSD-3-Clause), oförändrade gzip-komprimerade
+distributionsfiler och licens från npm-paketet. `publicera.sh` packar upp dem
+lokalt vid Pages-publicering; ingen npm-installation, CDN, extern
+redigerartjänst eller ny datainsamling krävs. Båda publiceringsflödena kopierar
+labbet som separat, icke driftkritisk katalog. Test: `node tests/designlab.js`.

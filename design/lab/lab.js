@@ -1,0 +1,192 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const base = new URL('../', location.href);
+const key = 'riffstudio.grapeslab.v1';
+const widths = {Dator:1440, Surfplatta:820, Mobil:390};
+let editor, sourceHtml, busy = false, original = {}, projects = {}, activeDevice = "Dator";
+const status = text => $('status').textContent = text;
+
+// Kör bara den befintliga kalenderkoden i en ogenomskinlig sandbox, aldrig i editorn.
+function bridge() {
+  const values = new Map();
+  Object.defineProperty(window, 'localStorage', {value:{
+    getItem:k=>values.has(String(k))?values.get(String(k)):null,
+    setItem:(k,v)=>values.set(String(k),String(v)),removeItem:k=>values.delete(String(k)),clear:()=>values.clear()
+  }});
+  window.open = () => null;
+  document.addEventListener('click', e => { if(e.target.closest('a')) e.preventDefault(); }, true);
+  document.addEventListener('submit', e => e.preventDefault(), true);
+  function sendSnapshot(){
+    const token=document.documentElement.dataset.labToken;
+    if(token)parent.postMessage({type:'lab-snapshot',token,html:document.body.innerHTML},'*');
+  }
+  addEventListener('DOMContentLoaded',sendSnapshot,{once:true});
+}
+async function loadSource() {
+  if(sourceHtml) return sourceHtml;
+  const response = await fetch(new URL('index.html',base));
+  if(!response.ok) throw Error('Originalet kunde inte hämtas ('+response.status+')');
+  const doc = new DOMParser().parseFromString(await response.text(),'text/html');
+  const baseTag = doc.createElement('base');baseTag.href=base.href;doc.head.prepend(baseTag);
+  const script=doc.createElement('script');script.textContent='('+bridge.toString()+')();';doc.head.append(script);
+  sourceHtml='<!doctype html>'+doc.documentElement.outerHTML;
+  return sourceHtml;
+}
+function snapshot(width) {
+  return new Promise((resolve,reject) => {
+    const frame=$('source'), token=crypto.randomUUID();
+    let timer;
+    function cleanup(){clearTimeout(timer);removeEventListener('message',receive);}
+    function receive(e){
+      if(e.source!==frame.contentWindow||e.data?.type!=='lab-snapshot'||e.data.token!==token||typeof e.data.html!=='string')return;
+      cleanup();resolve(e.data.html);
+    }
+    timer=setTimeout(()=>{cleanup();reject(Error('Originalets förhandsvisning svarade inte.'));},20000);
+    addEventListener('message',receive);
+    frame.style.width=width+'px';frame.srcdoc=sourceHtml.replace('<html ', '<html data-lab-token="'+token+'" ');
+  });
+}
+// Ta endast statisk markup från den betrodda originalkällan. Inga skript, länkar,
+// formuläråtgärder eller GrapesJS-attribut får följa med till den redigerbara ramen.
+function clean(html) {
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('script,iframe,object,embed,link,meta,base,style,foreignObject,animate,set').forEach(el=>el.remove());
+  for(const el of doc.body.querySelectorAll('*')){
+    for(const attr of [...el.attributes]){
+      const k=attr.name.toLowerCase();
+      if(k.startsWith('on')||k.startsWith('data-gjs')||['srcdoc','action','formaction','autofocus','target','ping','srcset','href','xlink:href'].includes(k))el.removeAttribute(attr.name);
+      else if(k==='style'){
+        el.setAttribute(attr.name,attr.value.replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi,(_,quote,value)=>{
+          try{const u=new URL(value,base);if(!['http:','https:'].includes(u.protocol))throw Error();return 'url("'+u.href.replace(/"/g,'%22')+'")';}
+          catch{return 'none';}
+        }));
+      }
+      else if(k==='src'||k==='poster'){
+        try{const u=new URL(attr.value,base);if(!['http:','https:'].includes(u.protocol))throw Error();el.setAttribute(attr.name,u.href);}
+        catch{el.removeAttribute(attr.name);}
+      }
+    }
+  }
+  // Ett representativt urval håller GrapesJS komponentträd och historik snabba.
+  // Interaktiv testvy använder fortfarande hela den ordinarie kalenderlistan.
+  [...doc.querySelectorAll('#out .r')].slice(20).forEach(row=>{
+    if(row.nextElementSibling?.classList.contains('x'))row.nextElementSibling.remove();
+    row.remove();
+  });
+  for(const group of doc.querySelectorAll('#out .mg'))if(!group.querySelector('.r')){
+    if(group.previousElementSibling?.classList.contains('mh'))group.previousElementSibling.remove();
+    group.remove();
+  }
+  doc.querySelector('#out #more')?.remove();
+  return doc;
+}
+async function createOriginal() {
+  await loadSource();
+  const result={};
+  for(const [device,width] of Object.entries(widths)){
+    const doc=clean(await snapshot(width));
+    if(!doc.querySelector('#out .r')||!doc.querySelector(device==='Dator'?'#dt .ld-hero':'#land .ld-hero'))throw Error('Kalenderns innehåll kunde inte läsas in för '+device+'.');
+    result[device]=doc.body.innerHTML;
+  }
+  $('source').srcdoc='';
+  return result;
+}
+function measureCanvas(){
+  const doc=editor?.Canvas.getDocument();
+  if(!doc)return;
+  const ms=doc.querySelector('.ms'),search=doc.querySelector('#srchb'),count=doc.querySelector('#cntw');
+  if(ms&&search&&count){
+    const root=doc.documentElement.style;
+    root.setProperty('--dtt',Math.round(ms.getBoundingClientRect().top+doc.defaultView.scrollY)+'px');
+    root.setProperty('--sh',search.offsetHeight+'px');
+    root.setProperty('--sh2',(search.offsetHeight+(activeDevice==='Dator'?0:count.offsetHeight))+'px');
+  }
+}
+function zoomCanvas(){
+  if(!editor)return;
+  editor.Canvas.setZoom(Math.min(100,Math.floor(($('gjs').clientWidth-100)/widths[activeDevice]*100)));
+}
+function setDevice() {
+  const next=$('lab-device').value;
+  $('live').style.width=widths[next]+'px';
+  if(!editor)return;
+  if(next!==activeDevice){
+    projects[activeDevice]=editor.getProjectData();
+    activeDevice=next;
+    if(projects[next])editor.loadProjectData(projects[next]);
+    else{editor.setComponents(original[next]);editor.setStyle('');}
+    editor.UndoManager.clear();
+  }
+  editor.setDevice(next);
+  zoomCanvas();
+  setTimeout(measureCanvas,350);
+}
+function resetEditor() {
+  projects={};
+  editor.setComponents(original[activeDevice]);
+  editor.setStyle('');
+  editor.UndoManager.clear();
+  setDevice();
+}
+function collect(){
+  projects[activeDevice]=editor.getProjectData();
+  return {version:2,activeDevice,projects};
+}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(collect()));status('Utkast sparat i denna webbläsare.');}
+  catch{status('Kunde inte spara lokalt – exportera utkastet istället.');}
+}
+function exportProject(){
+  const data={...collect(),html:editor.getHtml(),css:editor.getCss()};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='riffkalendern-designlab.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status('Utkast exporterat som JSON (projekt, HTML och CSS).');
+}
+async function init(){
+  try{
+    if(!window.grapesjs)throw Error('GrapesJS kunde inte laddas.');
+    original=await createOriginal();
+    editor=grapesjs.init({
+      container:'#gjs',height:'100%',width:'auto',storageManager:false,allowScripts:false,noticeOnUnload:false,
+      components:original.Dator,selectorManager:{componentFirst:true},
+      panels:{defaults:[]},styleManager:{appendTo:'#styles'},layerManager:{appendTo:'#layers'},
+      canvas:{frameStyle:'',styles:[new URL('sajt.css',base).href,'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Teko:wght@600&display=swap']},
+      deviceManager:{devices:Object.entries(widths).map(([name,width])=>({id:name,name,width:width+'px',...(name==='Dator'?{}:{widthMedia:width+'px'})}))},
+      blockManager:{appendTo:'#blocks',blocks:[
+        {id:'section',label:'Sektion',content:'<section style="padding:24px"><h2>Ny sektion</h2><p>Redigera innehållet här.</p></section>'},
+        {id:'heading',label:'Rubrik',content:'<h2>Rubrik</h2>'},
+        {id:'text',label:'Text',content:'<p>Text</p>'},
+        {id:'button',label:'Knapp',content:'<button type="button">Knapp</button>'}
+      ]}
+    });
+    editor.on('load',()=>{
+      // Redigeraren får aldrig navigera bort eller skicka formulär.
+      const doc=editor.Canvas.getDocument();
+      doc.addEventListener('click', e=>{if(e.target.closest('a'))e.preventDefault();},true);
+      doc.addEventListener('submit',e=>e.preventDefault(),true);
+      measureCanvas();
+    });
+    try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.version===2){projects=saved.projects;activeDevice=Object.hasOwn(widths,saved.activeDevice)?saved.activeDevice:'Dator';$('lab-device').value=activeDevice;if(projects[activeDevice])editor.loadProjectData(projects[activeDevice]);}}
+    catch{status('Lokalt utkast kunde inte läsas. Originalkopian visas.');}
+    editor.UndoManager.clear();setDevice();
+    for(const id of ['undo','redo','preview','save','export'])$(id).disabled=false;
+    status('Separata utkast per skärmstorlek · 20 konsert­rader · Klicka på ett element för att redigera.');
+  }catch(error){status(error.message+' Ladda om sidan för att försöka igen.');}
+}
+addEventListener('resize',zoomCanvas);
+document.querySelectorAll('[data-panel]').forEach(button=>button.onclick=()=>{
+  document.querySelectorAll('[data-panel]').forEach(b=>{b.setAttribute('aria-pressed',String(b===button));$(b.dataset.panel).hidden=b!==button;});
+});
+$('lab-device').addEventListener('change',setDevice);
+$('undo').onclick=()=>editor.UndoManager.undo();
+$('redo').onclick=()=>editor.UndoManager.redo();
+$('save').onclick=save;$('export').onclick=exportProject;
+$('reset').onclick=async()=>{
+  if(!editor||busy||!confirm('Skapa en ny kopia av originalet? Ditt lokalt sparade utkast skrivs inte över förrän du sparar.'))return;
+  busy=true;
+  try{sourceHtml=null;original=await createOriginal();resetEditor();status('Ny originalkopia. Spara lokalt för att ersätta det sparade utkastet.');}
+  catch(error){status(error.message);}finally{busy=false;}
+};
+$('preview').onclick=()=>{$('test-view').hidden=false;setDevice();$('live').srcdoc=sourceHtml;};
+$('close-preview').onclick=()=>{$('test-view').hidden=true;$('live').srcdoc='';};
+init();
