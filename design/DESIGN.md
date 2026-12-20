@@ -107,3 +107,11 @@ distributionsfiler och licens från npm-paketet. `publicera.sh` packar upp dem
 lokalt vid Pages-publicering; ingen npm-installation, CDN, extern
 redigerartjänst eller ny datainsamling krävs. Båda publiceringsflödena kopierar
 labbet som separat, icke driftkritisk katalog. Test: `node tests/designlab.js`.
+
+### Fler GrapesJS-verktyg
+
+Labbet har en panel för komponentegenskaper, bildväljare med bilder från
+originalet, lokal projektimport och redigering av HTML och CSS för aktiv
+skärmstorlek. Innehåll med aktiva skript och inbäddade ramar avvisas.
+GrapesJS Basic Blocks 1.0.2 (BSD-3-Clause) paketeras lokalt med licens.
+Enheterna har fortfarande separata utkast och testvyn visar originalet.
