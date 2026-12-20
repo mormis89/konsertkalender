@@ -48,6 +48,14 @@
     #feedback-panel textarea{width:100%;resize:vertical;min-height:90px}
     #feedback-panel small{display:block;color:#bec6d2;margin:8px 0}
     #feedback-panel h2{margin:0;font-size:15px}
+    #design-editor{position:fixed;right:12px;top:104px;width:min(330px,calc(100% - 24px));max-height:calc(100dvh - 120px);overflow:auto;background:#202733;border:1px solid #465162;border-radius:10px;padding:14px;box-shadow:0 12px 40px #0008;z-index:4}
+    #design-editor h2{margin:0;font-size:15px}
+    .editor-row{display:grid;grid-template-columns:1fr minmax(100px,130px) 48px;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #465162}
+    .editor-row input{min-width:0;width:100%;accent-color:#eebd66}
+    .editor-row input[type=color]{height:32px;border:0;background:none}
+    .editor-row small{color:#bec6d2;font-size:10px}
+    #palette{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+    @media(max-width:600px){#design-editor{top:155px;max-height:calc(100dvh - 170px)}}
     #feedback-panel details{margin:12px 0;border-top:1px solid #465162;padding-top:10px}
     .component{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
     .component select{min-width:76px}
@@ -82,6 +90,7 @@
       </div>
       <button id="favorite" aria-label="Favorit" aria-pressed="false">☆</button>
       <button id="feedback" aria-expanded="false" aria-controls="feedback-panel">Feedback</button>
+      <button id="edit-design">Redigera</button>
       <button id="overview">Översikt</button>
       <button id="compare" aria-pressed="false" aria-controls="right">Jämför</button>
       <select id="size" aria-label="Skärmbredd för förhandsvisning">
@@ -109,6 +118,14 @@
     </details>
     <small id="save-status">Sparas i den här webbläsaren.</small>
     <div class="bar"><button id="archive">Arkivera</button><button id="reject">Avvisa</button><button id="restore">Återställ</button></div>
+  </section>
+  <section id="design-editor" aria-label="Designredigerare" hidden>
+    <div class="bar"><h2 class="grow" id="editor-title"></h2><button id="close-editor" aria-label="Stäng designredigeraren">×</button></div>
+    <p id="editor-summary"></p>
+    <div class="bar"><button id="undo-edit">Ångra</button><button id="reset-edit">Återställ</button></div>
+    <div id="editor-fields"></div>
+    <p><button id="extract-colors">Färgpalett från artistbild</button></p><div id="palette"></div>
+    <small id="editor-status" role="status">Ändringar sparas lokalt i vy A. B visar grundkonceptet.</small>
   </section>
   <div id="pick-hint" hidden>Välj ett element i vy A. <button id="stop-pick">Avbryt</button></div>
   <dialog id="overview-dialog">
@@ -203,7 +220,7 @@
         else url.searchParams.set('width', size.value);
         history.replaceState(null, '', url);
       }
-      layout();
+      layout();renderEditor();
     }
     function move(delta) {
       if(visible.length < 2) return;
@@ -212,6 +229,7 @@
     }
     function toggleFeedback(on) {
       if (!on) stopPick();
+      if(on)$('design-editor').hidden=true;
       $('feedback-panel').hidden = !on;
       $('feedback').setAttribute('aria-expanded',String(on));
     }
@@ -379,9 +397,11 @@
       apply(view);
     }
     function apply(view) {
-      if (!view.ready || view.applied === view.index) return;
-      view.frame.contentWindow.postMessage({type:'designstudio-css', css:variants[view.index][1]}, '*');
-      view.applied = view.index;
+      if (!view.ready) return;
+      const css=variants[view.index][1]+(view===primary&&view.index!==0?draftCss(view.index):'');
+      if(view.applied===css)return;
+      view.frame.contentWindow.postMessage({type:'designstudio-css', css}, '*');
+      view.applied=css;
     }
     function layout() {
       $('stage').classList.toggle('split', comparing);
@@ -428,6 +448,13 @@
         pendingPoint=event.data.target.slice(0,160);
         $('point-details').open=true;$('point-target').textContent=pendingPoint;
         $('point-text').value='';$('point-editor').hidden=false;$('point-text').focus();
+      }
+      if(view===primary&&event.data?.type==='designstudio-image-result'&&typeof event.data.src==='string')extractColors(event.data.src,selected);
+      if(view===primary&&event.data?.type==='designstudio-values'){
+        const data=event.data.values||{};
+        const clean=cleanDraft(data);
+        baseValues[view.index]=clean;
+        if(!$('design-editor').hidden)renderEditor();
       }
       if (event.data?.type === 'designstudio-ready') {
         view.ready = true;
@@ -508,6 +535,143 @@
       }catch(error){syncMessage('Synk pausad – '+error.message+'. Feedbacken finns kvar lokalt.');}
       finally{syncing=false;if(session&&Object.keys(queued).length&&Object.keys(batch).some(k=>!queued[k]||queued[k].updated!==batch[k].updated))syncTimer=setTimeout(syncNow,2500);}
     }
+    const draftKey='riffstudio.drafts.v1';
+    const editorFields={
+      accent:{label:'Accent',type:'color',default:'#e0652f',var:'--ac'},
+      background:{label:'Bakgrund',type:'color',default:'#1a1d22',var:'--bg'},
+      surface:{label:'Kort',type:'color',default:'#252a31',var:'--sf'},
+      text:{label:'Text',type:'color',default:'#f2f2f2',var:'--ink'},
+      header:{label:'Sidhuvud',type:'color',default:'#12141a',var:'--hd'},
+      font:{label:'Typsnitt',values:{base:'Konceptets typsnitt',system:'System',serif:'Serif',mono:'Monospace',condensed:'Smal sans'},default:'base'},
+      size:{label:'Textstorlek',min:13,max:23,default:18,unit:'px'},
+      radius:{label:'Kortradie',min:0,max:32,default:14,unit:'px'},
+      spacing:{label:'Avstånd',min:4,max:28,default:10,unit:'px'},
+      buttons:{label:'Knappar',values:{base:'Konceptets stil',rounded:'Rundade',square:'Kantiga',outline:'Kontur'},default:'base'},
+      placement:{label:'Listplacering · dator',values:{base:'Konceptets layout',left:'Lista vänster',right:'Lista höger'},default:'base'}
+    };
+    const fonts={system:'system-ui,sans-serif',serif:'Georgia,serif',mono:'ui-monospace,monospace',condensed:'"Arial Narrow",Arial,sans-serif'};
+    function cleanDraft(raw){
+      const result={};
+      for(const [key,field] of Object.entries(editorFields)){
+        const value=raw?.[key];
+        if(field.type==='color'&&typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value))result[key]=value;
+        else if(field.values&&Object.hasOwn(field.values,value)&&value!=='base')result[key]=value;
+        else if(field.min!==undefined&&Number.isInteger(value)&&value>=field.min&&value<=field.max)result[key]=value;
+      }
+      return result;
+    }
+    let drafts={},undoHistory={},baseValues={};
+    try{
+      const data=JSON.parse(localStorage.getItem(draftKey)||'{}');
+      for(const [key,value] of Object.entries(data))if(Number(key)>0&&Number(key)<variants.length)drafts[key]=cleanDraft(value);
+    }catch{}
+    function draftCss(index){
+      const d=drafts[index]||{},vars=[],rules=[];
+      for(const [key,field] of Object.entries(editorFields))if(field.var&&d[key])vars.push(field.var+':'+d[key]+'!important');
+      if(d.accent){vars.push('--acx:'+d.accent+'!important');rules.push('button.on,.ld-btn:not(.g){background:'+d.accent+'!important;color:'+contrastText(d.accent)+'!important}');}
+      if(d.header)rules.push('header,.srch{background:'+d.header+'!important}');
+      if(d.font)rules.push('body,button,input,select,h1,h2,h3,h4{font-family:'+fonts[d.font]+'!important}');
+      if(d.size)rules.push('html{font-size:'+d.size+'px!important}');
+      if(d.radius!==undefined)rules.push('.r,.ld-cc,.ld-hero,.ld-card,.ld-tiles>div{border-radius:'+d.radius+'px!important}');
+      if(d.spacing)rules.push('.r{padding:'+d.spacing+'px!important;gap:'+d.spacing+'px!important}.ld-cards{gap:'+d.spacing+'px!important}');
+      if(d.buttons==='rounded'||d.buttons==='square')rules.push('button,.ld-btn{border-radius:'+(d.buttons==='rounded'?'999px':'2px')+'!important}');
+      if(d.buttons==='outline')rules.push('button.on,.ld-btn:not(.g),.fb{background:transparent!important;color:var(--ac)!important;border:1px solid var(--ac)!important}');
+      if(d.placement) {
+        const right=d.placement==='right',list=right?2:1,detail=right?1:2;
+        rules.push('@media(min-width:1000px){.ms{display:grid!important;grid-template-columns:'+(right?'1fr minmax(26rem,34rem)':'minmax(26rem,34rem) 1fr')+'!important}.ms>#out,.ms>.cntw{grid-column:'+list+'!important}.ms>#dt,.ms>#map{grid-column:'+detail+'!important}}');
+      }
+      return (vars.length?':root{'+vars.join(';')+'}':'')+rules.join('\n');
+    }
+    function contrastText(hex){
+      const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+      return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]>.179?'#111':'#fff';
+    }
+    function persistDrafts(){
+      try{localStorage.setItem(draftKey,JSON.stringify(drafts));$('editor-status').textContent='Utkast sparat lokalt.';}
+      catch{$('editor-status').textContent='Lagring otillgänglig. Utkast sparas tillfälligt.';}
+    }
+    function snapshotDraft(){
+      const stack=undoHistory[selected]??=[];stack.push({...drafts[selected]});if(stack.length>50)stack.shift();
+    }
+    function setDraft(key,value){
+      const draft={...drafts[selected],[key]:value};
+      drafts[selected]=cleanDraft(draft);persistDrafts();apply(primary);renderEditor();
+    }
+    function renderEditor(){
+      const d=drafts[selected]||{},base=baseValues[selected]||{};
+      $('edit-design').disabled=selected===0||!visible.length;
+      if(selected===0||!visible.length)$('design-editor').hidden=true;
+      if($('editor-title').textContent!==variants[selected][0])$('palette').replaceChildren();
+      $('editor-title').textContent=variants[selected][0];
+      $('undo-edit').disabled=!undoHistory[selected]?.length;
+      $('reset-edit').disabled=!Object.keys(d).length;
+      for(const [key,field] of Object.entries(editorFields)){
+        const control=$('edit-'+key);control.value=d[key]??base[key]??field.default;
+        const out=$('value-'+key);out.textContent=field.unit?control.value+field.unit:Object.hasOwn(d,key)?'Anpassad':'';
+      }
+      if(!$('design-editor').hidden)$('editor-summary').textContent=Object.keys(d).length+' ändrade egenskaper · vy A';
+    }
+    for(const [key,field] of Object.entries(editorFields)){
+      const row=document.createElement('label');row.className='editor-row';
+      const name=document.createElement('span');name.textContent=field.label;
+      const control=document.createElement(field.values?'select':'input');control.id='edit-'+key;control.setAttribute('aria-label',field.label);
+      if(field.values){for(const [v,label] of Object.entries(field.values))control.add(new Option(label,v));}
+      else if(field.type==='color')control.type='color';
+      else{control.type='range';control.min=field.min;control.max=field.max;control.step=1;}
+      const out=document.createElement('small');out.id='value-'+key;
+      let active=false;
+      control.oninput=()=>{
+        if(!active){snapshotDraft();active=true;}
+        const value=field.min!==undefined?Number(control.value):control.value;
+        drafts[selected]=cleanDraft({...drafts[selected],[key]:value});
+        out.textContent=field.unit?control.value+field.unit:'Anpassad';
+        $('undo-edit').disabled=false;$('reset-edit').disabled=false;
+        $('editor-summary').textContent=Object.keys(drafts[selected]).length+' ändrade egenskaper · vy A';
+        persistDrafts();apply(primary);
+      };
+      control.onchange=()=>{active=false;renderEditor();};
+      row.append(name,control,out);$('editor-fields').append(row);
+    }
+    $('edit-design').onclick=()=>{
+      if(selected===0)return;
+      toggleFeedback(false);$('design-editor').hidden=!$('design-editor').hidden;renderEditor();
+    };
+    $('close-editor').onclick=()=>{$('design-editor').hidden=true;};
+    $('undo-edit').onclick=()=>{
+      if(!undoHistory[selected]?.length)return;
+      drafts[selected]=undoHistory[selected].pop();persistDrafts();apply(primary);renderEditor();
+    };
+    $('reset-edit').onclick=()=>{snapshotDraft();delete drafts[selected];persistDrafts();apply(primary);renderEditor();};
+    $('extract-colors').onclick=()=>{
+      $('editor-status').textContent='Hämtar färger från artistbilden…';
+      f.contentWindow.postMessage({type:'designstudio-image'},'*');
+    };
+    async function extractColors(src,index){
+      try{
+        const url=new URL(src,location.href);
+        if(url.protocol!=='https:'&&url.origin!==location.origin)throw Error('bildadress');
+        const image=new Image();image.crossOrigin='anonymous';image.src=url.href;
+        await image.decode();
+        const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,48,48);
+        const pixels=ctx.getImageData(0,0,48,48).data, bins=new Map();
+        for(let i=0;i<pixels.length;i+=4){
+          const rgb=[pixels[i],pixels[i+1],pixels[i+2]];
+          if(pixels[i+3]<128||Math.max(...rgb)<25||Math.min(...rgb)>235)continue;
+          const key=rgb.map(n=>Math.floor(n/32)).join(',');
+          const bin=bins.get(key)||[0,0,0,0];bin[0]++;for(let j=0;j<3;j++)bin[j+1]+=rgb[j];bins.set(key,bin);
+        }
+        if(index!==selected)return;
+        $('palette').replaceChildren();
+        const colors=[...bins.values()].sort((a,b)=>b[0]-a[0]).slice(0,6).map(bin=>'#'+bin.slice(1).map(n=>Math.round(n/bin[0]).toString(16).padStart(2,'0')).join(''));
+        if(!colors.length)throw Error('inga färger');
+        for(const color of colors){
+          const button=document.createElement('button');button.textContent=color;button.style.background=color;button.style.color=contrastText(color);button.title='Använd som accent';
+          button.onclick=()=>{if(index===selected){snapshotDraft();setDraft('accent',color);}};$('palette').append(button);
+        }
+        $('editor-status').textContent='Välj en färg som accent.';
+      }catch{if(index===selected)$('editor-status').textContent='Bildens färger kunde inte läsas. Prova en annan artistbild.';}
+    }
     setupSync();
     render();
     async function init() {
@@ -536,6 +700,21 @@
             if(!style){style=document.createElement('style');style.id='designstudio-css';document.head.append(style);}
             style.textContent=e.data.css;
             dispatchEvent(new Event('resize'));
+            const root=getComputedStyle(document.documentElement);
+            function hex(value){
+              value=value.trim();if(/^#[0-9a-f]{6}$/i.test(value))return value;
+              const m=value.match(/^rgb\\((\\d+),\\s*(\\d+),\\s*(\\d+)\\)$/);
+              return m?'#'+m.slice(1).map(v=>Number(v).toString(16).padStart(2,'0')).join(''):'';
+            }
+            parent.postMessage({type:'designstudio-values',values:{accent:hex(root.getPropertyValue('--ac')),background:hex(root.getPropertyValue('--bg')),surface:hex(root.getPropertyValue('--sf')),text:hex(root.getPropertyValue('--ink')),header:hex(root.getPropertyValue('--hd')),size:Math.round(parseFloat(root.fontSize))}},'*');
+          });
+          addEventListener('message',e=>{
+            if(e.source!==parent||e.data?.type!=='designstudio-image')return;
+            const hero=[...document.querySelectorAll('.ld-hero')].find(el=>el.getBoundingClientRect().width>0);
+            const bg=hero?getComputedStyle(hero).backgroundImage:'';
+            const match=bg.match(/url\\(["']?(.*?)["']?\\)/);
+            const src=match?.[1]||[...document.images].find(im=>im.getBoundingClientRect().width>0)?.currentSrc||'';
+            parent.postMessage({type:'designstudio-image-result',src},'*');
           });
           let pick=false, highlight=null;
           function stopHighlight(){if(highlight)highlight.style.removeProperty('outline');highlight=null;}
