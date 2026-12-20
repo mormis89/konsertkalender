@@ -61,3 +61,13 @@ grundkonceptet, originalvariant 0 är låst. Utkast sparas per design
 i localStorage; ångra (50 steg per session) och återställ.
 Färgpalett från synlig artistbild beräknas lokalt med Canvas där
 bildserverns CORS tillåter det. Inga nya bilder eller källor.
+
+### Etapp 4 – lokal designbyggare
+
+Bibliotek med recept från de tio befintliga koncepten. Välj palett,
+typografi, navigation, kort och fokusbild separat; gruppernas CSS-regler
+läggs ovanpå grundkonceptet. Slumpa olåsta grupper, flytta sektioner eller
+visa/dölj fokusbild, statistik och kort i startsidan. Spara kombinationen under
+eget namn som ny lokal variant. Grundkoncept och tidigare sparade versioner
+behålls. Egna varianter har UUID så synkad feedback kan identifiera dem;
+lokala index är stabila i samma webbläsare. Originalet är fortsatt låst.
