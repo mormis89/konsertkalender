@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Riffkalendern – designstudio</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#12141a;color:#eee;font:14px system-ui}
+    header{display:flex;align-items:center;gap:12px;padding:10px;flex-wrap:wrap;border-bottom:1px solid #3a424b}
+    select,button{font:inherit;background:#252a31;color:white;border:1px solid #555;padding:8px;border-radius:6px}
+    iframe{display:block;border:0;width:100%;flex:1;min-height:0;margin:auto;background:#1a1d22}
+    iframe.mobile{max-width:390px}
+    a{color:#f0a07c}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Designstudio</strong>
+    <select id="variant" aria-label="Designvariant"></select>
+    <button id="mobile" type="button" aria-pressed="false">Mobilvy</button>
+    <a href="../" target="_blank" rel="noopener">Original i ny flik</a>
+    <span id="status" role="status">Laddar kalendern…</span>
+  </header>
+  <iframe id="preview" title="Förhandsvisning av Riffkalendern" sandbox="allow-scripts"></iframe>
+  <script src="varianter.js"></script>
+  <script>
+    const f = document.querySelector('#preview'), s = document.querySelector('#variant');
+    const status = document.querySelector('#status'), mobile = document.querySelector('#mobile');
+    for (const [i,v] of variants.entries()) s.add(new Option(v[0], i));
+    const requested = Number(new URLSearchParams(location.search).get('variant'));
+    if (Number.isInteger(requested) && requested >= 0 && requested < variants.length) s.value = requested;
+    let ready = false, source = "", desktop = null;
+    // Originalappen bygger vissa startsidesdelar först vid sidladdning.
+    // Ladda om endast vid byte över dess 1000 px-brytpunkt, med samma cachade HTML.
+    new ResizeObserver(() => {
+      const next = f.clientWidth >= 1000;
+      if (desktop !== null && desktop !== next && source) {
+        ready = false;
+        f.srcdoc = source;
+      }
+      desktop = next;
+    }).observe(f);
+    function apply() {
+      if (ready) f.contentWindow.postMessage({type:'designstudio-css', css:variants[Number(s.value)][1]}, '*');
+    }
+    s.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('variant', s.value);
+      history.replaceState(null, '', url);
+      apply();
+    });
+    mobile.addEventListener('click', () => {
+      const on = f.classList.toggle('mobile');
+      mobile.setAttribute('aria-pressed', String(on));
+      mobile.textContent = on ? 'Datorvy' : 'Mobilvy';
+    });
+    addEventListener('message', event => {
+      if (event.source !== f.contentWindow || event.origin !== 'null') return;
+      if (event.data?.type === 'designstudio-ready') {
+        ready = true;
+        status.textContent = event.data.ok ? '' : 'Kalendern kunde inte renderas.';
+        apply();
+      }
+    });
+    async function init() {
+      try {
+        const base = new URL('../', location.href);
+        const response = await fetch(new URL('index.html', base));
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const baseEl = doc.createElement('base');
+        baseEl.href = base.href;
+        doc.head.prepend(baseEl);
+        const bridge = doc.createElement('script');
+        bridge.textContent = `
+          // Ogenomskinlig sandbox-origin: ingen åtkomst till originalets sparade data.
+          const previewStore = new Map();
+          Object.defineProperty(window, 'localStorage', {value:{
+            getItem:k=>previewStore.has(String(k))?previewStore.get(String(k)):null,
+            setItem:(k,v)=>previewStore.set(String(k),String(v)),
+            removeItem:k=>previewStore.delete(String(k)),
+            clear:()=>previewStore.clear()
+          }});
+          addEventListener('message', e => {
+            if(e.source!==parent || e.data?.type!=='designstudio-css' || typeof e.data.css!=='string') return;
+            let style=document.getElementById('designstudio-css');
+            if(!style){style=document.createElement('style');style.id='designstudio-css';document.head.append(style);}
+            style.textContent=e.data.css;
+            dispatchEvent(new Event('resize'));
+          });
+          document.addEventListener('click', e => {
+            if(e.target.closest?.('a')) e.preventDefault();
+          }, true);
+          addEventListener('load', () => parent.postMessage({type:'designstudio-ready',ok:!!document.querySelector('#out .r')}, '*'));
+        `;
+        doc.head.append(bridge);
+        source = '<!doctype html>' + doc.documentElement.outerHTML;
+        desktop = f.clientWidth >= 1000;
+        f.srcdoc = source;
+      } catch (error) {
+        status.textContent = 'Kunde inte ladda kalendern: ' + error.message;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
