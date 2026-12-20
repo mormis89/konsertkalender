@@ -13,3 +13,6 @@
 - Återanvänd verkliga artistbilder, kalenderdata och funktioner. Inga nya bilder.
 - Nya förslag behöver inget separat konceptgodkännande; följ projektets merge-regler.
 - Senaste feedback ersätter den tidigare preferensen för enbart små UX-ändringar.
+
+- Etapp 2 (2026-12-20). Tim vill kunna jämföra två valfria koncept eller
+  använda produktionsdesignen som referens på dator, surfplatta och mobil.
