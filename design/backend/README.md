@@ -5,7 +5,7 @@ eller GitHub App har skapats automatiskt. Säkerhetsgränsen är origin
 https://mormis89.github.io och repo mormis89/konsertkalender.
 
 ## Engångskonfiguration
-1. Skapa ett särskilt GitHub-ärende för Studiofeedback. Ärenderubriken bör
+1. Använd det förberedda GitHub-ärendet #223 för Studiofeedback. Ärenderubriken ska
    vara `Studiofeedback – automatiska uppdateringar`. Ärenderubriken och
    samtliga kommentarer är offentliga om repot är offentligt.
 2. Skapa en privat GitHub App under Developer settings, med åtkomst till
@@ -16,7 +16,7 @@ https://mormis89.github.io och repo mormis89/konsertkalender.
    Använd Worker Secrets för CLIENT_SECRET, SESSION_KEY (32 slumpbyte
    base64url, kan skapas med `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`),
    och CLIENT_ID. Sätt OWNER_LOGIN till mormis89 och FEEDBACK_ISSUE till
-   det dedikerade ärendets nummer. Dela aldrig värden i chat eller commit.
+   223. Dela aldrig värden i chat eller commit.
 4. Sätt `syncOrigin` i design/index.html till Workerns verifierade
    HTTPS-origin; gör en separat granskad PR. Knappen är avstängd tills dess.
 5. Logga in via Studio → Översikt → Anslut GitHub. Bekräfta att feedback

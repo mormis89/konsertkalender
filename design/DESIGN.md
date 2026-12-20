@@ -51,3 +51,13 @@ bevaras vid import. Punktval använder befintlig sandbox med meddelanden
 från rätt iframe. Backend för opt-in GitHub App-synk är förberedd under
 design/backend/README.md. Synk aktiveras först efter att ägaren konfigurerat
 GitHub App och kostnadsfri Worker; före dess fungerar feedback lokalt.
+
+### Etapp 3 – interaktiv redigerare
+
+Redigering i vy A som CSS-överlagring med validerade inställningar:
+accent, bakgrund, kort, text, sidhuvud, typsnitt, textstorlek, radie,
+avstånd, knappar och vänster/höger listplacering på dator. B visar
+grundkonceptet, originalvariant 0 är låst. Utkast sparas per design
+i localStorage; ångra (50 steg per session) och återställ.
+Färgpalett från synlig artistbild beräknas lokalt med Canvas där
+bildserverns CORS tillåter det. Inga nya bilder eller källor.
