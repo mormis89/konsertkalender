@@ -266,7 +266,7 @@ const server = createServer((req,res) => {
     await page.click("#compare");
     await page.selectOption("#filter","all");
     await page.selectOption("#variant","0");
-    assert.ok(await page.locator("#edit-design").isDisabled());
+    assert.equal(await page.locator("#edit-design").innerText(),"Redigera kopia");
     await page.selectOption("#variant","11");
     await page.click("#edit-design");
     await page.locator("#builder-section summary").click();
@@ -354,6 +354,23 @@ const server = createServer((req,res) => {
     await page.click("#edit-design");
     assert.equal(await page.inputValue("#edit-accent"),"#334455");
     await page.click("#close-editor");
+    await page.selectOption("#filter","all");
+    await page.selectOption("#variant","0");
+    await page.click("#edit-design");
+    assert.equal(await page.locator("#variant option:checked").innerText(),"Original – arbetskopia");
+    assert.equal(await page.locator("#design-editor").isVisible(),true);
+    await page.locator("#edit-accent").fill("#123456");
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[22]?.accent==="#123456");
+    await page.reload();
+    await frame.locator("#out .r").first().waitFor();
+    assert.equal(await page.inputValue("#variant"),"22");
+    await page.click("#edit-design");
+    assert.equal(await page.inputValue("#edit-accent"),"#123456");
+    await page.click("#reset-edit");
+    await page.waitForFunction(()=>!JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[22]);
+    await page.click("#close-editor");
+    await page.selectOption("#variant","0");
+    assert.equal(await page.locator("#edit-design").innerText(),"Redigera kopia");
     assert.deepEqual(errors,[]);
     console.log("OK: 21 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
   } finally { if(browser) await browser.close();server.close(); }
