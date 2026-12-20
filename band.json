@@ -1117,7 +1117,9 @@
   "mb_deezer": 71914292,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel"
+   "status": "natfel",
+   "felantal": 1,
+   "prova_igen": "2026-12-21"
   }
  },
  "Harakiri for the Sky": {
@@ -1791,7 +1793,9 @@
   "deezer_datum": "2026-12-16",
   "genre_forfinad": "2026-12-17",
   "genre_data": {
-   "status": "natfel"
+   "status": "natfel",
+   "felantal": 1,
+   "prova_igen": "2026-12-21"
   }
  },
  "U2": {
@@ -4689,11 +4693,20 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 9097720,
-  "genre_kalla": "musicbrainz",
+  "genre_kalla": "metalarchives",
   "hamtad": "2026-12-17",
-  "genre": "Atmosfärisk black metal",
+  "genre": "Post-black metal / Shoegaze",
   "genre_data": {
-   "status": "natfel"
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "post-black metal",
+    "shoegaze"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-20",
+   "felantal": 1,
+   "prova_igen": "2026-12-21"
   }
  },
  "Evil Conspiracy": {
@@ -7180,11 +7193,20 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 1688805,
-  "genre_kalla": "musicbrainz",
+  "genre_kalla": "metalarchives",
   "hamtad": "2026-12-17",
-  "genre": "Atmosfärisk black metal",
+  "genre": "Post-black metal",
   "genre_data": {
-   "status": "natfel"
+   "mb": [],
+   "wd": [],
+   "ma": [
+    "metal",
+    "post-black metal"
+   ],
+   "status": "osaker",
+   "ts": "2026-12-20",
+   "felantal": 1,
+   "prova_igen": "2026-12-21"
   }
  },
  "Rumours of Fleetwood Mac": {
@@ -9417,10 +9439,53 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "hamtad": "2026-12-17",
-  "genre_kalla": "wikidata",
-  "genre": "Alternativ metal",
+  "genre_kalla": "musicbrainz",
+  "genre": "Industrial / Alternativ metal / Industrial metal",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "industrial rock",
+     11
+    ],
+    [
+     "alternative metal",
+     10
+    ],
+    [
+     "industrial metal",
+     10
+    ],
+    [
+     "alternative rock",
+     5
+    ],
+    [
+     "industrial",
+     4
+    ],
+    [
+     "metal",
+     2
+    ],
+    [
+     "rock",
+     2
+    ],
+    [
+     "heavy metal",
+     1
+    ],
+    [
+     "nu metal",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-20",
+   "felantal": 1,
+   "prova_igen": "2026-12-21"
   }
  },
  "Adolphson": {
