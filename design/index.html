@@ -284,7 +284,7 @@
       return out.join('\n');
     }
     function cleanRecipe(value){
-      if(!value||typeof value!=='object'||!Number.isInteger(value.base)||value.base<1||value.base>=builtinCount||typeof value.name!=='string'||!value.name.trim()||typeof value.id!=='string'||!/^[a-f0-9-]{36}$/.test(value.id))return null;
+      if(!value||typeof value!=='object'||!Number.isInteger(value.base)||value.base<0||value.base>=builtinCount||typeof value.name!=='string'||!value.name.trim()||typeof value.id!=='string'||!/^[a-f0-9-]{36}$/.test(value.id))return null;
       return {id:value.id,name:value.name.trim().slice(0,80),base:value.base,settings:cleanDraft(value.settings),builder:cleanBuilder(value.builder),created:typeof value.created==='string'?value.created.slice(0,40):''};
     }
     function installRecipe(recipe){
@@ -340,7 +340,7 @@
       const m = meta(selected);
       $('favorite').textContent = m.favorite ? '★' : '☆';
       $('favorite').setAttribute('aria-pressed',String(m.favorite));
-      $('description').textContent = variants[selected][2] || (selected === 0 ? 'Produktionsdesign – oförändrad referens.' : 'Tidigare designförslag.');
+      $('description').textContent = variants[selected][2] || (selected === 0 ? 'Produktionsdesign – skyddad referens. Redigera kopia för att experimentera.' : 'Tidigare designförslag.');
       $('comment').value = m.comment;
       renderDetails(m);
       $('archive').disabled = selected === 0 || m.state === 'archived';
@@ -712,7 +712,8 @@
     }
     function renderEditor(){
       const d=effectiveSettings(selected),base=baseValues[selected]||{};
-      $('edit-design').disabled=selected===0||!visible.length;
+      $('edit-design').disabled=!visible.length;
+      $('edit-design').textContent=selected===0?'Redigera kopia':'Redigera';
       if(selected===0||!visible.length)$('design-editor').hidden=true;
       if($('editor-title').textContent!==variants[selected][0])$('palette').replaceChildren();
       $('editor-title').textContent=variants[selected][0];
@@ -747,7 +748,10 @@
       row.append(name,control,out);$('editor-fields').append(row);
     }
     $('edit-design').onclick=()=>{
-      if(selected===0)return;
+      if(selected===0){
+        if(!saveDesign('Original – arbetskopia'))return;
+        toggleFeedback(false);$('design-editor').hidden=false;renderEditor();return;
+      }
       toggleFeedback(false);$('design-editor').hidden=!$('design-editor').hidden;renderEditor();
     };
     $('close-editor').onclick=()=>{$('design-editor').hidden=true;};
@@ -786,8 +790,8 @@
       input.onchange=()=>changeBuilder(b=>{b.hidden=b.hidden.filter(k=>k!==key);if(!input.checked)b.hidden.push(key);});
       wrapper.append(input,label);$('section-visibility').append(wrapper);
     }
-    $('save-design').onclick=()=>{
-      const name=$('save-design-name').value.trim();
+    function saveDesign(name){
+      name=name.trim();
       if(!name||library.length>=100){$('builder-status').textContent=name?'Biblioteket är fullt.':'Ge designen ett namn.';return;}
       const existing=selected>=builtinCount?library[selected-builtinCount]:null;
       const current=effectiveBuilder(selected);
@@ -797,8 +801,9 @@
       try{localStorage.setItem(libraryKey,JSON.stringify([...library,recipe]));}
       catch{$('builder-status').textContent='Kunde inte spara designen.';return;}
       library.push(recipe);selected=installRecipe(recipe);reference.add(new Option(variants[selected][0],selected));
-      $('filter').value='all';$('save-design-name').value='';$('builder-status').textContent='Ny design sparad i biblioteket.';render();
-    };
+      $('filter').value='all';$('save-design-name').value='';$('builder-status').textContent='Ny design sparad i biblioteket.';render();return true;
+    }
+    $('save-design').onclick=()=>saveDesign($('save-design-name').value);
     $('extract-colors').onclick=()=>{
       $('editor-status').textContent='Hämtar färger från artistbilden…';
       f.contentWindow.postMessage({type:'designstudio-image'},'*');
