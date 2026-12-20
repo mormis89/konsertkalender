@@ -87,7 +87,7 @@
       <select id="filter" aria-label="Visa designförslag">
         <option value="active">Aktiva</option><option value="favorite">Favoriter</option>
         <option value="archived">Arkiv</option><option value="rejected">Avvisade</option>
-        <option value="custom">Egna designer</option><option value="all">Alla</option>
+        <option value="candidate">Publiceringskandidater</option><option value="custom">Egna designer</option><option value="all">Alla</option>
       </select>
       <div class="navigation">
         <button id="prev" title="Föregående (←)" aria-label="Föregående design">←</button>
@@ -114,6 +114,7 @@
     <div class="bar"><h2 class="grow" id="feedback-title">Feedback</h2><button id="close-feedback" aria-label="Stäng feedback">×</button></div>
     <label>Betyg</label><div class="rating" role="group" aria-label="Betyg"></div>
     <label for="comment">Kommentar</label><textarea id="comment" placeholder="Vad fungerar? Vad bör ändras?"></textarea>
+    <label><input id="candidate" type="checkbox"> Publiceringskandidat</label>
     <label for="review-status">Åtgärdsstatus</label>
     <select id="review-status"><option value="open">Ej åtgärdad</option><option value="doing">Pågående</option><option value="done">Åtgärdad</option></select>
     <details><summary>Komponentbetyg</summary><div id="components"></div></details>
@@ -129,7 +130,7 @@
   <section id="design-editor" aria-label="Designredigerare" hidden>
     <div class="bar"><h2 class="grow" id="editor-title"></h2><button id="close-editor" aria-label="Stäng designredigeraren">×</button></div>
     <p id="editor-summary"></p>
-    <div class="bar"><button id="undo-edit">Ångra</button><button id="reset-edit">Återställ</button></div>
+    <div class="bar"><button id="undo-edit">Ångra</button><button id="reset-edit">Återställ</button><button id="quality-from-editor">Historik &amp; kvalitet</button></div>
     <div id="editor-fields"></div>
     <details id="builder-section"><summary>Designbyggare</summary>
       <p>Välj delar från andra koncept. Lås delarna som ska bevaras vid slumpning.</p>
@@ -149,11 +150,21 @@
     <div class="bar"><h2 class="grow">Feedbacköversikt</h2><button id="close-overview">Stäng</button></div>
     <p id="review-summary"></p>
     <div class="bar"><select id="review-sort" aria-label="Sortera feedback"><option value="rating">Högst betyg</option><option value="recent">Senast ändrad</option><option value="name">Designordning</option></select>
-      <button id="export-feedback">Exportera JSON</button><button id="import-feedback">Importera JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button id="quality-open">Historik &amp; kvalitet</button><button id="export-feedback">Exportera JSON</button><button id="import-feedback">Importera JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden>
     </div>
     <p id="sync-status" role="status">Feedback sparas lokalt. GitHub-synk är ännu inte aktiverad.</p>
     <div class="bar"><button id="connect-sync" disabled>Anslut GitHub</button><button id="disconnect-sync" hidden>Koppla från</button><button id="retry-sync" hidden>Synka nu</button><a id="sync-issue" hidden target="_blank" rel="noopener">Visa feedback på GitHub ↗</a></div>
     <div id="overview-list"></div>
+  </dialog>
+  <dialog id="quality-dialog">
+    <div class="bar"><h2 class="grow">Historik &amp; kvalitet</h2><button id="quality-close">Stäng</button></div>
+    <h3>Versionshistorik</h3><p id="history-caption"></p><button id="save-version">Spara aktuell version</button><div id="history-list"></div>
+    <h3>Hela studion</h3><div class="bar"><button id="export-studio">Exportera projekt</button><button id="import-studio">Importera projekt</button><input id="studio-file" type="file" accept=".json,application/json" hidden></div>
+    <p id="workspace-status" role="status"></p>
+    <h3>Kvalitetskontroll</h3><p>Automatisk kontroll av grundfärger, namn på kontroller och bildattribut. Kontrastgräns 4,5:1 för vanlig text. Kontrollera även tangentbord, stora texter och text över bilder manuellt.</p>
+    <div class="bar"><button id="quality-refresh">Analysera igen</button><button id="quality-reload">Mät laddtid på nytt</button></div>
+    <p>Laddtid är en observation i den här webbläsaren. Cache, nätverk och skärmbredd påverkar resultatet. Ny mätning återställer tillfällig kalenderinteraktion.</p>
+    <div id="quality-results"></div>
   </dialog>
   <main id="stage">
     <section class="pane" aria-label="Vald design">
@@ -297,7 +308,7 @@
     } catch { storageOK = false; }
     const componentNames = {layout:'Layout',colors:'Färger',type:'Typografi',navigation:'Navigation',cards:'Konsertkort',festival:'Festivaler'};
     const statusNames = {open:'Ej åtgärdad',doing:'Pågående',done:'Åtgärdad'};
-    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', action:'open', components:{}, points:[], ...feedback[i], variantKey:variantKey(i), variantName:variants[i][0]});
+    const meta = i => ({state: i >= 1 && i <= 10 ? 'archived' : 'active', rating: 0, favorite: false, comment: '', candidate:false, action:'open', components:{}, points:[], ...feedback[i], variantKey:variantKey(i), variantName:variants[i][0]});
     let visible = [];
     let selected = Number(new URLSearchParams(location.search).get('variant') ?? 11);
     if (!Number.isInteger(selected) || selected < 0 || selected >= variants.length) selected = 11;
@@ -314,7 +325,7 @@
     }
     function filtered(i) {
       const m = meta(i), filter = $('filter').value;
-      return filter === 'all' || (filter === 'custom' ? i>=builtinCount : filter === 'favorite' ? m.favorite : m.state === filter);
+      return filter === 'all' || (filter === 'candidate' ? m.candidate : filter === 'custom' ? i>=builtinCount : filter === 'favorite' ? m.favorite : m.state === filter);
     }
     function render() {
       if(picking)stopPick();
@@ -379,6 +390,7 @@
     $('feedback').onclick=()=>toggleFeedback($('feedback-panel').hidden);
     $('close-feedback').onclick=()=>{toggleFeedback(false);$('feedback').focus();};
     $('comment').oninput=()=>update({comment:$('comment').value});
+    $('candidate').onchange=()=>{if(selected!==0){update({candidate:$('candidate').checked});if($('filter').value==='candidate')render();}};
     $('review-status').onchange=()=>update({action:$('review-status').value});
     $('comment').maxLength=4000;
     for (const [key,label] of Object.entries(componentNames)) {
@@ -395,6 +407,7 @@
     }
     function renderDetails(m) {
       $('review-status').value=m.action;
+      $('candidate').checked=m.candidate===true;$('candidate').disabled=selected===0;
       for(const key of Object.keys(componentNames)) $('rating-'+key).value=m.components?.[key]||0;
       pendingPoint=null;$('point-editor').hidden=true;$('point-target').textContent='';
       $('point-list').replaceChildren();
@@ -436,7 +449,7 @@
         }
         if(!Number.isInteger(i)||i<0||i>=variants.length||!value||typeof value!=='object')continue;
         clean[i]={state:i!==0&&['active','archived','rejected'].includes(value.state)?value.state:'active',
-          rating:rating(value.rating),favorite:value.favorite===true,comment:String(value.comment||'').slice(0,4000),action:action(value.action),
+          rating:rating(value.rating),favorite:value.favorite===true,candidate:i!==0&&value.candidate===true,comment:String(value.comment||'').slice(0,4000),action:action(value.action),
           components:Object.fromEntries(Object.keys(componentNames).map(k=>[k,rating(value.components?.[k])])),
           points:Array.isArray(value.points)?value.points.slice(0,20).filter(p=>p&&typeof p.target==='string'&&typeof p.text==='string').map(p=>({target:p.target.slice(0,160),text:p.text.slice(0,500),action:action(p.action)})):[],
           updated:typeof value.updated==='string'?value.updated.slice(0,40):'',variantKey:variantKey(i),variantName:variants[i][0]};
@@ -453,7 +466,7 @@
       for(const i of rows){
         const m=meta(i),row=document.createElement('article');row.className='review-row';
         const head=document.createElement('div');head.className='bar';
-        const name=document.createElement('strong');name.className='grow';name.textContent=variants[i][0]+(m.favorite?' ★':'');
+        const name=document.createElement('strong');name.className='grow';name.textContent=variants[i][0]+(m.favorite?' ★':'')+(m.candidate?' · Kandidat':'');
         const open=document.createElement('button');open.textContent='Visa';open.onclick=()=>{selected=i;$('filter').value='all';$('overview-dialog').close();render();toggleFeedback(true);};
         head.append(name,open);
         const info=document.createElement('p');info.textContent=(m.rating?m.rating+'/5':'Ej betygsatt')+' · '+statusNames[m.action]+' · '+({active:'Aktiv',archived:'Arkiverad',rejected:'Avvisad'}[m.state]||'');
@@ -527,6 +540,7 @@
       if (source && view.desktop !== desktop) {
         view.desktop = desktop;
         view.ready = false;
+        view.started=performance.now();view.quality=null;
         view.applied = null;
         frame.srcdoc = source;
       }
@@ -537,7 +551,8 @@
       const css=view===primary&&view.index!==0?draftCss(view.index):variants[view.index][1];
       if(view.applied===css)return;
       view.frame.contentWindow.postMessage({type:'designstudio-css', css}, '*');
-      view.applied=css;
+      view.applied=css;view.quality=null;
+      if($('quality-dialog').open)requestQuality();
     }
     function layout() {
       $('stage').classList.toggle('split', comparing);
@@ -592,7 +607,9 @@
         baseValues[view.index]=clean;
         if(!$('design-editor').hidden)renderEditor();
       }
+      if(event.data?.type==='designstudio-quality-result'){view.quality=event.data.result;if($('quality-dialog').open)showQuality();}
       if (event.data?.type === 'designstudio-ready') {
+        if(view.started!==undefined)view.loadMs=performance.now()-view.started;
         view.ready = true;
         status.textContent = event.data.ok ? '' : 'Kalendern kunde inte renderas.';
         apply(view);
@@ -812,6 +829,122 @@
         $('editor-status').textContent='Välj en färg som accent.';
       }catch{if(index===selected)$('editor-status').textContent='Bildens färger kunde inte läsas. Prova en annan artistbild.';}
     }
+    const historyKey='riffstudio.history.v1';
+    function cleanVersion(v){
+      if(!v||typeof v.id!=='string'||!/^[a-f0-9-]{36}$/.test(v.id)||typeof v.key!=='string'||typeof v.date!=='string')return null;
+      return {id:v.id,key:v.key.slice(0,80),date:v.date.slice(0,40),settings:cleanDraft(v.settings),builder:cleanBuilder(v.builder)};
+    }
+    let versions=[];
+    try{const data=JSON.parse(localStorage.getItem(historyKey)||'[]');if(Array.isArray(data))versions=data.map(cleanVersion).filter(Boolean).slice(-200);}catch{}
+    function saveVersions(){
+      try{localStorage.setItem(historyKey,JSON.stringify(versions));return true;}catch{return false;}
+    }
+    function showHistory(){
+      $('history-list').replaceChildren();
+      const key=variantKey(selected);
+      const rows=versions.filter(v=>v.key===key).slice().reverse();
+      $('history-caption').textContent=variants[selected][0]+' · '+rows.length+' sparade versioner';
+      $('save-version').disabled=selected===0;
+      for(const v of rows){
+        const row=document.createElement('div');row.className='bar note';
+        const text=document.createElement('span');text.className='grow';text.textContent=new Date(v.date).toLocaleString('sv-SE')+' · '+Object.keys(v.settings).length+' egenskaper';
+        const restore=document.createElement('button');restore.textContent='Återställ';restore.disabled=selected===0;
+        restore.onclick=()=>{
+          snapshotDraft();drafts[selected]=v.settings;builders[selected]=v.builder;
+          persistDrafts();apply(primary);renderEditor();$('history-caption').textContent='Version återställd i vy A. Du kan ångra i redigeraren.';
+        };
+        row.append(text,restore);$('history-list').append(row);
+      }
+    }
+    $('save-version').onclick=()=>{
+      if(selected===0)return;
+      const v=cleanVersion({id:crypto.randomUUID(),key:variantKey(selected),date:new Date().toISOString(),settings:effectiveSettings(selected),builder:effectiveBuilder(selected)});
+      const old=versions;versions=[...versions,v].slice(-200);
+      if(!saveVersions()){versions=old;$('history-caption').textContent='Kunde inte spara versionen.';return;}
+      showHistory();
+    };
+    function workspaceExport(){
+      const named=(data)=>Object.fromEntries(Object.entries(data).map(([i,v])=>[variantKey(Number(i)),v]));
+      const bundle={version:3,library,drafts:named(drafts),builders:named(builders),feedback,history:versions};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='riffstudio-projekt.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    $('export-studio').onclick=workspaceExport;
+    $('import-studio').onclick=()=>$('studio-file').click();
+    $('studio-file').onchange=async()=>{
+      try{
+        const file=$('studio-file').files[0];if(!file)return;
+        if(file.size>3000000)throw Error('Filen är för stor');
+        const bundle=JSON.parse(await file.text());
+        if(bundle.version!==3||!Array.isArray(bundle.library)||!Array.isArray(bundle.history)||!bundle.feedback||typeof bundle.feedback!=='object')throw Error('Okänt projektformat');
+        const additions=bundle.library.map(cleanRecipe).filter(Boolean).filter(r=>!library.some(v=>v.id===r.id)).filter((v,i,a)=>a.findIndex(r=>r.id===v.id)===i).slice(0,100-library.length);
+        const nextLibrary=[...library,...additions];
+        // Biblioteket måste kunna sparas innan varianterna installeras.
+        localStorage.setItem(libraryKey,JSON.stringify(nextLibrary));
+        for(const v of additions){library.push(v);const i=installRecipe(v);reference.add(new Option(variants[i][0],i));}
+        const importNamed=(input,output,clean)=>{
+          for(const [key,value] of Object.entries(input||{})){
+            const i=variants.findIndex((_,n)=>variantKey(n)===key);
+            if(i>0&&!Object.hasOwn(output,i))output[i]=clean(value);
+          }
+        };
+        importNamed(bundle.drafts,drafts,cleanDraft);importNamed(bundle.builders,builders,cleanBuilder);
+        for(const [index,value] of Object.entries(cleanFeedback(bundle.feedback))){
+          if(!feedback[index]||(value.updated&&value.updated>(feedback[index].updated||''))){feedback[index]=value;queueSync(Number(index));}
+        }
+        const imported=bundle.history.map(cleanVersion).filter(Boolean).filter(v=>!versions.some(r=>r.id===v.id));
+        versions=[...versions,...imported].sort((a,b)=>a.date.localeCompare(b.date)).slice(-200);
+        save();persistDrafts();saveVersions();render();showHistory();
+        $('workspace-status').textContent='Import klar · '+additions.length+' nya designer. Befintliga lokala utkast bevarades.';
+      }catch(error){$('workspace-status').textContent='Import misslyckades: '+error.message;}
+      finally{$('studio-file').value='';}
+    };
+    function requestQuality(){
+      for(const view of [primary,secondary])if(view?.ready)view.frame.contentWindow.postMessage({type:'designstudio-quality'},'*');
+    }
+    function qualityRow(root,label,value){
+      const row=document.createElement('div');row.className='bar note';
+      const name=document.createElement('span');name.className='grow';name.textContent=label;
+      const result=document.createElement('strong');result.textContent=value;
+      row.append(name,result);root.append(row);
+    }
+    function showQuality(){
+      $('quality-results').replaceChildren();
+      for(const [label,view] of [['A',primary],['B',secondary]]){
+        if(!view)continue;
+        const card=document.createElement('section');card.className='review-row';
+        const title=document.createElement('strong');title.textContent=label+' · '+variants[view.index??selected][0];card.append(title);
+        const q=view.quality;
+        if(!q){qualityRow(card,'Status','Analyserar…');}
+        else{
+          for(const [label,key] of [['Text mot bakgrund','background'],['Text mot kort','surface'],['Accent mot bakgrund','accent']]){
+            const ratio=q[key]===null?NaN:Number(q[key]);
+            qualityRow(card,label,Number.isFinite(ratio)&&ratio>0?ratio.toFixed(2)+':1 '+(ratio>=4.5?'✓':'⚠'):'Ej mätbar');
+          }
+          qualityRow(card,'Synliga kontroller utan namn',String(Number(q.unnamed)||0));
+          qualityRow(card,'Synliga bilder utan alt-attribut',String(Number(q.noAlt)||0));
+          qualityRow(card,'Horisontell rullning',Number(q.overflow)>1?Math.round(q.overflow)+' px ⚠':'Ingen upptäckt');
+          qualityRow(card,'DOM-element',String(Number(q.nodes)||0));
+          qualityRow(card,'CSS-överlagring',Math.round((Number(q.cssBytes)||0)/1024*10)/10+' kB');
+          qualityRow(card,'Laddtid denna session',view.loadMs===undefined?'Ej mätt':Math.round(view.loadMs)+' ms');
+        }
+        $('quality-results').append(card);
+      }
+    }
+    function openQuality(){
+      if($('overview-dialog').open)$('overview-dialog').close();
+      $('design-editor').hidden=true;toggleFeedback(false);showHistory();showQuality();$('quality-dialog').showModal();requestQuality();
+    }
+    $('quality-open').onclick=$('quality-from-editor').onclick=openQuality;
+    $('quality-close').onclick=()=>$('quality-dialog').close();
+    $('quality-refresh').onclick=()=>{requestQuality();};
+    $('quality-reload').onclick=()=>{
+      for(const view of [primary,secondary]){
+        if(!view||!source)continue;
+        view.ready=false;view.quality=null;view.applied=null;view.started=performance.now();view.frame.srcdoc=source;
+      }
+      showQuality();
+    };
     setupSync();
     render();
     async function init() {
@@ -855,6 +988,25 @@
             const match=bg.match(/url\\(["']?(.*?)["']?\\)/);
             const src=match?.[1]||[...document.images].find(im=>im.getBoundingClientRect().width>0)?.currentSrc||'';
             parent.postMessage({type:'designstudio-image-result',src},'*');
+          });
+          function luminance(value){
+            if(!value.trim()||!CSS.supports('color',value.trim())||value.includes('var('))return null;
+            const ctx=document.createElement('canvas').getContext('2d');ctx.fillStyle='#000';ctx.fillStyle=value.trim();
+            const color=ctx.fillStyle;
+            if(!/^#[0-9a-f]{6}$/i.test(color))return null;
+            const rgb=color.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+            return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+          }
+          function ratio(a,b){const x=luminance(a),y=luminance(b);return x===null||y===null?null:(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+          addEventListener('message',e=>{
+            if(e.source!==parent||e.data?.type!=='designstudio-quality')return;
+            const style=getComputedStyle(document.documentElement);
+            const c=key=>style.getPropertyValue(key);
+            const visible=el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden';
+            const named=el=>!!(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.getAttribute('title')||el.innerText?.trim()||el.labels?.length||el.getAttribute('alt')||(['button','submit','reset'].includes(el.type)&&el.value));
+            const unnamed=[...document.querySelectorAll('button,a[href],input,select,textarea,[role="button"]')].filter(el=>visible(el)&&!named(el)).length;
+            const noAlt=[...document.images].filter(el=>visible(el)&&!el.hasAttribute('alt')).length;
+            parent.postMessage({type:'designstudio-quality-result',result:{background:ratio(c('--ink'),c('--bg')),surface:ratio(c('--ink'),c('--sf')),accent:ratio(c('--ac'),c('--bg')),unnamed,noAlt,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth,document.body.scrollWidth-innerWidth),nodes:document.querySelectorAll('*').length,cssBytes:new TextEncoder().encode(document.getElementById('designstudio-css')?.textContent||'').length}},'*');
           });
           let pick=false, highlight=null;
           function stopHighlight(){if(highlight)highlight.style.removeProperty('outline');highlight=null;}
