@@ -115,3 +115,13 @@ originalet, lokal projektimport och redigering av HTML och CSS för aktiv
 skärmstorlek. Innehåll med aktiva skript och inbäddade ramar avvisas.
 GrapesJS Basic Blocks 1.0.2 (BSD-3-Clause) paketeras lokalt med licens.
 Enheterna har fortfarande separata utkast och testvyn visar originalet.
+
+### Design Lab – snabbval för kalenderns befintliga CSS
+
+Menyytan på dator ritas av ett pseudoelement, så snabbvalet ändrar både
+det och menybakgrunden. Snabbval finns även för turnémärkning, korttext
+och startsidans NY-märken. Reglerna sparas i det aktuella GrapesJS-utkastet.
+Kortens snabbval gäller hela vyn och följer med kort som flyttas till ett
+annat block. Ursprungs-CSS som bygger på andra föräldrar kan fortfarande
+ändras när andra element flyttas. Dator, surfplatta och mobil är fortsatt
+separata utkast. Interaktiv testvy visar fortfarande originalet.
