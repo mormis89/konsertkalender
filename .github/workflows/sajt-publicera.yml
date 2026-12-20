@@ -13,6 +13,7 @@ on:
       - "data.js"
       - "favicon.svg"
       - "bilder/**"
+      - "design/**"
       - "verktyg/delningssidor.js"
       - ".github/workflows/sajt-publicera.yml"
   workflow_dispatch: {}   # kör för hand när sidan behöver publiceras om utan ändring i filerna
@@ -43,6 +44,10 @@ jobs:
           mkdir _site
           cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
           if [ -d bilder ]; then cp -r bilder _site/; fi
+          if [ -f design/index.html ] && [ -f design/varianter.js ]; then
+            mkdir -p _site/design
+            cp design/index.html design/varianter.js _site/design/
+          fi
       - id: pages
         uses: actions/configure-pages@v5
       - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)

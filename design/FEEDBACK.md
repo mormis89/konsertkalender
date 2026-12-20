@@ -3,3 +3,13 @@
 - Tidigare tio fristående designer avvisades: för långt från originalet.
 - HTML-bilagor i ChatGPT gav felaktig helhetsbild. Använd publicerad webbläsarvy.
 - Tim vill jämföra små UX-förbättringar, alternativa startsidor och färger med originalet. Inga nya bilder behövs.
+
+## 2026-12-20 – uppdaterat uppdrag från Tim
+
+- De tio små CSS-varianterna (01–10) avvisas som för lika och fantasilösa;
+  arkivera dem, behåll originalet och gamla länkar.
+- Eftersträva professionella, distinkta layouter, startsidor, navigation,
+  typografi, paletter, knappar samt konsert- och festivalpresentation.
+- Återanvänd verkliga artistbilder, kalenderdata och funktioner. Inga nya bilder.
+- Nya förslag behöver inget separat konceptgodkännande; följ projektets merge-regler.
+- Senaste feedback ersätter den tidigare preferensen för enbart små UX-ändringar.

@@ -41,13 +41,56 @@ const server = createServer((req,res) => {
     await frame.locator("body").evaluate(() => localStorage.setItem("fav","{}"));
     assert.equal(await page.evaluate(() => localStorage.getItem("fav")), '{"designstudio-test":true}');
     assert.equal(await page.locator("#variant option").count(),11);
+    assert.equal(await page.locator("#variant").inputValue(),"11");
+    await page.click("#next");
+    assert.equal(await page.locator("#variant").inputValue(),"12");
+    await page.locator("body").click({position:{x:1,y:1}});
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await page.locator("#variant").inputValue(),"11");
+    await frame.locator("body").click({position:{x:1,y:1}});
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator("#variant").inputValue(),"12");
+    await page.click("#prev");
+    assert.equal(await page.locator("#variant").inputValue(),"11");
+    if(await page.evaluate(()=>document.fullscreenEnabled)) {
+      await page.click("#fullscreen");
+      await page.waitForFunction(()=>!!document.fullscreenElement);
+      await page.click("#fullscreen");
+      await page.waitForFunction(()=>!document.fullscreenElement);
+    }
+    await page.click("#favorite");
+    await page.click("#feedback");
+    await page.getByRole("button",{name:"4 av 5"}).click();
+    await page.fill("#comment","Testkommentar");
+    await page.reload();
+    await frame.locator("#out .r").first().waitFor();
+    assert.equal(await page.locator("#favorite").getAttribute("aria-pressed"),"true");
+    await page.click("#feedback");
+    assert.equal(await page.locator("#comment").inputValue(),"Testkommentar");
+    assert.equal(await page.getByRole("button",{name:"4 av 5"}).getAttribute("aria-pressed"),"true");
+    await page.click("#archive");
+    assert.equal(await page.locator("#variant option").count(),10);
+    await page.selectOption("#filter","archived");
+    await page.selectOption("#variant","11");
+    await page.click("#restore");
+    await page.selectOption("#filter","active");
+    await page.selectOption("#variant","11");
+    await page.click("#reject");
+    await page.selectOption("#filter","rejected");
+    assert.equal(await page.locator("#variant").inputValue(),"11");
+    await page.click("#restore");
+    await page.selectOption("#filter","favorite");
+    assert.equal(await page.locator("#variant").inputValue(),"11");
+    if(await page.locator("#feedback-panel").isVisible()) await page.click("#close-feedback");
+    await page.selectOption("#filter","all");
+    assert.equal(await page.locator("#variant option").count(),21);
     for(const mobile of [false,true]) {
       if(mobile) {
         await page.setViewportSize({width:390,height:844});
         await page.click("#mobile");
         await frame.locator("#land .ld-hero").waitFor();
       }
-      for(let i=0;i<11;i++) {
+      for(let i=0;i<21;i++) {
         await page.selectOption("#variant",String(i));
         const style = frame.locator("#designstudio-css");
         const expected = await page.evaluate(i => variants[i][1],i);
@@ -58,7 +101,7 @@ const server = createServer((req,res) => {
         }),expected);
         assert.equal(await frame.locator("html").evaluate(el=>el.scrollWidth<=innerWidth+1),true, "Sidledes scroll variant "+i);
         await frame.locator(mobile?"#land .ld-hero":"#dt .ld-hero").waitFor();
-        if([0,6,7,10].includes(i)) {
+        if(i===0 || i>=11) {
           const dir=process.env.DESIGN_SCREENSHOTS;
           if(dir) {require("fs").mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,(mobile?"mobil":"dator")+"-"+i+".png")});}
         }
@@ -69,6 +112,6 @@ const server = createServer((req,res) => {
       assert.equal(await frame.locator("#mc.on").count(),1);
     }
     assert.deepEqual(errors,[]);
-    console.log("OK: 11 versioner i dator och mobil, flikar och isolerad lagring.");
+    console.log("OK: 21 versioner i dator och mobil, feedback, navigering, flikar och isolerad lagring.");
   } finally { if(browser) await browser.close();server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
