@@ -71,3 +71,15 @@ visa/dölj fokusbild, statistik och kort i startsidan. Spara kombinationen under
 eget namn som ny lokal variant. Grundkoncept och tidigare sparade versioner
 behålls. Egna varianter har UUID så synkad feedback kan identifiera dem;
 lokala index är stabila i samma webbläsare. Originalet är fortsatt låst.
+
+### Etapp 5 – historik och kvalitet
+
+Versioner sparas lokalt med recept och tidsstämpel, kan återställas och
+ångras. Projekt-JSON innehåller eget bibliotek, inställningar, feedback och
+versionshistorik; import slår ihop via stabila ID:n och bevarar befintliga
+lokala utkast. Kandidatmarkering och filter skapar inget publiceringsbeslut.
+Kvalitetsvyn gör en avgränsad automatisk kontroll av grundfärgers WCAG-kontrast,
+namn på synliga kontroller och alt-attribut. Den visar även DOM-storlek,
+CSS-överlagring och observerad frameladdtid i A/B. Inte en fullständig
+WCAG-granskning eller ett reproducerbart prestandabenchmark; nät och cache
+kan skilja sig. Inga extra runtime-beroenden eller ändringar av produktion.
