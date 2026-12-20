@@ -65,7 +65,7 @@ band_db.update({"Angus": {"lyssnare": 297203, "spotify": "namne-id"},
                 "Riktigt Metalband": {"lyssnare": 200000}, "Rätt Namne": {"lyssnare": 150000, "spotify": "match-id"}})
 kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
     ev(1, ["Okänd Head", "Stor Support"], ["rock"]),                         # huvudbandet okänt, support 200k: med
-    ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # metal-tagg räcker inte: okänd siffra, ingen Deezer-träff -> bort (prövas igen nästa körning)
+    ev(2, ["Okänt Metalband"], ["metal"], stad="Malmö"),                      # metal-tagg räcker inte: okänd siffra, ingen verifierad Spotify-siffra -> bort (prövas igen nästa körning)
     ev(3, ["Rumours of Fleetwood Mac"], ["arts-and-culture", "rock"], stad="Lund"),  # tribute: bort
     ev(4, ["Liten Rockare"], ["rock", "metal"], stad="Umeå"),                          # känd siffra under 80k, ingen tagg: bort
     ev(5, ["Popstjärna"], ["pop", "rock"], stad="Boden"),                     # pop: bort
@@ -86,7 +86,7 @@ rapport.KAND = os.path.join(tmp, "kand.json")
 rapport.RAPPORT = os.path.join(tmp, "rapport.md")
 rapport.KALLHALSA = sk("kallhalsa.json", [{"datum": "x", "antal": {}}])  # statistiken skrivs hit, inte till repots fil
 rapport.BAND = bandinfo.BAND = grund.BAND = sk("band.json", band_db)
-rapport.deezer_fans = lambda db, b: None
+
 # Kandidatmatchningen får inte läsa en namnes Spotify-siffra.
 rapport.spotapi = lambda: {"sok": {"Fel Namne": "annan-id"}}
 rapport.spotapi_band = lambda sid: {"lyssnare": 200000}
@@ -165,12 +165,31 @@ kolla("cmd_rapport" not in anrop and "cmd_bygg" in anrop, f"utan några eveneman
 # ---------- status: samma Tickster-länk hämtas en gång ----------
 lank = "https://secure.tickster.com/abcdef123456"
 kal = {"C": [{"a": "A", "i": "2027-01-01", "u": lank},
-             {"a": "B", "i": "2027-01-02", "u": lank}], "TS": {}, "CP": {}}
-with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}]), \
+             {"a": "B", "i": "2027-01-02", "u": lank + "?ref=test"}], "TS": {}, "CP": {}}
+with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}, {}]), \
         patch.object(berika, "skriv"), patch.object(berika, "tickster_status", return_value="Få biljetter kvar") as tick:
     berika.cmd_status([])
     kolla(tick.call_count == 1, "samma Tickster-länk får bara läsas en gång")
     kolla(len(kal["TS"]) == 2, "båda konserterna ska få biljettstatus")
+
+# ---------- beständig statuscache: färsk, utgången och nätfel ----------
+import datetime as dt
+kod = "abcdef123456"
+far = (berika.IDAG + dt.timedelta(days=120)).isoformat()
+kal = {"C": [{"a": "A", "i": far, "u": lank}], "TS": {}, "CP": {}}
+post = {"datum": (berika.IDAG - dt.timedelta(days=2)).isoformat(), "status": "Kontrollerad"}
+with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}, {kod: post}]), \
+        patch.object(berika, "skriv"), patch.object(berika, "tickster_status") as tick:
+    berika.cmd_status([])
+    kolla(tick.call_count == 0, "färsk kontroll av avlägsen konsert ska återanvändas")
+kal["C"][0]["i"] = (berika.IDAG + dt.timedelta(days=10)).isoformat()
+with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}, {kod: post}]), \
+        patch.object(berika, "skriv") as skriv, patch.object(berika, "tickster_status", return_value=None) as tick:
+    berika.cmd_status([])
+    kolla(tick.call_count == 1, "nära konsert ska läsas dagligen")
+    kolla(skriv.call_args_list[0].args[1][kod] == post, "nätfel får inte förnya cache")
+kolla(berika.tickster_kod("https://example.org/tickster.com/abcdef123456") is None,
+      "endast Ticksters egna värdar")
 
 print("OK urval" if not fel else f"{len(fel)} FEL")
 sys.exit(1 if fel else 0)

@@ -3,7 +3,7 @@ import re
 import sys
 from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
 from kallor import KALLHALSA, spelning_biljett
-from bandinfo import band_db, band_lyssnare, deezer_fans, spotapi, spotapi_band
+from bandinfo import band_db, band_lyssnare, spotapi, spotapi_band
 
 
 
@@ -127,7 +127,7 @@ def spotify_id_konflikt(db, band, sid):
 
 def spotify_lyssnare_kandidat(db, hb, e):
     """Månadslyssnare på Spotify för ett nytt band, från SpotAPI-jobbets sökning (spotapi.json, "sok").
-    Sparas i band.json. Ger None om SpotAPI saknades eller bandet inte hittades; då tar Deezer över."""
+    Sparas i band.json. Ger None om SpotAPI saknades eller bandet inte hittades; då prövas bandet igen."""
     sok = spotapi().get("sok") or {}
     kallsid = slå_upp(e.get("spotify") or {}, hb)
     sids = [kallsid] if kallsid else [sok.get(v) for v in [hb] + list(e.get("namnvarianter") or [])]
@@ -190,7 +190,7 @@ def cmd_rapport(args):
     for c in kal["C"]:
         kal_per_dag.setdefault(c["i"], []).append(c)
 
-    kand, saknar, under, dubbletter, smaband = [], {}, 0, 0, 0
+    kand, saknar, under, dubbletter = [], {}, 0, 0
     bort_per = {}  # orsak -> {källa: antal}, för källstatistiken i rapporten
 
     def bort(orsak, e):
@@ -258,7 +258,7 @@ def cmd_rapport(args):
             if samla is not None:  # samlingsläge (spotapi-jobbet): vilka band behöver en lyssnarsiffra?
                 samla.update(saknas)
                 continue
-            for b in saknas:  # Spotify först (via SpotAPI-jobbet), Deezer är reserv
+            for b in saknas:  # Spotify först (via SpotAPI-jobbet), saknade siffror prövas igen
                 uppslag = dict(e) if b == hb else {}
                 if referenser[b]:
                     uppslag["spotify"] = {b: referenser[b]}
@@ -284,20 +284,8 @@ def cmd_rapport(args):
             continue
         if hb in konflikter:
             bort("Spotify-ID-konflikt", e)
-            continue  # samma namn är inte en säker Deezer-reserv vid en känd identitetskonflikt
-        fans = deezer_fans(db, hb)
-        if fans is not None and fans < regler["deezer_fans_under_bort"]:
-            smaband += 1
-            bort("litet band enligt Deezer", e)
-            continue
-        if fans is not None and fans >= regler["deezer_fans_over_med"]:
-            kand.append({**e, **eget, "deezer_fans": fans, "under_grans": False, "arena_undantag": False})
-            continue
-        if fans:  # gränsfall: med, enligt Tim (16 dec)
-            kand.append({**e, **eget, "deezer_fans": fans, "under_grans": False,
-                         "arena_undantag": False, "gransfall": True})
-            continue
-        saknar.setdefault(hb, []).append(f"{e['datum']}, finns inte på Deezer")  # okänt är inte 0: prövas igen nästa körning
+            continue  # samma namn är inte en säker matchning vid en känd identitetskonflikt
+        saknar.setdefault(hb, []).append(f"{e['datum']}, saknar Spotify-lyssnare")  # prövas igen
         bort("saknar lyssnardata (prövas igen)", e)
     if samla is not None:
         return samla
@@ -309,7 +297,7 @@ def cmd_rapport(args):
 
     rader = [f"# Konsertrapport {IDAG.isoformat()}", "",
              f"Källor hämtade {k['hamtad']}. {len(grupper)} rock/metal-evenemang i {', '.join(regler['lander'])} "
-             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} har under {lag:,} lyssnare på alla band och {smaband} är små band enligt Deezer.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
+             f"{fran}–{till}. {sammanslagna} dubbletter mellan källor slogs ihop, {dubbletter} finns redan i kalendern, {under} har under {lag:,} lyssnare på alla band och {len(saknar)} band saknar verifierade lyssnardata.".replace(f"{lag:,}", f"{lag:,}".replace(",", " ")), ""]
     if k["fel"]:
         rader += ["**Fel vid hämtning:** " + "; ".join(k["fel"]), ""]
     rader += [f"## Nya konserter som klarar gränsen ({len(kand)})", "",
@@ -320,16 +308,13 @@ def cmd_rapport(args):
             kv = f" (kval: {c['kval_band']} {c['kval_lyssnare']:,})".replace(",", " ")
         if c["arena_undantag"] and c["lyssnare"] is None:
             ly = "undantag (arena)"
-        elif c["lyssnare"] is None and c.get("deezer_fans") is not None:
-            ly = (f"? (Deezer {c['deezer_fans']:,} fans)".replace(",", " ")
-                  + (" gränsfall" if c.get("gransfall") else ""))
         else:
             ly = (f"{c['lyssnare']:,}".replace(",", " ") if c["lyssnare"] else "okänd") + (" *" if c["under_grans"] else "")
         rader.append(f"| {c['id']} | {c['datum']} | {', '.join(c['band'][:3])} | {c['stad']} | {c['arena']} | "
                      f"{ly}{kv} | {c['status']} | {' + '.join(c.get('kallor') or [c['kalla']])} |")
     rader += ["", "\\* under 120 000: skriv ut siffran på kortet.", "",
               f"## Band som saknar lyssnarsiffra ({len(saknar)})", "",
-              "Banden hittades varken på Spotify eller Deezer. Ta med dem som verkar vara rock eller metal.", ""]
+              "Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.", ""]
     rader += [f"- {b} ({', '.join(d)})" for b, d in sorted(saknar.items())]
     stat = kallstatistik(k, regler, grupper, kand, bort_per)
     rader += ["", "## Källstatistik", "", "| källa | hämtade | unika bidrag | nya kandidater |", "|---|---|---|---|"]

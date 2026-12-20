@@ -536,17 +536,28 @@ def hamta_festivalsajter(regler, kal):
 
 
 
+def tickster_kod(url):
+    """Kanonsk kod på Ticksters egna värdar."""
+    try:
+        u = urllib.parse.urlsplit(url or "")
+        if u.scheme != "https" or u.hostname not in ("secure.tickster.com", "www.tickster.com", "tickster.com"):
+            return None
+        m = re.match(r"/(?:[a-z]{2}/)?([a-z0-9]{10,})(?:/|$)", u.path)
+        return m.group(1) if m else None
+    except ValueError:
+        return None
+
+
 def tickster_status(url):
     """Biljettstatus från Tickster-sidan (secure.tickster.com/<kod>).
 
     Sidan kräver en sessionscookie: första anropet sätter den, det andra hämtar produktlistan.
     Ger "Slutsålt" när alla biljettsorter är slutsålda, "Få biljetter kvar" när Tickster
-    skriver det, annars None."""
+    skriver det. Kontrollerad vid igenkänd produktlista utan varning, None vid fel eller okänd layout."""
     import http.cookiejar
-    m = re.search(r"tickster\.com/(?:[a-z]{2}/)?([a-z0-9]{10,})", url or "")
-    if not m:
+    kod = tickster_kod(url)
+    if not kod:
         return None
-    kod = m.group(1)
     oppnare = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     oppnare.addheaders = [("User-Agent", UA_HTML), ("Accept-Language", "sv-SE")]
     try:
@@ -563,7 +574,7 @@ def tickster_status(url):
         return "Slutsålt"
     if any(re.search(r"få (biljetter )?kvar|fåtal|nästan slutsål", t) for t in etiketter):
         return "Få biljetter kvar"
-    return None
+    return "Kontrollerad" if sorter else None
 
 
 def geokoda_stader(kal, max_antal=25):

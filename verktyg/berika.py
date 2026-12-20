@@ -4,8 +4,8 @@ import os
 import re
 import sys
 import unicodedata
-from grund import mat_steg, BAND, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
-from kallor import festival_match, liknar, spelning_biljett, tickster_status
+from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
+from kallor import festival_match, liknar, spelning_biljett, tickster_kod, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
 from genre import genre_och_reserv, wikipedia_fakta
@@ -421,21 +421,48 @@ def cmd_status(_args):
             andrat.append(f"{c['a']} {c['i']}: direktlänk")
         if e.get("pris") and not kal["CP"].get(nyck):
             kal["CP"][nyck] = e["pris"]
-    # Tickster-länkar: läs status direkt från biljettsidan (gäller även konserter utan källträff)
-    att_lasa = [c for c in kal["C"] if "tickster.com" in c.get("u", "")
-                and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt"]
+    # Kontrollera varje unik Tickster-kod högst dagligen nära konsertdagen,
+    # var tredje dag inom 90 dagar och varje vecka längre fram.
+    cachefil = os.path.join(DATA, "tickster_cache.json")
+    try:
+        cache = las(cachefil, {}) or {}
+    except (OSError, ValueError):
+        cache = {}
+    if not isinstance(cache, dict):
+        cache = {}
+    per_kod = {}
+    for c in kal["C"]:
+        kod = tickster_kod(c.get("u"))
+        if kod and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt":
+            per_kod.setdefault(kod, []).append(c)
+    def aktuell(kod, konserter):
+        post = cache.get(kod)
+        if not isinstance(post, dict) or post.get("status") not in ("Kontrollerad", "Få biljetter kvar", "Slutsålt"):
+            return False
+        try:
+            dagar = min((dt.date.fromisoformat(c["i"]) - IDAG).days for c in konserter)
+            alder = (IDAG - dt.date.fromisoformat(post["datum"])).days
+        except (ValueError, KeyError, TypeError):
+            return False
+        intervall = 1 if dagar <= 30 or post["status"] != "Kontrollerad" else 3 if dagar <= 90 else 7
+        return 0 <= alder < intervall
 
     from concurrent.futures import ThreadPoolExecutor
-    # En länk kan förekomma flera gånger. Samma biljettstatus ska bara
-    # hämtas en gång; varje HTTP-anrop taktas gemensamt i grund.py.
-    lankar = list(dict.fromkeys(c["u"] for c in att_lasa))
+    nya = [kod for kod, konserter in per_kod.items() if not aktuell(kod, konserter)]
     with ThreadPoolExecutor(max_workers=3) as ex:
-        status = dict(zip(lankar, ex.map(tickster_status, lankar)))
-    for c in att_lasa:
-        st = status[c["u"]]
-        nyck = f"{c['a']}|{c['i']}"
-        if st and kal["TS"].get(nyck) != st:
-            kal["TS"][nyck] = st
-            andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
+        svar = dict(zip(nya, ex.map(tickster_status, (per_kod[k][0]["u"] for k in nya))))
+    for kod, st in svar.items():
+        if st in ("Kontrollerad", "Få biljetter kvar", "Slutsålt"):
+            cache[kod] = {"datum": IDAG.isoformat(), "status": st}
+    for kod, konserter in per_kod.items():
+        st = svar.get(kod) if kod in svar else cache[kod]["status"]
+        for c in konserter:
+            nyck = f"{c['a']}|{c['i']}"
+            if st in ("Slutsålt", "Få biljetter kvar") and kal["TS"].get(nyck) != st:
+                kal["TS"][nyck] = st
+                andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
+    skriv(cachefil, {k: v for k, v in cache.items() if k in per_kod})
+    print(f"Tickster: {len(nya)} kontroller, {len(per_kod)-len(nya)} cacheträffar, "
+          f"{sum(st is None for st in svar.values())} utan verifierat svar")
     skriv(KAL, kal)
     print(f"Ändrad status eller länk: {len(andrat)}" + ("\n  " + "\n  ".join(andrat) if andrat else ""))
