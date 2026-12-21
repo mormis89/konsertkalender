@@ -7,6 +7,7 @@ var PANELS = [
   ["Blandningen", "Nedräkningen överst och humörvalen under. Personligt och lekfullt."],
   ["Bandet i fokus", "Rutan följer fokusbilden: turnédatum, mest spelade låtar och liknande band som också kommer. Byter när bilden byter."],
   ["Slumphjulet", "Roliga filter. Välj ett och få ett förslag direkt i rutan, och slumpa igen tills det sitter."],
+  ["Namnet lyfter", "Håll över fokusbilden: namnet glider upp och turnén, låtar och liknande band vecklar ut sig. Slumphjulet till höger."],
 ];
 function panelStart(start) {
   const e = K.esc, today = new Date(new Date().setHours(0, 0, 0, 0));
@@ -131,6 +132,7 @@ function panelStart(start) {
     () => '<div class="pd">' + nextCard() + '<div class="pv"><h3>Vad är du sugen på?</h3>' + moods("small") + "</div></div>",
     focusBox,
     wheel,
+    wheel,
   ];
 
   const css = document.createElement("style");
@@ -184,12 +186,50 @@ function panelStart(start) {
 .fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}
 #px0 .pn1.res{flex:1;min-height:0;background-position:center 25%}
+#dt .ld-hero.lift>div:not(.ld-dots){transition:max-width .45s,opacity .22s}
+#dt .ld-hero.lift:hover>div:not(.ld-dots){max-width:96%}
+#dt .ld-hero.lift::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(10,12,16,.72);opacity:0;transition:opacity .45s;pointer-events:none}
+#dt .ld-hero.lift:hover::after{opacity:1}
+.lift .hx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.lift .hx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.lift:hover .hx,.lift:focus-within .hx{grid-template-rows:1fr;opacity:1}
+.lift>div>p{overflow:hidden;max-height:2em;transition:max-height .4s,opacity .25s,margin .4s}
+.lift:hover>div>p,.lift:focus-within>div>p{max-height:0;opacity:0;margin:0!important}
+.hx section{border-top:2px solid var(--ac);padding:.4rem 0 .7rem}
+.hx em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+#dt .ld-hero .hx p{margin:.25rem 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(12px);opacity:0;transition:transform .4s,opacity .4s}
+#dt .ld-hero.lift:hover .hx p{transform:none;opacity:1;transition-delay:calc(.12s + var(--i) * .05s)}
+.hx a{color:inherit;text-decoration:none}.hx small{opacity:.65}
+@media(prefers-reduced-motion:reduce){.lift *{transition:none!important}}
 .pbar{position:fixed;z-index:99;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:.3rem;background:#202733;border:1px solid #465162;border-radius:99px;padding:.3rem .5rem;white-space:nowrap;box-shadow:0 8px 30px #0009}
 .pbar a,.pbar button{font:13px system-ui;color:#ecebe6;background:none;border:0;border-radius:99px;padding:.3rem .7rem;cursor:pointer;text-decoration:none}
 .pbar .on{background:var(--ac);color:#111}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}@keyframes pup{from{transform:scaleY(0)}}@keyframes pbar{to{background-position:left}}
 @media(prefers-reduced-motion:reduce){#px0 *{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
+
+  // Håll över fokusbilden: namnet lyfter och infon vecklar ut sig under
+  const hover = () => {
+    const hero = document.querySelector("#dt .ld-hero"), a = focusName();
+    if (!hero) return;
+    const old = hero.querySelector(".hx");
+    hero.classList.toggle("lift", cur === 7);
+    if (cur !== 7) return old && old.remove();
+    if (old && old.dataset.a === a) return;
+    if (old) old.remove();
+    const h2 = hero.querySelector("h2");
+    if (!h2) return;
+    const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3);
+    const sim = uniq((RA[a] || []).map((n) => up.find((c) => c.a === n)).filter(Boolean)).slice(0, 3);
+    const x = document.createElement("div");
+    x.className = "hx";
+    x.dataset.a = a;
+    x.innerHTML = '<div><section><em>Turnén</em>' + dates.slice(0, 4).map((c, i) => '<p style="--i:' + i + '"><b>' + e(day(c.i)) + "</b> " + e(c.c) + "</p>").join("") +
+      (dates.length > 4 ? '<p style="--i:4"><small>+ ' + (dates.length - 4) + " datum till</small></p>" : "") + "</section>" +
+      (songs.length ? "<section><em>Mest spelade</em>" + songs.map((t, i) => '<p style="--i:' + (i + 1) + '"><a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">▶ ' + e(t) + "</a></p>").join("") + "</section>" : "") +
+      (sim.length ? "<section><em>Liknande på väg</em>" + sim.map((c, i) => '<p style="--i:' + (i + 2) + '">' + e(c.a) + " <small>" + e(day(c.i)) + "</small></p>").join("") + "</section>" : "") + "</div>";
+    h2.after(x);
+  };
 
   let cur = start, slide = 0, off = 0, stop = false, timer = 0, tick = 0;
   const bar = document.createElement("nav");
@@ -224,6 +264,7 @@ function panelStart(start) {
     const root = document.getElementById("px0");
     if (!root) return;
     root.innerHTML = BUILD[cur]();
+    hover();
     bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.v === cur));
     stop = false;
     if (cur === 0) show(slide);
@@ -231,6 +272,7 @@ function panelStart(start) {
   };
   // Sajten ritar om startsidan ibland; lägg då tillbaka förslaget.
   const mount = () => {
+    hover();
     const t = document.querySelector("#dt .ld-tiles");
     if (!t) {
       if (cur === 5 && focusName() !== shown && document.getElementById("px0")) render();
