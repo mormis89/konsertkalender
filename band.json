@@ -1108,7 +1108,7 @@
   "datum": "2026-12-16",
   "kalla": "spotapi",
   "spotify": "1NRudBLaT84LXxfsYdFMhB",
-  "genre": "Nu metal / punk",
+  "genre": "Emo / Nu metal / Punkrock",
   "mbid": "7a3fc4e1-bec5-49f4-888a-0c32fee5071f",
   "wikidata": "Q108696271",
   "land": "Storbritannien",
@@ -1117,10 +1117,34 @@
   "mb_deezer": 71914292,
   "hamtad": "2026-12-16",
   "genre_data": {
-   "status": "natfel",
-   "felantal": 1,
-   "prova_igen": "2026-12-21"
-  }
+   "mb": [
+    [
+     "digital hardcore",
+     1
+    ],
+    [
+     "emo",
+     1
+    ],
+    [
+     "nu metal",
+     1
+    ],
+    [
+     "punk",
+     1
+    ],
+    [
+     "united kingdom",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-21"
+  },
+  "genre_kalla": "musicbrainz"
  },
  "Harakiri for the Sky": {
   "lyssnare": 102121,
@@ -1793,9 +1817,11 @@
   "deezer_datum": "2026-12-16",
   "genre_forfinad": "2026-12-17",
   "genre_data": {
-   "status": "natfel",
-   "felantal": 1,
-   "prova_igen": "2026-12-21"
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-21"
   }
  },
  "U2": {
@@ -4579,12 +4605,33 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 9834474,
-  "genre_kalla": "musicbrainz+taggar",
+  "genre_kalla": "musicbrainz",
   "hamtad": "2026-12-17",
   "genre_forfinad": "2026-12-17",
-  "genre": "Alternativ rock / Indierock",
+  "genre": "Indierock",
   "genre_data": {
-   "status": "natfel"
+   "mb": [
+    [
+     "rock",
+     3
+    ],
+    [
+     "alternative rock",
+     2
+    ],
+    [
+     "indie rock",
+     2
+    ],
+    [
+     "pop rock",
+     2
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-21"
   }
  },
  "Los Bitchos": {
@@ -4693,20 +4740,35 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 9097720,
-  "genre_kalla": "metalarchives",
+  "genre_kalla": "musicbrainz+metalarchives",
   "hamtad": "2026-12-17",
-  "genre": "Post-black metal / Shoegaze",
+  "genre": "Atmosfärisk black metal / Postmetal / Blackgaze",
   "genre_data": {
-   "mb": [],
+   "mb": [
+    [
+     "atmospheric black metal",
+     4
+    ],
+    [
+     "post-metal",
+     3
+    ],
+    [
+     "blackgaze",
+     2
+    ],
+    [
+     "shoegaze",
+     2
+    ]
+   ],
    "wd": [],
    "ma": [
     "post-black metal",
     "shoegaze"
    ],
-   "status": "osaker",
-   "ts": "2026-12-20",
-   "felantal": 1,
-   "prova_igen": "2026-12-21"
+   "status": "ok",
+   "ts": "2026-12-21"
   }
  },
  "Evil Conspiracy": {
@@ -9482,10 +9544,8 @@
    ],
    "wd": [],
    "ma": [],
-   "status": "osaker",
-   "ts": "2026-12-20",
-   "felantal": 1,
-   "prova_igen": "2026-12-21"
+   "status": "ok",
+   "ts": "2026-12-21"
   }
  },
  "Adolphson": {
