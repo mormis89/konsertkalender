@@ -1,6 +1,8 @@
 name: Tickster – HTTP-test utan API-nyckel
 on:
   workflow_dispatch: {}
+  push:
+    branches: [codex/tickster-http-prov]
 permissions:
   contents: read
 concurrency: tickster-http-prov
