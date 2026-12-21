@@ -14,3 +14,10 @@ print("länder", dict(collections.Counter(u["land"] for u in ut)))
 print("band per post", collections.Counter(len(u["band"]) for u in ut).most_common(4))
 for u in ut[:8]:
     print("exempel", u["datum"], u["stad"], "|", u["band"][:2], "|", u["namn"][:60], "|", u["pris"])
+import urllib.request
+idx = kallor._hamta_tickster(kallor.TICKSTER_DUMP, os.environ["TICKSTER_API_KEY"])
+d = kallor._hamta_tickster(idx["uri"], os.environ["TICKSTER_API_KEY"])
+g = next((x for e in d["events"] for x in (e.get("goods") or []) if x.get("price")), None)
+print("goods-nycklar", sorted(g.keys()) if g else None)
+print("price-nycklar", sorted(g["price"].keys()) if g else None)
+print("pris-exempel", {k: v for k, v in (g.get("price") or {}).items()} if g else None)
