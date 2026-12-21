@@ -12,7 +12,9 @@ a span{display:block;padding:.6rem .8rem}small{display:block;color:#aab1bc}
 <h1>Ytan bredvid fokusbilden</h1>
 <p>Öppna ett förslag för att se det på riktiga sajten med riktig data. Gjorda för datorskärm. Produktionen är oförändrad.</p>
 <ul id="l"></ul>
-<script src="panel.js"></script>
+<script>
+document.write('<script src="panel.js?' + Date.now() + '"><\/script>');
+</script>
 <script>
 (async()=>{
   const v = new URLSearchParams(location.search).get("v");
@@ -25,7 +27,7 @@ a span{display:block;padding:.6rem .8rem}small{display:block;color:#aab1bc}
   document.open();
   document.write(html
     .replace("<head>", '<head><base href="../../">')
-    .replace("</body>", `<script src="design/panel/panel.js"><\/script><script>panelStart(${Number(v) || 0})<\/script></body>`));
+    .replace("</body>", `<script src="design/panel/panel.js?${Date.now()}"><\/script><script>panelStart(${Number(v) || 0})<\/script></body>`));
   document.close();
 })();
 </script>
