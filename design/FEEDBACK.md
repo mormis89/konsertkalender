@@ -25,4 +25,5 @@
   redigeringsverktyg i stället för att bygga om all funktionalitet själva.
   Den befintliga studion och produktionsdesignen ska vara kvar.
 
-- 2026-12-21: fyra förslag med sandmenyn som gemensam bas (index 21–24): Sand & grafit, Sandkort, Skog & sand, Midnatt & koppar. Bara variabelöverstyrning; sidan förblir mörk (Tim gillar sand i menyn men inte helt vita sidor).
+- 2026-12-21 (Tim): alla tidigare koncept (GPT:s tio och Claudes fyra färgvarianter) rensades bort; Tim vill inte behålla något av dem. Han vill ha olika upplägg och fräscha idéer, inte bara färgskalor, men inte överdrivet spaceade. Index 1–10 är kvar som arkiverade platshållare (studiokoden räknar med dem).
+- Nya förslag 11–14 (bara upplägg, samma färger som produktion): Affischrutnät, Tidslinje, Tabellvy, Programblad. Kolumnen i beskrivningen visar tanken.

@@ -2247,7 +2247,7 @@
     let dots = "";
     if (tot > 1) {
       dots =
-        '<button type="button" class="ld-ar ld-pv" data-rd="-1" aria-label="Föregående">‹</button><button type="button" class="ld-ar ld-nx" data-rd="1" aria-label="Nästa">›</button><span class="ld-dots">';
+        '<span class="ld-dots">';
       for (let j = 0; j < tot; j++)
         dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
       dots += "</span>";
@@ -2347,7 +2347,7 @@
     let dots = "";
     if (tot > 1) {
       dots =
-        '<button type="button" class="ld-ar ld-pv" data-rd="-1" aria-label="Föregående">‹</button><button type="button" class="ld-ar ld-nx" data-rd="1" aria-label="Nästa">›</button><span class="ld-dots">';
+        '<span class="ld-dots">';
       for (let j = 0; j < tot; j++)
         dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
       dots += "</span>";
@@ -2481,12 +2481,6 @@
     $("bk").hidden = false;
   }
   document.addEventListener("click", (ev) => {
-    const ar = ev.target.closest(".ld-ar");
-    if (ar) {
-      rotTo(ROT.i + +ar.dataset.rd);
-      rotStart();
-      return;
-    }
     const d = ev.target.closest(".ld-dots button");
     if (d) {
       rotTo(+d.dataset.rt);
