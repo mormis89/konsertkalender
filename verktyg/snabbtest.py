@@ -24,6 +24,7 @@ TESTER = {
     "datavalidering": (PYTHON, "tests/test_validera_data.py"),
     "spotapi": (PYTHON, "tests/test_spotapi_delning.py"),
     "genre": (PYTHON, "tests/test_genre.py"),
+    "fokusbild": (PYTHON, "tests/test_fokusbild.py"),
     "genretax": (PYTHON, "verktyg/genre_filter.py", "--check"),
     "genre-filter": ("node", "tests/test_genre_filter.js"),
     "syntax-app": ("node", "--check", "sajt-app.js"),
@@ -32,7 +33,7 @@ TESTER = {
     "actionlint": ("actionlint",),
     "roktest": ("node", "tests/smoke.js"),
 }
-PYTESTER = {"tickster", "kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre"}
+PYTESTER = {"tickster", "kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild"}
 
 
 def valj(filer):
@@ -58,6 +59,8 @@ def valj(filer):
             valda.update(PYTESTER | {"genretax", "genre-filter"})
         elif fil == "verktyg/bandinfo.py":
             valda.update({"genre", "urval", "spotapi"})
+        elif fil == "verktyg/fokusbild.py":
+            valda.update({"fokusbild", "urval"})
         elif fil in {"verktyg/spotapi_hamta.py", "verktyg/spotapi_ihop.py"}:
             valda.update({"spotapi", "urval"})
         elif fil in {"verktyg/kvalitet.py", "verktyg/kvalitetsfixar.json", "verktyg/validera_data.py"}:
