@@ -48,5 +48,43 @@ const concepts = [
 #dt .ld-hero>div{max-width:52%}
 }
 `],
+  ["Fokus E – Duoton", "Alla bilder får samma orange duoton och helbild bakom texten, så foton, logotyper och omslag ser ut som en enhetlig serie.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#1a1d22}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 22%;filter:grayscale(1) contrast(1.1);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(224,101,47,.92),rgba(224,101,47,.35) 70%,rgba(224,101,47,.15));mix-blend-mode:multiply;z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(18,20,26,.85),transparent 60%)}
+#dt .ld-hero>div{z-index:3}
+}
+`],
+  ["Fokus F – Glasremsa", "Bilden helt ren och stor, all text och knappar samlade i en frostad remsa längst ner.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero:before{display:none}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 20%;-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero{align-items:flex-end}
+#dt .ld-hero>div{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:.9rem 1.2rem;background:rgba(18,20,26,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#dt .ld-hero h2{font-size:2.2rem!important;margin:.3rem 0 .1rem}
+#dt .ld-hero p{font-size:.85rem}
+}
+`],
+  ["Fokus G – Skivomslag", "Bilden som ett lätt vinklat kort med skugga till höger, ljusare suddig bakgrund bakom. Känns som ett omslag eller en affisch.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{filter:blur(30px) brightness(.7) saturate(1.3)}
+#dt .ld-hero .ld-im{left:auto;right:1.6rem;top:1.4rem;bottom:1.4rem;width:40%;aspect-ratio:auto;background-size:cover;background-position:center 20%;border-radius:.6rem;border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(0,0,0,.6);transform:rotate(3deg);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.75),transparent 65%)}
+#dt .ld-hero>div{max-width:54%}
+}
+`],
+  ["Fokus H – Diagonal", "Bilden i en snett skuren halva till höger, ren text på mörk yta till vänster. Skarp kant i stället för tonad.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:var(--sf)}
+#dt .ld-hero:before{display:none}
+#dt .ld-hero .ld-im{left:36%;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 20%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero>div{max-width:56%}
+}
+`],
 ];
 for (const [name, description, css] of concepts) variants.push([name, css, description]);
