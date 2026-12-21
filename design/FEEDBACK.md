@@ -39,3 +39,4 @@
 - 2026-12-21 (Tim): gillar 1 (Riffpulsen) men befarar dubbelinfo mot startsidans listor, och slump/roliga filter i 3. Frågade efter inforuta kopplad till fokusbilden: nya förslag 6 (Bandet i fokus) och 7 (Slumphjulet).
 - 2026-12-21 (Tim): 6 delar uppmärksamheten; vill ha infon vid hover på fokusbilden. Gillar 7 men rubrikerna ska slipas och småbilderna kanske bli mindre. Skiss 8 (hover, lugnare rubrik, små kort) skickad som bild, inte publicerad.
 - 2026-12-21 (Tim): vill att namnet på fokusbilden lyfter vid hover och infon dyker upp där; rutan till höger utgår från förslag 7; små kort avvaktar. Förslag 8 "Namnet lyfter" publicerat.
+- 2026-12-21 (Tim): älskar namnlyftet. Ville ha Spotifyikoner, kort artistruta (ej liknande), mjukare rörelse, nedtoning bara bakom texten, samma för festivaler; bort med Fredag/lördag. Infört i förslag 8.
