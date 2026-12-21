@@ -69,6 +69,34 @@ class Validering(unittest.TestCase):
         self.kal["C"][1] = dict(self.kal["C"][0], v="Annan scen")
         self.assertEqual(validera(self.kal), [])
 
+    def test_sakra_dubbletter_tillats(self):
+        bas = copy.deepcopy(self.kal)
+        bas["C"][0]["u"] = "https://secure.tickster.com/abcdef123456"
+        bas["C"].append(dict(bas["C"][0], v="Annan benämning"))
+        from kvalitet import rensa_kalender
+        ny = copy.deepcopy(bas)
+        self.assertEqual(rensa_kalender(ny), 1)
+        self.assertEqual(validera(ny, bas), [])
+        ny["C"].pop()
+        self.assertIn("framtida konserter", " ".join(validera(ny, bas)))
+
+    def test_separata_biljettid_samma_arena(self):
+        bas = copy.deepcopy(self.kal)
+        bas["C"][0]["u"] = "https://secure.tickster.com/abcdef123456"
+        bas["C"].append(dict(bas["C"][0], u="https://secure.tickster.com/abcdef123457"))
+        self.assertEqual(validera(bas, copy.deepcopy(bas)), [])
+        ny = copy.deepcopy(bas)
+        ny["C"].pop()
+        self.assertIn("framtida konserter", " ".join(validera(ny, bas)))
+
+    def test_separata_datum_samma_arena(self):
+        bas = copy.deepcopy(self.kal)
+        datum = (dt.date.fromisoformat(bas["C"][0]["i"]) + dt.timedelta(days=1)).isoformat()
+        bas["C"].append(dict(bas["C"][0], i=datum))
+        ny = copy.deepcopy(bas)
+        ny["C"].pop()
+        self.assertIn("framtida konserter", " ".join(validera(ny, bas)))
+
 
 if __name__ == "__main__":
     unittest.main()
