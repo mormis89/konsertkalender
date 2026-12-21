@@ -451,5 +451,75 @@ class NorticSvar(unittest.TestCase):
         self.assertEqual((len(cache["poster"]), antal, varningar), (1, 4, []))
 
 
+class TicksterDump(unittest.TestCase):
+    """Lagerstatus, okända band via taggar och status i båda riktningarna."""
+    REGLER = {"mjuka_genre_ord": ["folk"]}
+
+    def hamta(self, events):
+        dump = {"events": events, "venues": [{"id": 1, "country": "SE", "city": "Lund", "name": "Mejeriet"}]}
+        with patch.dict("os.environ", {"TICKSTER_API_KEY": "x"}), \
+                patch.object(kallor, "_hamta_tickster", side_effect=[{"uri": "https://dump"}, dump]):
+            return kallor.hamta_tickster_api(self.REGLER, {"C": [{"a": "Saga"}]})
+
+    @staticmethod
+    def ev(kod, lager=("InStock",), **extra):
+        return {"id": kod, "name": "Kväll", "start": "2099-01-01T19:00:00Z", "venueId": 1,
+                "shopUri": f"https://secure.tickster.com/{kod}",
+                "goods": [{"type": "ticket", "stockStatus": x, "price": {"includingVat": "200", "currency": "SEK"}} for x in lager], **extra}
+
+    def test_lagerstatus(self):
+        for lager, svar in ((("SoldOut", "InStock"), "Till salu"), (("SoldOut", "FewLeft"), "Få biljetter kvar"),
+                            (("SoldOut", "Undefined"), "Slutsålt"), (("Undefined",), "Okänd"), ((), "Okänd")):
+            self.assertEqual(kallor.tickster_lagerstatus(self.ev("a", lager)), svar)
+
+    def test_taggar(self):
+        g = kallor.tickster_genrer
+        self.assertEqual(g(["#Heavymetal", "Pop"], self.REGLER), ["heavymetal", "pop"])
+        self.assertEqual(g(["Hårdrock"], self.REGLER), ["hard rock"])
+        self.assertEqual(g(["rockfickan", "encore", "pop"], self.REGLER), [])
+
+    def test_okanda_och_kanda(self):
+        ut = self.hamta([
+            self.ev("aaaaaaaaaa1", spotifyArtists=[{"name": "Nytt Band", "id": "sid"}], performers=["Saga"], tags=["Metal"]),
+            self.ev("aaaaaaaaaa2", ("SoldOut",), performers=["SAGA"]),
+            self.ev("aaaaaaaaaa3", performers=["Popband"], tags=["pop"]),
+            self.ev("aaaaaaaaaa4", tags=["rock"]),
+            self.ev("aaaaaaaaaa5", performers=["Del"], tags=["rock"], childEvents=[{"id": "x"}])])
+        self.assertEqual([(e["band"], e["status"]) for e in ut], [(["Nytt Band"], "Till salu"), (["Saga"], "Slutsålt")])
+        self.assertEqual(ut[0]["spotify"], {"Nytt Band": "sid"})
+        self.assertEqual(kallor.TICKSTER_STATUS["aaaaaaaaaa2"], "Slutsålt")
+
+    def test_status_galler_bada_riktningar_utan_webbanrop(self):
+        import berika
+        lank = "https://secure.tickster.com/aaaaaaaaaa"
+        kal = {"C": [{"a": "A", "i": "2099-01-01", "u": lank + "1"}, {"a": "B", "i": "2099-01-01", "u": lank + "2"}],
+               "TS": {"A|2099-01-01": "Slutsålt"}, "CP": {}}
+        k = {"evenemang": [], "tickster_status": {"aaaaaaaaaa1": "Till salu", "aaaaaaaaaa2": "Slutsålt"}}
+        with patch.object(berika, "las", side_effect=[kal, k, {}]), patch.object(berika, "skriv"), \
+                patch.object(berika, "tickster_status") as webb:
+            berika.cmd_status([])
+        webb.assert_not_called()
+        self.assertEqual(kal["TS"], {"B|2099-01-01": "Slutsålt"})
+
+
+class GlesHamtning(unittest.TestCase):
+    def test_var_dag(self):
+        import datetime as dt
+        r = {"livenation": [{"domän": "livenation.co.uk", "var_dag": 7}, {"domän": "livenation.se"}]}
+        for dagar, med in ((1, False), (6, False), (7, True), (30, True)):
+            ok = (dt.datetime.now() - dt.timedelta(days=dagar)).isoformat(timespec="minutes")
+            with patch.object(kallor, "las", return_value=[{"senast_ok": {"Live Nation UK": ok}}]):
+                namn = [n for n, _ in kallor.kallor_att_hamta(r)]
+            self.assertEqual("Live Nation UK" in namn, med)
+            self.assertIn("Live Nation SE", namn)
+        with patch.object(kallor, "las", return_value=[]):
+            self.assertIn("Live Nation UK", [n for n, _ in kallor.kallor_att_hamta(r)])
+
+    def test_stor_lineup_ar_festival(self):
+        band = [f"Band {i}" for i in range(12)]
+        self.assertTrue(kallor.ar_livenation_festival("Tons of Rock 2027", band))
+        self.assertFalse(kallor.ar_livenation_festival("Turné", band[:4]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 """Sammanslagning av källor, rapport, kandidater och manuella kommandon (lyssnare, lägg-till, hoppa)."""
 import re
 import sys
-from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
+from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, ar_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
 from kallor import KALLHALSA, spelning_biljett
 from kvalitet import event_id, fixalias, samma_event, ortnyckel, SALUHALLEN
 from bandinfo import band_db, band_lyssnare, spotapi, spotapi_band
@@ -269,6 +269,10 @@ def cmd_rapport(args):
             continue
         # pop med lite rock (James Blunt, Westlife) bort, om inget hårdare finns med
         hard = any(g in genrer for g in regler["hard_genre_ord"])
+        # Källornas "pop/rock" räcker inte för att stoppa ett band vars egen genre redan är känd som rock.
+        egen = (slå_upp(db, hb) or {}).get("genre") or slå_upp(kal["GN"], hb)
+        if not hard and egen and "tribute" not in genrer and ar_rock(egen, regler):
+            hard = True
         if not hard and (re.search(r"\bpop\b", genrer) or any(g in genrer for g in regler["mjuka_genre_ord"])):
             bort("pop/mjuk genre", e)
             continue

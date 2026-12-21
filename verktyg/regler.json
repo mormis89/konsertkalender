@@ -1,5 +1,6 @@
 {
  "nortic": false,
+ "tickster": false,
  "lander": [
   "Sverige",
   "Danmark",
@@ -131,12 +132,14 @@
   },
   {
    "domän": "livenation.co.uk",
+   "var_dag": 7,
    "culture": "en-gb",
    "genre": "rock",
    "bara_festivaler": true
   },
   {
    "domän": "livenation.co.uk",
+   "var_dag": 7,
    "culture": "en-gb",
    "genre": "hard-rock-and-metal",
    "bara_festivaler": true

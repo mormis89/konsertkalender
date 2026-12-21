@@ -44,7 +44,8 @@ def ar_livenation_festival(namn, lineup):
     (t.ex. "Göteborg Brinner" med 15 band), annars ser den ut som en konsert med många band."""
     n = norm(namn)
     ord_ = re.search(r"festival|open air", namn, re.I)
-    return (len(lineup) >= 8 and any(norm(b) == n for b in lineup)) or (len(lineup) >= 5 and bool(ord_))
+    # 12 band eller fler är aldrig en vanlig konsert (Tons of Rock saknar både eget namn i line-upen och ordet festival).
+    return len(lineup) >= 12 or (len(lineup) >= 8 and any(norm(b) == n for b in lineup)) or (len(lineup) >= 5 and bool(ord_))
 
 
 _kallresultat = threading.local()
@@ -885,17 +886,48 @@ def _hamta_tickster(url, nyckel):
     return json.loads(raw)
 
 
+# Koder från Ticksters dump -> biljettstatus, för varje evenemang i dumpen (sparas i kallor.json av cmd_hamta).
+TICKSTER_STATUS = {}
+ROCKTAGG = re.compile(r"(metal|punk|rock|hardcore|metalcore|deathcore|grindcore|grunge|stoner|doom)$")
+
+
+def tickster_lagerstatus(e):
+    """Biljettstatus ur dumpens biljettsorter. "Undefined" säger inget om lagret och räknas inte."""
+    if re.search(r"\b(utsåld|utsålt|slutsåld|slutsålt)\b", e.get("name") or "", re.I):
+        return "Slutsålt"
+    lager = {g.get("stockStatus") for g in e.get("goods") or [] if g.get("type") in ("ticket", "package")}
+    if lager & {"InStock", "Available"}:
+        return "Till salu"
+    if "FewLeft" in lager:
+        return "Få biljetter kvar"
+    return "Slutsålt" if "SoldOut" in lager else "Okänd"
+
+
+def tickster_genrer(taggar, regler):
+    """Arrangörens fria taggar -> genreord. Bara ord som slutar på en genre räknas, så att t.ex. lokalen
+    "rockfickan" inte blir rock. Tom lista när ingen tagg säger rock, metal eller punk."""
+    rena = [re.sub(r"[^a-zåäöæø&]", "", str(t).lower()) for t in taggar or []]
+    rock = [t.replace("hårdrock", "hard rock").replace("hardrock", "hard rock") for t in rena if ROCKTAGG.search(t)]
+    if not rock:
+        return []
+    mjuka = {re.sub(r"[^a-zåäöæø&]", "", m) for m in regler.get("mjuka_genre_ord", [])} | {"pop"}
+    return unika(rock) + [t for t in dict.fromkeys(rena) if t in mjuka]
+
+
 def hamta_tickster_api(regler, kal=None):
     """Tickster via dagens dump (ett anrop per dygn, alla kommande evenemang).
 
-    Dumpen har ingen genre, så den matchas mot banden som redan finns i kalendern: en artist i
-    performers/spotifyArtists eller ett bandnamn (minst 4 tecken) som står i evenemangets namn.
+    Två sorters träffar: band som redan finns i kalendern, och okända artister när arrangörens taggar säger
+    rock, metal eller punk. De okända går vidare till det vanliga urvalet (lyssnargräns, tribute m.m.).
+    Artisterna tas ur spotifyArtists i första hand, för performers är fritext och kan vara fel.
     Träffarna skickas som vanliga källposter, och sla_ihop fyller i pris och biljettlänk där de saknas.
     Nyckeln läses ur TICKSTER_API_KEY; saknas den hoppas källan över utan fel."""
+    TICKSTER_STATUS.clear()
     nyckel = os.environ.get("TICKSTER_API_KEY")
     if not nyckel:
         print("Tickster API: nyckeln saknas, hoppar över källan.", file=sys.stderr)
         return []
+    from kvalitet import event_id
     from zoneinfo import ZoneInfo
     stockholm = ZoneInfo("Europe/Stockholm")
     kal = kal if kal is not None else las(KAL)
@@ -904,13 +936,16 @@ def hamta_tickster_api(regler, kal=None):
         a = (c.get("a") or "").strip()
         if a and norm(a):
             kanda.setdefault(norm(a), a)
-    if not kanda:
-        return []
     index = _hamta_tickster(TICKSTER_DUMP, nyckel)
     dump = _hamta_tickster(index["uri"], nyckel)
     venues = {v.get("id"): v for v in dump.get("venues") or []}
-    ut = []
+    ut, okanda = [], 0
     for e in dump.get("events") or []:
+        status = tickster_lagerstatus(e)
+        if status != "Okänd":
+            for u in (e.get("shopUri"), e.get("infoUri")):
+                if (eid := event_id(u)) and eid[0] == "tickster":
+                    TICKSTER_STATUS[eid[1]] = status
         if not e.get("published", True) or any(w in (e.get("eventState") or "").lower() for w in ("cancel", "avlys", "inställ")):
             continue
         if not e.get("start"):
@@ -923,13 +958,18 @@ def hamta_tickster_api(regler, kal=None):
         if not land:
             continue
         namn = " ".join((e.get("name") or "").split())
-        artister = {norm(a) for a in e.get("performers") or [] if isinstance(a, str)}
-        artister |= {norm(x.get("name") or "") for x in e.get("spotifyArtists") or [] if isinstance(x, dict)}
-        traffar = [kanda[n] for n in artister if n in kanda]
+        spotify = {x["name"].strip(): x.get("id") for x in e.get("spotifyArtists") or []
+                   if isinstance(x, dict) and (x.get("name") or "").strip()}
+        artister = unika(list(spotify) or [a.strip() for a in e.get("performers") or [] if isinstance(a, str) and a.strip()])
         nt = norm(namn)
-        traffar += [orig for n, orig in kanda.items() if len(n) >= 4 and re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", nt)]
-        traffar = unika(traffar)
-        if not traffar:
+        traffar = unika([kanda[norm(a)] for a in artister if norm(a) in kanda] + ([kanda[nt]] if nt in kanda and len(nt) >= 4 else []))
+        genrer = tickster_genrer(e.get("tags"), regler)
+        if traffar:
+            band = traffar
+        elif genrer and artister and not e.get("childEvents"):  # samlingsposter har delarna som egna evenemang
+            band = artister
+            okanda += 1
+        else:
             continue
         priser = [g.get("price") or {} for g in e.get("goods") or []]
         belopp = []
@@ -942,22 +982,37 @@ def hamta_tickster_api(regler, kal=None):
         geo = plats.get("geo") or {}
         ut.append({
             "kalla": "Tickster API", "kalla_id": str(e.get("id")),
-            "datum": datum, "namn": namn, "band": traffar, "spotify": {},
+            "datum": datum, "namn": namn, "band": band,
+            "spotify": {n: i for n, i in spotify.items() if i and n in band},
             "land": land, "stad": plats.get("city") or "", "arena": plats.get("name") or "",
             "lat": geo.get("latitude"), "lon": geo.get("longitude"),
-            "genrer": [],
-            "status": "Okänd",
+            "genrer": genrer,
+            "status": status,
             "pris": f"{min(belopp):.0f} {valuta}" if belopp and valuta else None,
             "biljett": e.get("shopUri") or e.get("infoUri"),
             "lank": e.get("infoUri") or e.get("shopUri") or "https://www.tickster.com/",
         })
+    print(f"Tickster API: {len(ut) - okanda} med kända band, {okanda} nya via taggar, status för {len(TICKSTER_STATUS)} koder")
     return ut
+
+
+def nyligen_hamtad(namn, dagar, halsa=None):
+    """True om källan lästes utan fel för mindre än så många dagar sedan (kallhalsa.json)."""
+    h = las(KALLHALSA, []) if halsa is None else halsa
+    try:
+        senast = dt.datetime.fromisoformat(h[-1]["senast_ok"][namn])
+    except (IndexError, KeyError, TypeError, ValueError):
+        return False
+    # Ett halvt dygns marginal, för körningen startar inte på samma minut varje dag.
+    return dt.datetime.now() - senast < dt.timedelta(days=dagar, hours=-12)
 
 
 def kallor_att_hamta(regler, metalgigs_cache=None):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
-    doman = list(dict.fromkeys(s["domän"] for s in regler["livenation"]))
+    glesa = {s["domän"]: s["var_dag"] for s in regler["livenation"] if s.get("var_dag")}
+    doman = [d for d in dict.fromkeys(s["domän"] for s in regler["livenation"])
+             if not (d in glesa and nyligen_hamtad(KALLNAMN.get(d, d), glesa[d]))]
     FEST_ENDAST_NAMN.clear()
     FEST_ENDAST_NAMN.update({KALLNAMN.get(s["domän"], s["domän"]): s["domän"]
                              for s in regler["livenation"] if s.get("bara_festivaler")})
@@ -1041,7 +1096,7 @@ def cmd_hamta(_args):
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
                    "festivaler": festivaler_spelning + list({(f["kalla"], f["kalla_id"]): f for f in festivaler_livenation}.values()),
                    "festivalsajter": sajter, "fest_fel": sajt_fel,
-                   "antal": antal})
+                   "antal": antal, "tickster_status": dict(TICKSTER_STATUS)})
     if metalgigs_cache:
         skriv(METALGIGS_CACHE, metalgigs_cache)
     spara_halsa(antal, tider, forsok_per)
