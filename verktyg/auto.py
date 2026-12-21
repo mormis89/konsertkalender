@@ -11,6 +11,7 @@ from rapport import cmd_hoppa, cmd_lagg_till, cmd_rapport, kanon
 from bandinfo import spara_ogiltiga
 from berika import cmd_berika, cmd_festivaler, cmd_status
 from bygg import cmd_bygg
+from fokusbild import cmd_fokusbild
 
 
 FESTIVALORD = re.compile(r"festival|\bfest\b|open air|openair|fest$", re.I)
@@ -323,6 +324,7 @@ def cmd_auto(args):
         for b in ta_bort_icke_rock([kanon(las(KAL), x) for x in nya_band]):
             with open(RAPPORT, "a", encoding="utf-8") as f:
                 f.write(f"Genren visade att {b} inte är rock/metal, så bandet togs bort igen.\n")
+    mat_steg("Fokusbilder", cmd_fokusbild, args)
     mat_steg("Bygg data.js", cmd_bygg, args)
     mat_steg("Nyhetsbrev", skriv_mejl_html)
 
