@@ -642,7 +642,7 @@ nav button.on{color:var(--ac)}
   color:var(--mu);
   border-bottom:1px solid var(--bd);
 }
-.td{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.65rem;align-items:center;padding:.6rem .85rem}
+.td{display:grid;grid-template-columns:2.4rem 1fr auto auto;gap:.65rem;align-items:center;padding:.6rem .85rem}
 .td+.td{border-top:1px solid var(--bd)}
 .tdd{text-align:center;line-height:1}
 .tdd b{display:block;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
@@ -680,6 +680,19 @@ nav button.on{color:var(--ac)}
   white-space:nowrap;
 }
 .td.so .tdb{background:none;color:var(--mu);border:1px solid var(--bd)}
+.tdk{
+  min-width:2.3rem;
+  min-height:2.3rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--bd);
+  border-radius:.65rem;
+  background:var(--sf);
+  color:var(--ink);
+  cursor:pointer;
+}
+.tdk svg{width:1.15rem;height:1.15rem}
 
 /* större stadsruta */
 #map{height:calc(100dvh - 9.4rem - env(safe-area-inset-bottom));scroll-margin-top:4.5rem}
