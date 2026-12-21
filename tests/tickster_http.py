@@ -2,6 +2,7 @@
 
 import html
 import re
+import sys
 import time
 from html.parser import HTMLParser
 from urllib.error import HTTPError
@@ -24,11 +25,27 @@ class Lista(HTMLParser):
         self.url = url
         self.koder = set()
         self.lankar = {}
+        self.poster = {}
+        self.kod = None
+        self.falt = None
 
     def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        klasser = (attr.get("class") or "").split()
+        if tag == "div" and "c-tile" in klasser:
+            self.kod = (attr.get("data-requestcode") or "").lower()
+            if self.kod:
+                self.poster[self.kod] = {"titel": "", "plats": "", "biljett": ""}
+            self.falt = None
+        if self.kod and tag == "h2" and "c-tile__title" in klasser:
+            self.falt = ("h2", "titel")
+        if self.kod and tag == "span" and "c-tile__label" in klasser:
+            self.falt = ("span", "plats")
         if tag != "a":
             return
-        href = dict(attrs).get("href") or ""
+        href = attr.get("href") or ""
+        if self.kod and (attr.get("data-eventrequestcode") or "").lower() == self.kod:
+            self.poster[self.kod]["biljett"] = urljoin(self.url, href)
         url = urljoin(self.url, href)
         u = urlsplit(url)
         if u.scheme != "https" or u.netloc != "www.tickster.com":
@@ -37,6 +54,14 @@ class Lista(HTMLParser):
         if m:
             self.koder.add(m[1])
             self.lankar[m[1]] = HOST + u.path
+
+    def handle_data(self, data):
+        if self.kod and self.falt:
+            self.poster[self.kod][self.falt[1]] += data
+
+    def handle_endtag(self, tag):
+        if self.falt and tag == self.falt[0]:
+            self.falt = None
 
 
 BAS = ("metal", "-rock", "hårdrock")
@@ -58,6 +83,19 @@ UNDERGENRER = (
     "power-metal",
 )
 OVRIGA = ("hardrock", "punk", "indierock", "punkrock", "rock")
+BEKRAFTADE = BAS + (
+    "metalcore",
+    "death-metal",
+    "black-metal",
+    "heavy-metal",
+    "post-metalcore",
+    "thrash-metal",
+    "power-metal",
+    "hardrock",
+    "punk",
+    "indierock",
+    "punkrock",
+)
 
 
 def hamta(url, typ):
@@ -99,16 +137,19 @@ def regler(text):
     return robot, forbud
 
 
-def main():
+def main(alla_taggar=False):
     robot, forbud = regler(hamta(HOST + "/robots.txt", "text/plain"))
     paus = max(2, robot.crawl_delay(UA) or 0)
     print("Robots crawl-delay:", robot.crawl_delay(UA), "paus:", paus)
     start = time.monotonic()
     resultat = {}
     lankar = {}
+    poster = {}
+    sidantal = {}
     okanda = []
     anrop = 0
-    for tagg in BAS + UNDERGENRER + OVRIGA:
+    for tagg in BAS + UNDERGENRER + OVRIGA if alla_taggar else BEKRAFTADE:
+        fore = anrop
         bas = HOST + "/se/sv/events/tagged/" + quote(tagg)
         ids = set()
         skip = 0
@@ -126,6 +167,7 @@ def main():
             lista = Lista(url)
             lista.feed(sida)
             lankar.update(lista.lankar)
+            poster.update(lista.poster)
             antal = re.search(
                 r"Vi hittade\s*<strong>([\d\s]+)</strong>", html.unescape(sida)
             )
@@ -148,12 +190,13 @@ def main():
                 )
             skip += 16
         resultat[tagg] = ids
+        sidantal[tagg] = anrop - fore
         print("TAGG", tagg, "unika", len(ids), "angivet", total)
         if tagg == BAS[-1]:
             print("BASTID", anrop, round(time.monotonic() - start, 2))
 
     basids = set().union(*(resultat[t] for t in BAS))
-    under = set().union(*(resultat[t] for t in UNDERGENRER))
+    under = set().union(*(resultat.get(t, set()) for t in UNDERGENRER))
     alla = set().union(*resultat.values())
     metal = resultat["metal"]
     for tagg, ids in resultat.items():
@@ -187,6 +230,10 @@ def main():
         "unika",
     )
 
+    from tickster_jamfor import rapport
+
+    rapport(resultat, sidantal, lankar, poster)
+
 
 if __name__ == "__main__":
-    main()
+    main("--alla-taggar" in sys.argv)
