@@ -2225,6 +2225,8 @@
     );
   }
   /* Fokusbilden: bilden ligger i ett eget lager (<i class="ld-bg">) så den kan skärpas/färgkorrigeras utan att texten påverkas */
+  /* Högupplöst bild (Deezer 1000 px) för fokusbanden när den finns i HI, annars Spotify-bilden */
+  const hiImg = (a) => (typeof HI != "undefined" && HI[a]) || "";
   const heroBg = (u) => (u ? '<i class="ld-bg"' + bgs(u) + '></i><i class="ld-im"' + bgs(u) + "></i>" : "");
   /* Bildens form avgör beskärningen: liggande foton fyller bildytan, kvadratiska omslag/logotyper visas hela */
   const HR = {};
@@ -2251,7 +2253,7 @@
   function heroC(h, lab, n, tot) {
     const hc = h.c.filter((c) => c.co == "Sverige"),
       first = hc[0] || h.c[0],
-      img = K.img(h.a),
+      img = hiImg(h.a) || K.img(h.a),
       tour = h.c.length > 1,
       info = tour
         ? dShort(first.i) + " · " + first.c + " + " + (h.c.length - 1) + " datum"
@@ -2357,7 +2359,8 @@
   }
   function heroF(h, lab, n, tot) {
     const sp = typeof SP != "undefined" && SP[h.n] && SP[h.n].id,
-      img = K.pic(h);
+      hb = (h.b || []).find((b) => K.img(b)),
+      img = (hb && hiImg(hb)) || K.pic(h);
     let dots = "";
     if (tot > 1) {
       dots =

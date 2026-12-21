@@ -68,7 +68,13 @@ def cmd_bygg(_args):
     kal.setdefault("SP", {})
     kal["WP"] = {n: {k: v for k, v in p.items() if k in ("d", "y", "o", "w")}  # bara det sidan visar
                  for n, p in kal.get("WP", {}).items() if p.get("d") or p.get("w")}
-    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP", "VP"]
+    try:
+        from fokusbild import hi_karta
+        kal["HI"] = hi_karta(kal)  # högupplösta fokusbilder (bara läsning av cachen)
+    except Exception as e:  # noqa: BLE001  saknas cachen används Spotify-bilderna som förut
+        print(f"HI hoppades över: {e}", file=sys.stderr)
+        kal["HI"] = {}
+    ordning = ["F", "C", "SID", "GN", "TT", "CO", "FC", "LS", "LB", "DF", "IMG", "IB", "W", "TK", "TS", "CP", "RA", "SP", "WP", "VP", "HI"]
     rader = ["// Genereras av konsert.py bygg från kalender.json. Redigera inte för hand."]
     for n in ordning:
         if n in ("F", "C"):
