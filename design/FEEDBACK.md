@@ -24,3 +24,5 @@
 - Tim vill testa en separat GrapesJS-studio för att utvärdera färdiga
   redigeringsverktyg i stället för att bygga om all funktionalitet själva.
   Den befintliga studion och produktionsdesignen ska vara kvar.
+
+- 2026-12-21: fyra förslag med sandmenyn som gemensam bas (index 21–24): Sand & grafit, Sandkort, Skog & sand, Midnatt & koppar. Bara variabelöverstyrning; sidan förblir mörk (Tim gillar sand i menyn men inte helt vita sidor).
