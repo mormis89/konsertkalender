@@ -34,3 +34,5 @@
 - 2026-12-21: Spotify ger som mest 640 px för artistbilder (i.scdn.co ab6761610000e5eb); Deezer ger 1000 px (picture_xl) gratis men kan vara en annan bild/felmatchning. Claudes studiovarianter 8–10 (index 18–20): Spotify-header (vinjett + korn), Dice-kort (lodrät fade in i kortet), Fade + kvalitetsfilter. Nr 8 och 9 beskär bilden medvetet; 10 visar den hel. Sparade lokala index flyttas av en andra migrering (builtin-18-21).
 
 - 2026-12-21: Tim vill använda Fokus 8 (Spotify-header) nu när bilderna är 1000 px. Fokus 11–14 testar fyra sätt att hålla texten läsbar: gradient-scrim, glasruta, progressiv blur, textskugga.
+
+- 2026-12-21 (Tim bad om visuella förslag för statistikytan bredvid fokusbilden): fem förslag på /design/panel/ (Riffpulsen, Upptäck mer, Vad är du sugen på?, Nästa för dig + Just nu, Blandningen). Väntar på Tims val; produktionen oförändrad.
