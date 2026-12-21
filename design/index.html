@@ -1004,7 +1004,7 @@
           }});
           addEventListener('message', e => {
             if(e.source!==parent || e.data?.type!=='designstudio-css' || typeof e.data.css!=='string') return;
-            let style=document.getElementById('designstudio-css');
+            document.documentElement.classList.add('ds');let style=document.getElementById('designstudio-css');
             if(!style){style=document.createElement('style');style.id='designstudio-css';document.head.append(style);}
             style.textContent=e.data.css;
             dispatchEvent(new Event('resize'));
