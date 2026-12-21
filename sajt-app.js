@@ -2234,6 +2234,7 @@
       if (!m) return;
       el.dataset.fit = "1";
       const set = (r) => {
+        el.style.setProperty("--r", String(Math.round(r * 100) / 100));
         el.classList.toggle("wide", r > 1.25);
         el.classList.toggle("tall", r < 0.8);
       };
