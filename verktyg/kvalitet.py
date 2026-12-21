@@ -99,6 +99,19 @@ def fixregister():
     return las(os.path.join(MAPP, "kvalitetsfixar.json"), [])
 
 
+def fixalias(konserter):
+    """Källornas ursprungliga rader för konserter som redan rättats i kalendern. Används i urvalet, så att
+    en rättad konsert känns igen och inte läggs in på nytt med källans gamla datum, namn eller lokal."""
+    finns = {_radnyckel(c): c for c in konserter}
+    ut = []
+    for f in fixregister():
+        rader = [dict(zip(("a", "i", "c", "v", "u"), rad)) for rad in f["rader"]]
+        rattad = next((finns[k] for r in rader if (k := _radnyckel({**r, **f["satt"]})) in finns), None)
+        if rattad:
+            ut += [{**r, "co": rattad.get("co")} for r in rader]
+    return ut
+
+
 def _radnyckel(c):
     return (c["a"], c["i"], c["c"], c.get("v"), c.get("u"))
 

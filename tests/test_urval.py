@@ -9,6 +9,15 @@ from unittest.mock import patch  # noqa: E402
 from grund import norm, unika, huvudband  # noqa: E402
 
 fel = []
+# Testet får aldrig röra repots datafiler (2026-12-21 skrevs band.json över med testband).
+REPOFILER = [os.path.join(grund.DATA, n) for n in ("band.json", "kalender.json", "data.js", "fokusbild_cache.json")]
+
+
+def innehall():
+    return [open(p, "rb").read() if os.path.exists(p) else None for p in REPOFILER]
+
+
+FORE = innehall()
 
 
 def kolla(villkor, text):
@@ -191,6 +200,7 @@ auto.RAPPORT = os.path.join(tmp, "rapport-auto.md")
 auto.KAND = sk("kand-auto.json", [])
 auto.KAL = sk("kal-auto.json", {"C": []})
 auto.KALLOR = sk("kallor-auto.json", {"hamtad": "x", "fel": ["A: nere", "B: nere"], "fest_fel": [], "evenemang": [{"kalla": "C"}]})
+auto.cmd_fokusbild = lambda *a, **k: None  # skriver annars testets bandregister till repots band.json
 auto.cmd_auto([])
 kolla("cmd_rapport" in anrop and "cmd_status" in anrop, f"två trasiga källor ska inte stoppa tillägget: {anrop}")
 anrop.clear()
@@ -226,6 +236,8 @@ with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}, {kod: post
     kolla(skriv.call_args_list[0].args[1][kod] == post, "nätfel får inte förnya cache")
 kolla(berika.tickster_kod("https://example.org/tickster.com/abcdef123456") is None,
       "endast Ticksters egna värdar")
+
+kolla(innehall() == FORE, "testet ändrade repots datafiler")
 
 print("OK urval" if not fel else f"{len(fel)} FEL")
 sys.exit(1 if fel else 0)
