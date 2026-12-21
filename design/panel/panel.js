@@ -7,6 +7,7 @@ var PANELS = [
   ["Blandningen", "Nedräkningen överst och humörvalen under. Personligt och lekfullt."],
   ["Bandet i fokus", "Rutan följer fokusbilden: turnédatum, mest spelade låtar och liknande band som också kommer. Byter när bilden byter."],
   ["Slumphjulet", "Roliga filter. Välj ett och få ett förslag direkt i rutan, och slumpa igen tills det sitter."],
+  ["Lugnare startsida", "Håll över fokusbilden så visas turnén, låtar och liknande band. Slumphjul med lugnare rubrik och mindre kort under."],
 ];
 function panelStart(start) {
   const e = K.esc, today = new Date(new Date().setHours(0, 0, 0, 0));
@@ -131,6 +132,7 @@ function panelStart(start) {
     () => '<div class="pd">' + nextCard() + '<div class="pv"><h3>Vad är du sugen på?</h3>' + moods("small") + "</div></div>",
     focusBox,
     wheel,
+    () => wheel().replace("<h3>Slumpa en spelning</h3>", '<h3 class="soft">Hitta något oväntat</h3>').replace("Fredag eller lördag", "Helgspelning").replace("Inom en månad", "Snart"),
   ];
 
   const css = document.createElement("style");
@@ -184,12 +186,44 @@ function panelStart(start) {
 .fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}
 #px0 .pn1.res{flex:1;min-height:0;background-position:center 25%}
+#dt .ld-hero>div.hx{position:absolute;z-index:4;top:0;right:0;bottom:0;width:49%;max-width:none;padding:1rem 1.1rem 2.8rem;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;background:linear-gradient(90deg,transparent,rgba(12,14,18,.92) 18%);opacity:0;transform:translateX(14px);transition:opacity .25s,transform .25s;pointer-events:none;overflow:hidden}
+#dt .ld-hero:hover>div.hx,#dt .ld-hero:focus-within>div.hx{opacity:1;transform:none;pointer-events:auto}
+.hx .cols{display:flex;gap:1rem;padding-left:1.5rem;min-width:0}.hx section{flex:1;min-width:0}
+.hx em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+#dt .ld-hero .hx p{margin:.3rem 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hx a{color:inherit;text-decoration:none}
+.hx footer{padding-left:2rem}.hx footer div{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}.hx footer span{font-size:.72rem;background:#ffffff1a;border-radius:99px;padding:.15rem .55rem}
+#px0 h3.soft{font:600 1.5rem Teko,sans-serif;letter-spacing:.02em;text-transform:none;border:0;padding:0;color:inherit}
+body.calm #dt .ld-cards{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:0 .6rem}
+body.calm #dt .ld-cc{display:flex;flex-direction:row;align-items:center;gap:.6rem;padding:.4rem;background:none;border:1px solid var(--bd);margin-bottom:.6rem}
+body.calm #dt .ld-ci{width:48px;height:48px;flex:none;border-radius:8px}
+body.calm #dt .ld-cc>span:last-child{min-width:0;padding:0}
+body.calm #dt .ld-cc b,body.calm #dt .ld-cc small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.calm #dt .ld-cc small+small,body.calm #dt .ld-tag{display:none}
 .pbar{position:fixed;z-index:99;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:.3rem;background:#202733;border:1px solid #465162;border-radius:99px;padding:.3rem .5rem;white-space:nowrap;box-shadow:0 8px 30px #0009}
 .pbar a,.pbar button{font:13px system-ui;color:#ecebe6;background:none;border:0;border-radius:99px;padding:.3rem .7rem;cursor:pointer;text-decoration:none}
 .pbar .on{background:var(--ac);color:#111}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}}@keyframes pup{from{transform:scaleY(0)}}@keyframes pbar{to{background-position:left}}
 @media(prefers-reduced-motion:reduce){#px0 *{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
+
+  // Utökad info när man håller över fokusbilden
+  const hover = () => {
+    const hero = document.querySelector("#dt .ld-hero"), a = focusName();
+    const old = hero && hero.querySelector(".hx");
+    if (!hero || cur !== 7) return old && old.remove();
+    if (old && old.dataset.a === a) return;
+    if (old) old.remove();
+    const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3);
+    const sim = uniq((RA[a] || []).map((n) => up.find((c) => c.a === n)).filter(Boolean)).slice(0, 3);
+    const x = document.createElement("div");
+    x.className = "hx";
+    x.dataset.a = a;
+    x.innerHTML = '<div class="cols"><section><em>Turnén</em>' + dates.slice(0, 4).map((c) => "<p><b>" + e(day(c.i)) + "</b> " + e(c.c) + "</p>").join("") +
+      (dates.length > 4 ? "<small>+ " + (dates.length - 4) + " datum till</small>" : "") + "</section>" +
+      (songs.length ? "<section><em>Mest spelade</em>" + songs.map((t) => '<p><a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">▶ ' + e(t) + "</a></p>").join("") + "</section>" : "") + "</div>" +
+      (sim.length ? '<footer><em>Gillar du det här?</em><div>' + sim.map((c) => "<span>" + e(c.a) + " · " + e(day(c.i)) + "</span>").join("") + "</div></footer>" : "");
+    hero.appendChild(x);
+  };
 
   let cur = start, slide = 0, off = 0, stop = false, timer = 0, tick = 0;
   const bar = document.createElement("nav");
@@ -223,7 +257,9 @@ function panelStart(start) {
   const render = () => {
     const root = document.getElementById("px0");
     if (!root) return;
+    document.body.classList.toggle("calm", cur === 7);
     root.innerHTML = BUILD[cur]();
+    hover();
     bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.v === cur));
     stop = false;
     if (cur === 0) show(slide);
@@ -231,6 +267,7 @@ function panelStart(start) {
   };
   // Sajten ritar om startsidan ibland; lägg då tillbaka förslaget.
   const mount = () => {
+    hover();
     const t = document.querySelector("#dt .ld-tiles");
     if (!t) {
       if (cur === 5 && focusName() !== shown && document.getElementById("px0")) render();
