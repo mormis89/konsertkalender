@@ -2065,3 +2065,23 @@ h1 b{display:inline}
   
   .srch label #fb,.srch input,.srch label #qx,.srch #mfav svg,.srch #nb svg,.srch #src summary svg,.srch .brand .tag,.srch label,.srch nav button,.srch .logo rect{transition:none}
 }
+
+/* Favoritstjärna vid spelningen i listan */
+.fst{display:none;margin-left:.4rem;flex:none;color:#e0a100}
+.fst.on{display:inline-flex}
+.fst svg{width:.95rem;height:.95rem;fill:#f4b81a;stroke:#d89a00}
+/* Tydligare bläddring i fokusbilden: pilar, större prickar, tydligare aktiv prick */
+.ld-ar{position:absolute;top:.8rem;z-index:4;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(18,20,26,.55);color:#fff;font:400 1.7rem/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 0 .2rem;cursor:pointer;transition:background .15s,transform .15s}
+.ld-ar:hover{background:var(--ac);transform:scale(1.08)}
+.ld-pv{right:3.3rem}.ld-nx{right:.8rem}
+.ld-hero .ld-dots{top:1.35rem;right:6.2rem;gap:.55rem}
+.ld-dots button{width:.8rem;height:.8rem;border-width:2px}
+.ld-dots button.on{background:var(--ac);border-color:#fff;transform:scale(1.25)}
+.ld-hero.sw .ld-ar{opacity:.5}
+@media(max-width:699px){.ld-ar{width:2rem;height:2rem;font-size:1.4rem}}
+
+/* Nära mig aktiv: bara ikonen lyser, ingen ram eller färgad text */
+.srch #nb.on,.srch #nb.on:hover{border-color:transparent!important;background:none!important;box-shadow:none}
+.srch #nb.on{color:transparent}
+.srch:hover #nb.on,.srch:focus-within #nb.on{color:var(--mn-mu)}
+.srch #nb.on svg{color:var(--ac);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ac) 70%,transparent))}

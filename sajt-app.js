@@ -10,6 +10,12 @@
     "</svg>";
   const STAR =
     '<svg class="st" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" /></svg>';
+  /* Lyser upp/släcker stjärnan vid spelningen i listan direkt när favorit ändras */
+  function favStars(a, on) {
+    document.querySelectorAll(".fst").forEach((el) => {
+      if (el.dataset.fa === a) el.classList.toggle("on", !!on);
+    });
+  }
   const IC = {
     chev: I('<path d="M6 9l6 6l6 -6" />'),
     pin: I(
@@ -1469,6 +1475,7 @@
       e(nm) +
       "</span>" +
       (K.isNew(x) ? '<span class="ny">Ny</span>' : "") +
+      (f ? "" : '<span class="fst' + (K.fav(x.a) ? " on" : "") + '" data-fa="' + e(x.a) + '" title="Favorit">' + STAR + "</span>") +
       '</div><div class="pl">' +
       IC.pin +
       '<span style="overflow:hidden;text-overflow:ellipsis">' +
@@ -1960,6 +1967,7 @@
     if (!x) return;
     if (b.dataset.a != null) {
       const on = K.togFav(b.dataset.a);
+      favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.s != null) shareX(x, b);
@@ -2238,7 +2246,8 @@
         : dShort(first.i) + " · " + first.c;
     let dots = "";
     if (tot > 1) {
-      dots = '<span class="ld-dots">';
+      dots =
+        '<button type="button" class="ld-ar ld-pv" data-rd="-1" aria-label="Föregående">‹</button><button type="button" class="ld-ar ld-nx" data-rd="1" aria-label="Nästa">›</button><span class="ld-dots">';
       for (let j = 0; j < tot; j++)
         dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
       dots += "</span>";
@@ -2337,7 +2346,8 @@
       img = K.pic(h);
     let dots = "";
     if (tot > 1) {
-      dots = '<span class="ld-dots">';
+      dots =
+        '<button type="button" class="ld-ar ld-pv" data-rd="-1" aria-label="Föregående">‹</button><button type="button" class="ld-ar ld-nx" data-rd="1" aria-label="Nästa">›</button><span class="ld-dots">';
       for (let j = 0; j < tot; j++)
         dots += '<button type="button" data-rt="' + j + '" aria-label="Visa ' + (j + 1) + '"' + (j == n ? ' class="on"' : "") + "></button>";
       dots += "</span>";
@@ -2471,6 +2481,12 @@
     $("bk").hidden = false;
   }
   document.addEventListener("click", (ev) => {
+    const ar = ev.target.closest(".ld-ar");
+    if (ar) {
+      rotTo(ROT.i + +ar.dataset.rd);
+      rotStart();
+      return;
+    }
     const d = ev.target.closest(".ld-dots button");
     if (d) {
       rotTo(+d.dataset.rt);
@@ -2577,6 +2593,7 @@
       }
     } else if (b.dataset.a != null) {
       const on = K.togFav(b.dataset.a);
+      favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.s != null) shareX(cur[+b.dataset.s], b);
