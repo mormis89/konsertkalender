@@ -872,97 +872,86 @@ def hamta_tickster(regler):
     return ut
 
 
-TICKSTER_API = "https://event.api.tickster.com/api/v1.0/{sprak}/events"
-TICKSTER_GENRER = {"rock": "Rock", "metal": "Metal", "punk": "Punk"}
-TICKSTER_MAX_DETALJER = 60  # GetEvent-anrop per körning; resten får vänta till nästa körning
+TICKSTER_DUMP = "https://api.tickster.com/sv/api/1.0/events/dump/upcoming"
 
 
-def hamta_tickster_api(regler):
-    """Tickster via det officiella Event API:et (v1.0). Nyckeln läses ur TICKSTER_API_KEY och skickas
-    i headern x-api-key. Saknas nyckeln hoppas källan över utan fel.
+def _hamta_tickster(url, nyckel):
+    req = urllib.request.Request(url, headers={"x-api-key": nyckel, "Accept": "application/json"})
+    with urllib.request.build_opener(_IngenOmdirigering).open(req, timeout=60) as svar:
+        raw = svar.read(50_000_001)
+    if raw[:2] == b"\x1f\x8b":
+        import gzip
+        raw = gzip.decompress(raw)
+    return json.loads(raw)
 
-    Sök efter rock, metal och punk, hämta sedan detaljer (pris, artister, land) för högst
-    TICKSTER_MAX_DETALJER nya evenemang per körning. Vid 429 stannar hämtningen och det som
-    redan hämtats sparas."""
+
+def hamta_tickster_api(regler, kal=None):
+    """Tickster via dagens dump (ett anrop per dygn, alla kommande evenemang).
+
+    Dumpen har ingen genre, så den matchas mot banden som redan finns i kalendern: en artist i
+    performers/spotifyArtists eller ett bandnamn (minst 4 tecken) som står i evenemangets namn.
+    Träffarna skickas som vanliga källposter, och sla_ihop fyller i pris och biljettlänk där de saknas.
+    Nyckeln läses ur TICKSTER_API_KEY; saknas den hoppas källan över utan fel."""
     nyckel = os.environ.get("TICKSTER_API_KEY")
     if not nyckel:
         print("Tickster API: nyckeln saknas, hoppar över källan.", file=sys.stderr)
         return []
     from zoneinfo import ZoneInfo
     stockholm = ZoneInfo("Europe/Stockholm")
-    opener = urllib.request.build_opener(_IngenOmdirigering)
-
-    def hamta(url):
-        req = urllib.request.Request(url, headers={"x-api-key": nyckel, "Accept": "application/json"})
-        with opener.open(req, timeout=30) as svar:
-            return json.loads(svar.read(5_000_001))
-
-    # 1. Sökning: evenemang per sökord, utan dubbletter.
-    kandidater, sedda = {}, set()
-    for sokord, genre in TICKSTER_GENRER.items():
-        skip = 0
-        for _ in range(5):  # högst 500 träffar per sökord
-            q = urllib.parse.urlencode({"query": sokord, "take": 100, "skip": skip})
-            try:
-                d = hamta(f"{TICKSTER_API}?{q}".format(sprak="sv"))
-            except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    print("Tickster API: 429, avbryter sökningen.", file=sys.stderr)
-                    break
-                raise
-            poster = d.get("items") or []
-            for p in poster:
-                eid = p.get("id")
-                if not eid or eid in sedda:
-                    continue
-                sedda.add(eid)
-                if any(w in (p.get("state") or "").lower() for w in ("cancel", "avlys", "inställ")):
-                    continue
-                start = p.get("startUtc") or ""
-                if not start:
-                    continue
-                datum = dt.datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(stockholm).date().isoformat()
-                if datum < IDAG.isoformat():
-                    continue
-                kandidater[eid] = (p, genre, datum)
-            skip += len(poster)
-            if not poster or skip >= (d.get("totalItems") or 0):
-                break
-
-    # 2. Detaljer för nya evenemang, begränsat per körning.
+    kal = kal if kal is not None else las(KAL)
+    kanda = {}
+    for c in kal.get("C") or []:
+        a = (c.get("a") or "").strip()
+        if a and norm(a):
+            kanda.setdefault(norm(a), a)
+    if not kanda:
+        return []
+    index = _hamta_tickster(TICKSTER_DUMP, nyckel)
+    dump = _hamta_tickster(index["uri"], nyckel)
+    venues = {v.get("id"): v for v in dump.get("venues") or []}
     ut = []
-    for eid, (p, genre, datum) in list(kandidater.items())[:TICKSTER_MAX_DETALJER]:
-        try:
-            e = hamta(f"{TICKSTER_API.format(sprak='sv')}/{eid}")
-        except urllib.error.HTTPError as fel:
-            if fel.code == 429:
-                print("Tickster API: 429 vid detaljer, sparar det som hunnits hämtas.", file=sys.stderr)
-                break
+    for e in dump.get("events") or []:
+        if not e.get("published", True) or any(w in (e.get("eventState") or "").lower() for w in ("cancel", "avlys", "inställ")):
             continue
-        plats = e.get("venue") or {}
+        if not e.get("start"):
+            continue
+        datum = dt.datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(stockholm).date().isoformat()
+        if datum < IDAG.isoformat():
+            continue
+        plats = venues.get(e.get("venueId")) or {}
         land = ISOLAND.get((plats.get("country") or "").upper())
         if not land:
             continue
-        artister = unika([a for a in (e.get("performers") or []) if isinstance(a, str) and a.strip()])
-        priser = [pr.get("price") or {} for pr in e.get("products") or []]
-        belopp = [pr["amount"] for pr in priser if isinstance(pr.get("amount"), (int, float))]
-        valuta = next((pr.get("currency") for pr in priser if pr.get("currency")), None)
+        namn = " ".join((e.get("name") or "").split())
+        artister = {norm(a) for a in e.get("performers") or [] if isinstance(a, str)}
+        artister |= {norm(x.get("name") or "") for x in e.get("spotifyArtists") or [] if isinstance(x, dict)}
+        traffar = [kanda[n] for n in artister if n in kanda]
+        nt = norm(namn)
+        traffar += [orig for n, orig in kanda.items() if len(n) >= 4 and re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", nt)]
+        traffar = unika(traffar)
+        if not traffar:
+            continue
+        priser = [g.get("price") or {} for g in e.get("goods") or []]
+        belopp = []
+        for p in priser:  # dumpen skickar priset som text, t.ex. "595"
+            try:
+                belopp.append(float(p["includingVat"]))
+            except (KeyError, TypeError, ValueError):
+                pass
+        valuta = next((p.get("currency") for p in priser if p.get("currency")), None)
         geo = plats.get("geo") or {}
         ut.append({
-            "kalla": "tickster.com (API)", "kalla_id": str(eid),
-            "datum": datum, "namn": " ".join((e.get("name") or p.get("name") or "").split()),
-            "band": artister or [" ".join((e.get("name") or p.get("name") or "").split())],
-            "spotify": {},
-            "land": land, "stad": plats.get("city") or "",
-            "arena": plats.get("name") or "",
+            "kalla": "Tickster API", "kalla_id": str(e.get("id")),
+            "datum": datum, "namn": namn, "band": traffar, "spotify": {},
+            "land": land, "stad": plats.get("city") or "", "arena": plats.get("name") or "",
             "lat": geo.get("latitude"), "lon": geo.get("longitude"),
-            "genrer": [genre],
-            "status": "Till salu" if (e.get("stockLevel") or 0) > 0 else "Slutsålt",
+            "genrer": [],
+            "status": "Okänd",
             "pris": f"{min(belopp):.0f} {valuta}" if belopp and valuta else None,
-            "biljett": e.get("shopUrl") or e.get("infoUrl"),
-            "lank": e.get("infoUrl") or e.get("shopUrl") or "https://www.tickster.com/",
+            "biljett": e.get("shopUri") or e.get("infoUri"),
+            "lank": e.get("infoUri") or e.get("shopUri") or "https://www.tickster.com/",
         })
-    return [u for u in ut if u["namn"] and u["band"][0]]
+    return ut
 
 
 def kallor_att_hamta(regler, metalgigs_cache=None):
@@ -982,7 +971,7 @@ def kallor_att_hamta(regler, metalgigs_cache=None):
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", lambda r: hamta_metalgigs(r, metalgigs_cache)),
                  ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",))),
-                 ("Tickster API", hamta_tickster_api)]
+                 ("Tickster API", lambda r: hamta_tickster_api(r))]
 
 
 def cmd_hamta(_args):
