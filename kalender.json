@@ -3873,16 +3873,6 @@
    "s": "Lamb of God, Bleed From Within"
   },
   {
-   "a": "Lamb of God",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Avicii Arena",
-   "d": "20 feb 2027",
-   "i": "2027-02-20",
-   "u": "https://www.songkick.com/concerts/43191255-lamb-of-god-at-avicii-arena",
-   "l": "Spelar tillsammans med Five Finger Death Punch."
-  },
-  {
    "ad": "2026-12-15",
    "a": "Ugly Kid Joe",
    "co": "Sverige",
@@ -4555,7 +4545,7 @@
    "v": "VoxHall",
    "d": "9 mars 2027",
    "i": "2027-03-09",
-   "u": "https://songkick.com/concerts/43430654-kamelot-at-voxhall",
+   "u": "https://voxhall.dk/koncerter/kamelot/",
    "s": "Cyhra"
   },
   {
@@ -5024,9 +5014,8 @@
    "v": "K.B. Hallen",
    "d": "27 mars 2027",
    "i": "2027-03-27",
-   "u": "https://www.songkick.com/concerts/43365219-megadeth-at-kb-hallen",
-   "s": "Black Label Society, Testament",
-   "l": "Enligt en kalender utsåld, kontrollera."
+   "u": "https://kbhallen.dk/event/megadeth_2027-03-27/",
+   "s": "Black Label Society, Testament"
   },
   {
    "ad": "2026-12-16",
@@ -5784,16 +5773,6 @@
    "s": "Wolf Alice"
   },
   {
-   "a": "Trivium & In Flames",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "K.B. Hallen",
-   "d": "27 apr 2027",
-   "i": "2027-04-27",
-   "u": "https://www.songkick.com/concerts/43381518-trivium-at-kb-hallen",
-   "s": "Vola, Paleface Swiss"
-  },
-  {
    "ad": "2026-12-16",
    "a": "In Flames",
    "co": "Danmark",
@@ -5802,7 +5781,7 @@
    "d": "27 apr 2027",
    "i": "2027-04-27",
    "u": "https://www.billetlugen.dk/event/in-flames-european-tour-2027-k-b-hallen-22033769/",
-   "s": "VOLA, Paleface Swiss, Trivium"
+   "s": "Vola, Paleface Swiss, Trivium"
   },
   {
    "ad": "2026-12-16",
@@ -6363,7 +6342,7 @@
    "v": "Amager Bio",
    "d": "22 maj 2027",
    "i": "2027-05-22",
-   "u": "https://www.songkick.com/concerts/43402444-pineapple-thief-at-amager-bio"
+   "u": "https://ab-b.dk/k/the-pineapple-thief/"
   },
   {
    "ad": "2026-12-16",
@@ -6485,7 +6464,7 @@
    "v": "VoxHall",
    "d": "31 maj 2027",
    "i": "2027-05-31",
-   "u": "https://songkick.com/concerts/43535322-stratovarius-at-voxhall"
+   "u": "https://voxhall.dk/koncerter/stratovarius-special-guest-fabio-liones-dawn-of-victory/"
   },
   {
    "ad": "2026-12-16",
@@ -6951,17 +6930,6 @@
   },
   {
    "ad": "2026-12-16",
-   "a": "Mötley Crüe",
-   "co": "Norge",
-   "c": "Oslo",
-   "v": "Ekebergsletta",
-   "d": "23 juni 2027",
-   "i": "2027-06-23",
-   "u": "https://www.ticketmaster.no/artist/tons-of-rock-billetter/935524?brand=no_livenation",
-   "s": "Turnstile, Lynyrd Skynyrd, Helloween, Amon Amarth, Satyricon, Kreator, Motionless in White, I Prevail, OnklP & De Fjerne Slektningene, Seigmen, Watain, GÅTE, Gwar, NECKBREAKKER, Judas Priest, Blue Medusa, Faith No More, Scorpions, SLASH featuring Myles Kennedy and The Conspirators, Pierce The Veil, Simple Plan, Oslo Ess, SOEN, Overkill, Borknagar, Clawfinger, Wage War, Green Lung, Múr, Speed, Parkway Drive, Biffy Clyro, Tom Morello, Royal Blood, Millencolin, Vreid, The Soundtrack of Our Lives, Black Debbath, Steve Harris British Lion, Ecca Vandal, Violent Vira, Showing Teeth, Sevendust, C.O.F.F.I.N, Arch Enemy, Clutch, Venom, Orbit Culture, Show Me The Body, Blackgold"
-  },
-  {
-   "ad": "2026-12-16",
    "a": "Pierce The Veil",
    "co": "Tyskland",
    "c": "Berlin",
@@ -7311,7 +7279,7 @@
    "v": "Tivoli Friheden",
    "d": "7 aug 2027",
    "i": "2027-08-07",
-   "u": "https://www.songkick.com/concerts/43563836-bryan-adams-at-tivoli-friheden"
+   "u": "https://friheden.dk/arrangementer/scenen/bryan-adams"
   },
   {
    "ad": "2026-12-16",
@@ -7561,7 +7529,7 @@
    "v": "Pumpehuset",
    "d": "19 sep 2027",
    "i": "2027-09-19",
-   "u": "https://songkick.com/concerts/43556674-dead-daisies-at-pumpehuset",
+   "u": "https://pumpehuset.dk/koncerter/the-dead-daisies/",
    "s": "Quireboys, GEMS"
   },
   {
@@ -11222,7 +11190,7 @@
  },
  "TS": {
   "Slomosa|2027-02-14": "Få eller inga biljetter kvar",
-  "Megadeth|2027-03-27": "Troligen utsåld, kontrollera",
+  "Megadeth|2027-03-27": "Slutsålt",
   "Hellfest|2027-06-17": "4-dagarspass slutsålt",
   "Sabaton|2027-02-14": "Slutsålt",
   "Sabaton|2027-02-25": "Slutsålt",

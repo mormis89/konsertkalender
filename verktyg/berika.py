@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import unicodedata
+from kvalitet import event_id
 from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
 from kallor import festival_match, liknar, spelning_biljett, tickster_kod, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
@@ -421,6 +422,20 @@ def cmd_status(_args):
             andrat.append(f"{c['a']} {c['i']}: direktlänk")
         if e.get("pris") and not kal["CP"].get(nyck):
             kal["CP"][nyck] = e["pris"]
+    # Ticksters dump har lagerstatus för alla koder: den gäller i båda riktningarna, så att en konsert som får
+    # nya biljetter inte står kvar som slutsåld. Bara koder som saknas i dumpen kontrolleras på webben.
+    dumpstatus = k.get("tickster_status") or {}
+    for c in kal["C"]:
+        eid = event_id(c.get("u"))
+        st = dumpstatus.get(eid[1]) if eid and eid[0] == "tickster" else None
+        nyck = f"{c['a']}|{c['i']}"
+        fore = kal["TS"].get(nyck)
+        if st in ("Slutsålt", "Få biljetter kvar") and fore != st:
+            kal["TS"][nyck] = st
+            andrat.append(f"{c['a']} {c['i']}: {st} (Tickster)")
+        elif st == "Till salu" and fore in ("Slutsålt", "Få biljetter kvar"):
+            del kal["TS"][nyck]
+            andrat.append(f"{c['a']} {c['i']}: biljetter finns igen (Tickster)")
     # Kontrollera varje unik Tickster-kod högst dagligen nära konsertdagen,
     # var tredje dag inom 90 dagar och varje vecka längre fram.
     cachefil = os.path.join(DATA, "tickster_cache.json")
@@ -433,7 +448,7 @@ def cmd_status(_args):
     per_kod = {}
     for c in kal["C"]:
         kod = tickster_kod(c.get("u"))
-        if kod and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt":
+        if kod and kod not in dumpstatus and kal["TS"].get(f"{c['a']}|{c['i']}") != "Slutsålt":
             per_kod.setdefault(kod, []).append(c)
     def aktuell(kod, konserter):
         post = cache.get(kod)
