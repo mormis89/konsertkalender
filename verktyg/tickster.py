@@ -169,7 +169,9 @@ class Detalj(HTMLParser):
 def robots(s):
     r = RobotFileParser()
     r.parse(s.splitlines())
-    if not r.default_entry or r.request_rate(UA_BOT):
+    # Nyare Python (3.13) lägger "*"-posten i entries i stället för default_entry.
+    har_stjarna = r.default_entry or any("*" in e.useragents for e in r.entries)
+    if not har_stjarna or r.request_rate(UA_BOT):
         raise ValueError("Tickster: okända robotregler")
     forbud = []
     for rad in s.splitlines():

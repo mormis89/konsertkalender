@@ -1,5 +1,26 @@
 {
- "_info": "Handrättade koordinater som går före OpenStreetMap-sökningarna. arenor: nyckel 'arena|ort' -> [lat, lon]. festivaler: festivalens namn -> [lat, lon]. Lägg bara till platser med källa.",
+ "_info": "Handrättade koordinater som går före OpenStreetMap-sökningarna. arenor: nyckel 'arena|ort' -> [lat, lon]. festivaler: festivalens namn -> [lat, lon]. Lägg bara till platser med källa. Källor festivaler: Songkick-venuesidor (Tyrolen i Blädinge, Fredagsmangel, Umeå Folkets Hus, Frihamnen) och OpenStreetMap via Photon (Skeervägen, Orsa).",
  "arenor": {},
- "festivaler": {}
+ "festivaler": {
+  "House of Metal": [
+   63.8269,
+   20.2666
+  ],
+  "Göteborg Brinner": [
+   57.7122,
+   11.9484
+  ],
+  "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel": [
+   59.4241,
+   17.838
+  ],
+  "Muskelrock": [
+   56.8372,
+   14.5233
+  ],
+  "Orsa Rockfest": [
+   61.0809,
+   14.6361
+  ]
+ }
 }
