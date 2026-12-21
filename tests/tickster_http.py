@@ -236,22 +236,16 @@ def main(alla_taggar=False):
 
 
 
-def detaljprov():
-    import json
+def sidprov():
     robot, forbud = regler(hamta(HOST + "/robots.txt", "text/plain"))
-    for url in ['https://www.tickster.com/se/sv/events/51fmrgky70c8nvh/2027-05-27/quicksand', 'https://www.tickster.com/se/sv/events/d701pj68t72mg5j/2027-03-18/kalandra-18-3', 'https://www.tickster.com/se/sv/events/gym1gkwtlxwpu5f/2027-02-28/jethro-tull-the-curiosity-tour', 'https://www.tickster.com/se/sv/events/h7bda12j1tf5rp8/2027-08-07/smash-into-pieces', 'https://www.tickster.com/se/sv/events/xwh6wwyrpxycf5d/2027-02-20/prince-daddy-and-the-hyena-20-2']:
+    for tagg, size, offset in [("-rock", 100, 0), ("-rock", 100, 100), ("metal", 100, 0)]:
+        url = HOST + "/se/sv/events/tagged/" + tagg + f"?skip={offset}&take={size}&sort=eventstart"
         if not robot.can_fetch(UA, url) or any(m.match(url[len(HOST):]) for m in forbud):
             raise SystemExit("Stopp – robots.txt")
         time.sleep(max(2, robot.crawl_delay(UA) or 0))
         sida = hamta(url, "text/html")
-        for svar in re.findall(r"""<script[^>]+type=["']application/ld\+json["'][^>]*>(.*?)</script>""", sida, re.S|re.I):
-            try:
-                j = json.loads(svar)
-                print("JSONLD", str(j)[:2000])
-            except ValueError:
-                print("JSONLD ogiltig")
-        for rad in sida.splitlines():
-            if re.search(r'itemprop=|property="og:|class="[^"]*(?:venue|location|event-info|event__|performer|artist)[^"]*"', rad, re.I):
-                print("META", rad.strip()[:400])
+        lista = Lista(url)
+        lista.feed(sida)
+        print("SIDPROV", tagg, offset, size, len(lista.koder), sorted(lista.koder)[:2])
 if __name__ == "__main__":
-    detaljprov()
+    sidprov()
