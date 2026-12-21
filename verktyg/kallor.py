@@ -932,7 +932,12 @@ def hamta_tickster_api(regler, kal=None):
         if not traffar:
             continue
         priser = [g.get("price") or {} for g in e.get("goods") or []]
-        belopp = [p["includingVat"] for p in priser if isinstance(p.get("includingVat"), (int, float))]
+        belopp = []
+        for p in priser:  # dumpen skickar priset som text, t.ex. "595"
+            try:
+                belopp.append(float(p["includingVat"]))
+            except (KeyError, TypeError, ValueError):
+                pass
         valuta = next((p.get("currency") for p in priser if p.get("currency")), None)
         geo = plats.get("geo") or {}
         ut.append({
