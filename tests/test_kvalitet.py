@@ -93,6 +93,15 @@ class Kvalitet(unittest.TestCase):
              "CO": {}, "VP": {}}
         self.assertEqual(K.rensa_kalender(k), 0)  # två olika salar utan suffix på någon
 
+    def test_fixalias_bara_for_rattade_konserter_i_kalendern(self):
+        f = K.fixregister()[0]
+        falt = ("a", "i", "c", "v", "u")
+        kalla = dict(zip(falt, f["rader"][0]))
+        alias = K.fixalias([{**kalla, "co": "Sverige", **f["satt"]}])
+        self.assertIn({**kalla, "co": "Sverige"}, alias)
+        self.assertEqual(len(alias), len(f["rader"]))
+        self.assertEqual(K.fixalias([]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

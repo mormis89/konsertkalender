@@ -445,5 +445,97 @@
   "satt": {
    "v": "Kollektivet Livet – Stora Scen"
   }
+ },
+ {
+  "källa": "https://secure.tickster.com/sv/e8kkuxgb32a0wz6",
+  "rader": [
+   [
+    "Graveyard",
+    "2027-02-13",
+    "Sundsvall",
+    "Aveny",
+    "https://secure.tickster.com/sv/e8kkuxgb32a0wz6"
+   ],
+   [
+    "Graveyard",
+    "2027-02-13",
+    "Sundsvall",
+    "Club Deströyer",
+    "https://secure.tickster.com/e8kkuxgb32a0wz6"
+   ]
+  ],
+  "satt": {
+   "v": "Aveny",
+   "u": "https://secure.tickster.com/sv/e8kkuxgb32a0wz6"
+  }
+ },
+ {
+  "källa": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda",
+  "rader": [
+   [
+    "Korslagda",
+    "2027-04-02",
+    "Uppsala",
+    "Katalin",
+    "https://secure.tickster.com/4jnrkydbradgz7u"
+   ],
+   [
+    "Korslagda",
+    "2027-04-02",
+    "Uppsala",
+    "Katalin And All That Jazz",
+    "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda"
+   ]
+  ],
+  "satt": {
+   "v": "Katalin And All That Jazz",
+   "u": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda"
+  }
+ },
+ {
+  "källa": "https://nortic.se/ticket/event/89912",
+  "rader": [
+   [
+    "Harakiri for the Sky",
+    "2027-05-03",
+    "Stockholm",
+    "Kollektivet Livet",
+    "https://nortic.se/ticket/event/89912"
+   ],
+   [
+    "Harakiri for the Sky",
+    "2027-05-03",
+    "Stockholm",
+    "Stora Scen",
+    "https://nortic.se/ticket/event/89912"
+   ]
+  ],
+  "satt": {
+   "v": "Kollektivet Livet",
+   "u": "https://nortic.se/ticket/event/89912"
+  }
+ },
+ {
+  "källa": "https://secure.tickster.com/nunhzba7kfbpcef",
+  "rader": [
+   [
+    "The Hives",
+    "2027-07-29",
+    "Göteborg",
+    "Liseberg",
+    "https://secure.tickster.com/nunhzba7kfbpcef"
+   ],
+   [
+    "The Hives",
+    "2027-07-29",
+    "Göteborg",
+    "Stora Scenen",
+    "https://secure.tickster.com/nunhzba7kfbpcef"
+   ]
+  ],
+  "satt": {
+   "v": "Liseberg",
+   "u": "https://secure.tickster.com/nunhzba7kfbpcef"
+  }
  }
 ]
