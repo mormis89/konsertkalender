@@ -2671,20 +2671,11 @@
    "a": "The Black Dahlia Murder",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
-   "d": "20 jan 2027",
-   "i": "2027-01-20",
-   "u": "https://www.ticketmaster.dk/event/the-black-dahlia-murder-billetter/1361756668"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Black Dahlia Murder",
-   "co": "Danmark",
-   "c": "Köpenhamn",
    "v": "Pumpehuset - Kransalen",
    "d": "20 jan 2027",
    "i": "2027-01-20",
    "u": "https://www.ticketmaster.dk/event/1361756668?language=da-dk&brand=dk_livenation",
+   "ad": "2026-12-18",
    "s": "Fuming Mouth, Celestial Sanctuary"
   },
   {
@@ -2825,24 +2816,15 @@
    "s": "Dragonland, Crystal Eyes, Insania"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Bullet For My Valentine",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Annexet",
-   "d": "30 jan 2027",
-   "i": "2027-01-30",
-   "u": "https://fkpscorpio.se/evenemang/detail/bullet-for-my-valentine/",
-   "s": "Pendulum"
-  },
-  {
    "a": "Bullet for My Valentine",
    "co": "Sverige",
    "c": "Stockholm",
    "v": "Annexet",
    "d": "31 jan 2027",
    "i": "2027-01-31",
-   "u": "https://www.axs.com/se/events/1619527/bullet-for-my-valentine-tickets"
+   "u": "https://www.axs.com/se/events/1619527/bullet-for-my-valentine-tickets",
+   "ad": "2026-12-18",
+   "s": "Pendulum"
   },
   {
    "ad": "2026-12-16",
@@ -2864,16 +2846,6 @@
    "d": "1 feb 2027",
    "i": "2027-02-01",
    "u": "https://www.ticketmaster.de/artist/31020?venueId=20951&subchannel_id=11911&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Sabaton",
-   "co": "Sverige",
-   "c": "Umeå",
-   "v": "Energi Arena Vind",
-   "d": "1 feb 2027",
-   "i": "2027-02-01",
-   "u": "https://secure.tickster.com/rffvuaa3f8kv55u"
   },
   {
    "ad": "2026-12-16",
@@ -2917,16 +2889,6 @@
    "d": "3 feb 2027",
    "i": "2027-02-03",
    "u": "https://www.ticketmaster.de/artist/31020?venueId=21241&subchannel_id=11911&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Sabaton",
-   "co": "Sverige",
-   "c": "Sandviken",
-   "v": "Ferrum Arena",
-   "d": "3 feb 2027",
-   "i": "2027-02-03",
-   "u": "https://secure.tickster.com/5bfhr76vagcdgx3"
   },
   {
    "ad": "2026-12-16",
@@ -3040,7 +3002,7 @@
    "a": "Floor Jansen",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Nalen",
+   "v": "Nalen – Stora Salen",
    "d": "5 feb 2027",
    "i": "2027-02-05",
    "u": "https://secure.tickster.com/xpj4mp6fl2z2rct"
@@ -3054,16 +3016,6 @@
    "d": "5 feb 2027",
    "i": "2027-02-05",
    "u": "https://apolloturku.fi/keikat/162/uniklubi"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Floor Jansen",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Stora Salen",
-   "d": "5 feb 2027",
-   "i": "2027-02-05",
-   "u": "https://secure.tickster.com/xpj4mp6fl2z2rct"
   },
   {
    "a": "Aktiv Dödshjelp",
@@ -3112,10 +3064,11 @@
    "a": "Imminence",
    "co": "Sverige",
    "c": "Malmö",
-   "v": "Saluhallen",
+   "v": "Slagthuset – Saluhallen",
    "d": "6 feb 2027",
    "i": "2027-02-06",
-   "u": "https://secure.tickster.com/2eb18c78whjvlnv"
+   "u": "https://secure.tickster.com/2eb18c78whjvlnv",
+   "s": "August Burns Red, House of Protection"
   },
   {
    "ad": "2026-12-16",
@@ -3150,17 +3103,6 @@
    "s": "Voodus"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Imminence",
-   "co": "Sverige",
-   "c": "Malmö",
-   "v": "Slagthuset – Saluhallen",
-   "d": "6 feb 2027",
-   "i": "2027-02-06",
-   "u": "https://www.tickster.com/se/sv/events/2eb18c78whjvlnv/2027-02-06/imminence",
-   "s": "August Burns Red, House of Protection"
-  },
-  {
    "a": "Enslaved",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3175,10 +3117,11 @@
    "a": "Signs of the Swarm",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "7 feb 2027",
    "i": "2027-02-07",
-   "u": "https://www.ticketmaster.dk/event/signs-of-the-swarm-european-tour-2027-billetter/670581812"
+   "u": "https://www.ticketmaster.dk/event/670581812?language=da-dk&brand=dk_livenation",
+   "s": "TEN56, Oceans Ate Alaska, Face Yourself"
   },
   {
    "ad": "2026-12-16",
@@ -3212,25 +3155,14 @@
    "u": "https://www.lippu.fi/eventseries/name-4224493"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Signs of the Swarm",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "7 feb 2027",
-   "i": "2027-02-07",
-   "u": "https://www.ticketmaster.dk/event/670581812?language=da-dk&brand=dk_livenation",
-   "s": "TEN56, Oceans Ate Alaska, Face Yourself"
-  },
-  {
    "ad": "2026-12-15",
    "a": "Dirty Honey",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "8 feb 2027",
    "i": "2027-02-08",
-   "u": "https://www.ticketmaster.dk/event/dirty-honey-billetter/1825375274"
+   "u": "https://www.ticketmaster.dk/event/1825375274?language=da-dk&brand=dk_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -3254,24 +3186,15 @@
    "s": "Temple Fang"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Dirty Honey",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "8 feb 2027",
-   "i": "2027-02-08",
-   "u": "https://www.ticketmaster.dk/event/1825375274?language=da-dk&brand=dk_livenation"
-  },
-  {
    "ad": "2026-12-15",
    "a": "Catch Your Breath",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "9 feb 2027",
    "i": "2027-02-09",
-   "u": "https://www.ticketmaster.dk/event/catch-your-breath-not-broken-enough-tour-2027-billetter/1410450739"
+   "u": "https://www.ticketmaster.dk/event/1410450739?language=da-dk&brand=dk_livenation",
+   "s": "Ocean Sleeper, Elijah"
   },
   {
    "ad": "2026-12-16",
@@ -3289,7 +3212,7 @@
    "a": "Mork",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Lilla Scen",
+   "v": "Kollektivet Livet – Lilla Scen",
    "d": "9 feb 2027",
    "i": "2027-02-09",
    "u": "https://nortic.se/ticket/event/89825",
@@ -3318,25 +3241,14 @@
    "s": "Temple Fang"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Catch Your Breath",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "9 feb 2027",
-   "i": "2027-02-09",
-   "u": "https://www.ticketmaster.dk/event/1410450739?language=da-dk&brand=dk_livenation",
-   "s": "Ocean Sleeper, Elijah"
-  },
-  {
    "ad": "2026-12-16",
    "a": "Signs of the Swarm",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Stora Scen",
+   "v": "Kollektivet Livet – Stora Scen",
    "d": "10 feb 2027",
    "i": "2027-02-10",
-   "u": "https://nortic.se/ticket/event/86386",
+   "u": "https://tickets.nortic.se/ticket/show/358817",
    "s": "TEN56, Oceans Ate Alaska, Face Yourself"
   },
   {
@@ -3369,17 +3281,6 @@
    "d": "10 feb 2027",
    "i": "2027-02-10",
    "u": "https://www.lippu.fi/eventseries/name-4230140"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Signs of the Swarm",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Kollektivet Livet",
-   "d": "10 feb 2027",
-   "i": "2027-02-10",
-   "u": "https://tickets.nortic.se/ticket/show/358817",
-   "s": "TEN56, Oceans Ate Alaska, Face Yourself"
   },
   {
    "ad": "2026-12-16",
@@ -3418,10 +3319,11 @@
    "a": "Elder",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Stora Scen",
+   "v": "Kollektivet Livet – Stora Scen",
    "d": "11 feb 2027",
    "i": "2027-02-11",
-   "u": "https://nortic.se/ticket/event/83762"
+   "u": "https://nortic.se/ticket/event/83762",
+   "s": "Temple Fang"
   },
   {
    "ad": "2026-12-16",
@@ -3435,25 +3337,15 @@
    "s": "Arankai, Call Me Amour"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Elder",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Kollektivet Livet",
-   "d": "11 feb 2027",
-   "i": "2027-02-11",
-   "u": "https://fkpscorpio.se/evenemang/detail/elder/",
-   "s": "Temple Fang"
-  },
-  {
    "a": "Elder",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "12 feb 2027",
    "i": "2027-02-12",
-   "u": "https://www.ticketmaster.dk/event/elder-billetter/542422121",
-   "s": "Temple Fang"
+   "u": "https://www.ticketmaster.dk/event/542422121?language=da-dk&brand=dk_livenation",
+   "s": "Temple Fang, Temple Fangs",
+   "ad": "2026-12-18"
   },
   {
    "ad": "2026-12-15",
@@ -3539,37 +3431,6 @@
    "u": "https://www.ticketmaster.de/artist/1374244?venueId=20463&subchannel_id=11911&brand=de_livenation"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Elder",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "12 feb 2027",
-   "i": "2027-02-12",
-   "u": "https://www.ticketmaster.dk/event/542422121?language=da-dk&brand=dk_livenation",
-   "s": "Temple Fangs"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Slomosa",
-   "co": "Danmark",
-   "c": "Århus C",
-   "v": "Voxhall",
-   "d": "12 feb 2027",
-   "i": "2027-02-12",
-   "u": "https://voxhall.dk/koncerter/slomosa"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Sabaton",
-   "co": "Sverige",
-   "c": "Hammarö",
-   "v": "Hammarö Arena",
-   "d": "12 feb 2027",
-   "i": "2027-02-12",
-   "u": "https://secure.tickster.com/gjzt6dfjum7j73e"
-  },
-  {
    "a": "Hollywood Undead",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3619,7 +3480,7 @@
    "d": "13 feb 2027",
    "i": "2027-02-13",
    "u": "https://secure.tickster.com/sv/e8kkuxgb32a0wz6",
-   "s": "Skraeckoedlan"
+   "s": "Skraeckoedlan, TIDAL WAVE, I Am Low"
   },
   {
    "ad": "2026-12-16",
@@ -3653,17 +3514,6 @@
    "u": "https://www.ticketmaster.de/artist/1374244?venueId=20459&subchannel_id=11911&brand=de_livenation"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Graveyard",
-   "co": "Sverige",
-   "c": "Sundsvall",
-   "v": "Club Deströyer",
-   "d": "13 feb 2027",
-   "i": "2027-02-13",
-   "u": "https://secure.tickster.com/e8kkuxgb32a0wz6",
-   "s": "Skraeckoedlan, TIDAL WAVE, I Am Low"
-  },
-  {
    "a": "Hollywood Undead",
    "co": "Sverige",
    "c": "Göteborg",
@@ -3686,10 +3536,10 @@
    "a": "Slomosa",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "14 feb 2027",
    "i": "2027-02-14",
-   "u": "https://www.ticketmaster.dk/event/slomosa-billetter/111944685",
+   "u": "https://www.ticketmaster.dk/event/111944685",
    "l": "Få eller inga biljetter kvar enligt Ticketmaster."
   },
   {
@@ -3697,7 +3547,7 @@
    "a": "Melrose Avenue",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Stora Scen",
+   "v": "Kollektivet Livet – Stora Scen",
    "d": "14 feb 2027",
    "i": "2027-02-14",
    "u": "https://nortic.se/ticket/event/83354",
@@ -3722,16 +3572,6 @@
    "d": "14 feb 2027",
    "i": "2027-02-14",
    "u": "https://www.ticketmaster.no/event/236831722?brand=no_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Slomosa",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "14 feb 2027",
-   "i": "2027-02-14",
-   "u": "https://www.ticketmaster.dk/event/111944685"
   },
   {
    "ad": "2026-12-16",
@@ -3819,10 +3659,11 @@
    "a": "TX2",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Sort sal",
    "d": "17 feb 2027",
    "i": "2027-02-17",
-   "u": "https://www.ticketmaster.dk/event/tx2-billetter/1136634067"
+   "u": "https://www.ticketmaster.dk/event/1136634067?brand=dk_livenation",
+   "s": "Bailey Spinn"
   },
   {
    "ad": "2026-12-16",
@@ -3839,10 +3680,10 @@
    "a": "YONAKA",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Lilla Scen",
+   "v": "Kollektivet Livet – Lilla Scen",
    "d": "17 feb 2027",
    "i": "2027-02-17",
-   "u": "https://nortic.se/ticket/event/88815"
+   "u": "https://nortic.se/ticket/event/88923"
   },
   {
    "ad": "2026-12-16",
@@ -3853,27 +3694,6 @@
    "d": "17 feb 2027",
    "i": "2027-02-17",
    "u": "https://secure.tickster.com/5z9e1zak8hnugz5"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "TX2",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Sort sal",
-   "d": "17 feb 2027",
-   "i": "2027-02-17",
-   "u": "https://www.ticketmaster.dk/event/1136634067?brand=dk_livenation",
-   "s": "Bailey Spinn"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "YONAKA",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Kollektivet Livet, Stadsgårdsterminalen",
-   "d": "17 feb 2027",
-   "i": "2027-02-17",
-   "u": "https://tickets.nortic.se/ticket/event/88923"
   },
   {
    "a": "Ugly Kid Joe",
@@ -3900,10 +3720,11 @@
    "a": "The Halo Effect",
    "co": "Sverige",
    "c": "Malmö",
-   "v": "Slagthuset",
+   "v": "Slagthuset – Saluhallen",
    "d": "18 feb 2027",
    "i": "2027-02-18",
-   "u": "https://secure.tickster.com/8lghzry7fg9f9g3"
+   "u": "https://secure.tickster.com/8lghzry7fg9f9g3",
+   "s": "Lacuna Coil, Omnium Gatherum"
   },
   {
    "ad": "2026-12-16",
@@ -3926,17 +3747,6 @@
    "i": "2027-02-18",
    "u": "https://secure.tickster.com/k95mjd2h382jmge",
    "s": "Hulkoff"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Halo Effect",
-   "co": "Sverige",
-   "c": "Malmö",
-   "v": "Saluhallen",
-   "d": "18 feb 2027",
-   "i": "2027-02-18",
-   "u": "https://secure.tickster.com/8lghzry7fg9f9g3",
-   "s": "Lacuna Coil, Omnium Gatherum"
   },
   {
    "a": "Riddarna",
@@ -3993,7 +3803,7 @@
    "a": "MØL",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Lilla Scen",
+   "v": "Kollektivet Livet – Lilla Scen",
    "d": "19 feb 2027",
    "i": "2027-02-19",
    "u": "https://nortic.se/ticket/event/85675",
@@ -4040,17 +3850,6 @@
    "d": "19 feb 2027",
    "i": "2027-02-19",
    "u": "https://tulisuudelma.fi"
-  },
-  {
-   "ad": "2026-12-19",
-   "a": "MØL",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Stora Scen",
-   "d": "19 feb 2027",
-   "i": "2027-02-19",
-   "u": "https://nortic.se/ticket/event/85675",
-   "s": "Together To The Stars"
   },
   {
    "a": "Uncle Acid & the Deadbeats",
@@ -4144,16 +3943,6 @@
    "d": "20 feb 2027",
    "i": "2027-02-20",
    "u": "https://secure.tickster.com/bgpcvyl7w4bfl32"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Tarja Turunen",
-   "co": "Sverige",
-   "c": "Karlstad",
-   "v": "Nöjesfabriken",
-   "d": "20 feb 2027",
-   "i": "2027-02-20",
-   "u": "https://www.tickster.com/se/sv/events/u7paxgr171a4t47/2027-02-20/tarja-live-pa-nojesfabriken"
   },
   {
    "ad": "2026-12-18",
@@ -4357,10 +4146,10 @@
    "a": "Frozen Soul",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Stora Scen",
+   "v": "Kollektivet Livet – Stora Scen",
    "d": "25 feb 2027",
    "i": "2027-02-25",
-   "u": "https://nortic.se/ticket/event/86477",
+   "u": "https://kollektivetlivet.se/event/frozen-soul-darkest-hour-denial-of-life/",
    "s": "Darkest Hour, Denial Of Life, Dethroned"
   },
   {
@@ -4371,28 +4160,7 @@
    "v": "Hus 7",
    "d": "25 feb 2027",
    "i": "2027-02-25",
-   "u": "https://www.ticketmaster.se/event/nessa-barrett-the-tough-love-tour-biljetter/468745488"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Frozen Soul",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Kollektivet Livet",
-   "d": "25 feb 2027",
-   "i": "2027-02-25",
-   "u": "https://kollektivetlivet.se/event/frozen-soul-darkest-hour-denial-of-life/",
-   "s": "Darkest Hour, Denial Of Life, Dethroned"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Velveteers",
-   "co": "Sverige",
-   "c": "Johanneshov",
-   "v": "Hus 7",
-   "d": "25 feb 2027",
-   "i": "2027-02-25",
-   "u": "https://billetto.se/e/the-velveteers-hus-7-biljetter-1993833?utm_campaign=websites&utm_content=SE+1971858&utm_medium=publishers&utm_source=billetto+advertising"
+   "u": "https://billetto.se/e/the-velveteers-hus-7-biljetter-1993833"
   },
   {
    "ad": "2026-12-16",
@@ -4826,7 +4594,7 @@
    "a": "Kamelot",
    "co": "Sverige",
    "c": "Malmö",
-   "v": "Slagthuset",
+   "v": "Slagthuset – Saluhallen",
    "d": "11 mars 2027",
    "i": "2027-03-11",
    "u": "https://secure.tickster.com/h82a81fu5wpype0",
@@ -4851,27 +4619,6 @@
    "d": "11 mars 2027",
    "i": "2027-03-11",
    "u": "https://www.billetlugen.dk/event/22380612/?affiliate=VGA"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Kamelot",
-   "co": "Sverige",
-   "c": "Malmö",
-   "v": "Slagthuset Saluhallen",
-   "d": "11 mars 2027",
-   "i": "2027-03-11",
-   "u": "https://secure.tickster.com/h82a81fu5wpype0"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Kamelot",
-   "co": "Sverige",
-   "c": "Malmö",
-   "v": "Saluhallen",
-   "d": "11 mars 2027",
-   "i": "2027-03-11",
-   "u": "https://secure.tickster.com/h82a81fu5wpype0",
-   "s": "Cyhra"
   },
   {
    "ad": "2026-12-15",
@@ -4985,16 +4732,6 @@
    "u": "https://www.eventim.se/en/event/manowar-partille-arena-21192224/"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Manowar",
-   "co": "Sverige",
-   "c": "Partille",
-   "v": "Partille Arena",
-   "d": "15 mars 2027",
-   "i": "2027-03-15",
-   "u": "https://www.eventim.se/en/event/manowar-partille-arena-21192224/"
-  },
-  {
    "ad": "2026-12-16",
    "a": "Silica Gel",
    "co": "Tyskland",
@@ -5030,10 +4767,11 @@
    "a": "King Buffalo",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "19 mars 2027",
    "i": "2027-03-19",
-   "u": "https://www.ticketmaster.dk/event/king-buffalo-billetter/385033461"
+   "u": "https://www.ticketmaster.dk/event/385033461",
+   "s": "Spirit Mother"
   },
   {
    "ad": "2026-12-16",
@@ -5054,17 +4792,6 @@
    "d": "19 mars 2027",
    "i": "2027-03-19",
    "u": "https://secure.tickster.com/ab68nnjvw6r9wf8"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "King Buffalo",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "19 mars 2027",
-   "i": "2027-03-19",
-   "u": "https://www.ticketmaster.dk/event/385033461",
-   "s": "Spirit Mother"
   },
   {
    "ad": "2026-12-19",
@@ -5136,17 +4863,6 @@
    "d": "21 mars 2027",
    "i": "2027-03-21",
    "u": "https://biljetter.cirkus.se/sv/buyingflow/tickets/31724/129313/",
-   "s": "Lacuna Coil, Omnium Gatherum"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Halo Effect",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Nya Cirkus",
-   "d": "21 mars 2027",
-   "i": "2027-03-21",
-   "u": "https://www.livenation.se/en/event/the-halo-effect-european-tour-2027-stockholm-tickets-edp1679275",
    "s": "Lacuna Coil, Omnium Gatherum"
   },
   {
@@ -5234,7 +4950,7 @@
    "a": "Palaye Royale",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Börsen",
+   "v": "Hamburger Börs",
    "d": "24 mars 2027",
    "i": "2027-03-24",
    "u": "https://shop.showtic.se/3w8h1f0gr4ee5lz",
@@ -5249,16 +4965,6 @@
    "d": "24 mars 2027",
    "i": "2027-03-24",
    "u": "https://secure.tickster.com/zc64mxnf21k528u"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Palaye Royale",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Hamburger Börs",
-   "d": "24 mars 2027",
-   "i": "2027-03-24",
-   "u": "https://shop.showtic.se/3w8h1f0gr4ee5lz"
   },
   {
    "ad": "2026-12-16",
@@ -5483,10 +5189,10 @@
    "a": "Korslagda",
    "co": "Sverige",
    "c": "Uppsala",
-   "v": "Katalin",
+   "v": "Katalin And All That Jazz",
    "d": "2 apr 2027",
    "i": "2027-04-02",
-   "u": "https://secure.tickster.com/4jnrkydbradgz7u"
+   "u": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda"
   },
   {
    "ad": "2026-12-17",
@@ -5497,16 +5203,6 @@
    "d": "2 apr 2027",
    "i": "2027-04-02",
    "u": "https://secure.tickster.com/43cdup7098bnb49"
-  },
-  {
-   "ad": "2026-12-19",
-   "a": "Korslagda",
-   "co": "Sverige",
-   "c": "Uppsala",
-   "v": "Katalin And All That Jazz",
-   "d": "2 apr 2027",
-   "i": "2027-04-02",
-   "u": "https://www.tickster.com/se/sv/events/4jnrkydbradgz7u/2027-04-02/korslagda"
   },
   {
    "ad": "2026-12-16",
@@ -5553,10 +5249,11 @@
    "a": "Wargasm",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "Pumpehuset",
+   "v": "Pumpehuset - Kransalen",
    "d": "4 apr 2027",
    "i": "2027-04-04",
-   "u": "https://www.ticketmaster.dk/event/wargasm-billetter/795553702"
+   "u": "https://www.ticketmaster.dk/event/795553702?brand=dk_livenation",
+   "s": "Tropic Gold"
   },
   {
    "ad": "2026-12-16",
@@ -5567,17 +5264,6 @@
    "d": "4 apr 2027",
    "i": "2027-04-04",
    "u": "https://www.ticketmaster.de/artist/1236?venueId=19843&subchannel_id=11911&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Wargasm",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "Pumpehuset - Kransalen",
-   "d": "4 apr 2027",
-   "i": "2027-04-04",
-   "u": "https://www.ticketmaster.dk/event/795553702?brand=dk_livenation",
-   "s": "Tropic Gold"
   },
   {
    "ad": "2026-12-16",
@@ -5754,21 +5440,11 @@
    "s": "Iotunn, Todomal"
   },
   {
-   "ad": "2026-12-18",
-   "a": "Moonspell",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Monument",
-   "d": "15 apr 2027",
-   "i": "2027-04-15",
-   "u": "https://www.monument031.com/event/moonspell-god-is-a-vampire-tour-gothenburg-15-4/"
-  },
-  {
    "ad": "2026-12-16",
    "a": "Beherit",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Stora Scen",
+   "v": "Kollektivet Livet – Stora Scen",
    "d": "16 apr 2027",
    "i": "2027-04-16",
    "u": "https://nortic.se/ticket/event/89365",
@@ -5978,7 +5654,7 @@
    "a": "Siamese",
    "co": "Sverige",
    "c": "Stockholm",
-   "v": "Lilla Scen",
+   "v": "Kollektivet Livet – Lilla Scen",
    "d": "21 apr 2027",
    "i": "2027-04-21",
    "u": "https://nortic.se/ticket/event/88640"
@@ -6002,16 +5678,6 @@
    "d": "21 apr 2027",
    "i": "2027-04-21",
    "u": "https://www.ticketmaster.de/artist/18794?venueId=19003&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Siamese",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Kollektivet Livet, Stadsgårdsterminalen",
-   "d": "21 apr 2027",
-   "i": "2027-04-21",
-   "u": "https://tickets.nortic.se/ticket/event/88640"
   },
   {
    "a": "Mastodon",
@@ -6247,7 +5913,7 @@
    "a": "Hällas",
    "co": "Sverige",
    "c": "Malmö",
-   "v": "Saluhallen",
+   "v": "Slagthuset – Saluhallen",
    "d": "30 apr 2027",
    "i": "2027-04-30",
    "u": "https://secure.tickster.com/t34vgnffxt0rt1w"
@@ -6361,7 +6027,7 @@
    "a": "Saga",
    "co": "Sverige",
    "c": "Malmö",
-   "v": "Saluhallen",
+   "v": "Slagthuset – Saluhallen",
    "d": "2 maj 2027",
    "i": "2027-05-02",
    "u": "https://secure.tickster.com/cbhyanvyahze2tt"
@@ -6409,17 +6075,6 @@
    "d": "3 maj 2027",
    "i": "2027-05-03",
    "u": "https://www.ticketmaster.no/event/1687772540?brand=no_livenation"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Harakiri for the Sky",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Stora Scen",
-   "d": "3 maj 2027",
-   "i": "2027-05-03",
-   "u": "https://nortic.se/ticket/event/89912",
-   "s": "Afsky"
   },
   {
    "ad": "2026-12-16",
@@ -6858,16 +6513,6 @@
    "a": "Stratovarius",
    "co": "Sverige",
    "c": "Göteborg",
-   "v": "Monument 031",
-   "d": "2 juni 2027",
-   "i": "2027-06-02",
-   "u": "https://www.monument031.com/event/stratovarious-fabio-liones-dawn-of-victory-2-6/"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Stratovarius",
-   "co": "Sverige",
-   "c": "Göteborg",
    "v": "Monument",
    "d": "2 juni 2027",
    "i": "2027-06-02",
@@ -6926,13 +6571,15 @@
    "u": "https://biljetter.cirkus.se/sv/buyingflow/tickets/34591/140522/"
   },
   {
+   "ad": "2026-12-18",
    "a": "Killswitch Engage & Arch Enemy",
    "co": "Danmark",
    "c": "Aarhus",
    "v": "Train",
    "d": "8 juni 2027",
    "i": "2027-06-08",
-   "u": "https://www.ticketmaster.dk/event/655120619?camefrom=TRAIN&brand=dk_train"
+   "u": "https://www.ticketmaster.dk/event/655120619?camefrom=TRAIN&brand=dk_train",
+   "s": "Guilt Trip"
   },
   {
    "ad": "2026-12-16",
@@ -6984,17 +6631,6 @@
    "d": "8 juni 2027",
    "i": "2027-06-08",
    "u": "https://www.livenation.dk/event/nekrogoblikon-københavn-tickets-edp1732956"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Killswitch Engage & Arch Enemy",
-   "co": "Danmark",
-   "c": "Århus C",
-   "v": "Train",
-   "d": "8 juni 2027",
-   "i": "2027-06-08",
-   "u": "https://www.ticketmaster.dk/event/655120619?camefrom=TRAIN&brand=dk_train",
-   "s": "Guilt Trip"
   },
   {
    "ad": "2026-12-16",
@@ -7236,16 +6872,6 @@
    "a": "The Interrupters",
    "co": "Danmark",
    "c": "Köpenhamn",
-   "v": "VEGA",
-   "d": "21 juni 2027",
-   "i": "2027-06-21",
-   "u": "https://www.ticketmaster.dk/event/418612942"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Interrupters",
-   "co": "Danmark",
-   "c": "Köpenhamn",
    "v": "Lille VEGA",
    "d": "21 juni 2027",
    "i": "2027-06-21",
@@ -7438,10 +7064,11 @@
    "a": "ZZ Top",
    "co": "Sverige",
    "c": "Huskvarna",
-   "v": "Se orten",
+   "v": "Huskvarna Folkets Park",
    "d": "1 juli 2027",
    "i": "2027-07-01",
-   "u": "https://secure.tickster.com/zv0x9g33538vv90"
+   "u": "https://secure.tickster.com/zv0x9g33538vv90",
+   "ad": "2026-12-18"
   },
   {
    "ad": "2026-12-16",
@@ -7464,16 +7091,6 @@
    "i": "2027-07-01",
    "u": "https://www.ticketmaster.de/artist/2257?venueId=19495&brand=de_livenation",
    "s": "Wolf Alice"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "ZZ Top",
-   "co": "Sverige",
-   "c": "Huskvarna",
-   "v": "Huskvarna Folkets Park",
-   "d": "1 juli 2027",
-   "i": "2027-07-01",
-   "u": "https://secure.tickster.com/zv0x9g33538vv90"
   },
   {
    "ad": "2026-12-16",
@@ -7520,11 +7137,11 @@
    "ad": "2026-12-15",
    "a": "ZZ Top",
    "co": "Danmark",
-   "c": "Köpenhamn",
+   "c": "Frederiksberg",
    "v": "Falkonersalen",
    "d": "3 juli 2027",
    "i": "2027-07-03",
-   "u": "https://www.ticketmaster.dk/artist/2289?venueId=4997&brand=dk_livenation"
+   "u": "https://www.livenation.dk/event/zz-top-frederiksberg-tickets-edp1730747"
   },
   {
    "ad": "2026-12-16",
@@ -7545,16 +7162,6 @@
    "d": "3 juli 2027",
    "i": "2027-07-03",
    "u": "https://secure.tickster.com/lt983fh97nnyre2"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "ZZ Top",
-   "co": "Danmark",
-   "c": "Frederiksberg",
-   "v": "Falkonersalen",
-   "d": "3 juli 2027",
-   "i": "2027-07-03",
-   "u": "https://www.ticketmaster.dk/artist/2289?venueId=4997&brand=dk_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -7652,16 +7259,6 @@
    "co": "Sverige",
    "c": "Göteborg",
    "v": "Liseberg",
-   "d": "29 juli 2027",
-   "i": "2027-07-29",
-   "u": "https://secure.tickster.com/nunhzba7kfbpcef"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "The Hives",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Stora Scenen",
    "d": "29 juli 2027",
    "i": "2027-07-29",
    "u": "https://secure.tickster.com/nunhzba7kfbpcef"
@@ -7833,24 +7430,15 @@
    "s": "Cult Of Luna, Vildhjarta"
   },
   {
+   "ad": "2026-12-17",
    "a": "Meshuggah",
    "co": "Sverige",
    "c": "Rättvik",
    "v": "Dalhalla",
    "d": "28 aug 2027",
    "i": "2027-08-28",
-   "u": "https://shop.dalhalla.se/h26ecl9l1crku75"
-  },
-  {
-   "ad": "2026-12-17",
-   "a": "Cult Of Luna",
-   "co": "Sverige",
-   "c": "Rättvik",
-   "v": "Dalhalla",
-   "d": "28 aug 2027",
-   "i": "2027-08-28",
    "u": "https://shop.dalhalla.se/h26ecl9l1crku75",
-   "s": "Vildhjarta"
+   "s": "Cult of Luna, Vildhjarta"
   },
   {
    "ad": "2026-12-16",
@@ -7997,16 +7585,6 @@
    "u": "https://secure.tickster.com/d7mf7pxudx549f4"
   },
   {
-   "a": "Meshuggah",
-   "s": "Periphery, Vildhjarta",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "K.B. Hallen",
-   "d": "29 sep 2027",
-   "i": "2027-09-29",
-   "u": "https://via.ritzau.dk/pressemeddelelse/15267291/meshuggah-i-kb-hallen-2027"
-  },
-  {
    "ad": "2026-12-18",
    "a": "Meshuggah",
    "co": "Danmark",
@@ -8014,7 +7592,7 @@
    "v": "K.B. Hallen",
    "d": "29 sep 2027",
    "i": "2027-09-29",
-   "u": "https://www.billetlugen.dk/event/22367359/?affiliate=LN8",
+   "u": "https://www.billetlugen.dk/event/22367359/",
    "s": "Periphery, Vildhjarta"
   },
   {
@@ -8048,19 +7626,10 @@
    "u": "https://nortic.se/ticket/event/86128"
   },
   {
-   "a": "Till Lindemann",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Partille Arena",
-   "d": "8 okt 2027",
-   "i": "2027-10-08",
-   "u": "https://www.ticketmaster.se/event/till-lindemann-%7C-world-tour-2027-biljetter/451852340"
-  },
-  {
    "ad": "2026-12-18",
    "a": "Till Lindemann",
    "co": "Sverige",
-   "c": "Partille",
+   "c": "Göteborg",
    "v": "Partille Arena",
    "d": "8 okt 2027",
    "i": "2027-10-08",
@@ -8097,15 +7666,6 @@
    "u": "https://www.eventworld.com/till-lindemann-copenhagen-frederiksberg-tickets-10-10-2027/event/596326"
   },
   {
-   "a": "Within Temptation",
-   "co": "Danmark",
-   "c": "Köpenhamn",
-   "v": "K.B. Hallen",
-   "d": "12 okt 2027",
-   "i": "2027-10-12",
-   "u": "https://via.ritzau.dk/pressemeddelelse/15267291/meshuggah-i-kb-hallen-2027"
-  },
-  {
    "ad": "2026-12-18",
    "a": "Within Temptation",
    "co": "Danmark",
@@ -8113,7 +7673,7 @@
    "v": "K.B. Hallen",
    "d": "12 okt 2027",
    "i": "2027-10-12",
-   "u": "https://www.billetlugen.dk/event/22426717/?affiliate=LN2",
+   "u": "https://www.billetlugen.dk/event/22426717/",
    "s": "Lacuna Coil"
   },
   {
@@ -8282,7 +7842,7 @@
    "v": "Slaktkyrkan",
    "d": "13 nov 2027",
    "i": "2027-11-13",
-   "u": "https://www.ticketmaster.se/event/holly-humberstone-biljetter/1015682661"
+   "u": "https://billetto.se/e/henge-slaktkyrkan-biljetter-2028081"
   },
   {
    "ad": "2026-12-16",
@@ -8293,16 +7853,6 @@
    "d": "13 nov 2027",
    "i": "2027-11-13",
    "u": "https://secure.tickster.com/c1k9au3d96ydjac"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "HENGE",
-   "co": "Sverige",
-   "c": "Johanneshov",
-   "v": "Slaktkyrkan",
-   "d": "13 nov 2027",
-   "i": "2027-11-13",
-   "u": "https://billetto.se/e/henge-slaktkyrkan-biljetter-2028081?utm_campaign=websites&utm_content=SE+1971858&utm_medium=publishers&utm_source=billetto+advertising"
   },
   {
    "a": "Bruce Dickinson",
@@ -8431,20 +7981,11 @@
    "a": "Powerwolf",
    "co": "Sverige",
    "c": "Göteborg",
-   "v": "Se orten",
-   "d": "12 dec 2027",
-   "i": "2027-12-12",
-   "u": "https://www.ticketmaster.se/event/powerwolf-moral--madness-world-tour-biljetter/1197033556"
-  },
-  {
-   "ad": "2026-12-18",
-   "a": "Powerwolf",
-   "co": "Sverige",
-   "c": "Göteborg",
    "v": "Scandinavium",
    "d": "12 dec 2027",
    "i": "2027-12-12",
    "u": "https://www.ticketmaster.se/event/1197033556",
+   "ad": "2026-12-18",
    "s": "Apocalyptica, Majestica"
   },
   {
@@ -10807,8 +10348,8 @@
    10.83
   ],
   "Salo": [
-   60.29,
-   23.27
+   60.39,
+   23.13
   ],
   "Vantaa": [
    60.29,
@@ -16848,13 +16389,13 @@
    60.678,
    17.1785
   ],
-  "Lilla Scen|Stockholm": [
-   59.3231,
-   18.097
-  ],
+  "Lilla Scen|Stockholm": null,
   "Lilla salen|Luleå": null,
   "Lille Sal, Pumpehuset|Köpenhamn": null,
-  "Lille VEGA|Köpenhamn": null,
+  "Lille VEGA|Köpenhamn": [
+   55.6681,
+   12.5441
+  ],
   "Liseberg|Göteborg": [
    57.6945,
    11.9937
@@ -16933,10 +16474,7 @@
    23.7739
   ],
   "Nova Arena|Trollhättan": null,
-  "Nya Cirkus|Stockholm": [
-   59.3704,
-   18.0045
-  ],
+  "Nya Cirkus|Stockholm": null,
   "Nöjesfabriken|Karlstad": [
    59.3796,
    13.5141
@@ -17015,8 +16553,14 @@
    55.6773,
    12.5644
   ],
-  "Pumpehuset - Kransalen|Köpenhamn": null,
-  "Pumpehuset - Sort sal|Köpenhamn": null,
+  "Pumpehuset - Kransalen|Köpenhamn": [
+   55.6773,
+   12.5644
+  ],
+  "Pumpehuset - Sort sal|Köpenhamn": [
+   55.6773,
+   12.5644
+  ],
   "Pustervik|Göteborg": [
    57.7015,
    11.9539
@@ -17043,10 +16587,6 @@
    58.4174,
    15.6356
   ],
-  "Saluhallen|Malmö": [
-   55.7017,
-   13.1946
-  ],
   "Sandviken Ferrum Arena|Sandviken": null,
   "Scandinavium|Göteborg": [
    57.6993,
@@ -17063,8 +16603,10 @@
    55.6112,
    13.0019
   ],
-  "Slagthuset Saluhallen|Malmö": null,
-  "Slagthuset – Saluhallen|Malmö": null,
+  "Slagthuset – Saluhallen|Malmö": [
+   55.6112,
+   13.0019
+  ],
   "Slaktkyrkan|Johanneshov": [
    59.2924,
    18.0801
@@ -17099,10 +16641,7 @@
   "Stora Hjortstorps gård|Örebro": null,
   "Stora Salen|Stockholm": null,
   "Stora Scen|Göteborg": null,
-  "Stora Scen|Stockholm": [
-   59.3231,
-   18.097
-  ],
+  "Stora Scen|Stockholm": null,
   "Stora Scenen|Göteborg": [
    57.6964,
    11.9939
@@ -17270,6 +16809,18 @@
    15.8388
   ],
   "Stora Salongen|Finspång": null,
-  "Hammarskjöldsalen|Jönköping Konsert & Kongress": null
+  "Hammarskjöldsalen|Jönköping Konsert & Kongress": null,
+  "Nalen – Stora Salen|Stockholm": [
+   59.337,
+   18.0676
+  ],
+  "Kollektivet Livet – Stora Scen|Stockholm": [
+   59.3193,
+   18.0783
+  ],
+  "Kollektivet Livet – Lilla Scen|Stockholm": [
+   59.3193,
+   18.0783
+  ]
  }
 }
