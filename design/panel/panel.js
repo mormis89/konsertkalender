@@ -104,7 +104,7 @@ function panelStart(start) {
   const WHEEL = [
     ["Överraska mig", up],
     ["Under 300 kr", up.filter((c) => sek(c) > 0 && sek(c) < 300)],
-    ["Snart! Inom två veckor", up.filter((c) => K.daysTo(c.i) <= 14)],
+    ["Inom en månad", up.filter((c) => K.daysTo(c.i) <= 31)],
     ["Okänt guld", up.filter((c) => num(c.a) > 0 && num(c.a) < 150000)],
     ["Fredag eller lördag", up.filter((c) => [5, 6].includes(K.dt(c.i).getDay()))],
     ["Sista biljetterna", few.filter((c) => !K.soldOut(c))],
