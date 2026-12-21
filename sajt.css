@@ -2101,20 +2101,10 @@ h1 b{display:inline}
 .mk.fv:not(.cl){background:#f4b81a;color:#2a2000}
 .mk.cl{border-radius:50%;font-size:.9rem}
 
-/* Fokusbild v2: beskärning efter bildens form, dynamisk rubrikstorlek, kortrubriker på två rader */
+/* Fokusbild: rubrikstorlek, kortrubriker */
 .ld-hero{container-type:inline-size}
-.ld-im{left:34%;right:0;aspect-ratio:auto;background-repeat:no-repeat;background-size:contain;background-position:right center;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
-.ld-im.wide{left:12%;background-size:cover;background-position:center 20%;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
-.ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.82),rgba(18,20,26,.25) 55%,transparent 80%),linear-gradient(180deg,transparent 50%,rgba(18,20,26,.75))}
 .ld-hero h2,#dt .ld-hero h2{font-size:clamp(2.2rem,13cqw,4rem)}
 .ld-hero h2.s1,#dt .ld-hero h2.s1{font-size:clamp(1.8rem,9.5cqw,3rem)}
 .ld-hero>div{max-width:78%}
 .ld-cc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95em;line-height:1.2}
 .dh .btns{margin-top:.7rem}
-.ld-im:not(.wide){left:44%;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
-  mask-composite:intersect}

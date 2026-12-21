@@ -14,56 +14,38 @@ const variants = [
 // Behåll index 0–10 för gamla länkar. Nya koncept har stabila ID:n.
 // Samtliga arbetar mot originalets DOM, kalender och interaktioner.
 const concepts = [
-  ["Affischrutnät", "Listan som rutnät med stora bilder (3 kolumner). Startsidan ligger överst; vid val öppnas detaljerna som panel till höger.", `
+  ["Fokus A – Helbild", "Bilden fyller hela fokusytan, text över en mörk gradient. Bäst för liggande foton, kapar logotyper.", `
 @media(min-width:1000px){
-.ms{display:block!important}
-.ms:has(#dt .ld.nw) #dt{position:static;width:auto;height:auto;overflow:visible;border:0;padding:1rem var(--gx) 0}
-.ms:has(#dt .ld.nw) #dt .ld.nw{display:block;height:auto;overflow:visible}
-.ms:has(#dt .ld.nw) #dt .ld-hero{height:300px}
-.ms:not(:has(#dt .ld.nw)) #dt{position:fixed;top:6rem;right:1rem;bottom:1rem;width:min(34rem,45vw);z-index:20;background:var(--bg);border:1px solid var(--bd);border-radius:1rem;box-shadow:0 12px 40px rgba(0,0,0,.6);overflow:auto;padding:1rem}
-#out{height:auto!important;overflow:visible!important;padding:1rem var(--gx)!important;max-width:1250px;margin:auto}
-.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
-.mg>.x{display:none!important}
-.r{display:flex!important;flex-direction:column;align-items:stretch;padding:0!important;border:1px solid var(--bd)!important;border-radius:.8rem;overflow:hidden;background:var(--sf);position:relative;margin:0!important}
-.r .th{order:-1;width:100%!important;height:11rem!important;min-height:11rem;flex:none;aspect-ratio:auto!important;border-radius:0!important}
-.r .th img{width:100%;height:100%;object-fit:cover}
-.r .d{position:absolute;top:.6rem;left:.6rem;z-index:2;background:var(--ac);color:#fff;border-radius:.5rem;padding:.25rem .5rem;min-width:0;text-align:center}
-.r .d *{color:#fff!important}
-.r>div:nth-child(3){padding:.7rem .8rem .8rem;position:relative;background:var(--sf)}
-.r .ch{display:none}}
-`],
-  ["Tidslinje", "Lugn lodrät tidslinje: datumprickar på en linje, kort till höger. Detaljerna ligger kvar till höger som förut.", `
-@media(min-width:1000px){
-.mg{position:relative;margin-left:1.6rem;border-left:2px solid var(--bd);padding-left:1.4rem}
-.r{position:relative;border:1px solid var(--bd)!important;border-radius:.7rem;background:var(--sf);margin:.5rem 0!important;padding:.6rem .8rem!important}
-.r::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:1.7rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
-.r.on::before,.r:hover::before{background:var(--ac)}
-.r .d{min-width:3.2rem}
-.mh{background:none!important;border:0!important;color:var(--acx);font-size:1rem;margin-left:1.6rem}
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 22%;-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.88),rgba(18,20,26,.15) 70%),linear-gradient(0deg,rgba(18,20,26,.85),transparent 55%)}
 }
 `],
-  ["Tabellvy", "Tät, snabbskannad tabell: datum, band, plats och lyssnare på en rad. Bred lista, smal detaljpanel.", `
+  ["Fokus B – Delad", "Text till vänster på en ren yta, bilden i egen halva till höger. Texten ligger aldrig över bilden.", `
 @media(min-width:1000px){
-.ms{grid-template-columns:minmax(0,1.7fr) minmax(21rem,1fr)!important}
-.r{grid-template-columns:3.4rem 2.2rem 1fr!important;padding:.3rem .5rem!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;align-items:center}
-.r .th{width:2.2rem!important;height:2.2rem!important;border-radius:.3rem}
-.r>div:nth-child(3){display:grid!important;grid-template-columns:1.2fr 1fr 1fr;gap:.9rem;align-items:center}
-.r .nm{font-size:.95rem}
-.r .ch{display:none}
-.r.on{background:color-mix(in srgb,var(--ac) 12%,transparent)!important}
-.mh{border-radius:0!important}
+#dt .ld-hero{background:var(--sf)}
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero:before{display:none}
+#dt .ld-hero .ld-im{left:50%;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 20%;-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero>div{max-width:48%}
 }
 `],
-  ["Programblad", "Bred lista som huvudinnehåll med stora datum och bilder, smal sidopanel för detaljer. Lugn, tidningsaktig.", `
+  ["Fokus C – Bildband", "Bilden som brett band överst, texten under. Rent och förutsägbart för alla bildformer.", `
 @media(min-width:1000px){
-.ms{grid-template-columns:minmax(0,1.5fr) minmax(22rem,1fr)!important}
-.r{padding:.9rem .4rem!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;background:none!important;grid-template-columns:4.6rem 4.4rem 1fr auto!important}
-.r .th{width:4.4rem!important;height:4.4rem!important;border-radius:.4rem}
-.r .d b{font-size:2.1rem;line-height:1}
-.r .nm{font-size:1.2rem}
-.r.on,.r:hover{background:color-mix(in srgb,var(--ac) 9%,transparent)!important}
-.mh{background:none!important;border:0!important;border-bottom:2px solid var(--ac)!important;border-radius:0;font-size:1.05rem;letter-spacing:.14em}
-#dt{background:var(--sf);border-left:1px solid var(--bd)}
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:var(--sf)}
+#dt .ld-hero:before{display:none}
+#dt .ld-hero .ld-im{left:0;right:0;bottom:48%;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 20%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+#dt .ld-hero>div{max-width:100%;padding-top:0}
+#dt .ld-hero h2{font-size:2.2rem!important}
+}
+`],
+  ["Fokus D – Ram", "Bilden hel i en rundad ram till höger över suddig bakgrund. Fungerar för både foton och logotyper.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-im{left:auto;right:1.2rem;top:1.2rem;bottom:1.2rem;width:42%;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:rgba(0,0,0,.35);border-radius:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.55);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero .ld-bg{filter:blur(34px) brightness(.45)}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.6),transparent 60%)}
+#dt .ld-hero>div{max-width:52%}
 }
 `],
 ];
