@@ -5,6 +5,8 @@ var PANELS = [
   ["Vad är du sugen på?", "Sex val efter humör. Varje val slumpar fram en passande spelning."],
   ["Nästa för dig + Just nu", "Din närmaste favorit med nedräkning, ett nyhetsflöde och siffrorna som en smal rad."],
   ["Blandningen", "Nedräkningen överst och humörvalen under. Personligt och lekfullt."],
+  ["Bandet i fokus", "Rutan följer fokusbilden: turnédatum, mest spelade låtar och liknande band som också kommer. Byter när bilden byter."],
+  ["Slumphjulet", "Roliga filter. Välj ett och få ett förslag direkt i rutan, och slumpa igen tills det sitter."],
 ];
 function panelStart(start) {
   const e = K.esc, today = new Date(new Date().setHours(0, 0, 0, 0));
@@ -78,6 +80,46 @@ function panelStart(start) {
     "<button " + q(c) + '><em class="' + (t === "Nytt" ? "" : "w") + '">' + t + "</em><b>" + e(c.a) + "</b><small>" + e(day(c.i) + " · " + c.c) + "</small></button>").join("");
   const row = (icon, title, sub, attr) => "<button class=\"pr\" " + attr + ">" + icon + "<span><b>" + e(title) + "</b><small>" + e(sub) + "</small></span><i>↗</i></button>";
 
+  // Bandet i fokus
+  const focusName = () => { const h = document.querySelector("#dt .ld-hero h2"); return h ? h.textContent : ""; };
+  let tab = 0, shown = "";
+  const focusBox = () => {
+    const a = (shown = focusName());
+    const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3), w = (typeof WP != "undefined" && WP[a]) || {};
+    const sim = uniq((RA[a] || []).map((n) => up.find((c) => c.a === n)).filter(Boolean)).slice(0, 3);
+    const line = (c, left, right) => "<button " + q(c) + "><b>" + e(left) + "</b><span>" + e(right) + "</span><small>" + e(K.soldOut(c) ? "Slutsålt" : K.status(c) ? "Få kvar" : K.price(c)) + "</small></button>";
+    const T = [
+      ["Turnén", dates.slice(0, 4).map((c) => line(c, day(c.i), c.c)).join("") + (dates.length > 4 ? "<p>+ " + (dates.length - 4) + " datum till</p>" : "")],
+      ["Låtarna", songs.map((t, i) => '<a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '"><b>' + (i + 1) + "</b><span>" + e(t) + "</span><small>Spela ↗</small></a>").join("")],
+      ["Gillar du det här?", sim.map((c) => line(c, c.a, day(c.i) + " · " + c.c)).join("")],
+    ];
+    if (!T[tab][1]) tab = 0;
+    const facts = [w.o && "Från " + w.o, w.y && "bildat " + w.y, dates.length && K.daysTo(dates[0].i) + " dagar till första spelningen"].filter(Boolean).join(" · ");
+    return '<div class="fx"><em>Mer om</em><h3>' + e(a) + "</h3><p>" + e(facts) + '</p><div class="tabs">' +
+      T.map((t, i) => t[1] ? '<button data-tab="' + i + '" class="' + (i === tab ? "on" : "") + '">' + t[0] + "</button>" : "").join("") +
+      '</div><div class="fl">' + T[tab][1] + "</div></div>";
+  };
+  // Slumphjulet: roliga filter
+  const sek = (c) => { const m = String(K.price(c)).match(/(\d[\d ]*)\s*(kr|SEK)/i); return m ? +m[1].replace(/ /g, "") : 0; };
+  const WHEEL = [
+    ["Överraska mig", up],
+    ["Under 300 kr", up.filter((c) => sek(c) > 0 && sek(c) < 300)],
+    ["Inom en månad", up.filter((c) => K.daysTo(c.i) <= 31)],
+    ["Okänt guld", up.filter((c) => num(c.a) > 0 && num(c.a) < 150000)],
+    ["Fredag eller lördag", up.filter((c) => [5, 6].includes(K.dt(c.i).getDay()))],
+    ["Sista biljetterna", few.filter((c) => !K.soldOut(c))],
+  ];
+  let wf = 0, pick = null;
+  const wheel = () => {
+    const list = WHEEL[wf][1];
+    if (!pick && list.length) pick = rnd(list);
+    const c = pick;
+    return '<div class="sw1"><h3>Slumpa en spelning</h3><div class="chips">' +
+      WHEEL.map((f, i) => '<button data-wf="' + i + '" class="' + (i === wf ? "on" : "") + '">' + f[0] + "</button>").join("") + "</div>" +
+      (c ? '<div class="pn1 res" style="background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url(\'' + e(K.img(c.a)) + "')\"><div><em>" + list.length + " att välja på</em><h3>" + e(c.a) + "</h3><p>" +
+        e(day(c.i) + " · " + c.v + ", " + c.c) + "</p><p>" + e([GN[c.a], K.price(c)].filter(Boolean).join(" · ")) + '</p><button class="ld-btn" data-again>Slumpa igen</button><button class="ld-btn g" ' + q(c) + ">Visa</button></div></div>" : "<p>Inget just nu.</p>") + "</div>";
+  };
+
   const BUILD = [
     () => '<div class="pp"><div class="ph1"><em>Riffpulsen</em><em class="t"></em></div><div class="pc"></div><footer><button data-p="-1" aria-label="Föregående">‹</button>' + SLIDES.map((_, i) => '<button class="d" data-s="' + i + '" aria-label="Vy ' + (i + 1) + '"></button>').join("") + '<button data-p="1" aria-label="Nästa">›</button><button data-pause aria-label="Pausa">II</button></footer></div>',
     () => '<div class="pu"><h3>Upptäck mer</h3>' +
@@ -87,6 +129,8 @@ function panelStart(start) {
     () => '<div class="pv"><em>Hitta din nästa konsert</em><h3>Vad är du sugen på?</h3>' + moods("big") + "</div>",
     () => '<div class="pd">' + nextCard() + '<div class="pf"><em>Just nu</em><div class="pfl">' + feed(0) + "</div></div>" + stats() + "</div>",
     () => '<div class="pd">' + nextCard() + '<div class="pv"><h3>Vad är du sugen på?</h3>' + moods("small") + "</div></div>",
+    focusBox,
+    wheel,
   ];
 
   const css = document.createElement("style");
@@ -122,7 +166,7 @@ function panelStart(start) {
 .pn1{display:flex;align-items:center;gap:1rem;background-size:cover;background-position:center 25%;border-radius:12px;padding:.4rem .9rem;flex:none}
 .pn1>div{flex:1;min-width:0}.pn1 h3{font:600 1.7rem/1 Teko,sans-serif!important;margin:0 0 .15rem!important}
 .pn1 p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.4rem!important;color:#dde2e8!important}
-#px0 .pn1 .ld-btn{font-size:.75rem;padding:.25rem .6rem;text-align:center}#px0 .pn1 button.ld-btn{border:1px solid #666}
+#px0 .pn1 .ld-btn{font-size:.75rem;padding:.25rem .6rem;text-align:center}#px0 .pn1 button.ld-btn{border:1px solid #666}#px0 .pn1 button[data-again]{background:var(--ac);border-color:var(--ac)}
 .pn1>strong{font:600 3.6rem/.9 Teko,sans-serif;color:var(--ac);text-align:center}.pn1>strong small{font:400 .72rem system-ui;color:#dde2e8}
 .pf{flex:1;min-height:0;display:flex;flex-direction:column}
 .pfl{flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:0;animation:pin .45s ease}
@@ -130,6 +174,16 @@ function panelStart(start) {
 #px0 .pfl em.w{color:#e8b13a}.pfl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #px0 .pfl{overflow:hidden}#px0 .pfl button{height:2rem;flex:none;margin:0;padding:0;border-radius:0}
 .ps{flex:none;line-height:1.3;display:flex;justify-content:space-between;color:var(--mu);font-size:.78rem}.ps b{font:600 1.5rem Teko,sans-serif;color:var(--ac);margin-right:.3rem}
+.fx{background:var(--sf);border-radius:12px;padding:.8rem 1rem}
+#px0 .fx h3{font:600 1.7rem/1.05 Teko,sans-serif;margin:0}
+#px0 .tabs{display:flex;gap:.3rem;margin:.3rem 0}
+#px0 .tabs button,#px0 .chips button{font-size:.75rem;padding:.25rem .65rem;border-radius:99px;background:var(--soft);margin:0}
+#px0 .tabs button.on,#px0 .chips button.on{background:var(--ac);color:#111}
+.fl{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;animation:pin .4s ease}
+#px0 .fl>button,.fl>a{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;width:100%;padding:.32rem 0;margin:0;border-bottom:1px solid var(--bd);border-radius:0;color:inherit;text-decoration:none;font-size:.85rem}
+.fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem}
+#px0 .pn1.res{flex:1;min-height:0;background-position:center 25%}
 .pbar{position:fixed;z-index:99;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:.3rem;background:#202733;border:1px solid #465162;border-radius:99px;padding:.3rem .5rem;white-space:nowrap;box-shadow:0 8px 30px #0009}
 .pbar a,.pbar button{font:13px system-ui;color:#ecebe6;background:none;border:0;border-radius:99px;padding:.3rem .7rem;cursor:pointer;text-decoration:none}
 .pbar .on{background:var(--ac);color:#111}
@@ -178,7 +232,10 @@ function panelStart(start) {
   // Sajten ritar om startsidan ibland; lägg då tillbaka förslaget.
   const mount = () => {
     const t = document.querySelector("#dt .ld-tiles");
-    if (!t) return;
+    if (!t) {
+      if (cur === 5 && focusName() !== shown && document.getElementById("px0")) render();
+      return;
+    }
     const d = document.createElement("div");
     d.id = "px0";
     d.className = "ld-tiles-x";
@@ -212,6 +269,9 @@ function panelStart(start) {
       b.textContent = stop ? "▶" : "II";
       return b.closest(".pp").classList.toggle("stop", stop);
     }
+    if (d.tab !== undefined) { tab = +d.tab; return render(); }
+    if (d.wf !== undefined) { wf = +d.wf; pick = null; return render(); }
+    if (d.again !== undefined) { pick = null; return render(); }
     if (d.mood !== undefined) {
       if (+d.mood === 4) return document.getElementById("mf").click();
       const pick = rnd(MOODS[+d.mood][2]);

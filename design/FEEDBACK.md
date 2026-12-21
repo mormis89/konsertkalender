@@ -36,3 +36,4 @@
 - 2026-12-21: Tim vill använda Fokus 8 (Spotify-header) nu när bilderna är 1000 px. Fokus 11–14 testar fyra sätt att hålla texten läsbar: gradient-scrim, glasruta, progressiv blur, textskugga.
 
 - 2026-12-21 (Tim bad om visuella förslag för statistikytan bredvid fokusbilden): fem förslag på /design/panel/ (Riffpulsen, Upptäck mer, Vad är du sugen på?, Nästa för dig + Just nu, Blandningen). Väntar på Tims val; produktionen oförändrad.
+- 2026-12-21 (Tim): gillar 1 (Riffpulsen) men befarar dubbelinfo mot startsidans listor, och slump/roliga filter i 3. Frågade efter inforuta kopplad till fokusbilden: nya förslag 6 (Bandet i fokus) och 7 (Slumphjulet).
