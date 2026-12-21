@@ -7077,17 +7077,6 @@
    "s": "Don Broco, The Props"
   },
   {
-   "ad": "2026-12-21",
-   "a": "Röyksopp",
-   "co": "Norge",
-   "c": "Moss",
-   "v": "Lyse Netter",
-   "d": "11 juni 2027",
-   "i": "2027-06-11",
-   "u": "https://secure.tickster.com/4dty13g5225an0c",
-   "s": "Omar Souleyman"
-  },
-  {
    "ad": "2026-12-16",
    "a": "UK Subs",
    "co": "Sverige",
@@ -7681,16 +7670,6 @@
    "i": "2027-07-11",
    "u": "https://www.ticketmaster.se/event/nickelback-everything-under-the-sun-tour-biljetter/343374876",
    "s": "Don Broco"
-  },
-  {
-   "ad": "2026-12-21",
-   "a": "Meat Loaf",
-   "co": "Sverige",
-   "c": "Uppsala",
-   "v": "Parksnäckan",
-   "d": "11 juli 2027",
-   "i": "2027-07-11",
-   "u": "https://secure.tickster.com/jgapetpmvnpa6v2"
   },
   {
    "a": "Nickelback",
@@ -17535,7 +17514,10 @@
    23.7739
   ],
   "Nova Arena|Trollhättan": null,
-  "Nya Cirkus|Stockholm": null,
+  "Nya Cirkus|Stockholm": [
+   59.3704,
+   18.0045
+  ],
   "Nöjesfabriken|Karlstad": [
    59.3796,
    13.5141
@@ -17648,7 +17630,10 @@
    58.4174,
    15.6356
   ],
-  "Sandviken Ferrum Arena|Sandviken": null,
+  "Sandviken Ferrum Arena|Sandviken": [
+   60.6096,
+   16.7726
+  ],
   "Scandinavium|Göteborg": [
    57.6993,
    11.9877

@@ -31,6 +31,8 @@ kolla(norm("Møl") == "mol" and norm("Mgła") == "mgla" and norm("Æther Realm")
 kolla(norm("БЫК") != "" and norm("メタル") != norm("БЫК"), "norm: icke-latinska namn blir tomma")
 kolla(huvudband("Dead by April (Tribute)") == "Dead by April (Tribute)", "huvudband: tribute i parentes ska behållas")
 kolla(huvudband("Judas Priest & In Flames (Göteborg Brinner)") == "Judas Priest", "huvudband: vanlig parentes ska bort")
+for namn, svar in (("Celebrating Meat Loaf – Bat50", True), ("Meat Loaf: Celebrating 30 years", False)):
+    kolla(rapport.ar_tribute({"namn": namn, "band": ["Meat Loaf"]}) is svar, f"ar_tribute: {namn}")
 kolla(not rapport.samma_band("Dead By April", "Dead By April (Tribute)"), "samma_band: tributeband är inte originalet")
 kolla(rapport.samma_band("Slash", "SLASH featuring Myles Kennedy"), "samma_band: featuring ska fortfarande matcha")
 kolla(rapport.samma_band("Uncle Acid & The Deadbeats", "Uncle Acid and The Deadbeats"), "samma_band: & = and")

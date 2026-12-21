@@ -968,7 +968,9 @@ def hamta_tickster_api(regler, kal=None):
         genrer = tickster_genrer(e.get("tags"), regler)
         if traffar:
             band = traffar
-        elif genrer and spotify and not e.get("childEvents"):  # samlingsposter har delarna som egna evenemang
+        # Samlingsposter har delarna som egna evenemang. Artisten ska stå i evenemangets namn: annars är det oftast en
+        # festivaldag, där taggarna gäller festivalen och inte artisten (Röyksopp på Lyse Netter, taggad rock).
+        elif genrer and spotify and not e.get("childEvents") and any(norm(a) and norm(a) in nt for a in spotify):
             band = artister
             okanda += 1
         else:
