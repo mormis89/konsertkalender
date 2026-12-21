@@ -326,6 +326,7 @@
     }
     migrateBuiltinIndices('riffstudio.migration.builtin-14-18.v1',14,4);
     migrateBuiltinIndices('riffstudio.migration.builtin-18-21.v1',18,3);
+    migrateBuiltinIndices('riffstudio.migration.builtin-21-25.v1',21,4);
     for(const recipe of library)installRecipe(recipe);
     function variantKey(index){return index<builtinCount?'concept-'+index:library[index-builtinCount]?.id||'local-'+index;}
     const storageKey = 'riffstudio.feedback.v2';

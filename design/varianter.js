@@ -137,6 +137,49 @@ const concepts = [
 #dt .ld-hero>div{max-width:56%;z-index:3}
 }
 `],
+  ["Fokus 11 – Header + gradient-scrim","Spotify-header med en mörk toning från vänster och nerifrån, bara där texten ligger. Resten av bilden förblir ren.",`
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#12141a}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 18%;filter:contrast(1.1) saturate(1.12);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(10,12,16,.92) 0%,rgba(10,12,16,.8) 24%,rgba(10,12,16,.45) 46%,rgba(10,12,16,0) 68%),linear-gradient(0deg,rgba(10,12,16,.8),transparent 55%),radial-gradient(120% 90% at 75% 30%,transparent 40%,rgba(10,12,16,.55));z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{z-index:3;max-width:46%}
+}
+`],
+  ["Fokus 12 – Header + glasruta","Spotify-header där texten ligger i en halvtransparent glasruta med backdrop-blur, så bilden syns men texten alltid är läsbar.",`
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#12141a}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 18%;filter:contrast(1.1) saturate(1.12);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(0deg,rgba(10,12,16,.55),transparent 50%),radial-gradient(120% 90% at 75% 30%,transparent 40%,rgba(10,12,16,.55));z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{z-index:3;max-width:46%}
+#dt .ld-hero>div:not(.ld-dots){background:rgba(14,16,21,.45);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem}
+}
+`],
+  ["Fokus 13 – Header + progressiv blur","Spotify-header där bilden blir gradvis suddigare och mörkare mot textens hörn, utan någon synlig ruta.",`
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#12141a}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 18%;filter:contrast(1.1) saturate(1.12);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(10,12,16,.6),rgba(10,12,16,.15) 45%,transparent 65%),radial-gradient(120% 90% at 75% 30%,transparent 40%,rgba(10,12,16,.55));z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{z-index:3;max-width:46%}
+#dt .ld-hero .ld-im:after{content:"";position:absolute;inset:0;background:inherit;background-size:cover;background-position:center 18%;filter:blur(22px) brightness(.7);-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 22%,rgba(0,0,0,.4) 40%,transparent 58%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 22%,rgba(0,0,0,.4) 40%,transparent 58%)}
+}
+`],
+  ["Fokus 14 – Header + textskugga","Spotify-header med lätt toning och en mjuk, bred skugga bakom rubrik och text i stället för en ruta.",`
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#12141a}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 18%;filter:contrast(1.1) saturate(1.12);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(10,12,16,.5),transparent 55%),linear-gradient(0deg,rgba(10,12,16,.6),transparent 50%),radial-gradient(120% 90% at 75% 30%,transparent 40%,rgba(10,12,16,.55));z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{z-index:3;max-width:46%}
+#dt .ld-hero h2,#dt .ld-hero p,#dt .ld-hero b{text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.85),0 0 40px rgba(0,0,0,.6)}
+}
+`],
 ];
 const focusReadable = `
 @media(min-width:1000px){
