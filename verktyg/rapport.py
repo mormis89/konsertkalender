@@ -3,7 +3,7 @@ import re
 import sys
 from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
 from kallor import KALLHALSA, spelning_biljett
-from kvalitet import event_id, samma_event, ortnyckel, SALUHALLEN
+from kvalitet import event_id, fixalias, samma_event, ortnyckel, SALUHALLEN
 from bandinfo import band_db, band_lyssnare, spotapi, spotapi_band
 
 
@@ -214,7 +214,7 @@ def cmd_rapport(args):
         if nk not in grupper or KALLRANG.get(e["kalla"], 9) < KALLRANG.get(grupper[nk]["kalla"], 9):
             grupper[nk] = e
     kal_per_dag = {}
-    for c in kal["C"]:
+    for c in kal["C"] + fixalias(kal["C"]):  # även källans rader för redan rättade konserter
         kal_per_dag.setdefault(c["i"], []).append(c)
 
     kand, saknar, under, dubbletter = [], {}, 0, 0
