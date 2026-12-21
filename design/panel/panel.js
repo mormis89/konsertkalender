@@ -197,19 +197,19 @@ function panelStart(start) {
 .fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}
 #px0 .pn1.res{flex:1;min-height:0;background-position:center 25%}
-#dt .ld-hero.lift>div:not(.ld-dots){max-width:80%}
+#dt .ld-hero.lift>div:not(.ld-dots){max-width:84%}
 #dt .ld-hero.lift::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(10,12,16,.92),rgba(10,12,16,.86) 68%,rgba(10,12,16,0) 97%);opacity:0;transform:scaleX(.72);transform-origin:left;transition:opacity .7s var(--ez),transform .7s var(--ez);pointer-events:none}
 .lift{--ez:cubic-bezier(.33,1,.45,1)}
 #dt .ld-hero.lift:hover::after{opacity:1;transform:none}
 .lift .hx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--ez),opacity .5s ease}
-.lift .hx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.15fr);gap:1rem}
+.lift .hx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.45fr);gap:1rem}
 .lift:hover .hx,.lift:focus-within .hx{grid-template-rows:1fr;opacity:1}
 .lift>div>p{overflow:hidden;max-height:1.7em;transition:max-height .7s var(--ez),opacity .35s ease,margin .7s var(--ez)}
 .lift:hover>div>p,.lift:focus-within>div>p{max-height:0;opacity:0;margin:0!important}
 .hx section{border-top:2px solid var(--ac);padding:.4rem 0 .7rem;min-width:0}
 .hx em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
 #dt .ld-hero .hx p{margin:.25rem 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(8px);opacity:0;transition:transform .6s var(--ez),opacity .5s ease}
-#dt .ld-hero .hx p.txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;line-height:1.35}
+#dt .ld-hero .hx p.txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;line-height:1.35}
 #dt .ld-hero.lift:hover .hx p{transform:none;opacity:1;transition-delay:calc(.08s + var(--i) * .04s)}
 .hx a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:.4rem}.hx a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hx a:hover span{text-decoration:underline}.hx .spi{width:1rem;height:1rem;flex:none;color:var(--spotify)}
@@ -230,6 +230,23 @@ function panelStart(start) {
   const sec = (title, body, cls) => (body ? '<section class="' + (cls || "") + '"><em>' + title + "</em>" + body + "</section>" : "");
   const songLink = (a, t, label) => '<a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">' + SPI + "<span>" + e(label) + "</span></a>";
   const link = (u, t) => (/^https:/.test(u || "") ? '<a class="mlink" target="_blank" rel="noopener" href="' + e(u) + '">' + t + " ↗</a>" : "");
+  // Längre artisttext: ingressen från svenska Wikipedia hämtas när bandet visas (annars våra egna uppgifter)
+  const BIO = {};
+  const summary = (title, must) => {
+    BIO[title] = BIO[title] || fetch("https://sv.wikipedia.org/api/rest_v1/page/summary/" + title)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => (j.type === "standard" && (!must || must.test(j.extract)) && j.extract) || "")
+      .catch(() => { delete BIO[title]; return ""; });
+    return BIO[title];
+  };
+  const fill = (el, title, must) => el && summary(title, must).then((t) => { if (t) el.textContent = t; });
+  const bio = (a, el) => {
+    const w = (typeof WP != "undefined" && WP[a] && WP[a].w) || "", m = w.match(/^https:\/\/sv\.wikipedia\.org\/wiki\/([^?#]+)/);
+    if (m) fill(el, m[1]);
+  };
+  // Festivaltext utan Wikipedia: beskrivning, datum, plats, antal band och pris
+  const festText = (f, top) => [f.ds, (f.b || []).length ? f.b.length + " band " + f.d + " i " + f.pl + ", " + f.co + "." : f.d + " i " + f.pl + ", " + f.co + ". Line-up är inte släppt.",
+    top.length > 3 ? "På affischen: " + top.slice(0, 5).join(", ") + "." : "", /\d/.test(f.p || "") ? "Pris: " + f.p.replace(/\.$/, "") + "." : ""].filter(Boolean).join(" ");
   const artistCols = (a) => {
     const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3), w = (typeof WP != "undefined" && WP[a]) || {};
     const land = (typeof LB != "undefined" && LB[a]) || "";
@@ -237,13 +254,13 @@ function panelStart(start) {
     const about = [what, what !== GN[a] ? GN[a] : "", [w.o, land].filter(Boolean).length ? "Från " + [w.o, land].filter(Boolean).join(", ") : "", w.y ? "Aktiva sedan " + w.y : ""].filter(Boolean).join(". ");
     return sec("Turnén", dates.slice(0, 4).map((c, i) => line(i, "<b>" + e(day(c.i)) + "</b> " + e(c.c))).join("") + (dates.length > 4 ? line(4, "<small>+ " + (dates.length - 4) + " datum till</small>") : "")) +
       sec("Mest spelade", songs.map((t, i) => line(i + 1, songLink(a, t, t))).join("")) +
-      sec("Om artisten", about ? '<p class="txt" style="--i:2">' + e(about) + ".</p>" + line(3, link(w.w, "Läs mer")) : "", "about");
+      sec("Om artisten", about ? '<p class="txt" style="--i:2">' + e(about) + ".</p>" + line(3, link(w.w, /wikipedia/.test(w.w || "") ? "Läs mer på Wikipedia" : "Läs mer")) : "", "about");
   };
   const festCols = (f) => {
     const top = (f.b || []).slice().sort((x, y) => num(y) - num(x)), songs = top.filter((b) => (TT[b] || [])[0]).slice(0, 3);
     return sec("Största namnen", top.slice(0, 3).map((b, i) => line(i, e(b))).join("") + (top.length > 3 ? line(3, "<small>+ " + (top.length - 3) + " band till</small>") : "")) +
       sec("Lyssna in dig", songs.map((b, i) => line(i + 1, '<a target="_blank" rel="noopener" href="' + e(K.song(b, TT[b][0])) + '">' + SPI + "<span>" + e(TT[b][0]) + "<small>" + e(b) + "</small></span></a>")).join("")) +
-      sec("Om festivalen", '<p class="txt" style="--i:2">' + e(f.ds || [f.d, f.pl, f.co].join(" · ")) + "</p>" + line(3, link((typeof W != "undefined" && W[f.n]) || f.u, "Till festivalen")), "about");
+      sec("Om festivalen", '<p class="txt" style="--i:2">' + e(festText(f, top)) + "</p>" + line(3, link((typeof W != "undefined" && W[f.n]) || f.u, "Till festivalen")), "about");
   };
   const hover = () => {
     const hero = document.querySelector("#dt .ld-hero"), a = focusName();
@@ -261,6 +278,9 @@ function panelStart(start) {
     x.dataset.a = a;
     x.innerHTML = "<div>" + (f ? festCols(f) : artistCols(a)) + "</div>";
     h2.after(x);
+    const txt = x.querySelector(".about .txt");
+    if (f) fill(txt, encodeURIComponent(a.replace(/ /g, "_")), /festival/i);
+    else bio(a, txt);
   };
 
   let cur = start, slide = 0, off = 0, stop = false, timer = 0, tick = 0;
