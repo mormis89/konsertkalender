@@ -47,6 +47,7 @@ jobs:
           if [ -f design/index.html ] && [ -f design/varianter.js ]; then
             mkdir -p _site/design
             cp design/index.html design/varianter.js _site/design/
+            if [ -d design/panel ]; then cp -r design/panel _site/design/; fi
           fi
       - name: Samla experimentella Design Lab
         continue-on-error: true
