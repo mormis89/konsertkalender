@@ -26,4 +26,4 @@
   Den befintliga studion och produktionsdesignen ska vara kvar.
 
 - 2026-12-21 (Tim): alla tidigare koncept (GPT:s tio och Claudes fyra färgvarianter) rensades bort; Tim vill inte behålla något av dem. Han vill ha olika upplägg och fräscha idéer, inte bara färgskalor, men inte överdrivet spaceade. Index 1–10 är kvar som arkiverade platshållare (studiokoden räknar med dem).
-- Nya förslag 11–14 (bara upplägg, samma färger som produktion): Affischrutnät, Tidslinje, Tabellvy, Programblad. Kolumnen i beskrivningen visar tanken.
+- Nya förslag 11–14 (Tim 2026-12-21): de fyra hela layouterna föll inte i smaken och ersattes av fyra upplägg för fokusbilden (Helbild, Delad, Bildband, Ram), eftersom bildens form (foto, logotyp, omslag) ställer till det. Tim: går inget bra tillbaka till tidigare utseende.
