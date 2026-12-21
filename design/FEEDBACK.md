@@ -29,3 +29,5 @@
 - Nya förslag 11–14 (Tim 2026-12-21): de fyra hela layouterna föll inte i smaken och ersattes av fyra upplägg för fokusbilden (Helbild, Delad, Bildband, Ram), eftersom bildens form (foto, logotyp, omslag) ställer till det. Tim: går inget bra tillbaka till tidigare utseende.
 - 2026-12-21 (Tim): fokusbilden ska göras bra och kreativt. Fyra nya upplägg 15–18 (Duoton, Glasremsa, Skivomslag, Diagonal) utöver 11–14.
 - 2026-12-21 (Tim): fokusförslagen 11–18 rensades; ingen blev bra (för mycket kapas, eller hård kant mot infokortet). Riktning: bilden i rätt storlek med snygg fade in i infokortet. Nya 11–13 (Fade vänster, Fade runt om, Infokort) använder bildens proportion via --r (sätts av sajt-app.js).
+- 2026-12-21 (Tim): fyra ytterligare fokusförslag ska läggas in utan att
+  ersätta de befintliga. Hela artistbilder ska visas och beskärning undvikas.

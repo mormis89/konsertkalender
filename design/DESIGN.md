@@ -125,3 +125,13 @@ Kortens snabbval gäller hela vyn och följer med kort som flyttas till ett
 annat block. Ursprungs-CSS som bygger på andra föräldrar kan fortfarande
 ändras när andra element flyttas. Dator, surfplatta och mobil är fortsatt
 separata utkast. Interaktiv testvy visar fortfarande originalet.
+
+### Fyra nya fokusförslag
+
+Konsertbiljetten, Scenen, Affischen och Upptäck har lagts till som 14–17.
+Befintliga förslag 11–13 behålls. Bildlagret använder contain och har en
+särskild mobilvy. Ingen bildgenerering eller ändring av produktionen.
+Lokala feedback-, utkast- och byggarindex från 14 flyttas fyra steg vid
+första laddning, med säkerhetskopia i localStorage, så sparade egna varianter
+inte blandas ihop med de nya inbyggda indexen. Gamla numeriska länkar till
+egna varianter kan dock behöva väljas på nytt.
