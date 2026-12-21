@@ -4917,7 +4917,12 @@
  "Prince Daddy & The Hyena": {
   "deezer_fans": 1615,
   "deezer_id": 10926686,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "spotify": "3EYgeLZ0vtVHKkUL26Eu49",
+  "lyssnare": 125565,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
  },
  "Frozen Soul": {
   "deezer_fans": 3681,
@@ -8187,11 +8192,11 @@
   "spotify": "3EYgeLZ0vtVHKkUL26Eu49",
   "wikidata": "Q85794511",
   "land_kalla": "musicbrainz",
-  "lyssnare": 128356,
-  "datum": "2026-12-17",
+  "lyssnare": 125565,
+  "datum": "2026-12-21",
   "kalla": "spotapi",
   "mb_deezer": 10926686,
-  "hamtad": "2026-12-17",
+  "hamtad": "2026-12-21",
   "genre_kalla": "wikidata",
   "genre": "Poppunk / Emo / Post-hardcore",
   "genre_data": {
@@ -10950,5 +10955,478 @@
   },
   "genre_kalla": "musicbrainz",
   "genre": "Glamrock"
+ },
+ "The Valve": {
+  "spotify": "0hCEJ4JXQjrnqqhDdsmmcJ",
+  "lyssnare": 1063,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Nationalteatern": {
+  "spotify": "3GBq0lnwXpfnLmMndLDZ6U",
+  "lyssnare": 215948,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q2425672",
+  "mbid": "7d144ee5-7f90-468c-8c83-c25fa17ef25d",
+  "land": "Sverige",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [
+    [
+     "progg",
+     1
+    ]
+   ],
+   "wd": [
+    "progg"
+   ],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-21"
+  }
+ },
+ "Svartanatt": {
+  "spotify": "3UlZBlzJCMPxrJgXlHCoss",
+  "lyssnare": 3892,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "The Legendary Pink Dots": {
+  "spotify": "55XX7sgmxtVFNJnHrQMXh5",
+  "lyssnare": 15194,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Oh Hiroshima": {
+  "spotify": "19iNYCVHcMwJMS3NZqhZ59",
+  "lyssnare": 52607,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Barrens": {
+  "spotify": "00Gmz0du1HDnRUT33VM3yV",
+  "lyssnare": 1112,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "The Empire Strikes": {
+  "spotify": "33rsq0Zsm7IvjhxaYRM1a4",
+  "lyssnare": 979,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Mary Ocher": {
+  "spotify": "0ODkbaLvCCScReZQK3NVxr",
+  "lyssnare": 2889,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "The Thousand Dollar Playboys": {
+  "spotify": "7aC2uwC9vsPL0itsFfOJXq",
+  "lyssnare": 2335,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Lars Bygdén": {
+  "spotify": "66qQTN8sDn6VJ2lWqELwkt",
+  "lyssnare": 7958,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Kjell Höglund": {
+  "spotify": "69QSI0DPSaFVzYphVOWiv2",
+  "lyssnare": 88703,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q2494623",
+  "mbid": "c35b751f-18de-4ca7-8983-c11807ac3234",
+  "land": "Sverige",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-21"
+  }
+ },
+ "The Cassandra Complex": {
+  "spotify": "3NhBwiq1BSgJg7HMJPlwVT",
+  "lyssnare": 8824,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "mbid": "576978ee-657e-418a-a17c-31eac4032352",
+  "mb_land_kod": "GB",
+  "land": "Storbritannien",
+  "land_datum": "2026-12-21",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "ebm",
+     5
+    ],
+    [
+     "electronic",
+     5
+    ],
+    [
+     "industrial",
+     2
+    ],
+    [
+     "80s",
+     2
+    ],
+    [
+     "martial industrial",
+     1
+    ],
+    [
+     "belgium",
+     1
+    ],
+    [
+     "british",
+     1
+    ],
+    [
+     "synthesizer rock",
+     1
+    ]
+   ],
+   "wd": [
+    "industrial music"
+   ],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-21"
+  },
+  "genre_kalla": "musicbrainz+wikidata",
+  "genre": "Industrial"
+ },
+ "Clock DVA": {
+  "spotify": "2QjINBUJxGEexdfBUd2k99",
+  "lyssnare": 10066,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Rhys Fulber": {
+  "spotify": "3aswb2tJV8Qys1Xufxn59P",
+  "lyssnare": 149514,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Black Oak County": {
+  "spotify": "5W3Q0PiFwL9CCPJ6YDDibK",
+  "lyssnare": 85686,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q138412071",
+  "land": "Danmark",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "alternative metal",
+    "alternative rock",
+    "hard rock"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-21"
+  },
+  "genre_kalla": "wikidata",
+  "genre": "Alternativ metal / Alternativ rock / Hårdrock"
+ },
+ "Streetlight": {
+  "spotify": "6v6jMAQtzYfgH5R91jMRkn",
+  "lyssnare": 23283,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Nadja": {
+  "spotify": "5ilW7mgqfRPZzRi28RNk8V",
+  "lyssnare": 8295,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Jakob Samuel": {
+  "spotify": "0HCXCSSfgt0MfeVgP4s4B7",
+  "lyssnare": 11869,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Windhand": {
+  "spotify": "6wE3e84Zg41JF04Z39i5wv",
+  "lyssnare": 127046,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q23139176",
+  "mbid": "17bdc2bd-dcec-4267-aa4c-87238f763066",
+  "land": "USA",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [
+    [
+     "doom metal",
+     5
+    ],
+    [
+     "stoner metal",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-21"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Doom metal"
+ },
+ "Kanaan": {
+  "spotify": "3Hb1TSP5l7tR214bjmHIBA",
+  "lyssnare": 5895,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Modele": {
+  "spotify": "2zddjUxAQkVMz3kBJX2x3F",
+  "lyssnare": 19963,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Ond Cirkel": {
+  "spotify": "6bL0kIroAo8XVYEZkuZ4YM",
+  "lyssnare": 60,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21"
+ },
+ "Röyksopp": {
+  "spotify": "5nPOO9iTcrs9k6yFffPxjH",
+  "lyssnare": 3025437,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q193218",
+  "mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+  "land": "Norge",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [
+    [
+     "electronic",
+     12
+    ],
+    [
+     "downtempo",
+     4
+    ],
+    [
+     "electronica",
+     3
+    ],
+    [
+     "electropop",
+     2
+    ],
+    [
+     "indietronica",
+     2
+    ],
+    [
+     "synth-pop",
+     2
+    ],
+    [
+     "trip hop",
+     2
+    ],
+    [
+     "norwegian",
+     2
+    ],
+    [
+     "ambient",
+     1
+    ],
+    [
+     "ambient house",
+     1
+    ],
+    [
+     "club",
+     1
+    ],
+    [
+     "dance",
+     1
+    ],
+    [
+     "dance-pop",
+     1
+    ],
+    [
+     "edm",
+     1
+    ],
+    [
+     "electro house",
+     1
+    ],
+    [
+     "house",
+     1
+    ],
+    [
+     "chill-out",
+     1
+    ],
+    [
+     "dance and electronica",
+     1
+    ],
+    [
+     "indie dance",
+     1
+    ],
+    [
+     "neo-synthpop",
+     1
+    ]
+   ],
+   "wd": [
+    "electronic music",
+    "pop music",
+    "synth-pop"
+   ],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-21"
+  }
+ },
+ "Meat Loaf": {
+  "spotify": "7dnB1wSxbYa8CejeVg98hz",
+  "lyssnare": 3623277,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q152929",
+  "mbid": "b134d1bf-c7c7-4427-93ac-9fdbc2b59ef1",
+  "land": "USA",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [
+    [
+     "hard rock",
+     11
+    ],
+    [
+     "rock",
+     7
+    ],
+    [
+     "death by covid-19",
+     4
+    ],
+    [
+     "aor",
+     3
+    ],
+    [
+     "classic rock",
+     3
+    ],
+    [
+     "progressive rock",
+     2
+    ],
+    [
+     "rock opera",
+     2
+    ],
+    [
+     "2008 universal fire victim",
+     2
+    ],
+    [
+     "pop rock",
+     1
+    ],
+    [
+     "symphonic rock",
+     1
+    ],
+    [
+     "american",
+     1
+    ],
+    [
+     "classic pop and rock",
+     1
+    ],
+    [
+     "wagnerian rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-21"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Hårdrock"
+ },
+ "GRÖNWALL": {
+  "spotify": "5dg3YtsiR8ux6amJv9m9AG",
+  "lyssnare": 378248,
+  "datum": "2026-12-21",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-21",
+  "wikidata": "Q3050838",
+  "mbid": "436dacc1-04d4-480e-9a3a-3f2dba509151",
+  "land": "Sverige",
+  "land_datum": "2026-12-21",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "pop rock"
+   ],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-21"
+  }
  }
 }
