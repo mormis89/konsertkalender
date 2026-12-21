@@ -1760,10 +1760,11 @@
             (hasFav ? " fv" : "") +
             (soon ? " sn" : "") +
             (many ? " cl" : "") +
-            '">' +
+            '"><span>' +
             n +
-            "</div>",
+            "</span></div>",
           iconSize: [sz, sz],
+          iconAnchor: many ? [sz / 2, sz / 2] : [sz / 2, Math.round(sz * 1.2)],
         }),
         riseOnHover: true,
       }).addTo(ML);
@@ -1899,19 +1900,12 @@
       nm = K.name(x),
       img = K.pic(x),
       T = x._t,
-      d = K.dt(x.i),
-      st = K.status(x),
-      pr = K.price(x);
+      d = K.dt(x.i);
     const kick = f
       ? x.d + (x.pl ? " · " + x.pl : "")
       : T
         ? "Turné · " + T.length + " datum"
         : +x.i.slice(8) + " " + K.MOL[d.getMonth()] + " " + x.i.slice(0, 4) + " · " + x.v;
-    const where = f
-      ? x.pl + ", " + x.co
-      : T
-        ? [...new Set(T.map(K.city))].join(", ")
-        : x.v + ", " + x.c + ", " + x.co;
     const bg =
       (K.isNew(x) ? '<span class="bg2 n">NY</span>' : "") +
       (K.soldOut(x) ? '<span class="bg2 s">Slutsålt</span>' : "");
@@ -1926,14 +1920,7 @@
       e(nm) +
       "</h2>" +
       (bg ? '<span class="bgs">' + bg + "</span>" : "") +
-      '</div><div class="inf"><span>' +
-      IC.pin +
-      e(where) +
-      "</span>" +
-      (!T && (st || (x.n ? tkParse(x, pr).price : pr))
-        ? "<span>" + IC.tk + e(st || (x.n ? tkParse(x, pr).price : pr)) + "</span>"
-        : "") +
-      "</div>" +
+      '</div>' +
       "</div></div>"
     );
   }
