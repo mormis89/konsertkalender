@@ -2080,3 +2080,23 @@ h1 b{display:inline}
 .srch #nb.on{color:transparent}
 .srch:hover #nb.on,.srch:focus-within #nb.on{color:var(--mn-mu)}
 .srch #nb.on svg{color:var(--ac);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ac) 70%,transparent))}
+
+/* Datumkolumn: kompaktare (månaden står i rubriken) och månadsrubriker som hänger med vid scroll (dator) */
+.mg .r .d .dm{display:none}
+.d b{font-size:1.4rem}
+@media(min-width:1000px){
+  #out h3.mh{position:sticky;top:0;z-index:4;margin-top:.6rem;box-shadow:0 6px 8px -6px rgba(0,0,0,.6);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+}
+/* Fokusbild: bättre beskärning (ansikten högre upp) och kortare text */
+.ld-im{background-position:center 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.ld-hero>div{max-width:80%}
+.ld-hero h2,#dt .ld-hero h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ld-hero p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Kartan: nål för en plats (spetsen på platsen), rund bubbla för flera platser tillsammans */
+.mk:not(.cl){border-radius:50% 50% 50% 0;transform:rotate(-45deg);border-width:2.5px}
+.mk:not(.cl)>span{transform:rotate(45deg);display:block}
+#map .leaflet-marker-icon:hover .mk:not(.cl){transform:rotate(-45deg) scale(1.12)}
+.mk.f:not(.cl){background:#7a4fd0}
+.mk.fv:not(.cl){background:#f4b81a;color:#2a2000}
+.mk.cl{border-radius:50%;font-size:.9rem}
