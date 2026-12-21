@@ -7,7 +7,7 @@ var PANELS = [
   ["Blandningen", "Nedräkningen överst och humörvalen under. Personligt och lekfullt."],
   ["Bandet i fokus", "Rutan följer fokusbilden: turnédatum, mest spelade låtar och liknande band som också kommer. Byter när bilden byter."],
   ["Slumphjulet", "Roliga filter. Välj ett och få ett förslag direkt i rutan, och slumpa igen tills det sitter."],
-  ["Namnet lyfter", "Håll över fokusbilden: namnet glider upp och turnén, låtar och liknande band vecklar ut sig. Slumphjulet till höger."],
+  ["Namnet lyfter", "Håll över fokusbilden: namnet glider upp och turnén, låtar och liknande band vecklar ut sig. Fungerar för både konserter och festivaler. Slumphjulet till höger."],
 ];
 function panelStart(start) {
   const e = K.esc, today = new Date(new Date().setHours(0, 0, 0, 0));
@@ -107,17 +107,28 @@ function panelStart(start) {
     ["Under 300 kr", up.filter((c) => sek(c) > 0 && sek(c) < 300)],
     ["Inom en månad", up.filter((c) => K.daysTo(c.i) <= 31)],
     ["Okänt guld", up.filter((c) => num(c.a) > 0 && num(c.a) < 150000)],
-    ["Fredag eller lördag", up.filter((c) => [5, 6].includes(K.dt(c.i).getDay()))],
     ["Sista biljetterna", few.filter((c) => !K.soldOut(c))],
   ];
-  let wf = 0, pick = null;
+  const fup = F.filter((f) => K.dt(f.i) >= today), NORD = ["Sverige", "Norge", "Danmark", "Finland"];
+  const FWHEEL = [
+    ["Överraska mig", fup],
+    ["I Sverige", fup.filter((f) => f.co === "Sverige")],
+    ["Grannländerna", fup.filter((f) => f.co !== "Sverige" && NORD.includes(f.co))],
+    ["Ute i Europa", fup.filter((f) => !NORD.includes(f.co))],
+    ["Jättelineup", fup.filter((f) => (f.b || []).length >= 30)],
+    ["Liten och mysig", fup.filter((f) => (f.b || []).length > 0 && f.b.length < 15)],
+  ];
+  let wf = 0, pick = null, wm = false;
+  const festCard = (c, n) => '<div class="pn1 res" style="background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url(\'' + e(K.pic(c)) + "')\"><div><em>" + n + " att välja på</em><h3>" + e(c.n) + "</h3><p>" +
+    e(c.d) + "</p><p>" + e(c.pl + ", " + c.co + ((c.b || []).length ? " · " + c.b.length + " band" : "")) + '</p><button class="ld-btn" data-again>Slumpa igen</button><button class="ld-btn g" data-nq="f" data-q="' + e(c.n) + '">Visa</button></div></div>';
   const wheel = () => {
-    const list = WHEEL[wf][1];
+    if (wm !== isF()) { wm = isF(); wf = 0; pick = null; }
+    const W2 = wm ? FWHEEL : WHEEL, list = W2[wf][1];
     if (!pick && list.length) pick = rnd(list);
     const c = pick;
-    return '<div class="sw1"><h3>Slumpa en spelning</h3><div class="chips">' +
-      WHEEL.map((f, i) => '<button data-wf="' + i + '" class="' + (i === wf ? "on" : "") + '">' + f[0] + "</button>").join("") + "</div>" +
-      (c ? '<div class="pn1 res" style="background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url(\'' + e(K.img(c.a)) + "')\"><div><em>" + list.length + " att välja på</em><h3>" + e(c.a) + "</h3><p>" +
+    return '<div class="sw1"><h3>' + (wm ? "Slumpa en festival" : "Slumpa en spelning") + '</h3><div class="chips">' +
+      W2.map((f, i) => '<button data-wf="' + i + '" class="' + (i === wf ? "on" : "") + '">' + f[0] + "</button>").join("") + "</div>" +
+      (c && wm ? festCard(c, list.length) + "</div>" : c ? '<div class="pn1 res" style="background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url(\'' + e(K.img(c.a)) + "')\"><div><em>" + list.length + " att välja på</em><h3>" + e(c.a) + "</h3><p>" +
         e(day(c.i) + " · " + c.v + ", " + c.c) + "</p><p>" + e([GN[c.a], K.price(c)].filter(Boolean).join(" · ")) + '</p><button class="ld-btn" data-again>Slumpa igen</button><button class="ld-btn g" ' + q(c) + ">Visa</button></div></div>" : "<p>Inget just nu.</p>") + "</div>";
   };
 
@@ -186,21 +197,25 @@ function panelStart(start) {
 .fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}
 #px0 .pn1.res{flex:1;min-height:0;background-position:center 25%}
-#dt .ld-hero.lift>div:not(.ld-dots){transition:max-width .45s,opacity .22s}
-#dt .ld-hero.lift:hover>div:not(.ld-dots){max-width:96%}
-#dt .ld-hero.lift::after{content:"";position:absolute;inset:0;z-index:2;background:rgba(10,12,16,.72);opacity:0;transition:opacity .45s;pointer-events:none}
-#dt .ld-hero.lift:hover::after{opacity:1}
-.lift .hx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.lift .hx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#dt .ld-hero.lift>div:not(.ld-dots){max-width:80%}
+#dt .ld-hero.lift::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(10,12,16,.92),rgba(10,12,16,.86) 68%,rgba(10,12,16,0) 97%);opacity:0;transform:scaleX(.72);transform-origin:left;transition:opacity .7s var(--ez),transform .7s var(--ez);pointer-events:none}
+.lift{--ez:cubic-bezier(.33,1,.45,1)}
+#dt .ld-hero.lift:hover::after{opacity:1;transform:none}
+.lift .hx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--ez),opacity .5s ease}
+.lift .hx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.15fr);gap:1rem}
 .lift:hover .hx,.lift:focus-within .hx{grid-template-rows:1fr;opacity:1}
-.lift>div>p{overflow:hidden;max-height:2em;transition:max-height .4s,opacity .25s,margin .4s}
+.lift>div>p{overflow:hidden;max-height:1.7em;transition:max-height .7s var(--ez),opacity .35s ease,margin .7s var(--ez)}
 .lift:hover>div>p,.lift:focus-within>div>p{max-height:0;opacity:0;margin:0!important}
-.hx section{border-top:2px solid var(--ac);padding:.4rem 0 .7rem}
+.hx section{border-top:2px solid var(--ac);padding:.4rem 0 .7rem;min-width:0}
 .hx em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-#dt .ld-hero .hx p{margin:.25rem 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(12px);opacity:0;transition:transform .4s,opacity .4s}
-#dt .ld-hero.lift:hover .hx p{transform:none;opacity:1;transition-delay:calc(.12s + var(--i) * .05s)}
-.hx a{color:inherit;text-decoration:none}.hx small{opacity:.65}
-@media(prefers-reduced-motion:reduce){.lift *{transition:none!important}}
+#dt .ld-hero .hx p{margin:.25rem 0 0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(8px);opacity:0;transition:transform .6s var(--ez),opacity .5s ease}
+#dt .ld-hero .hx p.txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;line-height:1.35}
+#dt .ld-hero.lift:hover .hx p{transform:none;opacity:1;transition-delay:calc(.08s + var(--i) * .04s)}
+.hx a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:.4rem}.hx a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx a:hover span{text-decoration:underline}.hx .spi{width:1rem;height:1rem;flex:none;color:var(--spotify)}
+.hx a span small{display:block;font-size:.68rem;overflow:hidden;text-overflow:ellipsis}#dt .ld-hero.lift>div:not(.ld-dots){padding-top:.6rem;padding-bottom:.9rem}
+.hx a.mlink{color:var(--ac);font-size:.76rem}.hx small{opacity:.65}
+@media(prefers-reduced-motion:reduce){.lift *,.lift::after{transition:none!important}}
 .pbar{position:fixed;z-index:99;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:.3rem;background:#202733;border:1px solid #465162;border-radius:99px;padding:.3rem .5rem;white-space:nowrap;box-shadow:0 8px 30px #0009}
 .pbar a,.pbar button{font:13px system-ui;color:#ecebe6;background:none;border:0;border-radius:99px;padding:.3rem .7rem;cursor:pointer;text-decoration:none}
 .pbar .on{background:var(--ac);color:#111}
@@ -209,6 +224,27 @@ function panelStart(start) {
   document.head.appendChild(css);
 
   // Håll över fokusbilden: namnet lyfter och infon vecklar ut sig under
+  const SPI = '<svg class="spi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
+  const isF = () => document.getElementById("mf").className === "on";
+  const line = (i, html) => '<p style="--i:' + i + '">' + html + "</p>";
+  const sec = (title, body, cls) => (body ? '<section class="' + (cls || "") + '"><em>' + title + "</em>" + body + "</section>" : "");
+  const songLink = (a, t, label) => '<a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">' + SPI + "<span>" + e(label) + "</span></a>";
+  const link = (u, t) => (/^https:/.test(u || "") ? '<a class="mlink" target="_blank" rel="noopener" href="' + e(u) + '">' + t + " ↗</a>" : "");
+  const artistCols = (a) => {
+    const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3), w = (typeof WP != "undefined" && WP[a]) || {};
+    const land = (typeof LB != "undefined" && LB[a]) || "";
+    const what = /(sk|skt|ska) .*(band|sångare|sångerska|artist|grupp|musiker|duo)/i.test(w.d || "") ? w.d : GN[a] || "";
+    const about = [what, what !== GN[a] ? GN[a] : "", [w.o, land].filter(Boolean).length ? "Från " + [w.o, land].filter(Boolean).join(", ") : "", w.y ? "Aktiva sedan " + w.y : ""].filter(Boolean).join(". ");
+    return sec("Turnén", dates.slice(0, 4).map((c, i) => line(i, "<b>" + e(day(c.i)) + "</b> " + e(c.c))).join("") + (dates.length > 4 ? line(4, "<small>+ " + (dates.length - 4) + " datum till</small>") : "")) +
+      sec("Mest spelade", songs.map((t, i) => line(i + 1, songLink(a, t, t))).join("")) +
+      sec("Om artisten", about ? '<p class="txt" style="--i:2">' + e(about) + ".</p>" + line(3, link(w.w, "Läs mer")) : "", "about");
+  };
+  const festCols = (f) => {
+    const top = (f.b || []).slice().sort((x, y) => num(y) - num(x)), songs = top.filter((b) => (TT[b] || [])[0]).slice(0, 3);
+    return sec("Största namnen", top.slice(0, 3).map((b, i) => line(i, e(b))).join("") + (top.length > 3 ? line(3, "<small>+ " + (top.length - 3) + " band till</small>") : "")) +
+      sec("Lyssna in dig", songs.map((b, i) => line(i + 1, '<a target="_blank" rel="noopener" href="' + e(K.song(b, TT[b][0])) + '">' + SPI + "<span>" + e(TT[b][0]) + "<small>" + e(b) + "</small></span></a>")).join("")) +
+      sec("Om festivalen", '<p class="txt" style="--i:2">' + e(f.ds || [f.d, f.pl, f.co].join(" · ")) + "</p>" + line(3, link((typeof W != "undefined" && W[f.n]) || f.u, "Till festivalen")), "about");
+  };
   const hover = () => {
     const hero = document.querySelector("#dt .ld-hero"), a = focusName();
     if (!hero) return;
@@ -219,15 +255,11 @@ function panelStart(start) {
     if (old) old.remove();
     const h2 = hero.querySelector("h2");
     if (!h2) return;
-    const dates = up.filter((c) => c.a === a), songs = (TT[a] || []).slice(0, 3);
-    const sim = uniq((RA[a] || []).map((n) => up.find((c) => c.a === n)).filter(Boolean)).slice(0, 3);
+    const f = isF() && F.find((x) => x.n === a);
     const x = document.createElement("div");
     x.className = "hx";
     x.dataset.a = a;
-    x.innerHTML = '<div><section><em>Turnén</em>' + dates.slice(0, 4).map((c, i) => '<p style="--i:' + i + '"><b>' + e(day(c.i)) + "</b> " + e(c.c) + "</p>").join("") +
-      (dates.length > 4 ? '<p style="--i:4"><small>+ ' + (dates.length - 4) + " datum till</small></p>" : "") + "</section>" +
-      (songs.length ? "<section><em>Mest spelade</em>" + songs.map((t, i) => '<p style="--i:' + (i + 1) + '"><a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">▶ ' + e(t) + "</a></p>").join("") + "</section>" : "") +
-      (sim.length ? "<section><em>Liknande på väg</em>" + sim.map((c, i) => '<p style="--i:' + (i + 2) + '">' + e(c.a) + " <small>" + e(day(c.i)) + "</small></p>").join("") + "</section>" : "") + "</div>";
+    x.innerHTML = "<div>" + (f ? festCols(f) : artistCols(a)) + "</div>";
     h2.after(x);
   };
 
