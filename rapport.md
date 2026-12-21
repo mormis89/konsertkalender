@@ -1,6 +1,6 @@
-# Konsertrapport 2026-12-20
+# Konsertrapport 2026-12-21
 
-Källor hämtade 2026-12-20T08:30. 2151 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 149 dubbletter mellan källor slogs ihop, 521 finns redan i kalendern, 233 har under 80 000 lyssnare på alla band och 82 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-21T05:38. 2159 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 149 dubbletter mellan källor slogs ihop, 521 finns redan i kalendern, 233 har under 80 000 lyssnare på alla band och 87 band saknar verifierade lyssnardata.
 
 ## Nya konserter som klarar gränsen (0)
 
@@ -9,7 +9,7 @@ Källor hämtade 2026-12-20T08:30. 2151 rock/metal-evenemang i Sverige, Danmark,
 
 \* under 120 000: skriv ut siffran på kortet.
 
-## Band som saknar lyssnarsiffra (82)
+## Band som saknar lyssnarsiffra (87)
 
 Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.
 
@@ -32,6 +32,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - City Of Ashes 2027 (2027-04-03, saknar Spotify-lyssnare)
 - Country, lite rock & Elvis (2027-05-12, saknar Spotify-lyssnare)
 - David Carbe (2027-04-25, saknar Spotify-lyssnare)
+- Dead Pollys (2027-05-06, saknar Spotify-lyssnare)
 - Dream Drop + Rachael in Spring (2027-04-03, saknar Spotify-lyssnare)
 - En kväll med Mikael Rickfors - LIVE (2027-07-23, saknar Spotify-lyssnare)
 - Evil Conspiracy, Zitter och A broken frame live (2027-02-19, saknar Spotify-lyssnare)
@@ -42,6 +43,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Gården Rock the Night (2027-07-03, saknar Spotify-lyssnare)
 - HFMC (2027-04-16, saknar Spotify-lyssnare)
 - HXC KIDS (2027-10-24, saknar Spotify-lyssnare)
+- Hjelle (2027-01-22, saknar Spotify-lyssnare, 2027-02-12, saknar Spotify-lyssnare)
 - Hot Wings (2027-02-18, saknar Spotify-lyssnare)
 - Hårdrock för Helvete (2027-02-27, saknar Spotify-lyssnare)
 - Inte Helt Hundra vol. 10: Hotet + Stabber + Molbo + Kurt i Kuvös + Svart Samtid (2027-01-30, saknar Spotify-lyssnare)
@@ -80,19 +82,22 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Steppeulvene 60års hyldestkoncert (2027-06-01, saknar Spotify-lyssnare)
 - Stockholm Extreme Sounds (2027-03-05, saknar Spotify-lyssnare)
 - Stonerrock meets Hårdrock med Alpaca Haze, SinCruz & The Mammuths (2027-01-29, saknar Spotify-lyssnare)
+- Strauss (2027-01-20, saknar Spotify-lyssnare)
 - Stuck On - ANDI ALMQVIST (2027-03-18, saknar Spotify-lyssnare)
 - Svakako (2027-02-27, saknar Spotify-lyssnare)
 - Svenska Rocklegender (2027-01-24, saknar Spotify-lyssnare)
 - Swell Maps (UK) (2027-06-16, saknar Spotify-lyssnare)
-- TMS Bowie (2027-01-15, saknar Spotify-lyssnare, 2027-02-06, saknar Spotify-lyssnare, 2027-02-13, saknar Spotify-lyssnare)
+- TMS Bowie (2027-01-15, saknar Spotify-lyssnare, 2027-02-06, saknar Spotify-lyssnare, 2027-02-13, saknar Spotify-lyssnare, 2027-03-15, saknar Spotify-lyssnare)
 - The Chameleons + Shadowplay (2027-03-10, saknar Spotify-lyssnare)
 - The Cruisers (2027-01-30, saknar Spotify-lyssnare)
 - The Cruisers Rock 'n' Roll Winter Party (2027-01-30, saknar Spotify-lyssnare)
 - The Floor Is Made Of Lava (2027-05-08, saknar Spotify-lyssnare)
 - Tiny Lizard (2027-02-06, saknar Spotify-lyssnare)
+- Troublemakers (2027-03-06, saknar Spotify-lyssnare)
 - Vedder Report (2027-05-22, saknar Spotify-lyssnare)
 - We Will Rock You (2027-01-05, saknar Spotify-lyssnare, 2027-01-08, saknar Spotify-lyssnare, 2027-01-09, saknar Spotify-lyssnare, 2027-01-15, saknar Spotify-lyssnare, 2027-01-16, saknar Spotify-lyssnare, 2027-01-22, saknar Spotify-lyssnare, 2027-01-23, saknar Spotify-lyssnare)
 - When Copenhell Freezes Over (2027-01-30, saknar Spotify-lyssnare)
+- Wickermän (2027-03-20, saknar Spotify-lyssnare)
 - kentkören Göteborg (2027-04-10, saknar Spotify-lyssnare)
 - konsert med Max laggar på röda kvarn den 27 februari 2027 (2027-02-27, saknar Spotify-lyssnare)
 
@@ -101,21 +106,21 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
 | allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 47 | 39 | 0 |
+| billetto.se | 46 | 39 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 125 | 100 | 0 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 106 | 97 | 0 |
 | livenation.se | 124 | 42 | 0 |
-| metalgigs.se | 72 | 29 | 0 |
-| spelning.se | 1420 | 1256 | 0 |
+| metalgigs.se | 73 | 29 | 0 |
+| spelning.se | 1427 | 1264 | 0 |
 | vega.dk | 45 | 37 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 940; redan i kalendern 521; under 80 000 lyssnare på alla band 233; ingen rock/metal-genre i källan 182; saknar lyssnardata (prövas igen) 115; uteslutet band 85; tribute/cover 38; hoppad av Tim 37
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 941; redan i kalendern 521; under 80 000 lyssnare på alla band 233; ingen rock/metal-genre i källan 183; saknar lyssnardata (prövas igen) 122; uteslutet band 85; tribute/cover 38; hoppad av Tim 36
 
 
-## Körning 2026-12-20T08:35
+## Körning 2026-12-21T05:41
 
 Inlagda automatiskt: 0. Festivalspelningar som hoppades över: 0.
 Nya festivaler: inga. Utökad line-up: ingen.
