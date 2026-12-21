@@ -235,17 +235,36 @@ def main(alla_taggar=False):
     rapport(resultat, sidantal, lankar, poster)
 
 
+def integrationsprov():
+    import datetime as dt
+    from pathlib import Path
+    from unittest.mock import patch
 
-def sidprov():
-    robot, forbud = regler(hamta(HOST + "/robots.txt", "text/plain"))
-    for tagg, size, offset in [("-rock", 100, 0), ("-rock", 100, 100), ("metal", 100, 0)]:
-        url = HOST + "/se/sv/events/tagged/" + tagg + f"?skip={offset}&take={size}&sort=eventstart"
-        if not robot.can_fetch(UA, url) or any(m.match(url[len(HOST):]) for m in forbud):
-            raise SystemExit("Stopp – robots.txt")
-        time.sleep(max(2, robot.crawl_delay(UA) or 0))
-        sida = hamta(url, "text/html")
-        lista = Lista(url)
-        lista.feed(sida)
-        print("SIDPROV", tagg, offset, size, len(lista.koder), sorted(lista.koder)[:2])
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verktyg"))
+    import kallor
+    import rapport
+    from grund import KAL, KALLOR, KAND, REGLER, las, skriv
+
+    r = kallor.hamta_tickster(las(REGLER))
+    assert r, "Inga verifierade evenemang från Tickster"
+    assert len({e["kalla_id"] for e in r}) == len(r)
+    assert all(
+        e["stad"] and e["arena"] and e["band"] and e["land"] == "Sverige" for e in r
+    )
+    # Isolerad runner. Spara inte data till GitHub och gör inga Spotify-anrop.
+    skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(), "evenemang": r, "fel": []})
+    print("SPOTIFY_KANDIDATER", len(rapport.cmd_rapport(["--samla"])))
+    with patch.object(rapport, "spotify_lyssnare_kandidat", return_value=None):
+        rapport.cmd_rapport([])
+    kandidater = las(KAND)
+    print("KVALIFICERADE", len(kandidater))
+    for k in kandidater:
+        print("KVAL", k["datum"], k["band"][0], k["stad"], k["arena"], k["lyssnare"])
+    print("KALENDER_OFORANDRAD", len(las(KAL)["C"]))
+
+
 if __name__ == "__main__":
-    sidprov()
+    if "--alla-taggar" in sys.argv or "--jamfor" in sys.argv:
+        main("--alla-taggar" in sys.argv)
+    else:
+        integrationsprov()
