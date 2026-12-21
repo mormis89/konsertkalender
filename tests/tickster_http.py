@@ -73,31 +73,50 @@ def regler(text):
 
 def main():
     robot, forbud = regler(hamta(HOST + "/robots.txt", "text/plain"))
-    paus = max(2, robot.crawl_delay(UA) or 0)
-    print(f"Paus mellan anrop {paus} s")
-
-    def las(url):
-        if not robot.can_fetch(UA, url) or any(m.match(url[len(HOST):]) for m in forbud):
-            raise SystemExit("Stopp – robots.txt")
-        time.sleep(paus)
-        sida = hamta(url, "text/html")
-        lista = Lista(url)
-        lista.feed(sida)
-        if not lista.koder:
-            raise SystemExit("Stopp – inga igenkända evenemangslänkar")
-        antal = re.search(r"Vi hittade\s*<strong>([\d\s]+)</strong>", html.unescape(sida))
-        print(f"Unika ID {len(lista.koder)}, angivet antal {antal[1] if antal else '?'}, länk med skip=16 {bool(lista.nasta)}")
-        return lista
-
-    for tagg in ("metal", "-rock", "hårdrock"):
-        lista = las(HOST + "/se/sv/events/tagged/" + quote(tagg))
-        if tagg == "metal":
-            if not lista.nasta:
-                raise SystemExit("Sidindelning kunde inte verifieras")
-            nya = las(lista.nasta).koder - lista.koder
-            print(f"Nya ID på sida 2 jämfört med sida 1 {len(nya)}")
-            if not nya:
-                raise SystemExit("Upprepad sida")
+    paus = max(1, robot.crawl_delay(UA) or 0)
+    print("Robots crawl-delay:", robot.crawl_delay(UA), "paus:", paus)
+    start = time.monotonic()
+    resultat = {}
+    upptackta = set()
+    anrop = 0
+    for tagg in ("metal", "-rock", "hårdrock", "hardrock", "metalcore", "death-metal", "black-metal", "heavy-metal", "post-metalcore", "punk", "indierock", "progressive-metal", "thrash-metal"):
+        bas = HOST + "/se/sv/events/tagged/" + quote(tagg)
+        ids = set()
+        skip = 0
+        while anrop < 55:
+            url = bas if not skip else bas + f"?skip={skip}&take=16&sort=eventstart"
+            if not robot.can_fetch(UA, url) or any(m.match(url[len(HOST):]) for m in forbud):
+                raise SystemExit("Stopp – robots.txt")
+            time.sleep(paus)
+            sida = hamta(url, "text/html")
+            anrop += 1
+            lista = Lista(url)
+            lista.feed(sida)
+            upptackta.update(unquote(x) for x in re.findall(r'/se/sv/events/tagged/([^"?#/<> ]+)', sida))
+            antal = re.search(r"Vi hittade\s*<strong>([\d\s]+)</strong>", html.unescape(sida))
+            total = int(re.sub(r"\s", "", antal[1])) if antal else None
+            if skip == 0:
+                print("LISTPROV", tagg, "antal", total, "ID", len(lista.koder))
+                if tagg == "metal":
+                    match = re.search(r'<a\b[^>]*href="[^"]*/se/sv/events/[a-z0-9]+/\d{4}-\d{2}-\d{2}/', sida)
+                    if match:
+                        print("HTMLPROV", sida[max(0, match.start()-300):match.start()+3500])
+            nya = lista.koder - ids
+            ids.update(lista.koder)
+            if total is not None and len(ids) >= total:
+                break
+            if not nya or len(lista.koder) < 16:
+                break
+            skip += 16
+        resultat[tagg] = ids
+        print("TAGG", tagg, "unika", len(ids), "angivet", total if anrop < 55 else "budget", flush=True)
+        if anrop >= 55:
+            break
+    basids = set().union(*(resultat.get(t, set()) for t in ("metal", "-rock", "hårdrock")))
+    for tagg, ids in resultat.items():
+        print("OVERLAPP", tagg, "metal", len(ids & resultat.get("metal", set())), "utanför bas", len(ids-basids))
+    print("UPPTACKTA TAGGAR", sorted(upptackta))
+    print("TOTALT", anrop, "anrop", round(time.monotonic()-start, 2), "sekunder", len(set().union(*resultat.values())), "unika")
 
 
 if __name__ == "__main__":
