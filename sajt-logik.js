@@ -312,25 +312,71 @@ var K = (function () {
     });
     return s.size ? Array.from(s) : ["Okänd genre"];
   }
+  /* Sökningen bortser från prickar, punkter och bindestreck (motley = Mötley, kb = K.B.) */
+  function fold(s) {
+    return String(s == null ? "" : s)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ø/g, "o")
+      .replace(/æ/g, "ae")
+      .replace(/ß/g, "ss")
+      .replace(/[.'’`´]/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+  var hayCache = new WeakMap();
   function hay(x) {
-    return (
-      name(x) +
-      " " +
-      place(x) +
-      " " +
-      x.co +
-      " " +
-      (x.s || "") +
-      " " +
-      (x.b || []).join(" ") +
-      " " +
-      (GN[x.a] || "") + " " + genres(x).join(" ") +
-      " " +
-      land(x)
-    ).toLowerCase();
+    var h = hayCache.get(x);
+    if (h) return h;
+    var namn = [name(x), place(x), x.s || ""].concat(x.b || []),
+      falt = namn.concat([x.co, GN[x.a] || "", genres(x).join(" "), land(x)]);
+    h = {
+      t: fold(falt.join(" ")),
+      /* utan mellanslag, fält för fält: "acdc" hittar AC/DC */
+      f: falt.map(function (s) { return fold(s).replace(/ /g, ""); }),
+      /* ord som får matcha med stavfel: band, arena och stad */
+      w: Array.from(new Set(fold(namn.join(" ")).split(" "))),
+    };
+    hayCache.set(x, h);
+    return h;
+  }
+  function exakt(x, q) {
+    var h = hay(x), s = q.replace(/ /g, "");
+    return h.t.indexOf(q) > -1 || (s.length >= 4 && h.f.some(function (f) { return f.indexOf(s) > -1; }));
+  }
+  /* Antal ändringar (byte, extra, saknad eller omkastad bokstav) mellan två ord */
+  function avstand(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var pp = [], p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var c = [i];
+      for (j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1);
+      }
+      pp = p;
+      p = c;
+    }
+    return p[b.length];
+  }
+  function ungefar(x, q) {
+    var h = hay(x);
+    return q.split(" ").every(function (o) {
+      if (h.t.indexOf(o) > -1) return true;
+      if (o.length < 4) return false;
+      var max = o.length >= 8 ? 2 : 1;
+      return h.w.some(function (w) {
+        return avstand(o, w, max) <= max || (o.length >= 5 && avstand(o, w.slice(0, o.length), max) <= max);
+      });
+    });
   }
   function list() {
-    var q = S.q.trim().toLowerCase();
+    var q = fold(S.q) || S.q.trim().toLowerCase();
+    /* Stavfel tolereras bara när inget i hela kalendern matchar exakt */
+    var fuzzy = !!q && !C.some(function (x) { return exakt(x, q); }) && !F.some(function (x) { return exakt(x, q); });
+    S.approx = fuzzy;
     return all()
       .filter(function (x) {
         return (
@@ -345,7 +391,7 @@ var K = (function () {
           (!S.ny || isNew(x)) &&
           (!S.free || !soldOut(x)) &&
           (!S.fav || (x.n ? (x.b || []).some(fav) : fav(x.a))) &&
-          (!q || hay(x).indexOf(q) > -1)
+          (!q || (fuzzy ? ungefar(x, q) : exakt(x, q)))
         );
       })
       .sort(function (a, b) {
@@ -460,6 +506,7 @@ var K = (function () {
       .toUpperCase();
   }
   return {
+    fold: fold,
     thi: thi,
     nf: nf,
     fans: fans,

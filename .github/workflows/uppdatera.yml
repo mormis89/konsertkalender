@@ -296,7 +296,7 @@ jobs:
       - name: Samla sajtens filer
         run: |
           mkdir _site
-          cp index.html data.js sajt.css sajt-logik.js sajt-app.js _site/
+          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
           if [ -d bilder ]; then cp -r bilder _site/; fi
       - name: Samla designstudion (oberoende av produktionssajten)
         continue-on-error: true
