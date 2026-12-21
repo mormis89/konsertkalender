@@ -1939,6 +1939,10 @@
       r.setAttribute("aria-expanded", "true");
     }
     $("dt").innerHTML = dhead(x) + '<div class="db">' + src.innerHTML.replace(/ id="sg\d+"/g, "") + "</div>";
+    /* Knapparna (biljetter, Spotify, Dela, Favorit) under namnet i rubriken, i stället för tomt utrymme */
+    const hb = $("dt").querySelector(".db .btns"),
+      hd = $("dt").querySelector(".dh > div:last-child");
+    if (hb && hd) hd.appendChild(hb);
     $("dt").scrollTop = 0;
     anim($("dt"));
     tabs();
@@ -2222,6 +2226,26 @@
   }
   /* Fokusbilden: bilden ligger i ett eget lager (<i class="ld-bg">) så den kan skärpas/färgkorrigeras utan att texten påverkas */
   const heroBg = (u) => (u ? '<i class="ld-bg"' + bgs(u) + '></i><i class="ld-im"' + bgs(u) + "></i>" : "");
+  /* Bildens form avgör beskärningen: liggande foton fyller bildytan, kvadratiska omslag/logotyper visas hela */
+  const HR = {};
+  function fitHeroes() {
+    document.querySelectorAll(".ld-im:not([data-fit])").forEach((el) => {
+      const m = /url\(["']?([^"')]+)/.exec(el.style.backgroundImage || "");
+      if (!m) return;
+      el.dataset.fit = "1";
+      const set = (r) => {
+        el.classList.toggle("wide", r > 1.25);
+        el.classList.toggle("tall", r < 0.8);
+      };
+      if (HR[m[1]]) return set(HR[m[1]]);
+      const im = new Image();
+      im.onload = () => {
+        HR[m[1]] = im.naturalWidth / Math.max(1, im.naturalHeight);
+        set(HR[m[1]]);
+      };
+      im.src = m[1];
+    });
+  }
   const ROT = { l: [], i: 0, t: 0 };
   function heroC(h, lab, n, tot) {
     const hc = h.c.filter((c) => c.co == "Sverige"),
@@ -2248,7 +2272,7 @@
         lab +
         "</span>" +
         (tour ? '<span class="ld-lab">Turné</span>' : "") +
-        "</span><h2>" +
+        "</span><h2" + (h.a.length > 15 ? ' class="s1"' : "") + ">" +
         e(h.a) +
         "</h2><p>" +
         e(info) +
@@ -2275,10 +2299,12 @@
       el.classList.toggle("ph0", !s.img);
       el.dataset.i = s.ini;
       el.innerHTML = s.html;
+      fitHeroes();
       el.classList.remove("sw");
     }, 220);
   }
   function rotStart() {
+    fitHeroes();
     clearInterval(ROT.t);
     ROT.t = setInterval(() => {
       const el = document.querySelector(".ld-hero[data-rot]");
@@ -2346,7 +2372,7 @@
         heroBg(img) +
         '<div><span class="ld-labs"><span class="ld-lab">' +
         lab +
-        "</span></span><h2>" +
+        "</span></span><h2" + (h.n.length > 15 ? ' class="s1"' : "") + ">" +
         e(h.n) +
         "</h2><p>" +
         e(h.d + " · " + h.co + ", " + h.pl) +
