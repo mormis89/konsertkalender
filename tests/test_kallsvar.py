@@ -483,8 +483,8 @@ class TicksterDump(unittest.TestCase):
             self.ev("aaaaaaaaaa1", spotifyArtists=[{"name": "Nytt Band", "id": "sid"}], performers=["Saga"], tags=["Metal"]),
             self.ev("aaaaaaaaaa2", ("SoldOut",), performers=["SAGA"]),
             self.ev("aaaaaaaaaa3", performers=["Popband"], tags=["pop"]),
-            self.ev("aaaaaaaaaa4", tags=["rock"]),
-            self.ev("aaaaaaaaaa5", performers=["Del"], tags=["rock"], childEvents=[{"id": "x"}])])
+            self.ev("aaaaaaaaaa4", performers=["Fritext"], tags=["rock"]),
+            self.ev("aaaaaaaaaa5", spotifyArtists=[{"name": "Del", "id": "d"}], tags=["rock"], childEvents=[{"id": "x"}])])
         self.assertEqual([(e["band"], e["status"]) for e in ut], [(["Nytt Band"], "Till salu"), (["Saga"], "Slutsålt")])
         self.assertEqual(ut[0]["spotify"], {"Nytt Band": "sid"})
         self.assertEqual(kallor.TICKSTER_STATUS["aaaaaaaaaa2"], "Slutsålt")

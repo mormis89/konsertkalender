@@ -919,7 +919,8 @@ def hamta_tickster_api(regler, kal=None):
 
     Två sorters träffar: band som redan finns i kalendern, och okända artister när arrangörens taggar säger
     rock, metal eller punk. De okända går vidare till det vanliga urvalet (lyssnargräns, tribute m.m.).
-    Artisterna tas ur spotifyArtists i första hand, för performers är fritext och kan vara fel.
+    Artisterna tas ur spotifyArtists i första hand. performers är fritext (t.ex. "Meat Loaf" på en hyllningskväll)
+    och räcker bara för band vi redan känner till.
     Träffarna skickas som vanliga källposter, och sla_ihop fyller i pris och biljettlänk där de saknas.
     Nyckeln läses ur TICKSTER_API_KEY; saknas den hoppas källan över utan fel."""
     TICKSTER_STATUS.clear()
@@ -966,7 +967,7 @@ def hamta_tickster_api(regler, kal=None):
         genrer = tickster_genrer(e.get("tags"), regler)
         if traffar:
             band = traffar
-        elif genrer and artister and not e.get("childEvents"):  # samlingsposter har delarna som egna evenemang
+        elif genrer and spotify and not e.get("childEvents"):  # samlingsposter har delarna som egna evenemang
             band = artister
             okanda += 1
         else:
@@ -975,7 +976,8 @@ def hamta_tickster_api(regler, kal=None):
         belopp = []
         for p in priser:  # dumpen skickar priset som text, t.ex. "595"
             try:
-                belopp.append(float(p["includingVat"]))
+                if float(p["includingVat"]) > 0:  # 0 är en platshållare, inte fri entré
+                    belopp.append(float(p["includingVat"]))
             except (KeyError, TypeError, ValueError):
                 pass
         valuta = next((p.get("currency") for p in priser if p.get("currency")), None)
@@ -1061,7 +1063,8 @@ def cmd_hamta(_args):
 
     from concurrent.futures import ThreadPoolExecutor
     kallor = kallor_att_hamta(regler, metalgigs_cache)
-    with ThreadPoolExecutor(max_workers=len(kallor)) as ex:  # olika sajter, så de kan hämtas samtidigt
+    with ThreadPoolExecutor(max_workers=len(kallor) + 1) as ex:  # olika sajter, så de kan hämtas samtidigt
+        fest_jobb = ex.submit(hamta_festivalsajter, regler, las(KAL))
         resultat = list(ex.map(hamta_kalla, kallor))
     festivaler_spelning, festivaler_livenation = [], []
     for namn, r, e, spelning_festivaler, livenation_festivaler, ln_sett, varningar in resultat:
@@ -1087,7 +1090,7 @@ def cmd_hamta(_args):
         alla += r
     print(f"Festivaler från spelning.se: {len(festivaler_spelning)}")
     try:
-        sajter, sajt_fel = hamta_festivalsajter(regler, las(KAL))
+        sajter, sajt_fel = fest_jobb.result()
     except Exception as e:  # noqa: BLE001
         sajter, sajt_fel = [], [f"Festivalsajterna: {e}"]
     print(f"Festivalernas egna sajter: {len(sajter)} av {len(regler.get('festivalsajter', []))} lästes"

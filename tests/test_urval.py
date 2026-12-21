@@ -60,6 +60,8 @@ annat_land = {**ev(101, ["Band"], ["rock"], stad="Malmö"), "kalla": "annan"}
 annan_arena = {**ev(102, ["Band"], ["rock"]), "kalla": "annan"}
 samma_arena = {**samma, "kalla": "annan", "kalla_id": "andra", "band": ["Band", "Support"]}
 kolla(len(rapport.sla_ihop([samma, annat_land])) == 2, "olika städer får inte slås ihop")
+kolla(rapport.samma_arena("Stora salen", "Kulturens Hus - Stora salen", "Luleå") and rapport.samma_arena("Idun", "Idun, Umeå Folkets Hus", "Umeå")
+      and not rapport.samma_arena("Hus A - Stora salen", "Hus B - Stora salen", "Luleå"), "sal och lokal med sal är samma arena")
 kolla(len(rapport.sla_ihop([samma, annan_arena])) == 2, "olika arenor får inte slås ihop")
 dubblett = rapport.sla_ihop([samma, samma_arena])
 kolla(len(dubblett) == 1 and "Support" in dubblett[0]["band"], "samma spelning slås ihop och support behålls")
