@@ -69,5 +69,21 @@ h1{font:800 1.45rem/1 system-ui;letter-spacing:-.04em;text-transform:none}h1 b{d
 h1{font-size:2rem;letter-spacing:.05em}.ld-btn,.ld-lab{color:var(--onac);border-radius:999px}.ld-cc{border-radius:1rem}.ld-hero:before{background:linear-gradient(0deg,#180b26,transparent 80%)}.ld-hero h2,#dt .ld-hero h2{font-size:clamp(3rem,5vw,5rem)}.ld-sec{font-size:1.7rem}
 @media(min-width:1000px){.ms{grid-template-columns:minmax(22rem,31%) 1fr}#dt .ld.nw{display:block;overflow:auto}#dt .ld.nw>.ld-hero{height:380px}#dt .ld.nw>.ld-tiles{flex-direction:row;border:0;padding:0}#dt .ld-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:.5rem}#dt .ld-cc{flex-direction:row}#dt .ld-ci{width:40%;height:auto;min-height:110px}}
 `],
+  ["Sand & grafit", "Menyn i sand, sidan i varm grafit med bärnstensaccent. Mjukare än originalets blågrå.", `
+:root{--bg:#1f1c19;--sf:#2a2622;--hd:#161412;--bd:#443d35;--soft:#322d28;--ink:#f4efe6;--mu:#c2b8a8;--mu2:#b3a998;--ac:#e8923a;--acx:#f5be84;--acs:#33241a}
+.r:hover,.r.on{background:var(--soft)}.ld-hero{border-radius:.9rem}
+`],
+  ["Sandkort", "Mörk sida men kort och rader i dämpad sand, så menyn och innehållet hör ihop.", `
+:root{--bg:#1c1a17;--sf:#3a3329;--hd:#14120f;--bd:#5a4f40;--soft:#473e32;--ink:#f6efe0;--mu:#d2c6b0;--mu2:#c4b8a2;--ac:#e0652f;--acx:#f3b08c;--acs:#3a2418}
+.r{background:var(--sf);border:1px solid var(--bd);border-radius:.7rem;margin-top:.35rem}.r:hover,.r.on,.r.open{background:var(--soft);border-color:var(--ac)}.ld-cc{border-radius:.8rem}
+`],
+  ["Skog & sand", "Djup skogsgrön sida med sandmeny och ockra som accent. Lugn och naturlig.", `
+:root{--bg:#131a16;--sf:#1d2822;--hd:#0e1311;--bd:#33463c;--soft:#25332b;--ink:#eef2ea;--mu:#b5c3b8;--mu2:#a4b4a8;--ac:#d9a21b;--acx:#f1cf74;--acs:#2d2810;--onac:#1b1604}
+.ld-btn,.ld-lab{color:var(--onac)}.r.on,.r.open{border-color:var(--ac)}
+`],
+  ["Midnatt & koppar", "Marinblå natt, kopparaccent och sandmeny. Mer scenkänsla, fortfarande mörkt.", `
+:root{--bg:#121826;--sf:#1b2436;--hd:#0c111b;--bd:#2f3b54;--soft:#222d44;--ink:#f1f3f8;--mu:#aab5cb;--mu2:#9ba7bf;--ac:#d9825a;--acx:#f0b49a;--acs:#2e1d18}
+.ld-hero{border-radius:1rem}.r{border-radius:.5rem}
+`],
 ];
 for (const [name, description, css] of concepts) variants.push([name, css, description]);

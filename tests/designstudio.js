@@ -41,7 +41,7 @@ const server = createServer((req,res) => {
     assert.equal(await frame.locator("body").evaluate(() => localStorage.getItem("fav")), null);
     await frame.locator("body").evaluate(() => localStorage.setItem("fav","{}"));
     assert.equal(await page.evaluate(() => localStorage.getItem("fav")), '{"designstudio-test":true}');
-    assert.equal(await page.locator("#variant option").count(),11);
+    assert.equal(await page.locator("#variant option").count(),15);
     assert.equal(await page.locator("#variant").inputValue(),"11");
     await page.click("#next");
     assert.equal(await page.locator("#variant").inputValue(),"12");
@@ -71,7 +71,7 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#comment").inputValue(),"Testkommentar");
     assert.equal(await page.getByRole("button",{name:"4 av 5"}).getAttribute("aria-pressed"),"true");
     await page.click("#archive");
-    assert.equal(await page.locator("#variant option").count(),10);
+    assert.equal(await page.locator("#variant option").count(),14);
     await page.selectOption("#filter","archived");
     await page.selectOption("#variant","11");
     await page.click("#restore");
@@ -85,14 +85,14 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#variant").inputValue(),"11");
     if(await page.locator("#feedback-panel").isVisible()) await page.click("#close-feedback");
     await page.selectOption("#filter","all");
-    assert.equal(await page.locator("#variant option").count(),21);
+    assert.equal(await page.locator("#variant option").count(),25);
     for(const mobile of [false,true]) {
       if(mobile) {
         await page.setViewportSize({width:390,height:844});
         await page.selectOption("#size","390");
         await frame.locator("#land .ld-hero").waitFor();
       }
-      for(let i=0;i<21;i++) {
+      for(let i=0;i<25;i++) {
         await page.selectOption("#variant",String(i));
         const style = frame.locator("#designstudio-css");
         const expected = await page.evaluate(i => variants[i][1],i);
@@ -279,11 +279,11 @@ const server = createServer((req,res) => {
     await page.selectOption("#section-order","stats");
     await page.fill("#save-design-name","Testmix");
     await page.click("#save-design");
-    assert.equal(await page.inputValue("#variant"),"21");
+    assert.equal(await page.inputValue("#variant"),"25");
     assert.match(await page.locator("#variant option:checked").innerText(),/Testmix/);
     await page.reload();
     await frame.locator("#out .r").first().waitFor();
-    assert.equal(await page.inputValue("#variant"),"21");
+    assert.equal(await page.inputValue("#variant"),"25");
     await page.click("#edit-design");
     await page.locator("#builder-section summary").click();
     assert.equal(await page.inputValue("#part-palette"),"12");
@@ -303,7 +303,7 @@ const server = createServer((req,res) => {
     await page.check("#candidate");
     await page.click("#close-feedback");
     await page.selectOption("#filter","candidate");
-    assert.equal(await page.inputValue("#variant"),"21");
+    assert.equal(await page.inputValue("#variant"),"25");
     await page.click("#edit-design");
     await page.locator("#edit-accent").fill("#334455");
     await page.click("#close-editor");
@@ -327,7 +327,7 @@ const server = createServer((req,res) => {
     const bundle=JSON.parse(payload);
     assert.equal(bundle.version,3);
     assert.ok(bundle.library.some(v=>v.name==="Testmix"));
-    assert.ok(bundle.feedback[21].candidate);
+    assert.ok(bundle.feedback[25].candidate);
     assert.equal(bundle.history.length,1);
     // Import i en separat kontext med tom lagring.
     const newContext=await browser.newContext({viewport:{width:1440,height:1000}});
@@ -338,7 +338,7 @@ const server = createServer((req,res) => {
     await fresh.locator("#studio-file").setInputFiles({name:"studio.json",mimeType:"application/json",buffer:payload});
     await fresh.waitForFunction(()=>document.querySelector("#workspace-status").textContent.includes("Import klar"));
     assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.library.v1")).some(v=>v.name==="Testmix")));
-    assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.feedback.v2"))[21].candidate));
+    assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.feedback.v2"))[25].candidate));
     await newContext.close();
     if(dir) await page.screenshot({path:path.join(dir,"kvalitet-dator.png")});
     await page.setViewportSize({width:390,height:844});
@@ -360,18 +360,18 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#variant option:checked").innerText(),"Original – arbetskopia");
     assert.equal(await page.locator("#design-editor").isVisible(),true);
     await page.locator("#edit-accent").fill("#123456");
-    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[22]?.accent==="#123456");
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[26]?.accent==="#123456");
     await page.reload();
     await frame.locator("#out .r").first().waitFor();
-    assert.equal(await page.inputValue("#variant"),"22");
+    assert.equal(await page.inputValue("#variant"),"26");
     await page.click("#edit-design");
     assert.equal(await page.inputValue("#edit-accent"),"#123456");
     await page.click("#reset-edit");
-    await page.waitForFunction(()=>!JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[22]);
+    await page.waitForFunction(()=>!JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[26]);
     await page.click("#close-editor");
     await page.selectOption("#variant","0");
     assert.equal(await page.locator("#edit-design").innerText(),"Redigera kopia");
     assert.deepEqual(errors,[]);
-    console.log("OK: 21 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
+    console.log("OK: 25 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
   } finally { if(browser) await browser.close();server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
