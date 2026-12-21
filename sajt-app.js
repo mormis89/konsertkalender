@@ -2351,6 +2351,7 @@
       N = A.filter(K.isNew).sort((p, q) => (p.ad < q.ad ? 1 : p.ad > q.ad ? -1 : 0)),
       tot = A.length;
     let o =
+      wheelHTML(mode) +
       '<div class="ld-tiles"><div><b>' +
       N.length +
       "</b>" +
@@ -2429,6 +2430,177 @@
       im.src = m[1];
     });
   }
+  /* Håll över fokusbilden (dator): namnet lyfter och turné/band, låtar och en kort text vecklar ut sig under */
+  const SPI =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
+  const hxLine = (i, html) => '<p style="--i:' + i + '">' + html + "</p>";
+  const hxSec = (title, body, cls) =>
+    body ? "<section" + (cls ? ' class="' + cls + '"' : "") + "><em>" + title + "</em>" + body + "</section>" : "";
+  const hxSong = (a, t, sub) =>
+    '<a target="_blank" rel="noopener" href="' + e(K.song(a, t)) + '">' + SPI + "<span>" + e(t) +
+    (sub ? "<small>" + e(sub) + "</small>" : "") + "</span></a>";
+  const hxLink = (u, t) =>
+    /^https:/.test(u || "") ? '<a class="hx-more" target="_blank" rel="noopener" href="' + e(u) + '">' + t + " ↗</a>" : "";
+  const hxWiki = (u) => (/^https:\/\/sv\.wikipedia\.org\/wiki\/([^?#]+)/.exec(u || "") || [])[1] || "";
+  const hxBox = (body, wiki, must) =>
+    '<div class="hx"' + (wiki ? ' data-wiki="' + e(wiki) + '"' : "") + (must ? ' data-must="' + must + '"' : "") + "><div>" + body + "</div></div>";
+  function heroInfoC(a) {
+    const dates = C.filter((c) => c.a === a && K.daysTo(c.i) >= 0).sort((p, q) => (p.i < q.i ? -1 : 1)),
+      songs = ((typeof TT != "undefined" && TT[a]) || []).slice(0, 3),
+      w = (typeof WP != "undefined" && WP[a]) || {},
+      land = (typeof LB != "undefined" && LB[a]) || "",
+      sv = /(sk|skt|ska) .*(band|sångare|sångerska|artist|grupp|musiker|duo)/i.test(w.d || "") ? w.d : "",
+      from = [w.o, land].filter(Boolean).join(", "),
+      about = [sv, GN[a], from ? "Från " + from : "", w.y ? "Aktiva sedan " + w.y : ""].filter(Boolean).join(". ");
+    return hxBox(
+      hxSec(
+        "Turnén",
+        dates.slice(0, 4).map((c, i) => hxLine(i, "<b>" + e(dShort(c.i)) + "</b> " + e(c.c))).join("") +
+          (dates.length > 4 ? hxLine(4, "<small>+ " + (dates.length - 4) + " datum till</small>") : ""),
+      ) +
+        hxSec("Mest spelade", songs.map((t, i) => hxLine(i + 1, hxSong(a, t))).join("")) +
+        hxSec(
+          "Om artisten",
+          about
+            ? '<p class="txt" style="--i:2">' + e(about) + ".</p>" +
+                hxLine(3, hxLink(w.w, /wikipedia/.test(w.w || "") ? "Läs mer på Wikipedia" : "Läs mer"))
+            : "",
+          "about",
+        ),
+      hxWiki(w.w),
+    );
+  }
+  function heroInfoF(f) {
+    const b = f.b || [],
+      top = b.slice().sort((p, q) => lsn(q) - lsn(p)),
+      songs = top.filter((x) => typeof TT != "undefined" && (TT[x] || [])[0]).slice(0, 3),
+      when = f.d + " i " + f.pl + ", " + f.co + ".",
+      text = [
+        f.ds,
+        b.length ? b.length + " band " + when : when + " Line-up är inte släppt.",
+        top.length > 3 ? "På affischen: " + top.slice(0, 5).join(", ") + "." : "",
+        /\d/.test(f.p || "") ? "Pris: " + f.p.replace(/\.$/, "") + "." : "",
+      ].filter(Boolean).join(" ");
+    return hxBox(
+      hxSec(
+        "Största namnen",
+        top.slice(0, 3).map((x, i) => hxLine(i, e(x))).join("") +
+          (top.length > 3 ? hxLine(3, "<small>+ " + (top.length - 3) + " band till</small>") : ""),
+      ) +
+        hxSec("Lyssna in dig", songs.map((x, i) => hxLine(i + 1, hxSong(x, TT[x][0], x))).join("")) +
+        hxSec(
+          "Om festivalen",
+          '<p class="txt" style="--i:2">' + e(text) + "</p>" +
+            hxLine(3, hxLink((typeof W != "undefined" && W[f.n]) || f.u, "Till festivalen")),
+          "about",
+        ),
+      encodeURIComponent(f.n.replace(/ /g, "_")),
+      "festival",
+    );
+  }
+  /* Längre text: ingressen från svenska Wikipedia hämtas först när man håller över bilden; annars står våra egna uppgifter kvar */
+  const BIO = {};
+  function heroBio(hero) {
+    const x = hero.querySelector(".hx[data-wiki]"),
+      el = x && x.querySelector(".about .txt");
+    if (!el || x.dataset.done) return;
+    x.dataset.done = "1";
+    const title = x.dataset.wiki,
+      must = x.dataset.must;
+    BIO[title] =
+      BIO[title] ||
+      fetch("https://sv.wikipedia.org/api/rest_v1/page/summary/" + title)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j) => (j.type === "standard" && (!must || j.extract.toLowerCase().includes(must)) && j.extract) || "")
+        .catch(() => {
+          delete BIO[title];
+          return "";
+        });
+    BIO[title].then((t) => {
+      if (t) el.textContent = t;
+    });
+  }
+  document.addEventListener("pointerover", (ev) => {
+    const hero = ev.target.closest(".ld-hero.lift");
+    if (hero) heroBio(hero);
+  });
+  /* Slumphjulet bredvid fokusbilden (dator) */
+  const WH = { mode: "", i: 0, pick: null };
+  const sek = (c) => {
+    const m = String(K.price(c)).match(/(\d[\d ]*)\s*(kr|SEK)/i);
+    return m ? +m[1].replace(/ /g, "") : 0;
+  };
+  function wheelSets(f) {
+    const up = (f ? F : C).filter((x) => K.daysTo(x.i) >= 0),
+      nordic = ["Sverige", "Norge", "Danmark", "Finland"];
+    return f
+      ? [
+          ["Överraska mig", up],
+          ["I Sverige", up.filter((x) => x.co === "Sverige")],
+          ["Grannländerna", up.filter((x) => x.co !== "Sverige" && nordic.includes(x.co))],
+          ["Ute i Europa", up.filter((x) => !nordic.includes(x.co))],
+          ["Jättelineup", up.filter((x) => (x.b || []).length >= 30)],
+          ["Liten och mysig", up.filter((x) => (x.b || []).length > 0 && x.b.length < 15)],
+        ]
+      : [
+          ["Överraska mig", up],
+          ["Under 300 kr", up.filter((x) => sek(x) > 0 && sek(x) < 300)],
+          ["Inom en månad", up.filter((x) => K.daysTo(x.i) <= 31)],
+          ["Okänt guld", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
+          ["Sista biljetterna", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
+        ];
+  }
+  function wheelHTML(mode) {
+    if (WH.mode !== mode) Object.assign(WH, { mode: mode, i: 0, pick: null });
+    const f = mode == "f",
+      sets = wheelSets(f),
+      list = sets[WH.i][1];
+    if (list.indexOf(WH.pick) < 0) WH.pick = list[Math.floor(Math.random() * list.length)] || null;
+    const x = WH.pick;
+    let card = "<p>Inget just nu.</p>";
+    if (x) {
+      const nm = K.name(x),
+        img = f ? K.pic(x) : K.img(x.a);
+      card =
+        '<div class="wh-card"' +
+        (img
+          ? " style=\"background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url('" + e(img) + "')\""
+          : "") +
+        "><em>" + list.length + " att välja på</em><h3>" + e(nm) + "</h3><p>" +
+        e(f ? x.d : dShort(x.i) + " · " + x.v + ", " + x.c) +
+        '</p><p class="wh-x">' +
+        e(
+          f
+            ? x.pl + ", " + x.co + ((x.b || []).length ? " · " + x.b.length + " band" : "")
+            : [GN[x.a], K.price(x)].filter(Boolean).join(" · "),
+        ) +
+        '</p><div><button type="button" class="ld-btn" data-again>Slumpa igen</button><button type="button" class="ld-btn g" data-nq="' +
+        mode + '" data-q="' + e(nm) + '">Visa</button></div></div>';
+    }
+    return (
+      '<div class="ld-wheel"><h3>' + (f ? "Slumpa en festival" : "Slumpa en spelning") + '</h3><div class="wh-chips">' +
+      sets
+        .map((o, i) => '<button type="button" data-wf="' + i + '" aria-pressed="' + (i === WH.i) + '">' + o[0] + "</button>")
+        .join("") +
+      "</div>" + card + "</div>"
+    );
+  }
+  function wheelClick(b) {
+    if (b.dataset.wf !== undefined) {
+      WH.i = +b.dataset.wf;
+      WH.pick = null;
+    } else {
+      const list = wheelSets(WH.mode == "f")[WH.i][1],
+        other = list.filter((x) => x !== WH.pick);
+      WH.pick = other[Math.floor(Math.random() * other.length)] || WH.pick;
+    }
+    const box = b.closest(".ld-wheel"),
+      sel = b.dataset.wf !== undefined ? '[data-wf="' + b.dataset.wf + '"]' : "[data-again]";
+    const wrap = box.parentNode;
+    box.outerHTML = wheelHTML(WH.mode);
+    const f = wrap.querySelector(".ld-wheel " + sel);
+    if (f) f.focus({ preventScroll: true });
+  }
   const ROT = { l: [], i: 0, t: 0 };
   function heroC(h, lab, n, tot) {
     const hc = h.c.filter((c) => c.co == "Sverige"),
@@ -2457,7 +2629,9 @@
         (tour ? '<span class="ld-lab">Turné</span>' : "") +
         "</span><h2" + (h.a.length > 15 ? ' class="s1"' : "") + ">" +
         e(h.a) +
-        "</h2><p>" +
+        "</h2>" +
+        heroInfoC(h.a) +
+        "<p>" +
         e(info) +
         "</p><p>" +
         e([GN[h.a], lsTxt(h.a)].filter(Boolean).join(" · ")) +
@@ -2510,7 +2684,7 @@
     rotStart();
     const f0 = ROT.l[0];
     let o =
-      '<div class="ld nw"><div class="ld-hero' +
+      '<div class="ld nw"><div class="ld-hero lift' +
       (f0.img ? "" : " ph0") +
       '" data-rot="1" data-i="' +
       e(f0.ini) +
@@ -2558,7 +2732,9 @@
         lab +
         "</span></span><h2" + (h.n.length > 15 ? ' class="s1"' : "") + ">" +
         e(h.n) +
-        "</h2><p>" +
+        "</h2>" +
+        heroInfoF(h) +
+        "<p>" +
         e(h.d + " · " + h.co + ", " + h.pl) +
         "</p><p>" +
         e(h.b.length + " band") +
@@ -2597,7 +2773,7 @@
     rotStart();
     const f0 = ROT.l[0];
     let o =
-      '<div class="ld nw"><div class="ld-hero' +
+      '<div class="ld nw"><div class="ld-hero lift' +
       (f0.img ? "" : " ph0") +
       '" data-rot="1" data-i="' +
       e(f0.ini) +
@@ -2684,6 +2860,8 @@
       rotStart();
       return;
     }
+    const w = ev.target.closest(".ld-wheel [data-wf], .ld-wheel [data-again]");
+    if (w) return wheelClick(w);
     const b = ev.target.closest(".nw [data-nq]");
     if (!b) return;
     openItem(b.dataset.nq, b.dataset.q);
