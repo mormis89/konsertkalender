@@ -5,7 +5,7 @@ import html
 import re
 import time
 from html.parser import HTMLParser
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
@@ -120,6 +120,7 @@ class Detalj(HTMLParser):
             "band": [],
             "datum": [],
             "url": [],
+            "taggar": [],
         }
 
     def handle_starttag(self, tag, attrs):
@@ -136,6 +137,10 @@ class Detalj(HTMLParser):
             u = urlsplit(urljoin(HOST, a.get("href") or ""))
             if u.netloc != "www.tickster.com" or u.scheme != "https":
                 return
+            if "tag" in (a.get("rel") or "").split() and u.path.startswith(
+                "/se/sv/events/tagged/"
+            ):
+                self.data["taggar"].append(unquote(u.path.rsplit("/", 1)[-1]))
             for prefix, nyckel in (
                 ("at/", "arena"),
                 ("in/", "stad"),
@@ -236,7 +241,7 @@ def eventpost(kod, p, sida):
         "arena": v["arena"][0],
         "lat": None,
         "lon": None,
-        "genrer": [],
+        "genrer": v["taggar"],
         "status": "Okänd",
         "pris": None,
         "biljett": p["biljett"] or p["lank"],
@@ -408,12 +413,38 @@ def hamta_tickster(regler, cache, kalender, banddb):
         except Exception as e:  # noqa: BLE001
             fel.append(str(e))
             break
+    genreord = {
+        norm(t)
+        for nyckel in (
+            "genre_ord",
+            "hard_genre_ord",
+            "mjuka_genre_ord",
+            "icke_rock_genre_ord",
+        )
+        for t in regler.get(nyckel, [])
+    }
+    genreord.update(norm(t) for t in TAGGAR)
+    alias = {
+        "hårdrock": "hard rock",
+        "hardrock": "hard rock",
+        "altpop": "alternative pop",
+        "folkmusik": "folk",
+        "eurodisco": "eurodisco",
+        "eurodance": "eurodance",
+    }
     for kod, post in nya.items():
         if "event" in post:
-            genrer = [
-                "hard rock" if t in ("hårdrock", "hardrock") else t.lstrip("-")
-                for t in taggar[kod]
+            detaljtaggar = [
+                t
+                for t in post["event"].get("genrer", [])
+                if norm(t) in genreord or t.lower() in alias
             ]
+            genrer = unika(
+                [
+                    alias.get(t.lower(), t.lstrip("-"))
+                    for t in taggar[kod] + detaljtaggar
+                ]
+            )
             resultat.append({**post["event"], "genrer": genrer})
     cache.clear()
     cache.update({"version": CACHE_VERSION, "poster": nya})

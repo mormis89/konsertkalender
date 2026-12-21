@@ -38,6 +38,8 @@ def detail(kod=CODE):
 <a href="/se/sv/events/in/malmo"><span itemprop="addressLocality">Malmö</span></a></span>
 <a class="performer" href="/se/sv/events/with/band?string=band">Band</a>
 <a class="performer" href="/se/sv/events/with/support">Support</a>
+<a rel="tag" href="/se/sv/events/tagged/pop">pop</a>
+<a rel="tag" href="/se/sv/events/tagged/huskvarna-folkets-park">Huskvarna Folkets Park</a>
 <footer><span itemprop="addressLocality">Arvika</span></footer>'''
 
 
@@ -53,7 +55,12 @@ class Svar(io.BytesIO):
 class TicksterTest(unittest.TestCase):
     def setUp(self):
         self.cache = {}
-        self.regler = {"fran": DAY, "till": DAY, "lyssnare_min": 80000}
+        self.regler = {
+            "fran": DAY,
+            "till": DAY,
+            "lyssnare_min": 80000,
+            "mjuka_genre_ord": ["folk", "pop"],
+        }
         self.anrop = []
 
     def svar(self, req, **kwargs):
@@ -88,7 +95,7 @@ class TicksterTest(unittest.TestCase):
         e = next(e for e in r if e["kalla_id"] == CODE)
         self.assertEqual(e["stad"], "Malmö")
         self.assertEqual(e["band"], ["Band", "Support"])
-        self.assertEqual(e["genrer"], ["metal", "hard rock"])
+        self.assertEqual(e["genrer"], ["metal", "hard rock", "pop"])
         self.assertEqual(len(self.anrop), 6)
         self.anrop.clear()
         self.assertEqual(self.kor()[0], r)
