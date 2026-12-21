@@ -537,5 +537,30 @@
    "v": "Liseberg",
    "u": "https://secure.tickster.com/nunhzba7kfbpcef"
   }
+ },
+ {
+  "källa": "https://www.billetlugen.dk/event/in-flames-european-tour-2027-k-b-hallen-22033769/",
+  "rader": [
+   [
+    "Trivium & In Flames",
+    "2027-04-27",
+    "Köpenhamn",
+    "K.B. Hallen",
+    "https://www.songkick.com/concerts/43381518-trivium-at-kb-hallen"
+   ],
+   [
+    "In Flames",
+    "2027-04-27",
+    "Frederiksberg",
+    "K.B. Hallen",
+    "https://www.billetlugen.dk/event/in-flames-european-tour-2027-k-b-hallen-22033769/"
+   ]
+  ],
+  "satt": {
+   "a": "In Flames",
+   "c": "Frederiksberg",
+   "v": "K.B. Hallen",
+   "u": "https://www.billetlugen.dk/event/in-flames-european-tour-2027-k-b-hallen-22033769/"
+  }
  }
 ]

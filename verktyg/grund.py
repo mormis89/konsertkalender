@@ -373,3 +373,8 @@ def ar_icke_rock(genre, regler):
         return False
     return any(w in g for w in regler.get("icke_rock_genre_ord", []))
 
+
+def ar_rock(genre, regler):
+    """True om bandets egen genre innehåller ett tydligt rock-/metalord ("Post-grunge / Hårdrock", "Folkmetal")."""
+    g = (genre or "").lower()
+    return any(w in g for w in regler.get("rock_genre_skydd", []))

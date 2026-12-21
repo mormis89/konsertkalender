@@ -1,7 +1,7 @@
 """Sammanslagning av källor, rapport, kandidater och manuella kommandon (lyssnare, lägg-till, hoppa)."""
 import re
 import sys
-from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
+from grund import TRIBUTE_ORD, BAND, HOPPADE, IDAG, KAL, KALLOR, KAND, RAPPORT, REGLER, ar_icke_rock, ar_rock, favoriter, huvudband, las, lyssnare_text, norm, skriv, stad, svdatum, unika
 from kallor import KALLHALSA, spelning_biljett
 from kvalitet import event_id, fixalias, samma_event, ortnyckel, SALUHALLEN
 from bandinfo import band_db, band_lyssnare, spotapi, spotapi_band
@@ -83,7 +83,12 @@ def samma_arena(a, b, ort, lank_a=None, lank_b=None):
             return True
         if x[0] == y[0]:
             return False  # två olika ID:n hos samma säljare kan vara separata föreställningar
-    return not a or not b or norm(a) == norm(b)
+    if not a or not b or norm(a) == norm(b):
+        return True
+    # "Stora salen" är "Kulturens Hus - Stora salen": källorna anger ibland bara salen, ibland lokal och sal.
+    def delar(v):
+        return {norm(d) for d in re.split(r"\s+[-–—]\s+|,\s*", re.sub(r"\s*\(.*?\)", "", v)) if len(norm(d)) >= 4}
+    return norm(a) in delar(b) or norm(b) in delar(a)
 
 
 def sla_ihop(evenemang):
@@ -235,6 +240,7 @@ def cmd_rapport(args):
             and ortnyckel(c["c"], c.get("v")) == ortnyckel(e["stad"], e.get("arena"))
             and samma_arena(c.get("v"), e.get("arena"), e.get("stad"), c.get("u"), e.get("biljett") or e.get("lank"))
             and any(samma_band(b, e["band"][0]) for b in [c["a"]] + re.split(r"\s*,\s*", c.get("s", "")) if b)
+            or samma_event(c.get("u"), e.get("biljett") or e.get("lank")) and samma_band(c["a"], e["band"][0])  # samma biljett, annan ort
             for c in kal_per_dag.get(e["datum"], [])
         ):
             dubbletter += 1
@@ -269,6 +275,10 @@ def cmd_rapport(args):
             continue
         # pop med lite rock (James Blunt, Westlife) bort, om inget hårdare finns med
         hard = any(g in genrer for g in regler["hard_genre_ord"])
+        # Källornas "pop/rock" räcker inte för att stoppa ett band vars egen genre redan är känd som rock.
+        egen = (slå_upp(db, hb) or {}).get("genre") or slå_upp(kal["GN"], hb)
+        if not hard and egen and "tribute" not in genrer and ar_rock(egen, regler):
+            hard = True
         if not hard and (re.search(r"\bpop\b", genrer) or any(g in genrer for g in regler["mjuka_genre_ord"])):
             bort("pop/mjuk genre", e)
             continue

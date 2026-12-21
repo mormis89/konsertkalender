@@ -60,6 +60,8 @@ annat_land = {**ev(101, ["Band"], ["rock"], stad="Malmö"), "kalla": "annan"}
 annan_arena = {**ev(102, ["Band"], ["rock"]), "kalla": "annan"}
 samma_arena = {**samma, "kalla": "annan", "kalla_id": "andra", "band": ["Band", "Support"]}
 kolla(len(rapport.sla_ihop([samma, annat_land])) == 2, "olika städer får inte slås ihop")
+kolla(rapport.samma_arena("Stora salen", "Kulturens Hus - Stora salen", "Luleå") and rapport.samma_arena("Idun", "Idun, Umeå Folkets Hus", "Umeå")
+      and not rapport.samma_arena("Hus A - Stora salen", "Hus B - Stora salen", "Luleå"), "sal och lokal med sal är samma arena")
 kolla(len(rapport.sla_ihop([samma, annan_arena])) == 2, "olika arenor får inte slås ihop")
 dubblett = rapport.sla_ihop([samma, samma_arena])
 kolla(len(dubblett) == 1 and "Support" in dubblett[0]["band"], "samma spelning slås ihop och support behålls")
@@ -104,6 +106,7 @@ kolla(fore == json.dumps(kal_test, sort_keys=True), "Saluhallen: rättningen är
 
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
 band_db = {b: {"lyssnare": n} for b, n in {"Stor Support": 200000, "Liten Rockare": 20000, "Sjunde Bandet": 300000}.items()}
+band_db["Känt Rockband"] = {"lyssnare": 200000, "genre": "Hårdrock"}
 band_db.update({"Angus": {"lyssnare": 297203, "spotify": "namne-id"},
                 "Krogband": {"lyssnare": 200000}, "Fel Namne": {"lyssnare": 150000, "spotify": "fel-id"},
                 "Riktigt Metalband": {"lyssnare": 200000}, "Rätt Namne": {"lyssnare": 150000, "spotify": "match-id"}})
@@ -113,6 +116,8 @@ kallor = {"hamtad": "2026-12-18T05:00", "fel": [], "evenemang": [
     ev(3, ["Rumours of Fleetwood Mac"], ["arts-and-culture", "rock"], stad="Lund"),  # tribute: bort
     ev(4, ["Liten Rockare"], ["rock", "metal"], stad="Umeå"),                          # känd siffra under 80k, ingen tagg: bort
     ev(5, ["Popstjärna"], ["pop", "rock"], stad="Boden"),                     # pop: bort
+    ev(14, ["Känt Rockband"], ["pop", "rock"], stad="Kalmar"),                # pop/rock i källan men egen genre är hårdrock: med
+    ev(15, ["Känt Rockband"], ["pop", "rock", "tribute"], stad="Växjö"),       # tribute-taggen räddas inte
     ev(6, ["B1", "B2", "B3", "B4", "B5", "B6", "Sjunde Bandet"], ["rock"], stad="Luleå"),  # 7:e bandet kvalificerar
     ev(7, ["Ghost", "Ghost Bath"], ["metal"], stad="Visby"),
     ev(8, ["Svartlistat Stöd", "Angus"], ["rock"]),
@@ -142,8 +147,11 @@ rapport.spotify_lyssnare_kandidat = lambda db, b, e: None  # inga nätanrop
 samla = rapport.cmd_rapport(["--samla"])
 kolla("Angus" not in samla and "Fel Namne" not in samla, "uteslutna/mismatchade band får inte schemaläggas för lyssnaruppslag")
 rapport.cmd_rapport([])
+kolla(grund.ar_rock("Post-grunge / Hårdrock", grund.las(grund.REGLER)) and not grund.ar_rock("Synthpop", grund.las(grund.REGLER)),
+      "ar_rock: egen genre")
 kand = {c["band"][0]: c for c in json.load(open(rapport.KAND, encoding="utf-8"))}
 kolla("Okänd Head" in kand, "stödband på 200k ska kvalificera evenemanget")
+kolla("Popstjärna" not in kand and kand.get("Känt Rockband", {}).get("stad") == "Kalmar", "egen rockgenre går före källans pop-tagg")
 c = kand.get("Okänd Head") or {}
 kolla(c.get("lyssnare") is None and c.get("kval_lyssnare") == 200000 and c.get("kval_band") == "Stor Support",
       f"huvudbandets eget tal får inte ersättas av stödbandets: {c.get('lyssnare')}, {c.get('kval_lyssnare')}")
