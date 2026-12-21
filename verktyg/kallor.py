@@ -603,9 +603,60 @@ def geokoda_stader(kal, max_antal=25):
         skriv(KAL, fil)
 
 
+ARENAKOORD = os.path.join(DATA, "arenakoordinater.json")  # handrättade platser, går före sökningarna
+ARENAFORSOK = os.path.join(DATA, "arena_forsok.json")  # "arena|ort" -> datum då en arena utan träff senast prövades
+OMPROVA_DAGAR = 30  # arenor utan träff prövas om först efter så här många dagar
+OMPROVA_PER_KORNING = 10
+
+
+def _las_fil(sokvag):
+    try:
+        with open(sokvag, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def arenarattningar():
+    """Handrättade koordinater: {"arenor": {"arena|ort": [lat, lon]}, "festivaler": {"namn": [lat, lon]}}."""
+    d = _las_fil(ARENAKOORD)
+    def giltig(v):
+        return isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
+    return ({k: [round(v[0], 4), round(v[1], 4)] for k, v in (d.get("arenor") or {}).items() if giltig(v)},
+            {k: [round(v[0], 4), round(v[1], 4)] for k, v in (d.get("festivaler") or {}).items() if giltig(v)})
+
+
+def tillampa_rattningar(kal):
+    """Lägger handrättade koordinater över VP (arenor) och FC (festivaler) i minnet inför bygget."""
+    arenor, fest = arenarattningar()
+    kal.setdefault("VP", {}).update(arenor)
+    for namn, pos in fest.items():
+        if any(f["n"] == namn for f in kal.get("F", [])):
+            kal.setdefault("FC", {})[namn] = [pos]
+
+
+def _inom(pos, mitt, km=40):
+    lat, lon = pos
+    return not mitt or math.hypot((lat - mitt[0]) * 111, (lon - mitt[1]) * 111 * math.cos(math.radians(lat))) <= km
+
+
+def _photon(arena, stad, mitt):
+    """Reservsökning via Photon (komoot.io, OpenStreetMap-data), med ortens koordinater som tyngdpunkt."""
+    extra = {"lat": mitt[0], "lon": mitt[1]} if mitt else {}
+    q = urllib.parse.urlencode(dict(extra, q=f"{arena} {stad}", limit=3))
+    svar = hamta_json(f"https://photon.komoot.io/api/?{q}", forsok=1)
+    time.sleep(1.1)
+    for f in (svar or {}).get("features") or []:
+        lon, lat = f["geometry"]["coordinates"][:2]
+        if _inom((lat, lon), mitt):
+            return [round(lat, 4), round(lon, 4)]
+    return None
+
+
 def _arena_pos(arena, stad, kod, mitt):
     """Första försöket: "arena, ort". Andra: bara arenans namn inom ca 0,3 grader från orten (ortsnamn skiljer
-    sig ofta mellan svenska och OpenStreetMap, till exempel Köpenhamn/København)."""
+    sig ofta mellan svenska och OpenStreetMap, till exempel Köpenhamn/København). Sist Photon som reserv."""
     sok = [{"q": f"{arena}, {stad}"}]
     if mitt:
         d = 0.3
@@ -617,34 +668,53 @@ def _arena_pos(arena, stad, kod, mitt):
         time.sleep(1.1)
         if svar:
             lat, lon = float(svar[0]["lat"]), float(svar[0]["lon"])
-            if not mitt or math.hypot((lat - mitt[0]) * 111, (lon - mitt[1]) * 111 * math.cos(math.radians(lat))) <= 40:
+            if _inom((lat, lon), mitt):
                 return [round(lat, 4), round(lon, 4)]
-    return None
+    try:
+        return _photon(arena, stad, mitt)
+    except Exception:  # noqa: BLE001
+        return None  # reserven får inte stoppa körningen
 
 
 def geokoda_arenor(kal, max_antal=40, igen=False):
-    """Koordinater (VP, nyckel "arena|ort") per arena via OpenStreetMap (Nominatim), så att kartan kan skilja
-    spelningar på olika arenor i samma stad. Träffen måste ligga högst 40 km från ortens koordinater (CO),
-    annars sparas null och arenan placeras på orten. Högst en fråga per sekund enligt Nominatims regler.
-    igen=True prövar även arenor som tidigare fått null."""
+    """Koordinater (VP, nyckel "arena|ort") per arena via OpenStreetMap (Nominatim, Photon som reserv), så att
+    kartan kan skilja spelningar på olika arenor i samma stad. Träffen måste ligga högst 40 km från ortens
+    koordinater (CO), annars sparas null och arenan placeras på orten. Högst en fråga per sekund.
+    Nya arenor först; arenor utan träff prövas om (högst 10 per körning) efter 30 dagar, datum i arena_forsok.json.
+    Handrättade platser i arenakoordinater.json hoppas över. igen=True prövar alla arenor med null."""
     fil = las(KAL)
     vp = fil.setdefault("VP", {})
-    saknas = sorted({(c["v"], c["c"], c["co"]) for c in fil["C"]
-                     if c.get("v") and (f"{c['v']}|{c['c']}" not in vp or (igen and not vp[f"{c['v']}|{c['c']}"]))
-                     and not re.search(r"flera|se orten|från |tba", c["c"] + c["v"], re.I)})
-    nya = 0
-    for arena, stad, land in saknas[:max_antal]:
+    rattade, _ = arenarattningar()
+    forsok = _las_fil(ARENAFORSOK)
+    gransdatum = (IDAG - dt.timedelta(days=OMPROVA_DAGAR)).isoformat()
+    alla = sorted({(c["v"], c["c"], c["co"]) for c in fil["C"]
+                   if c.get("v") and not re.search(r"flera|se orten|från |tba", c["c"] + c["v"], re.I)})
+    nya = [t for t in alla if f"{t[0]}|{t[1]}" not in vp and f"{t[0]}|{t[1]}" not in rattade]
+    gamla = [t for t in alla if f"{t[0]}|{t[1]}" in vp and not vp[f"{t[0]}|{t[1]}"]
+             and f"{t[0]}|{t[1]}" not in rattade
+             and (igen or forsok.get(f"{t[0]}|{t[1]}", "") <= gransdatum)]
+    gamla.sort(key=lambda t: forsok.get(f"{t[0]}|{t[1]}", ""))
+    kol = nya[:max_antal] + gamla[:max_antal if igen else OMPROVA_PER_KORNING]
+    behandlade = 0
+    for arena, stad, land in kol:
+        nyckel = f"{arena}|{stad}"
         kod = next((k.lower() for k, v in ISOLAND.items() if v == land), "")
         try:
             pos = _arena_pos(arena, stad, kod, fil["CO"].get(stad))
         except Exception:  # noqa: BLE001
             time.sleep(1.1)
             continue  # nätfel: försök igen nästa körning
-        vp[f"{arena}|{stad}"] = pos
-        nya += 1
-    if nya:
-        print(f"Arenakoordinater: {nya} behandlade ({sum(1 for v in vp.values() if v)} med träff av {len(vp)})")
+        if pos or nyckel not in vp or not vp[nyckel]:
+            vp[nyckel] = pos
+        if pos:
+            forsok.pop(nyckel, None)
+        else:
+            forsok[nyckel] = IDAG.isoformat()
+        behandlade += 1
+    if behandlade:
+        print(f"Arenakoordinater: {behandlade} behandlade ({sum(1 for v in vp.values() if v)} med träff av {len(vp)})")
         skriv(KAL, fil)
+        skriv(ARENAFORSOK, dict(sorted(forsok.items())))
     kal["VP"] = fil["VP"]
 
 

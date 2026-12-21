@@ -1,0 +1,5 @@
+{
+ "_info": "Handrättade koordinater som går före OpenStreetMap-sökningarna. arenor: nyckel 'arena|ort' -> [lat, lon]. festivaler: festivalens namn -> [lat, lon]. Lägg bara till platser med källa.",
+ "arenor": {},
+ "festivaler": {}
+}
