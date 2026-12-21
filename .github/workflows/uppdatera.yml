@@ -79,6 +79,7 @@ jobs:
         env:
           BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
           BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
+          TICKSTER_API_KEY: ${{ secrets.TICKSTER_API_KEY }}
         run: python3 verktyg/konsert.py hamta
       - name: Beräkna kandidatband en gång för alla SpotAPI-delar
         if: steps.konsertdata.outcome == 'success'
