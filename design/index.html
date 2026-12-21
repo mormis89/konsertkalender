@@ -297,6 +297,35 @@
       const data=JSON.parse(localStorage.getItem(libraryKey)||'[]');
       if(Array.isArray(data))library=data.slice(0,100).map(cleanRecipe).filter(Boolean);
     }catch{}
+    // Egna designer lagras efter inbyggda varianter. Flytta sparade
+    // index när nya inbyggda förslag läggs till, och behåll en reservkopia.
+    function migrateBuiltinIndices(marker,from,add){
+      try{
+        if(localStorage.getItem(marker))return;
+        const keys=['riffstudio.feedback.v2','riffstudio.drafts.v1','riffstudio.builder.v1'];
+        const backup={};
+        for(const key of keys)backup[key]=localStorage.getItem(key);
+        localStorage.setItem(marker+'.backup',JSON.stringify(backup));
+        for(const key of keys){
+          if(!backup[key])continue;
+          const values=JSON.parse(backup[key]);
+          if(!values||typeof values!=='object'||Array.isArray(values))continue;
+          const moved={};
+          for(const [index,value] of Object.entries(values)){
+            const number=Number(index);
+            moved[Number.isInteger(number)&&number>=from?String(number+add):index]=value;
+          }
+          localStorage.setItem(key,JSON.stringify(moved));
+        }
+        localStorage.setItem(marker,'1');
+      }catch(error){
+        // Utan beständig lagring ska tidigare data inte ersättas.
+        try{const backup=JSON.parse(localStorage.getItem(marker+'.backup')||'null');if(backup)for(const [key,value] of Object.entries(backup)){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}}catch{}
+        console.warn('Kunde inte flytta lokala utkast automatiskt.',error);
+      }
+    }
+    migrateBuiltinIndices('riffstudio.migration.builtin-14-18.v1',14,4);
+    migrateBuiltinIndices('riffstudio.migration.builtin-18-21.v1',18,3);
     for(const recipe of library)installRecipe(recipe);
     function variantKey(index){return index<builtinCount?'concept-'+index:library[index-builtinCount]?.id||'local-'+index;}
     const storageKey = 'riffstudio.feedback.v2';

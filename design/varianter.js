@@ -44,7 +44,71 @@ const concepts = [
 #dt .ld-hero .ld-btn,#dt .ld-hero button.ld-btn{white-space:nowrap}
 }
 `],
-  ["Fokus 4 – Spotify-header", "Helbild som en artistheader: stor, kraftigt vinjetterad, lätt kornig och med lite mer kontrast. Bildbrus och vinjett döljer att bilden är 640 px.", `
+
+  ["Fokus 4 – Konsertbiljetten", "En konsertbiljett med artistbilden i sin helhet och en diskret perforering mellan bild och information.", `
+.ld-hero{background:#20252d}
+.ld-hero .ld-bg{display:none}
+.ld-hero:before{display:none}
+.ld-hero .ld-im{position:absolute;left:auto;right:0;top:0;bottom:0;height:100%;width:42%;max-width:none;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#161a20;-webkit-mask-image:none;mask-image:none;border-left:2px dashed #7e8993}
+.ld-hero>div:not(.ld-dots){width:58%;max-width:58%;padding:1.2rem}
+.ld-hero h2,#dt .ld-hero h2{font-size:clamp(2rem,4vw,3rem);overflow-wrap:anywhere}
+@media(max-width:999px){#land .ld-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+#land .ld-hero .ld-im{position:relative;width:100%;height:220px;border-left:0;border-bottom:2px dashed #7e8993;order:-1}
+#land .ld-hero>div:not(.ld-dots){width:100%;max-width:none;padding:1rem}
+#land .ld-hero h2{font-size:2.5rem}}
+`],
+  ["Fokus 5 – Scenen", "Hela bilden får stå i centrum med samma bild mjukt tonad i bakgrunden och en separat läsbar textyta.", `
+.ld-hero{background:#1b2028}
+.ld-hero .ld-bg{display:block;filter:blur(35px) brightness(.32) saturate(.8)}
+.ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.96) 0%,rgba(18,20,26,.84) 38%,transparent 80%)}
+.ld-hero .ld-im{position:absolute;left:auto;right:2%;top:6%;bottom:6%;height:88%;width:48%;max-width:none;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.7))}
+.ld-hero>div:not(.ld-dots){width:52%;max-width:52%;padding:1.2rem}
+.ld-hero h2,#dt .ld-hero h2{font-size:clamp(2rem,4vw,3rem);overflow-wrap:anywhere}
+@media(max-width:999px){#land .ld-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+#land .ld-hero .ld-im{position:relative;inset:auto;width:100%;height:220px;order:-1}
+#land .ld-hero:before{background:linear-gradient(0deg,rgba(18,20,26,.96),rgba(18,20,26,.24))}
+#land .ld-hero>div:not(.ld-dots){width:100%;max-width:none;padding:1rem}
+#land .ld-hero h2{font-size:2.5rem}}
+`],
+  ["Fokus 6 – Affischen", "En affisch med hel artistbild på mörk yta och stora bokstäver på en separat varm färgyta.", `
+.ld-hero{background:#e8dfcd;color:#252018;border-radius:.35rem}
+.ld-hero .ld-bg{display:none}
+.ld-hero:before{display:none}
+.ld-hero .ld-im{position:absolute;left:0;right:auto;top:0;bottom:0;height:100%;width:43%;max-width:none;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#181b20;-webkit-mask-image:none;mask-image:none}
+.ld-hero>div:not(.ld-dots){width:57%;max-width:57%;margin-left:auto;padding:1rem 1.1rem;border-left:4px solid var(--ac)}
+.ld-hero h2,#dt .ld-hero h2{color:#252018;font-size:clamp(2rem,4vw,3.2rem);line-height:.95;overflow-wrap:anywhere}
+.ld-hero p{color:#51473d}.ld-hero .ld-btn.g{color:#252018;background:transparent;border-color:#85786a}
+@media(max-width:999px){#land .ld-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+#land .ld-hero .ld-im{position:relative;inset:auto;width:100%;height:220px;order:-1}
+#land .ld-hero>div:not(.ld-dots){width:100%;max-width:none;margin:0;padding:1rem;border-left:0;border-top:4px solid var(--ac)}
+#land .ld-hero h2{font-size:2.5rem}}
+`],
+  ["Fokus 7 – Upptäck", "Ett större utvalt artistkort med hela bilden och en luftigare startsida med fler spelningar intill.", `
+.ld-hero{background:#242a32;box-shadow:inset 0 0 0 1px #46505c}
+.ld-hero .ld-bg{display:none}
+.ld-hero:before{display:none}
+.ld-hero .ld-im{position:absolute;left:auto;right:1rem;top:1rem;bottom:1rem;width:38%;height:calc(100% - 2rem);max-width:none;aspect-ratio:auto;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#171a1f;border-radius:.65rem;-webkit-mask-image:none;mask-image:none}
+.ld-hero>div:not(.ld-dots){width:60%;max-width:60%;padding:1.2rem}
+.ld-hero h2,#dt .ld-hero h2{font-size:clamp(2rem,4vw,2.7rem);overflow-wrap:anywhere}
+@media(min-width:1000px){
+#dt .ld.nw{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:var(--hh) auto auto auto}
+#dt .ld.nw>.ld-hero{grid-column:1;grid-row:1}
+#dt .ld.nw>.ld-cards.m1{display:grid!important;grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-auto-rows:0;gap:.45rem;overflow:hidden}
+#dt .ld-cards.m1>.ld-cc{margin:0;min-height:0}
+#dt .ld-cards.m1>.ld-cc:nth-child(n+3){display:none}
+#dt .ld-cards.m1 .ld-cc small:last-child{display:none}
+#dt .ld-cards.m1 .ld-ci{height:48%;min-height:0;background-size:contain;background-repeat:no-repeat}
+#dt .ld-sec.m1{display:none!important}
+#dt .ld.nw>.ld-tiles{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;flex-wrap:wrap;border-left:0;border-block:1px solid var(--bd);padding:.5rem 0;margin:.5rem 0}
+#dt .ld.nw>.ld-tiles div{padding:.2rem .7rem;border-top:0}
+#dt .ld.nw>.ld-tiles b{font-size:1.5rem}
+}
+@media(max-width:999px){#land .ld-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:1rem}
+#land .ld-hero .ld-im{position:relative;inset:auto;width:100%;height:210px;order:-1}
+#land .ld-hero>div:not(.ld-dots){width:100%;max-width:none;padding:1rem 0 0}
+#land .ld-hero h2{font-size:2.5rem}}
+`],
+  ["Fokus 8 – Spotify-header", "Helbild som en artistheader: stor, kraftigt vinjetterad, lätt kornig och med lite mer kontrast. Bildbrus och vinjett döljer att bilden är 640 px.", `
 @media(min-width:1000px){
 #dt .ld-hero .ld-bg{display:none}
 #dt .ld-hero{background:#12141a}
@@ -54,7 +118,7 @@ const concepts = [
 #dt .ld-hero>div{z-index:3}
 }
 `],
-  ["Fokus 5 – Dice-kort", "Bilden fyller kortets övre del och tonas lodrätt in i infokortet under. Fade i samma färg som kortet, så ingen kant syns.", `
+  ["Fokus 9 – Dice-kort", "Bilden fyller kortets övre del och tonas lodrätt in i infokortet under. Fade i samma färg som kortet, så ingen kant syns.", `
 @media(min-width:1000px){
 #dt .ld-hero{background:#171a20;align-items:flex-end}
 #dt .ld-hero .ld-bg{display:none}
@@ -64,7 +128,7 @@ const concepts = [
 #dt .ld-hero h2{font-size:2.3rem!important}
 }
 `],
-  ["Fokus 6 – Fade + kvalitetsfilter", "Som Fade vänster (bild i rätt proportion) men med lätt skärpa, kontrast och korn för att dölja låg upplösning.", `
+  ["Fokus 10 – Fade + kvalitetsfilter", "Som Fade vänster (bild i rätt proportion) men med lätt skärpa, kontrast och korn för att dölja låg upplösning.", `
 @media(min-width:1000px){
 #dt .ld-hero .ld-bg{filter:blur(36px) brightness(.32) saturate(1.2)}
 #dt .ld-hero .ld-im{left:auto;right:0;top:0;bottom:0;height:100%;width:auto;aspect-ratio:var(--r,1);max-width:60%;background-size:contain;background-position:right center;background-repeat:no-repeat;filter:contrast(1.08) saturate(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
@@ -74,4 +138,13 @@ const concepts = [
 }
 `],
 ];
-for (const [name, description, css] of concepts) variants.push([name, css, description]);
+const focusReadable = `
+@media(min-width:1000px){
+#dt .ld-hero>div:not(.ld-dots){align-self:center;padding:.7rem}
+#dt .ld-hero h2{font-size:clamp(1.45rem,3vw,2rem)!important;line-height:1;margin:.25rem 0;overflow-wrap:anywhere}
+#dt .ld-hero p{font-size:.75rem;line-height:1.2;margin:.1rem 0}
+#dt .ld-hero p:last-of-type{margin-bottom:.4rem}
+#dt .ld-hero .ld-lab{font-size:.58rem;padding:.15rem .35rem}
+#dt .ld-hero .ld-btn{font-size:.72rem;padding:.35rem .55rem}
+}`;
+for (const [index, [name, description, css]] of concepts.entries()) variants.push([name, css+(/^Fokus [4-7] /.test(name)?focusReadable:''), description]);
