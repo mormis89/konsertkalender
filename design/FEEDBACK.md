@@ -31,3 +31,4 @@
 - 2026-12-21 (Tim): fokusförslagen 11–18 rensades; ingen blev bra (för mycket kapas, eller hård kant mot infokortet). Riktning: bilden i rätt storlek med snygg fade in i infokortet. Nya 11–13 (Fade vänster, Fade runt om, Infokort) använder bildens proportion via --r (sätts av sajt-app.js).
 - 2026-12-21 (Tim): fyra ytterligare fokusförslag ska läggas in utan att
   ersätta de befintliga. Hela artistbilder ska visas och beskärning undvikas.
+- 2026-12-21: Spotify ger som mest 640 px för artistbilder (i.scdn.co ab6761610000e5eb); Deezer ger 1000 px (picture_xl) gratis men kan vara en annan bild/felmatchning. Claudes studiovarianter 8–10 (index 18–20): Spotify-header (vinjett + korn), Dice-kort (lodrät fade in i kortet), Fade + kvalitetsfilter. Nr 8 och 9 beskär bilden medvetet; 10 visar den hel. Sparade lokala index flyttas av en andra migrering (builtin-18-21).
