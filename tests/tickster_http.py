@@ -244,7 +244,7 @@ def detaljprov():
             raise SystemExit("Stopp – robots.txt")
         time.sleep(max(2, robot.crawl_delay(UA) or 0))
         sida = hamta(url, "text/html")
-        for svar in re.findall(r'<script[^>]+type=["']application/ld\+json["'][^>]*>(.*?)</script>', sida, re.S|re.I):
+        for svar in re.findall(r"""<script[^>]+type=["']application/ld\+json["'][^>]*>(.*?)</script>""", sida, re.S|re.I):
             try:
                 j = json.loads(svar)
                 print("JSONLD", str(j)[:2000])
