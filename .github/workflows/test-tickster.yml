@@ -1,0 +1,17 @@
+name: Tickster – HTTP-test utan API-nyckel
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [codex/tickster-http-prov]
+permissions:
+  contents: read
+concurrency: tickster-http-prov
+jobs:
+  prov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -u tests/tickster_http.py
