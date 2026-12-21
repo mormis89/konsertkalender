@@ -108,6 +108,35 @@ const concepts = [
 #land .ld-hero>div:not(.ld-dots){width:100%;max-width:none;padding:1rem 0 0}
 #land .ld-hero h2{font-size:2.5rem}}
 `],
+  ["Fokus 8 – Spotify-header", "Helbild som en artistheader: stor, kraftigt vinjetterad, lätt kornig och med lite mer kontrast. Bildbrus och vinjett döljer att bilden är 640 px.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero{background:#12141a}
+#dt .ld-hero .ld-im{left:0;right:0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 18%;filter:contrast(1.1) saturate(1.12);-webkit-mask-image:none;mask-image:none}
+#dt .ld-hero:before{background:radial-gradient(120% 90% at 70% 30%,transparent 35%,rgba(10,12,16,.7)),linear-gradient(0deg,rgba(10,12,16,.92),transparent 62%);z-index:2}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{z-index:3}
+}
+`],
+  ["Fokus 9 – Dice-kort", "Bilden fyller kortets övre del och tonas lodrätt in i infokortet under. Fade i samma färg som kortet, så ingen kant syns.", `
+@media(min-width:1000px){
+#dt .ld-hero{background:#171a20;align-items:flex-end}
+#dt .ld-hero .ld-bg{display:none}
+#dt .ld-hero .ld-im{left:0;right:0;top:0;bottom:36%;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 20%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+#dt .ld-hero:before{display:none}
+#dt .ld-hero>div{max-width:100%;width:100%;padding-top:.2rem}
+#dt .ld-hero h2{font-size:2.3rem!important}
+}
+`],
+  ["Fokus 10 – Fade + kvalitetsfilter", "Som Fade vänster (bild i rätt proportion) men med lätt skärpa, kontrast och korn för att dölja låg upplösning.", `
+@media(min-width:1000px){
+#dt .ld-hero .ld-bg{filter:blur(36px) brightness(.32) saturate(1.2)}
+#dt .ld-hero .ld-im{left:auto;right:0;top:0;bottom:0;height:100%;width:auto;aspect-ratio:var(--r,1);max-width:60%;background-size:contain;background-position:right center;background-repeat:no-repeat;filter:contrast(1.08) saturate(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+#dt .ld-hero:before{background:linear-gradient(90deg,rgba(18,20,26,.75),transparent 62%)}
+#dt .ld-hero:after{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+#dt .ld-hero>div{max-width:56%;z-index:3}
+}
+`],
 ];
 const focusReadable = `
 @media(min-width:1000px){
@@ -118,4 +147,4 @@ const focusReadable = `
 #dt .ld-hero .ld-lab{font-size:.58rem;padding:.15rem .35rem}
 #dt .ld-hero .ld-btn{font-size:.72rem;padding:.35rem .55rem}
 }`;
-for (const [index, [name, description, css]] of concepts.entries()) variants.push([name, css+(index>=3?focusReadable:''), description]);
+for (const [index, [name, description, css]] of concepts.entries()) variants.push([name, css+(/^Fokus [4-7] /.test(name)?focusReadable:''), description]);
