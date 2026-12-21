@@ -263,8 +263,16 @@ def integrationsprov():
     print("KALENDER_OFORANDRAD", len(las(KAL)["C"]))
 
 
+
+def taggprov():
+    robot, forbud = regler(hamta(HOST + "/robots.txt", "text/plain"))
+    for url in ['https://www.tickster.com/se/sv/events/51fmrgky70c8nvh/2027-05-27/quicksand', 'https://www.tickster.com/se/sv/events/apkgh95kau68rme/2027-05-01/e-type', 'https://www.tickster.com/se/sv/events/d701pj68t72mg5j/2027-03-18/kalandra-18-3', 'https://www.tickster.com/se/sv/events/gvf0jcm4549c66m/2027-09-04/e-type']:
+        if not robot.can_fetch(UA, url) or any(m.match(url[len(HOST):]) for m in forbud):
+            raise SystemExit("Stopp – robots.txt")
+        time.sleep(max(2, robot.crawl_delay(UA) or 0))
+        sida = hamta(url, "text/html")
+        for rad in sida.splitlines():
+            if "/events/tagged/" in rad:
+                print("DETALJTAGG", rad.strip()[:300])
 if __name__ == "__main__":
-    if "--alla-taggar" in sys.argv or "--jamfor" in sys.argv:
-        main("--alla-taggar" in sys.argv)
-    else:
-        integrationsprov()
+    taggprov()
