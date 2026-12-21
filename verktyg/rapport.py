@@ -147,7 +147,9 @@ def ar_tribute(e):
     tagg = {g.lower() for g in e.get("genrer") or []}
     return (bool(tagg & {"arts-and-culture", "tribute"})
             or bool(TRIBUTE_ORD.search(f"{e['namn']} {e['band'][0]}"))
-            or bool(re.search(r"\bkrogshow(?:en|er|erna)?\b", e["namn"], re.I)))
+            or bool(re.search(r"\bkrogshow(?:en|er|erna)?\b", e["namn"], re.I))
+            # "Celebrating Meat Loaf" är en hyllning, men "Celebrating 30 years" är bandets egen turné
+            or bool(re.search(r"\bcelebrat(?:ing|ion of)\s+(?:the (?:music|songs) of\s+)?" + re.escape(e["band"][0]), e["namn"], re.I)))
 
 
 def spotify_id_konflikt(db, band, sid):
