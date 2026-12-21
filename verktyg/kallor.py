@@ -778,6 +778,30 @@ def hamta_nortic(_regler):
     return ut
 
 
+TICKSTER_LISTCACHE = os.path.join(DATA, "tickster_listcache.json")
+
+
+def hamta_tickster(regler):
+    from grund import BAND
+    from tickster import hamta_tickster as hamta
+
+    try:
+        cache = las(TICKSTER_LISTCACHE, {}) or {}
+    except (OSError, ValueError):
+        cache = {}
+    if not isinstance(cache, dict):
+        cache = {}
+    ut, antal, fel = hamta(regler, cache, las(KAL), las(BAND, {}) or {})
+    skriv(TICKSTER_LISTCACHE, cache)
+    getattr(_kallresultat, "ln_sett", LN_SETT)["tickster.com"] = antal
+    if fel:
+        varning = f"Tickster: {len(fel)} detaljfel (första: {fel[0]})"
+        print(f"VARNING {varning}", file=sys.stderr)
+        if hasattr(_kallresultat, "varningar"):
+            _kallresultat.varningar.append(varning)
+    return ut
+
+
 def kallor_att_hamta(regler, metalgigs_cache=None):
     """(namn, funktion) för varje källa. Live Nation SE och DK hämtas var för sig,
     så att ett fel på den ena inte tar bort den andra."""
@@ -790,6 +814,8 @@ def kallor_att_hamta(regler, metalgigs_cache=None):
           for d in doman]
     if regler.get("nortic", False):
         ut.append(("Nortic", hamta_nortic))
+    if regler.get("tickster", True) and "Sverige" in regler.get("lander", ["Sverige"]):
+        ut.append(("Tickster SE", hamta_tickster))
     return ut + [("spelning.se", hamta_spelning), ("VEGA", hamta_vega), ("Kafé de luxe", hamta_kafedeluxe),
                  ("All Things Live", hamta_allthingslive), ("metalgigs.se", lambda r: hamta_metalgigs(r, metalgigs_cache)),
                  ("Billetto SE", lambda r: hamta_billetto(r, ("billetto.se",)))]
@@ -840,7 +866,7 @@ def cmd_hamta(_args):
         if r is None:
             antal[namn] = None
             continue
-        antal[namn] = len(r)
+        antal[namn] = LN_SETT.get("tickster.com", 0) if namn == "Tickster SE" else len(r)
         if namn in FEST_ENDAST_NAMN:  # ger bara festivaler: räkna lästa evenemang, 0 festivaler är normalt
             antal[namn] = LN_SETT.get(FEST_ENDAST_NAMN[namn], 0)
             print(f"{namn}: {antal[namn]} lästa, {len(r)} sparade")
@@ -848,7 +874,7 @@ def cmd_hamta(_args):
                 fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
             continue
         print(f"{namn}: {len(r)} evenemang")
-        if not r:
+        if not antal[namn]:
             fel.append(f"{namn}: 0 evenemang (har sidan ändrats?)")
         alla += r
     print(f"Festivaler från spelning.se: {len(festivaler_spelning)}")
