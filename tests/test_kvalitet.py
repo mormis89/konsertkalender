@@ -73,5 +73,26 @@ class Kvalitet(unittest.TestCase):
         self.assertEqual(k["VP"][K.SALUHALLEN + "|Malmö"], [55.6112, 13.0019])
         self.assertEqual(k["VP"]["Saluhallen|Lund"], [55.7017, 13.1946])
 
+    def test_salsuffix_slas_ihop(self):
+        k = {"C": [rad(ort="Köpenhamn", arena="Pumpehuset", url="https://example.com/a"),
+                   rad(ort="Köpenhamn", arena="Pumpehuset - Kransalen", url="https://example.com/b", s="Support")],
+             "CO": {}, "VP": {}}
+        self.assertEqual(K.rensa_kalender(k), 1)
+        self.assertEqual(k["C"][0]["v"], "Pumpehuset - Kransalen")
+        self.assertEqual(k["C"][0]["s"], "Support")
+
+    def test_salsuffix_olika_event_eller_datum_slas_inte_ihop(self):
+        a = rad(ort="Köpenhamn", arena="Pumpehuset", url="https://secure.tickster.com/abcdef123456")
+        b = rad(ort="Köpenhamn", arena="Pumpehuset - Kransalen", url="https://secure.tickster.com/zzzzzz999999")
+        k = {"C": [a, b], "CO": {}, "VP": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)  # två shows enligt källan
+        k = {"C": [a, rad(ort="Köpenhamn", arena="Pumpehuset - Kransalen", datum="2027-01-02", url="https://example.com/c")],
+             "CO": {}, "VP": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)
+        k = {"C": [rad(arena="Stage - A", url="https://example.com/a"), rad(arena="Stage - B", url="https://example.com/b")],
+             "CO": {}, "VP": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)  # två olika salar utan suffix på någon
+
+
 if __name__ == "__main__":
     unittest.main()

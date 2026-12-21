@@ -125,6 +125,36 @@ def _merge(a, b, vp):
     return c
 
 
+def lokalbas(v):
+    """Lokalnamn utan sal-/scensuffix: 'Pumpehuset - Kransalen' -> 'pumpehuset'."""
+    return norm(re.split(r"\s+[-–—]\s+|,\s*", (v or "").strip(), maxsplit=1)[0])
+
+
+def samma_lokal_med_sal(a, b):
+    """Samma lokal när bara ena raden har ett sal-/scensuffix (efter ' - ' eller ','). Kräver minst 5 tecken."""
+    x, y = a.get("v") or "", b.get("v") or ""
+    bx, by = lokalbas(x), lokalbas(y)
+    return len(bx) >= 5 and bx == by and (norm(x) == bx or norm(y) == by)
+
+
+def slå_ihop_salsuffix(ut, vp):
+    """Samma artist, datum och ort på samma lokal där bara salen skiljer. Två olika event-ID:n
+    (källan anger två shows) slås aldrig ihop."""
+    ut2, index = [], {}
+    for c in ut:
+        nyckel = (norm(c["a"]), c["i"], norm(c.get("co")), ortnyckel(c["c"], c.get("v")))
+        for j in index.get(nyckel, ()):
+            g = ut2[j]
+            e1, e2 = event_id(g.get("u")), event_id(c.get("u"))
+            if samma_lokal_med_sal(g, c) and (not e1 or not e2 or e1 == e2):
+                ut2[j] = _merge(g, c, vp)
+                break
+        else:
+            index.setdefault(nyckel, []).append(len(ut2))
+            ut2.append(c)
+    return ut2
+
+
 def rensa_kalender(kal):
     """En linjär genomgång, utan nätverk. Endast säkra ID:n eller exakta verifierade rättningar."""
     vp = kal.setdefault("VP", {})
@@ -161,6 +191,8 @@ def rensa_kalender(kal):
             if nyckel is not None:
                 grupper[nyckel] = len(ut)
             ut.append(c)
+
+    ut = slå_ihop_salsuffix(ut, vp)
 
     # Korrekt lokalförälder för namngivna rum. Återanvänd verifierade befintliga punkter.
     for barn, foralder in (
