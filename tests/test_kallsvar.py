@@ -206,7 +206,7 @@ class Kallsvar(unittest.TestCase):
                 '<span class="annan">Inte ett band</span>')
         with patch.object(kallor, "festival_hamta_text", return_value=html) as hamta:
             self.assertEqual(kallor.festival_namn_fran_sajt(k), ["Band A", "Band B"])
-            hamta.assert_called_once_with(k["url"])
+            hamta.assert_called_once_with(k["url"], forsok=2, timeout=15)
 
     def test_festival_retry_after(self):
         error = HTTPError("https://example.test", 429, "rate", {"Retry-After": "42"}, None)

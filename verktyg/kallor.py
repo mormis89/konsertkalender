@@ -445,15 +445,15 @@ class _ElementText(HTMLParser):
                 return
 
 
-def festival_hamta_text(url):
+def festival_hamta_text(url, forsok=3, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": FESTIVAL_UA, "Accept": "text/html,application/json",
                                                "Accept-Language": "en,sv;q=0.8"})
-    for n in range(3):
+    for n in range(forsok):
         try:
-            with hamta_url(req, timeout=30) as r:
+            with hamta_url(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "ignore")
         except Exception as e:  # noqa: BLE001
-            if n == 2:
+            if n == forsok - 1:
                 raise NatUttomt(f"{url}: {e}") from e
             if not tillfalligt(e):
                 raise RuntimeError(f"{url}: {e}") from e
@@ -485,7 +485,8 @@ def festival_rensa(namn, kanoniska):
 
 def festival_namn_fran_sajt(k):
     """Lista med bandnamn (råa) för en festivalsajt enligt dess konfiguration i regler.json."""
-    text = festival_hamta_text(k["url"])
+    # Kort tålamod: en festivalsajt som inte svarar ska inte hålla upp hela uppdateringen, den prövas igen i morgon
+    text = festival_hamta_text(k["url"], forsok=2, timeout=15)
     typ = k.get("typ", "element")
     if typ == "wacken":  # öppen JSON-lista med dagens line-up (tidsstämplarna i filen är opålitliga, så ingen årsfiltrering)
         return [a["artist"]["title"] for a in json.loads(text)]
