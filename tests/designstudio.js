@@ -24,6 +24,22 @@ const server = createServer((req,res) => {
     browser = await chromium.launch({args:["--no-sandbox"]});
     const url = "http://127.0.0.1:" + server.address().port;
     const context = await browser.newContext({viewport:{width:1440,height:1000}});
+    const migrationPage=await context.newPage();
+    await migrationPage.goto(url + "/design/");
+    await migrationPage.evaluate(()=>{
+      localStorage.clear();
+      localStorage.setItem("riffstudio.library.v1",JSON.stringify([{id:"11111111-1111-4111-8111-111111111111",name:"Sparad design",base:11,settings:{},builder:{},created:""}]));
+      localStorage.setItem("riffstudio.feedback.v2",JSON.stringify({"14":{comment:"Min feedback"}}));
+      localStorage.setItem("riffstudio.drafts.v1",JSON.stringify({"14":{accent:"#123456"}}));
+      localStorage.setItem("riffstudio.builder.v1",JSON.stringify({"14":{order:"stats"}}));
+    });
+    await migrationPage.reload();
+    await migrationPage.waitForFunction(()=>localStorage.getItem("riffstudio.migration.builtin-14-18.v1")==="1");
+    assert.equal(await migrationPage.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.feedback.v2"))[18].comment),"Min feedback");
+    assert.equal(await migrationPage.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[18].accent),"#123456");
+    assert.equal(await migrationPage.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.builder.v1"))[18].order),"stats");
+    await migrationPage.evaluate(()=>localStorage.clear());
+    await migrationPage.close();
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => {errors.push(e.message);console.error(e.message);});
@@ -41,7 +57,7 @@ const server = createServer((req,res) => {
     assert.equal(await frame.locator("body").evaluate(() => localStorage.getItem("fav")), null);
     await frame.locator("body").evaluate(() => localStorage.setItem("fav","{}"));
     assert.equal(await page.evaluate(() => localStorage.getItem("fav")), '{"designstudio-test":true}');
-    assert.equal(await page.locator("#variant option").count(),4);
+    assert.equal(await page.locator("#variant option").count(),8);
     assert.equal(await page.locator("#variant").inputValue(),"11");
     await page.click("#next");
     assert.equal(await page.locator("#variant").inputValue(),"12");
@@ -71,7 +87,7 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#comment").inputValue(),"Testkommentar");
     assert.equal(await page.getByRole("button",{name:"4 av 5"}).getAttribute("aria-pressed"),"true");
     await page.click("#archive");
-    assert.equal(await page.locator("#variant option").count(),3);
+    assert.equal(await page.locator("#variant option").count(),7);
     await page.selectOption("#filter","archived");
     await page.selectOption("#variant","11");
     await page.click("#restore");
@@ -85,14 +101,14 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#variant").inputValue(),"11");
     if(await page.locator("#feedback-panel").isVisible()) await page.click("#close-feedback");
     await page.selectOption("#filter","all");
-    assert.equal(await page.locator("#variant option").count(),14);
+    assert.equal(await page.locator("#variant option").count(),18);
     for(const mobile of [false,true]) {
       if(mobile) {
         await page.setViewportSize({width:390,height:844});
         await page.selectOption("#size","390");
         await frame.locator("#land .ld-hero").waitFor();
       }
-      for(let i=0;i<14;i++) {
+      for(let i=0;i<18;i++) {
         await page.selectOption("#variant",String(i));
         const style = frame.locator("#designstudio-css");
         const expected = await page.evaluate(i => variants[i][1],i);
@@ -103,6 +119,13 @@ const server = createServer((req,res) => {
         }),expected);
         assert.equal(await frame.locator("html").evaluate(el=>el.scrollWidth<=innerWidth+1),true, "Sidledes scroll variant "+i);
         await frame.locator(mobile?"#land .ld-hero":"#dt .ld-hero").waitFor();
+        if(i>=14){
+          const hero=frame.locator(mobile?"#land .ld-hero":"#dt .ld-hero");
+          assert.equal(await hero.locator('.ld-im').evaluate(el=>getComputedStyle(el).backgroundSize),'contain');
+          const noClipping=await hero.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('h2,.ld-lab,.ld-btn')].every(item=>{const rect=item.getBoundingClientRect();return rect.top>=box.top-1&&rect.bottom<=box.bottom+1&&rect.left>=box.left-1&&rect.right<=box.right+1;});});
+          assert.ok(noClipping,"Text eller knapp utanför fokusytan, variant "+i+" mobil "+mobile);
+        }
+
         if(i===0 || i>=11) {
           const dir=process.env.DESIGN_SCREENSHOTS;
           if(dir) {require("fs").mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,(mobile?"mobil":"dator")+"-"+i+".png")});}
@@ -279,11 +302,11 @@ const server = createServer((req,res) => {
     await page.selectOption("#section-order","stats");
     await page.fill("#save-design-name","Testmix");
     await page.click("#save-design");
-    assert.equal(await page.inputValue("#variant"),"14");
+    assert.equal(await page.inputValue("#variant"),"18");
     assert.match(await page.locator("#variant option:checked").innerText(),/Testmix/);
     await page.reload();
     await frame.locator("#out .r").first().waitFor();
-    assert.equal(await page.inputValue("#variant"),"14");
+    assert.equal(await page.inputValue("#variant"),"18");
     await page.click("#edit-design");
     await page.locator("#builder-section summary").click();
     assert.equal(await page.inputValue("#part-palette"),"12");
@@ -303,7 +326,7 @@ const server = createServer((req,res) => {
     await page.check("#candidate");
     await page.click("#close-feedback");
     await page.selectOption("#filter","candidate");
-    assert.equal(await page.inputValue("#variant"),"14");
+    assert.equal(await page.inputValue("#variant"),"18");
     await page.click("#edit-design");
     await page.locator("#edit-accent").fill("#334455");
     await page.click("#close-editor");
@@ -327,7 +350,7 @@ const server = createServer((req,res) => {
     const bundle=JSON.parse(payload);
     assert.equal(bundle.version,3);
     assert.ok(bundle.library.some(v=>v.name==="Testmix"));
-    assert.ok(bundle.feedback[14].candidate);
+    assert.ok(bundle.feedback[18].candidate);
     assert.equal(bundle.history.length,1);
     // Import i en separat kontext med tom lagring.
     const newContext=await browser.newContext({viewport:{width:1440,height:1000}});
@@ -338,7 +361,7 @@ const server = createServer((req,res) => {
     await fresh.locator("#studio-file").setInputFiles({name:"studio.json",mimeType:"application/json",buffer:payload});
     await fresh.waitForFunction(()=>document.querySelector("#workspace-status").textContent.includes("Import klar"));
     assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.library.v1")).some(v=>v.name==="Testmix")));
-    assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.feedback.v2"))[14].candidate));
+    assert.ok(await fresh.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.feedback.v2"))[18].candidate));
     await newContext.close();
     if(dir) await page.screenshot({path:path.join(dir,"kvalitet-dator.png")});
     await page.setViewportSize({width:390,height:844});
@@ -360,18 +383,18 @@ const server = createServer((req,res) => {
     assert.equal(await page.locator("#variant option:checked").innerText(),"Original – arbetskopia");
     assert.equal(await page.locator("#design-editor").isVisible(),true);
     await page.locator("#edit-accent").fill("#123456");
-    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[15]?.accent==="#123456");
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[19]?.accent==="#123456");
     await page.reload();
     await frame.locator("#out .r").first().waitFor();
-    assert.equal(await page.inputValue("#variant"),"15");
+    assert.equal(await page.inputValue("#variant"),"19");
     await page.click("#edit-design");
     assert.equal(await page.inputValue("#edit-accent"),"#123456");
     await page.click("#reset-edit");
-    await page.waitForFunction(()=>!JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[15]);
+    await page.waitForFunction(()=>!JSON.parse(localStorage.getItem("riffstudio.drafts.v1"))[19]);
     await page.click("#close-editor");
     await page.selectOption("#variant","0");
     assert.equal(await page.locator("#edit-design").innerText(),"Redigera kopia");
     assert.deepEqual(errors,[]);
-    console.log("OK: 14 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
+    console.log("OK: 18 versioner i dator och mobil, feedback, navigering, flikar, isolerad lagring och jämförelse i tre bredder.");
   } finally { if(browser) await browser.close();server.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});
