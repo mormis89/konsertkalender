@@ -321,7 +321,7 @@
   function shareInfo(x) {
     const p = x.i.split("-"),
       nar = x.n ? x.d : +p[2] + " " + K.MOL[+p[1] - 1] + " " + p[0];
-    /* Länken i delningen går till själva spelningen (biljett- eller eventsidan), inte till Rockkalendern */
+    /* Länken i delningen går till själva spelningen (biljett- eller eventsidan), inte till Riffkalendern */
     const dir = location.href
         .split("#")[0]
         .split("?")[0]
@@ -363,6 +363,9 @@
       return;
     }
     SX = x;
+    shareBox(x, s, full, en, mob, bt);
+  }
+  function preview(x, under) {
     const im = K.pic(x);
     $("dpv").innerHTML =
       '<div class="th' +
@@ -376,8 +379,11 @@
       "</div><div><b>" +
       e(K.name(x)) +
       "</b><span>" +
-      e(s.txt.split(" · ").slice(1).join(" · ")) +
+      e(under) +
       "</span></div>";
+  }
+  function shareBox(x, s, full, en, mob, bt) {
+    preview(x, s.txt.split(" · ").slice(1).join(" · "));
     const B = [];
     B.push([
       '<a class="dsb" href="https://wa.me/?text=' + en(full) + '" target="_blank" rel="noopener">',
@@ -421,13 +427,25 @@
         ),
         "Mer",
       ]);
+    popup(
+      "Dela",
+      B,
+      mob
+        ? ""
+        : "Instagram och Messenger på dator har ingen delningslänk. Länken kopieras och appen öppnas, så klistrar du in den i ett meddelande.",
+      bt,
+    );
+  }
+  /* Liten ruta vid knappen, gemensam för Dela och Lägg i kalender */
+  function popup(rubrik, B, not, bt) {
+    const mob = matchMedia("(pointer:coarse)").matches;
+    $("dpn").querySelector("h2").textContent = rubrik;
+    $("dpn").setAttribute("aria-label", rubrik);
     $("dgr").innerHTML = B.map(
       (b) => b[0] + b[1] + "<span>" + b[2] + "</span>" + (b[0][1] == "a" ? "</a>" : "</button>"),
     ).join("");
-    $("dnote").hidden = false;
-    $("dnote").textContent =
-      "Instagram och Messenger på dator har ingen delningslänk. Länken kopieras och appen öppnas, så klistrar du in den i ett meddelande.";
-    if (mob) $("dnote").hidden = true;
+    $("dnote").textContent = not;
+    $("dnote").hidden = !not;
     SY = scrollY;
     const pn = $("dpn");
     $("dsh").hidden = false;
@@ -455,6 +473,108 @@
     const f = pn.querySelector(".dsb");
     if (f && !mob) f.focus({ preventScroll: true });
   }
+  /* Lägg i kalender: heldagshändelse, eftersom källorna sällan anger klockslag */
+  let KAL = null;
+  function calInfo(x) {
+    const dag = (d) => iso(d).replace(/-/g, ""),
+      start = K.dt(x.i);
+    let slut = start;
+    /* Festivaler: "28–29 maj 2027" eller "30 juni–3 juli 2027" */
+    const m = x.n && String(x.d).match(/[–-]\s*(\d+)\s+(\p{L}+)\.?\s+(\d{4})/u);
+    if (m) {
+      const mn = K.MO.indexOf(m[2].slice(0, 3).toLowerCase());
+      const d = new Date(+m[3], mn, +m[1]);
+      if (mn > -1 && d >= start) slut = d;
+    }
+    const efter = new Date(slut.getFullYear(), slut.getMonth(), slut.getDate() + 1),
+      url = K.safe(x.n ? tkBtn(x).u : x.u),
+      text = [];
+    if (!x.n && x.s) text.push("Med " + (Array.isArray(x.s) ? x.s.join(", ") : x.s));
+    if (url != "#") text.push((x.n ? "Biljetter och info: " : "Biljetter: ") + url);
+    return {
+      titel: K.name(x),
+      plats: [x.n ? x.pl : x.v + ", " + x.c, x.co].filter(Boolean).join(", "),
+      text: text.join("\n"),
+      url: url,
+      start: dag(start),
+      slut: dag(efter),
+      isoStart: iso(start),
+      isoSlut: iso(efter),
+    };
+  }
+  function icsFile(x) {
+    const c = calInfo(x),
+      t = (s) => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n"),
+      rader = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Riffkalendern//SV",
+        "BEGIN:VEVENT",
+        "UID:" + slug(x) + "@riffkalendern",
+        "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""),
+        "DTSTART;VALUE=DATE:" + c.start,
+        "DTEND;VALUE=DATE:" + c.slut,
+        "SUMMARY:" + t(c.titel),
+        "LOCATION:" + t(c.plats),
+        "DESCRIPTION:" + t(c.text),
+      ];
+    if (c.url != "#") rader.push("URL:" + c.url);
+    rader.push("END:VEVENT", "END:VCALENDAR");
+    /* Raderna bryts enligt iCalendar-formatet */
+    return rader.map((r) => r.match(/.{1,60}/gu).join("\r\n ")).join("\r\n") + "\r\n";
+  }
+  function calX(slugg, bt) {
+    const x = C.find((y) => slug(y) == slugg) || F.find((y) => slug(y) == slugg);
+    if (!x) return;
+    const c = calInfo(x),
+      en = encodeURIComponent;
+    SX = null;
+    KAL = x;
+    preview(x, (x.n ? x.d : +x.i.slice(8) + " " + K.MOL[+x.i.slice(5, 7) - 1] + " " + x.i.slice(0, 4)) + " · " + c.plats);
+    const link = (u) => '<a class="dsb" href="' + e(u) + '" target="_blank" rel="noopener">';
+    popup(
+      "Lägg i kalender",
+      [
+        [
+          link(
+            "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+              en(c.titel) +
+              "&dates=" +
+              c.start +
+              "/" +
+              c.slut +
+              "&location=" +
+              en(c.plats) +
+              "&details=" +
+              en(c.text),
+          ),
+          SI("#4285f4", IC_KAL),
+          "Google",
+        ],
+        [
+          link(
+            "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&allday=true&subject=" +
+              en(c.titel) +
+              "&startdt=" +
+              c.isoStart +
+              "&enddt=" +
+              c.isoSlut +
+              "&location=" +
+              en(c.plats) +
+              "&body=" +
+              en(c.text),
+          ),
+          SI("#0f6cbd", IC_KAL),
+          "Outlook",
+        ],
+        ['<button class="dsb" id="dics" type="button">', SI("#5a606c", IC_KAL), "Apple (.ics)"],
+      ],
+      "Läggs in som heldag. Apple (.ics) laddar ner en fil som du öppnar i Kalender.",
+      bt,
+    );
+  }
+  const IC_KAL =
+    '<path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zM5 10v9h14v-9z"/>';
   function shutShare() {
     $("dsh").hidden = true;
   }
@@ -465,7 +585,20 @@
       return;
     }
     const b = ev.target.closest(".dsb");
-    if (!b || !SX) return;
+    if (!b) return;
+    if (!SX) {
+      if (b.id == "dics" && KAL) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([icsFile(KAL)], { type: "text/calendar;charset=utf-8" }));
+        a.download = slug(KAL) + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+      setTimeout(shutShare, 300);
+      return;
+    }
     const s = shareInfo(SX),
       full = s.txt + "\n" + s.url;
     if (b.id == "dcp") {
@@ -949,9 +1082,10 @@
   const SGL = (items, v, all) => {
     v = v.trim().toLowerCase();
     if (!v) return all ? items : [];
-    const st = (c) => c.toLowerCase().startsWith(v);
+    const f = K.fold(v),
+      st = (c) => K.fold(c).startsWith(f);
     return items
-      .filter((c) => all ? K.genreMatches(c, v) : c.toLowerCase().includes(v))
+      .filter((c) => all ? K.genreMatches(c, v) : K.fold(c).includes(f))
       .sort((a, b) => st(b) - st(a))
       .slice(0, 8);
   };
@@ -1248,7 +1382,11 @@
           K.safe(y.u) +
           '" target="_blank" rel="noopener">' +
           (so ? "Slutsålt" : "Biljetter") +
-          "</a></div>"
+          '</a><button type="button" class="tdk" data-kal="' +
+          slug(y) +
+          '" title="Lägg i kalender" aria-label="Lägg i kalender">' +
+          IC.cal +
+          "</button></div>"
         );
       }).join("") +
       "</div>"
@@ -1512,6 +1650,7 @@
       '">' +
       IC.share +
       "Dela</button>" +
+      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + "Lägg i kalender</button>") +
       (f
         ? ""
         : '<button class="fv' +
@@ -1530,12 +1669,52 @@
     '<div class="dem">' +
     IC.cal +
     "<b>Välj en spelning</b><span>Klicka på en spelning i listan för att se detaljer, band och biljetter.</span></div>";
+  /* Filtervalen i adressen, så att en vy kan bokmärkas och delas. Nära mig sparas bara i webbläsaren, så att positionen aldrig följer med en delad länk. */
+  const URLK = ["visa", "fav", "q", "land", "stad", "genre", "fran", "till", "ny", "ejslut"];
+  function urlRead() {
+    const p = new URLSearchParams(location.search);
+    if (!URLK.some((k) => p.has(k))) return;
+    const dat = (v) => (/^\d{4}-\d\d-\d\d$/.test(v || "") ? v : "");
+    S.mode = p.get("visa") == "festivaler" ? "f" : "c";
+    S.fav = p.get("fav") == "1";
+    S.q = p.get("q") || "";
+    $("q").value = S.q;
+    S.co = p.get("land") || "";
+    S.ci = p.getAll("stad");
+    S.ge = p.getAll("genre");
+    S.from = dat(p.get("fran"));
+    S.to = dat(p.get("till"));
+    S.ny = p.get("ny") == "1";
+    S.free = p.get("ejslut") == "1";
+  }
+  function urlWrite() {
+    const p = new URLSearchParams(location.search);
+    URLK.forEach((k) => p.delete(k));
+    if (S.mode == "f") p.set("visa", "festivaler");
+    if (S.fav) p.set("fav", "1");
+    if (S.q.trim()) p.set("q", S.q.trim());
+    if (S.co) p.set("land", S.co);
+    S.ci.forEach((v) => p.append("stad", v));
+    S.ge.forEach((v) => p.append("genre", v));
+    if (S.from) p.set("fran", S.from);
+    if (S.to) p.set("till", S.to);
+    if (S.ny) p.set("ny", "1");
+    if (S.free) p.set("ejslut", "1");
+    const s = p.toString();
+    try {
+      history.replaceState(history.state, "", location.pathname + (s ? "?" + s : location.hash));
+    } catch (er) {}
+  }
   function draw() {
+    urlWrite();
     cur = L();
     const tot = cur.reduce((n, x) => n + (x._t ? x._t.length : 1), 0);
     $("cnt").textContent =
       $("act").children.length || $("q").value.trim()
-        ? tot + (S.mode == "f" ? " festivaler" : " konserter") + (S.fav ? " av dina favoriter" : "")
+        ? tot +
+          (S.mode == "f" ? " festivaler" : " konserter") +
+          (S.fav ? " av dina favoriter" : "") +
+          (S.approx && tot ? " med liknande stavning" : "")
         : "";
     drawMap();
     if (!cur.length) {
@@ -1961,7 +2140,8 @@
       favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
       b.innerHTML = STAR + " Favorit";
-    } else if (b.dataset.s != null) shareX(x, b);
+    } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
+    else if (b.dataset.s != null) shareX(x, b);
     else if (b.dataset.all != null) {
       const k = cur.indexOf(x);
       b.parentNode.innerHTML = bands(x, k, b.dataset.open != "1");
@@ -2607,7 +2787,8 @@
       favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
       b.innerHTML = STAR + " Favorit";
-    } else if (b.dataset.s != null) shareX(cur[+b.dataset.s], b);
+    } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
+    else if (b.dataset.s != null) shareX(cur[+b.dataset.s], b);
     else if (b.dataset.all != null) {
       const k = +b.dataset.all;
       b.parentNode.innerHTML = bands(cur[k], k, b.dataset.open != "1");
@@ -2692,6 +2873,7 @@
       if (!left) window.open(a.href, "_blank", "noopener");
     }, 1500);
   });
+  urlRead();
   go();
   openLink();
   addEventListener("hashchange", openLink);
