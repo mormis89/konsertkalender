@@ -1032,14 +1032,40 @@
     "Midsummer Blaze",
     "Monolord",
     "Earth Tongue",
-    "Múr"
+    "Múr",
+    "Haywire",
+    "Pierce The Veil",
+    "Lynyrd Skynyrd",
+    "Amon Amarth",
+    "Kanonenfieber",
+    "Humanity’s Last Breath",
+    "Sublime",
+    "Kansas",
+    "Wind Rose",
+    "Feuerschwanz",
+    "Onslaught",
+    "SPLIT DOGS",
+    "Wyatt E."
    ],
    "nt": "308 band totalt enligt arrangören. Alla namngivna är med (varje band räknas en gång), ett Very Special Guest-pass är ännu hemligt. Samma helg som Graspop.",
    "ds": "Frankrikes största metalfestival, i Clisson sedan 2006.",
    "bad": {
     "Monolord": "2026-12-18",
     "Earth Tongue": "2026-12-18",
-    "Múr": "2026-12-18"
+    "Múr": "2026-12-18",
+    "Haywire": "2026-12-21",
+    "Pierce The Veil": "2026-12-21",
+    "Lynyrd Skynyrd": "2026-12-21",
+    "Amon Amarth": "2026-12-21",
+    "Kanonenfieber": "2026-12-21",
+    "Humanity’s Last Breath": "2026-12-21",
+    "Sublime": "2026-12-21",
+    "Kansas": "2026-12-21",
+    "Wind Rose": "2026-12-21",
+    "Feuerschwanz": "2026-12-21",
+    "Onslaught": "2026-12-21",
+    "SPLIT DOGS": "2026-12-21",
+    "Wyatt E.": "2026-12-21"
    }
   },
   {
@@ -1161,10 +1187,18 @@
     "Vio-lence",
     "Watain",
     "White Lion",
-    "Windwaker"
+    "Windwaker",
+    "Graspop Metal Meeting",
+    "SLASH featuring Myles Kennedy and The Conspirators",
+    "John Garcia (Kyuss, Slo Burn, Unida)"
    ],
    "nt": "Full lista, 110 band, läst direkt från Graspops listsida. 30-årsjubileum. Samma helg som Hellfest.",
-   "ds": "Belgiens stora metalfestival i Dessel, med rötter i 1990-talet."
+   "ds": "Belgiens stora metalfestival i Dessel, med rötter i 1990-talet.",
+   "bad": {
+    "Graspop Metal Meeting": "2026-12-21",
+    "SLASH featuring Myles Kennedy and The Conspirators": "2026-12-21",
+    "John Garcia (Kyuss, Slo Burn, Unida)": "2026-12-21"
+   }
   },
   {
    "n": "Copenhell",
@@ -1301,10 +1335,18 @@
     "Violent Vira",
     "Green Lung",
     "Showing Teeth",
-    "Neckbreakker"
+    "Neckbreakker",
+    "SLASH featuring Myles Kennedy and The Conspirators",
+    "Vreid",
+    "Clutch"
    ],
    "nt": "Fler band annonseras löpande.",
-   "ds": "Stor norsk rock- och metalfestival på Ekebergsletta i Oslo."
+   "ds": "Stor norsk rock- och metalfestival på Ekebergsletta i Oslo.",
+   "bad": {
+    "SLASH featuring Myles Kennedy and The Conspirators": "2026-12-21",
+    "Vreid": "2026-12-21",
+    "Clutch": "2026-12-21"
+   }
   },
   {
    "n": "Impericon Festival",
@@ -2668,6 +2710,16 @@
    "s": "Ensiferum, Angus McSix"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Nationalteatern",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Debaser Strand",
+   "d": "15 jan 2027",
+   "i": "2027-01-15",
+   "u": "https://biljett.debaser.se/8y5lxjfdfcnw5mu"
+  },
+  {
    "a": "The Black Dahlia Murder",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -2728,6 +2780,16 @@
    "i": "2027-01-23",
    "u": "https://secure.tickster.com/txu1ch6ndwp07bg",
    "s": "NORNA"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Slomosa",
+   "co": "Norge",
+   "c": "Trondheim",
+   "v": "Byscenen",
+   "d": "23 jan 2027",
+   "i": "2027-01-23",
+   "u": "https://webshop.byscenen.no/g5b93n5npywrzzt"
   },
   {
    "ad": "2026-12-16",
@@ -2814,6 +2876,16 @@
    "i": "2027-01-30",
    "u": "https://www.ticketmaster.se/event/full-power-stockholm--iron-savior-dragonland-crystal-eyes--insania-biljetter/1119648741",
    "s": "Dragonland, Crystal Eyes, Insania"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Thorbjørn Risager & The Black Tornado",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Nöjesfabriken",
+   "d": "30 jan 2027",
+   "i": "2027-01-30",
+   "u": "https://biljetter.nojesfabriken.se/kn2kl2wrrt7t1l2"
   },
   {
    "a": "Bullet for My Valentine",
@@ -3584,6 +3656,16 @@
    "u": "https://secure.tickster.com/pcx4k2a65ljtu3y"
   },
   {
+   "ad": "2026-12-21",
+   "a": "TX2",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Debaser Strand",
+   "d": "15 feb 2027",
+   "i": "2027-02-15",
+   "u": "https://biljett.debaser.se/ycd48wegj2vb6dc"
+  },
+  {
    "a": "Tarja",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -3946,6 +4028,16 @@
    "s": "This Gift Is A Curse, Jord"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Prince Daddy & The Hyena",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "20 feb 2027",
+   "i": "2027-02-20",
+   "u": "https://secure.tickster.com/xwh6wwyrpxycf5d"
+  },
+  {
    "a": "Whitechapel",
    "s": "Sylosis, 200 Stab Wounds, Tribal Gaze",
    "co": "Danmark",
@@ -4267,6 +4359,28 @@
    "u": "https://secure.tickster.com/6v1bwzyuhuan44e"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Kjell Höglund",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Nefertiti",
+   "d": "27 feb 2027",
+   "i": "2027-02-27",
+   "u": "https://secure.tickster.com/uy0t96f2gnf1m12",
+   "s": "Uje Brandelius"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "The Cassandra Complex",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "27 feb 2027",
+   "i": "2027-02-27",
+   "u": "https://secure.tickster.com/b3wtncp780rv86m",
+   "s": "Clock DVA, Rhys Fulber"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Dead Poet Society",
    "co": "Danmark",
@@ -4276,6 +4390,16 @@
    "i": "2027-02-28",
    "u": "https://www.ticketmaster.dk/event/420083595?language=da-dk&brand=dk_livenation",
    "s": "Tigercub"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Jethro Tull",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Stora salen",
+   "d": "28 feb 2027",
+   "i": "2027-02-28",
+   "u": "https://secure.tickster.com/gym1gkwtlxwpu5f"
   },
   {
    "ad": "2026-12-16",
@@ -4517,6 +4641,37 @@
    "u": "https://www.lippu.fi/artist/saxon/saxon-4273399/"
   },
   {
+   "ad": "2026-12-21",
+   "a": "250kg Kärlek",
+   "co": "Sverige",
+   "c": "Ljusne",
+   "v": "Folkan",
+   "d": "6 mars 2027",
+   "i": "2027-03-06",
+   "u": "https://nortic.se/ticket/event/86014",
+   "s": "100% Uggla"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Black Oak County",
+   "co": "Danmark",
+   "c": "Odense",
+   "v": "Bolbro hallen",
+   "d": "6 mars 2027",
+   "i": "2027-03-06",
+   "u": "https://secure.tickster.com/gzy9b7t7u72beyc"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Dead By April",
+   "co": "Norge",
+   "c": "Trondheim",
+   "v": "Byscenen",
+   "d": "6 mars 2027",
+   "i": "2027-03-06",
+   "u": "https://webshop.byscenen.no/cf19gymz9945rxr"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
@@ -4580,6 +4735,16 @@
    "u": "https://www.spelning.se/konsert/the-chameleons-hus-7-hus-7-10-mars"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Umeå",
+   "v": "Idun",
+   "d": "10 mars 2027",
+   "i": "2027-03-10",
+   "u": "https://secure.tickster.com/45mb5v9g9e2vrnh"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -4611,6 +4776,16 @@
    "u": "https://www.billetlugen.dk/event/22380612/?affiliate=VGA"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Skellefteå",
+   "v": "Stage 1",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://www.ticketmaster.se/event/lars-winnerback-biljetter/1662640227"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -4640,6 +4815,36 @@
    "d": "12 mars 2027",
    "i": "2027-03-12",
    "u": "https://www.billetlugen.dk/event/22005248/?affiliate=VGA"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "The Chameleons",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Babel",
+   "d": "12 mars 2027",
+   "i": "2027-03-12",
+   "u": "https://secure.tickster.com/zrv5bjr6ag9fh85"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Luleå",
+   "v": "Stora salen",
+   "d": "12 mars 2027",
+   "i": "2027-03-12",
+   "u": "https://secure.tickster.com/nah90gpeaj0gn75"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Thorbjørn Risager & The Black Tornado",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Frimis",
+   "d": "12 mars 2027",
+   "i": "2027-03-12",
+   "u": "https://secure.tickster.com/ttkjl6v14vrknpu"
   },
   {
    "a": "Kamelot",
@@ -4730,6 +4935,16 @@
    "d": "18 mars 2027",
    "i": "2027-03-18",
    "u": "https://www.ticketmaster.de/artist/1476564?venueId=21015&subchannel_id=11945&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Kalandra",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "18 mars 2027",
+   "i": "2027-03-18",
+   "u": "https://secure.tickster.com/d701pj68t72mg5j"
   },
   {
    "ad": "2026-12-15",
@@ -5018,6 +5233,17 @@
    "s": "Black Label Society, Testament"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Eivør",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Pustervik",
+   "d": "27 mars 2027",
+   "i": "2027-03-27",
+   "u": "https://secure.tickster.com/hg9v168fybvehta",
+   "s": "Rabbitology"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Mgła",
    "co": "Sverige",
@@ -5225,6 +5451,16 @@
    "u": "https://secure.tickster.com/lr6ucfvbn8rx2jy"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "3 apr 2027",
+   "i": "2027-04-03",
+   "u": "https://secure.tickster.com/g27ln4264rdttgm"
+  },
+  {
    "a": "Rush: Fifty Something",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -5263,6 +5499,16 @@
    "d": "6 apr 2027",
    "i": "2027-04-06",
    "u": "https://secure.tickster.com/exk86ytppjexkzd"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Rush",
+   "co": "Norge",
+   "c": "Oslo",
+   "v": "Unity Arena",
+   "d": "6 apr 2027",
+   "i": "2027-04-06",
+   "u": "https://www.ticketmaster.no/event/1492227638?brand=no_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -5315,6 +5561,16 @@
    "u": "https://biljett.debaser.se/93ra80zavk8k3rn"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Helsingborg",
+   "v": "The Tivoli",
+   "d": "9 apr 2027",
+   "i": "2027-04-09",
+   "u": "https://secure.tickster.com/vgabpaje63gn5lg"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Uniklubi",
    "co": "Finland",
@@ -5353,6 +5609,26 @@
    "d": "10 apr 2027",
    "i": "2027-04-10",
    "u": "https://secure.tickster.com/4nt0n0lhjnpzrmm"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Rush",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Veikkaus Arena",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://www.ticketmaster.fi/event/1810746933"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Adolphson & Falk",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Katalin and all that Jazz",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://secure.tickster.com/80j0kkm8v2zbe83"
   },
   {
    "ad": "2026-12-15",
@@ -5628,6 +5904,17 @@
    "u": "https://www.ticketmaster.de/artist/18794?venueId=36881&brand=de_livenation"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Simple Minds",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Olympiahalle",
+   "d": "20 apr 2027",
+   "i": "2027-04-20",
+   "u": "https://www.ticketmaster.de/artist/2164?venueId=18919&subchannel_id=11911&brand=de_livenation",
+   "s": "Level 42"
+  },
+  {
    "ad": "2026-12-15",
    "a": "DragonForce",
    "co": "Sverige",
@@ -5667,6 +5954,17 @@
    "d": "21 apr 2027",
    "i": "2027-04-21",
    "u": "https://www.ticketmaster.de/artist/18794?venueId=19003&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Simple Minds",
+   "co": "Tyskland",
+   "c": "Berlin",
+   "v": "Uber Arena",
+   "d": "21 apr 2027",
+   "i": "2027-04-21",
+   "u": "https://www.ticketmaster.de/artist/2164?venueId=36365&subchannel_id=11911&brand=de_livenation",
+   "s": "Level 42"
   },
   {
    "a": "Mastodon",
@@ -5741,6 +6039,16 @@
    "u": "https://secure.tickster.com/1bjadfg8myay27z"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Siamese",
+   "co": "Finland",
+   "c": "Tampere",
+   "v": "Tullikamarin Klubi",
+   "d": "24 apr 2027",
+   "i": "2027-04-24",
+   "u": "https://www.tiketti.fi/tapahtuma/122238"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Simple Minds",
    "co": "Sverige",
@@ -5784,6 +6092,17 @@
    "s": "Vola, Paleface Swiss, Trivium"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Simple Minds",
+   "co": "Tyskland",
+   "c": "Hamburg",
+   "v": "Barclays Arena",
+   "d": "27 apr 2027",
+   "i": "2027-04-27",
+   "u": "https://www.ticketmaster.de/artist/2164?venueId=19611&subchannel_id=11911&brand=de_livenation",
+   "s": "Level 42"
+  },
+  {
    "ad": "2026-12-16",
    "a": "U2",
    "co": "Sverige",
@@ -5823,6 +6142,17 @@
    "d": "28 apr 2027",
    "i": "2027-04-28",
    "u": "https://www.billetlugen.dk/event/22233939/?affiliate=VGA "
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Simple Minds",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "LANXESS arena",
+   "d": "28 apr 2027",
+   "i": "2027-04-28",
+   "u": "https://www.ticketmaster.de/artist/2164?venueId=19003&subchannel_id=11911&brand=de_livenation",
+   "s": "Level 42"
   },
   {
    "ad": "2026-12-16",
@@ -6056,6 +6386,16 @@
    "u": "https://www.ticketmaster.no/event/1687772540?brand=no_livenation"
   },
   {
+   "ad": "2026-12-21",
+   "a": "The Brian Jonestown Massacre",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Pustervik",
+   "d": "3 maj 2027",
+   "i": "2027-05-03",
+   "u": "https://secure.tickster.com/ck5crzaymy1jlf4"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Harakiri for the Sky",
    "co": "Sverige",
@@ -6076,6 +6416,17 @@
    "d": "4 maj 2027",
    "i": "2027-05-04",
    "u": "https://billet.unitedtickets.dk/event/shonen-knife-jp-/lille-vega/3747940"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "The Brian Jonestown Massacre",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Fållan",
+   "d": "4 maj 2027",
+   "i": "2027-05-04",
+   "u": "https://www.ticketmaster.se/event/brian-jonestown-massacre-biljetter/94081701",
+   "s": "Errorr"
   },
   {
    "ad": "2026-12-15",
@@ -6195,6 +6546,16 @@
    "u": "https://www.ticketmaster.no/event/953952495?brand=no_livenation"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Windhand",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "DEBASER NOVA",
+   "d": "9 maj 2027",
+   "i": "2027-05-09",
+   "u": "https://biljett.debaser.se/empav2v72avlgfp"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Lambrini Girls",
    "co": "Sverige",
@@ -6267,6 +6628,16 @@
    "d": "14 maj 2027",
    "i": "2027-05-14",
    "u": "https://www.monument031.com/event/sadness-14-5/"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Pustervik",
+   "d": "14 maj 2027",
+   "i": "2027-05-14",
+   "u": "https://secure.tickster.com/kvp6cu7gzu96k7j"
   },
   {
    "ad": "2026-12-16",
@@ -6394,6 +6765,16 @@
    "d": "26 maj 2027",
    "i": "2027-05-26",
    "u": "https://biljett.debaser.se/nz0vh5e51uxufaw"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Quicksand",
+   "co": "Sverige",
+   "c": "Umeå",
+   "v": "Stage Umeå",
+   "d": "27 maj 2027",
+   "i": "2027-05-27",
+   "u": "https://secure.tickster.com/51fmrgky70c8nvh"
   },
   {
    "ad": "2026-12-16",
@@ -6530,6 +6911,16 @@
    "u": "https://biljett.kulturaktiebolaget.se/5ep5njh1tcvxak6"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Love",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "5 juni 2027",
+   "i": "2027-06-05",
+   "u": "https://secure.tickster.com/wkerv76ph3w42a8"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Danmark",
@@ -6632,6 +7023,17 @@
    "u": "https://www.ticketmaster.fi/event/1128261601"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Tyskland",
+   "c": "Köln",
+   "v": "LANXESS arena",
+   "d": "9 juni 2027",
+   "i": "2027-06-09",
+   "u": "https://www.ticketmaster.de/artist/8678?venueId=19003&subchannel_id=11911&brand=de_livenation",
+   "s": "Don Broco, The Props"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Staind",
    "co": "Tyskland",
@@ -6662,6 +7064,28 @@
    "d": "11 juni 2027",
    "i": "2027-06-11",
    "u": "https://shop.dalhalla.se/u7burgbc051zj2d"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Tyskland",
+   "c": "Hannover",
+   "v": "ZAG Arena",
+   "d": "11 juni 2027",
+   "i": "2027-06-11",
+   "u": "https://www.ticketmaster.de/artist/8678?venueId=36881&subchannel_id=11911&brand=de_livenation",
+   "s": "Don Broco, The Props"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Röyksopp",
+   "co": "Norge",
+   "c": "Moss",
+   "v": "Lyse Netter",
+   "d": "11 juni 2027",
+   "i": "2027-06-11",
+   "u": "https://secure.tickster.com/4dty13g5225an0c",
+   "s": "Omar Souleyman"
   },
   {
    "ad": "2026-12-16",
@@ -6759,6 +7183,17 @@
    "s": "Hoobastank"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Tyskland",
+   "c": "Stuttgart",
+   "v": "Hanns Martin Schleyer Halle",
+   "d": "14 juni 2027",
+   "i": "2027-06-14",
+   "u": "https://www.ticketmaster.de/artist/8678?venueId=21765&subchannel_id=11911&brand=de_livenation",
+   "s": "Don Broco, The Props"
+  },
+  {
    "a": "Daughtry",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -6835,6 +7270,17 @@
    "d": "18 juni 2027",
    "i": "2027-06-18",
    "u": "https://www.ticketmaster.de/artist/22932?venueId=19611&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Olympiahalle",
+   "d": "19 juni 2027",
+   "i": "2027-06-19",
+   "u": "https://www.livenation.de/event/nickelback-everything-under-the-sun-tour-münchen-tickets-edp1704142",
+   "s": "Don Broco, The Props"
   },
   {
    "ad": "2026-12-16",
@@ -7061,6 +7507,16 @@
    "s": "Wolf Alice"
   },
   {
+   "ad": "2026-12-21",
+   "a": "ZZ Top",
+   "co": "Sverige",
+   "c": "Jönköping",
+   "v": "Utescenen",
+   "d": "1 juli 2027",
+   "i": "2027-07-01",
+   "u": "https://secure.tickster.com/zv0x9g33538vv90"
+  },
+  {
    "ad": "2026-12-16",
    "a": "D-A-D",
    "co": "Sverige",
@@ -7100,6 +7556,28 @@
    "d": "2 juli 2027",
    "i": "2027-07-02",
    "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697253"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Trädgårdsföreningen",
+   "d": "2 juli 2027",
+   "i": "2027-07-02",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/tradgardsforeningen/3756400",
+   "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "250kg Kärlek",
+   "co": "Sverige",
+   "c": "Björneborg",
+   "v": "Björneborg Folkets Park",
+   "d": "2 juli 2027",
+   "i": "2027-07-02",
+   "u": "https://nortic.se/ticket/event/88845",
+   "s": "Louise Andersson Bodin, 100% Uggla"
   },
   {
    "ad": "2026-12-15",
@@ -7152,6 +7630,39 @@
    "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1699571"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Veikkaus Arena",
+   "d": "7 juli 2027",
+   "i": "2027-07-07",
+   "u": "https://www.ticketmaster.fi/event/1771131528",
+   "s": "Don Broco, The Props"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Nickelback",
+   "co": "Norge",
+   "c": "Oslo",
+   "v": "Unity Arena",
+   "d": "9 juli 2027",
+   "i": "2027-07-09",
+   "u": "https://www.ticketmaster.no/event/23134970?brand=no_livenation",
+   "s": "Don Broco, The Props"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Ystad",
+   "v": "Sandskogens Idrottsplats",
+   "d": "9 juli 2027",
+   "i": "2027-07-09",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/sandskogens-idrottsplats/3756462",
+   "s": "Sahara Hotnights"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Royal Republic",
    "co": "Sverige",
@@ -7170,6 +7681,16 @@
    "i": "2027-07-11",
    "u": "https://www.ticketmaster.se/event/nickelback-everything-under-the-sun-tour-biljetter/343374876",
    "s": "Don Broco"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Meat Loaf",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "11 juli 2027",
+   "i": "2027-07-11",
+   "u": "https://secure.tickster.com/jgapetpmvnpa6v2"
   },
   {
    "a": "Nickelback",
@@ -7192,6 +7713,78 @@
    "s": "Saving Grace, Suzi Dian"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Rättvik",
+   "v": "Dalhalla",
+   "d": "14 juli 2027",
+   "i": "2027-07-14",
+   "u": "https://shop.dalhalla.se/tvhpf9m7n8uvtx6"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Rättvik",
+   "v": "Dalhalla",
+   "d": "15 juli 2027",
+   "i": "2027-07-15",
+   "u": "https://shop.dalhalla.se/1tkuvnk317rgy62"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "16 juli 2027",
+   "i": "2027-07-16",
+   "u": "https://secure.tickster.com/ae29d4fgn5b7yac"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Varberg",
+   "v": "Societetsparken",
+   "d": "16 juli 2027",
+   "i": "2027-07-16",
+   "u": "https://secure.tickster.com/55lxw70ch1k4920"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "17 juli 2027",
+   "i": "2027-07-17",
+   "u": "https://secure.tickster.com/anhh19a1d0vka55"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Visby",
+   "v": "Krusmyntagården",
+   "d": "20 juli 2027",
+   "i": "2027-07-20",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/krusmyntagarden/3756484",
+   "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Varberg",
+   "v": "Södra Fästningshörnan",
+   "d": "23 juli 2027",
+   "i": "2027-07-23",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/sodra-fastningshornan/3756487",
+   "s": "Sahara Hotnights"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -7202,6 +7795,17 @@
    "u": "https://www.ticketmaster.de/artist/2714?venueId=36881&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Borgholm",
+   "v": "Slottsruinen",
+   "d": "24 juli 2027",
+   "i": "2027-07-24",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/slottsruinen/3756493",
+   "s": "Sahara Hotnights"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -7210,6 +7814,17 @@
    "d": "25 juli 2027",
    "i": "2027-07-25",
    "u": "https://www.ticketmaster.de/artist/2714?venueId=19611&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Helsingborg",
+   "v": "Sofiero Slott",
+   "d": "25 juli 2027",
+   "i": "2027-07-25",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/sofiero-slott/3756495",
+   "s": "Sahara Hotnights"
   },
   {
    "ad": "2026-12-16",
@@ -7230,6 +7845,16 @@
    "d": "29 juli 2027",
    "i": "2027-07-29",
    "u": "https://secure.tickster.com/nunhzba7kfbpcef"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Smögen",
+   "v": "Ocean Concert",
+   "d": "29 juli 2027",
+   "i": "2027-07-29",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/ocean-concert/3756497"
   },
   {
    "ad": "2026-12-16",
@@ -7272,6 +7897,17 @@
    "u": "https://secure.tickster.com/hfmteppmhhvhudk"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Lidköping",
+   "v": "Rörstrand Center",
+   "d": "6 aug 2027",
+   "i": "2027-08-06",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/rorstrand-center/3756502",
+   "s": "Sahara Hotnights"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Bryan Adams",
    "co": "Danmark",
@@ -7280,6 +7916,37 @@
    "d": "7 aug 2027",
    "i": "2027-08-07",
    "u": "https://friheden.dk/arrangementer/scenen/bryan-adams"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Västerås",
+   "v": "Lögarängen",
+   "d": "7 aug 2027",
+   "i": "2027-08-07",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/logarangen/3756506",
+   "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Huskvarna",
+   "v": "Utescenen, Huskvarna Folkets Park",
+   "d": "7 aug 2027",
+   "i": "2027-08-07",
+   "u": "https://secure.tickster.com/h60jybb4vjtu880"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Smash Into Pieces",
+   "co": "Sverige",
+   "c": "Linköping",
+   "v": "Skyltenlkpg",
+   "d": "7 aug 2027",
+   "i": "2027-08-07",
+   "u": "https://secure.tickster.com/h7bda12j1tf5rp8"
   },
   {
    "ad": "2026-12-16",
@@ -7312,6 +7979,27 @@
    "u": "https://www.ticketmaster.de/artist/1629?venueId=39707&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Gustavsvik",
+   "d": "13 aug 2027",
+   "i": "2027-08-13",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/gustavsvik/3756518",
+   "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Linköping",
+   "v": "Folkparksteatern Gamla Linköping",
+   "d": "13 aug 2027",
+   "i": "2027-08-13",
+   "u": "https://secure.tickster.com/nk5c6lx83pfh8v7"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Bryan Adams",
    "co": "Tyskland",
@@ -7331,6 +8019,17 @@
    "i": "2027-08-14",
    "u": "https://billetto.se/e/festum-vretensis-biljetter-2104164",
    "s": "Johan Johansson, Ellinor Brolin, Cirkus Prütz, Agnes Matsdotter"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Jönköping",
+   "v": "Folkets Park",
+   "d": "14 aug 2027",
+   "i": "2027-08-14",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/folkets-park/3756520",
+   "s": "Sahara Hotnights"
   },
   {
    "ad": "2026-12-16",
@@ -7398,6 +8097,17 @@
    "s": "Cult Of Luna, Vildhjarta"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Zinkensdamms IP",
+   "d": "27 aug 2027",
+   "i": "2027-08-27",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/zinkensdamm-ip/3756522",
+   "s": "Sahara Hotnights"
+  },
+  {
    "ad": "2026-12-17",
    "a": "Meshuggah",
    "co": "Sverige",
@@ -7407,6 +8117,17 @@
    "i": "2027-08-28",
    "u": "https://shop.dalhalla.se/h26ecl9l1crku75",
    "s": "Cult of Luna, Vildhjarta"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Linköping",
+   "v": "Linköping Arena",
+   "d": "28 aug 2027",
+   "i": "2027-08-28",
+   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/linkoping-arena/3756523",
+   "s": "Sahara Hotnights"
   },
   {
    "ad": "2026-12-16",
@@ -7441,6 +8162,16 @@
    "u": "https://vega.unitedtickets.dk/event/lars-winnerback-se-/store-vega-k-benhavn/3739464"
   },
   {
+   "ad": "2026-12-21",
+   "a": "The Chats",
+   "co": "Finland",
+   "c": "Helsinki",
+   "v": "Tavastia",
+   "d": "9 sep 2027",
+   "i": "2027-09-09",
+   "u": "https://www.tiketti.fi/tapahtuma/121811"
+  },
+  {
    "ad": "2026-12-16",
    "a": "The Chats",
    "co": "Sverige",
@@ -7469,6 +8200,16 @@
    "d": "12 sep 2027",
    "i": "2027-09-12",
    "u": "https://secure.tickster.com/rppgehauypktxlx"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "The Chats",
+   "co": "Norge",
+   "c": "Oslo",
+   "v": "Sentrum Scene",
+   "d": "12 sep 2027",
+   "i": "2027-09-12",
+   "u": "https://www.ticketmaster.no/event/488871979?brand=no_livenation"
   },
   {
    "ad": "2026-12-16",
@@ -7511,6 +8252,16 @@
    "s": "Quireboys, GEMS"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Borås",
+   "v": "Åhaga",
+   "d": "17 sep 2027",
+   "i": "2027-09-17",
+   "u": "https://www.ticketmaster.se/event/smokie-the-legacy-tour-biljetter/1407244708"
+  },
+  {
    "ad": "2026-12-15",
    "a": "The Dead Daisies",
    "co": "Sverige",
@@ -7520,6 +8271,16 @@
    "i": "2027-09-18",
    "u": "https://secure.tickster.com/umxnuwwpwl6huxj",
    "s": "Quireboys, GEMS"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Karlstad CCC",
+   "d": "18 sep 2027",
+   "i": "2027-09-18",
+   "u": "https://www.ticketmaster.se/event/smokie-the-legacy-tour-biljetter/1262426394"
   },
   {
    "ad": "2026-12-15",
@@ -7624,6 +8385,16 @@
    "u": "https://secure.tickster.com/6kzkh1mlerunza0"
   },
   {
+   "ad": "2026-12-21",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Conventum Arena",
+   "d": "9 okt 2027",
+   "i": "2027-10-09",
+   "u": "https://www.ticketmaster.se/event/smokie-the-legacy-tour-biljetter/243790230"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Till Lindemann",
    "co": "Danmark",
@@ -7690,6 +8461,16 @@
    "d": "22 okt 2027",
    "i": "2027-10-22",
    "u": "https://www.axs.com/se/events/1723884/dream-theater-tickets?skin=aviciiarena"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Thorbjørn Risager & The Black Tornado",
+   "co": "Sverige",
+   "c": "Helsingborg",
+   "v": "The Tivoli",
+   "d": "23 okt 2027",
+   "i": "2027-10-23",
+   "u": "https://secure.tickster.com/m33fn844y2ajc2f"
   },
   {
    "a": "Dream Theater",
@@ -7882,6 +8663,26 @@
    "d": "18 nov 2027",
    "i": "2027-11-18",
    "u": "https://www.monument031.com/event/septicflesh-old-mans-child-hellripper-18-11/"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Trollhättan",
+   "v": "Arena Älvhögsborg",
+   "d": "19 nov 2027",
+   "i": "2027-11-19",
+   "u": "https://www.ticketmaster.se/event/smokie-the-legacy-tour-biljetter/1625672035"
+  },
+  {
+   "ad": "2026-12-21",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Skövde",
+   "v": "Arena Skövde",
+   "d": "20 nov 2027",
+   "i": "2027-11-20",
+   "u": "https://www.ticketmaster.se/event/smokie-the-legacy-tour-biljetter/161026084"
   },
   {
    "ad": "2026-12-16",
@@ -8565,7 +9366,24 @@
   "Pendulum": "7MqnCTCAX6SsIYYdJCQj9B",
   "Cyhra": "6tkhw6PSVw7b2M7h5fLBLE",
   "Killswitch Engage & Arch Enemy": "37394IP6uhnjIpsawpMu4l",
-  "Smokie": "5rIqOJspxDq89aBBCUda1X"
+  "Smokie": "5rIqOJspxDq89aBBCUda1X",
+  "Nationalteatern": "3GBq0lnwXpfnLmMndLDZ6U",
+  "Kjell Höglund": "69QSI0DPSaFVzYphVOWiv2",
+  "Uje Brandelius": "3mCDPC9qPRFIo2OLXE7B2F",
+  "The Cassandra Complex": "3NhBwiq1BSgJg7HMJPlwVT",
+  "Clock DVA": "2QjINBUJxGEexdfBUd2k99",
+  "Rhys Fulber": "3aswb2tJV8Qys1Xufxn59P",
+  "Black Oak County": "5W3Q0PiFwL9CCPJ6YDDibK",
+  "Rabbitology": "5FHvHqIRjr9ePQ3B1kwoEO",
+  "Level 42": "0L9xkvBPcEp1nrhDrodxc5",
+  "Windhand": "6wE3e84Zg41JF04Z39i5wv",
+  "Don Broco": "1aOt6LvXOV6I8dv1A5Diia",
+  "The Props": "2ZtPtWYsItQg39R0sKvGos",
+  "Röyksopp": "5nPOO9iTcrs9k6yFffPxjH",
+  "Omar Souleyman": "11dMqVZY4PHgVL80tejvHK",
+  "Sahara Hotnights": "2VPvWVAiP9GICmwh4bLUuE",
+  "Meat Loaf": "7dnB1wSxbYa8CejeVg98hz",
+  "GRÖNWALL": "5dg3YtsiR8ux6amJv9m9AG"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -8793,7 +9611,11 @@
   "Sportlov": "Black metal",
   "Thorbjørn Risager": "Rock",
   "Bullet For My Valentine": "Melodisk metalcore / Screamo / Emo",
-  "Smokie": "Glamrock"
+  "Smokie": "Glamrock",
+  "Black Oak County": "Alternativ metal / Alternativ rock / Hårdrock",
+  "Meat Loaf": "Hårdrock",
+  "The Cassandra Complex": "Industrial",
+  "Windhand": "Doom metal"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -9904,6 +10726,51 @@
    "Living Next Door to Alice",
    "Have You Ever Seen the Rain",
    "Lay Back in the Arms of Someone"
+  ],
+  "Black Oak County": [
+   "Watch Your Back",
+   "Since You've Been Gone",
+   "Rated R For Redneck"
+  ],
+  "GRÖNWALL": [
+   "Oh Holy Night",
+   "O helga natt",
+   "House of the Rising Sun"
+  ],
+  "Kjell Höglund": [
+   "Genesarets Sjö",
+   "Man Vänjer Sig",
+   "Bland Skurkar Helgon Och Vanligt Folk"
+  ],
+  "Meat Loaf": [
+   "I'd Do Anything For Love (But I Won't Do That) - Single Edit",
+   "Paradise By the Dashboard Light",
+   "I'd Do Anything For Love (But I Won't Do That)"
+  ],
+  "Nationalteatern": [
+   "Kolla kolla",
+   "Men bara om min älskade väntar",
+   "Barn av vår tid"
+  ],
+  "Rush": [
+   "Tom Sawyer",
+   "Limelight",
+   "The Spirit Of Radio"
+  ],
+  "Röyksopp": [
+   "In This Shirt - Royksopp Remix",
+   "What Else Is There?",
+   "Eple"
+  ],
+  "The Cassandra Complex": [
+   "One Millionth Happy Customer",
+   "(In Search of) a Penny Century",
+   "Second Shot"
+  ],
+  "Windhand": [
+   "Orchard",
+   "Diablerie",
+   "Grey Garden"
   ]
  },
  "CO": {
@@ -10342,6 +11209,42 @@
   "Sala": [
    59.92,
    16.61
+  ],
+  "Ljusne": [
+   61.22,
+   17.14
+  ],
+  "Odense": [
+   55.39,
+   10.34
+  ],
+  "Skellefteå": [
+   64.75,
+   20.95
+  ],
+  "Moss": [
+   59.44,
+   10.67
+  ],
+  "Björneborg": [
+   59.24,
+   14.26
+  ],
+  "Borgholm": [
+   56.87,
+   16.64
+  ],
+  "Lidköping": [
+   58.51,
+   13.16
+  ],
+  "Smögen": [
+   58.35,
+   11.23
+  ],
+  "Ystad": [
+   55.43,
+   13.82
   ]
  },
  "FC": {
@@ -10774,7 +11677,7 @@
   "Zeke": "cirka 17 000",
   "Iceage": "cirka 108 000",
   "Lars Winnerbäck": "cirka 534 000",
-  "Prince Daddy": "cirka 128 000",
+  "Prince Daddy": "cirka 126 000",
   "Sivert Høyem": "cirka 348 000",
   "Uncle Acid": "cirka 133 000",
   "Witch Club Satan": "cirka 28 000",
@@ -10851,7 +11754,16 @@
   "Nekrogoblikon": "cirka 143 000",
   "Mikkey Dee": "cirka 1 000",
   "Bullet For My Valentine": "cirka 6,2 miljoner",
-  "Smokie": "cirka 1,8 miljoner"
+  "Smokie": "cirka 1,8 miljoner",
+  "Nationalteatern": "cirka 216 000",
+  "Prince Daddy & The Hyena": "cirka 126 000",
+  "Kjell Höglund": "cirka 89 000",
+  "The Cassandra Complex": "cirka 9 000",
+  "Black Oak County": "cirka 86 000",
+  "Windhand": "cirka 127 000",
+  "Röyksopp": "cirka 3 miljoner",
+  "Meat Loaf": "cirka 3,6 miljoner",
+  "GRÖNWALL": "cirka 378 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -11154,7 +12066,15 @@
   "The Headlines": "https://cdn-images.dzcdn.net/images/artist/90ef48d3b838a05a80cd0f084c83df8e/500x500-000000-80-0-0.jpg",
   "Thorbjørn Risager": "https://cdn-images.dzcdn.net/images/artist/811d3f3562e0368829ebeb1f1e712c90/500x500-000000-80-0-0.jpg",
   "Bullet For My Valentine": "https://i.scdn.co/image/ab6761610000e5eb2920e1ec5d3798d9be3b3f18",
-  "Smokie": "https://i.scdn.co/image/ab6761610000e5eba0495eb6e0bd697154bed51a"
+  "Smokie": "https://i.scdn.co/image/ab6761610000e5eba0495eb6e0bd697154bed51a",
+  "Black Oak County": "https://i.scdn.co/image/ab6761610000e5eb9cb954d669a92291e4299d22",
+  "GRÖNWALL": "https://i.scdn.co/image/ab6761610000e5eb3bbe6465af023c48c3428b73",
+  "Kjell Höglund": "https://i.scdn.co/image/a146b1d3540593a4083808f34b8aa3b6ded004a7",
+  "Meat Loaf": "https://i.scdn.co/image/ab6761610000e5ebd80098ab0e9b98ee0bd0795e",
+  "Nationalteatern": "https://i.scdn.co/image/ab67616d0000b27377e2729f5435fc8b778ed924",
+  "Röyksopp": "https://i.scdn.co/image/ab6761610000e5eb6bc3053447db6b61f3fe444c",
+  "The Cassandra Complex": "https://i.scdn.co/image/ab6761610000e5eb72302c2937cd01577675bba4",
+  "Windhand": "https://i.scdn.co/image/ab6761610000e5eb853b1f51d3ac14c46a62e416"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -11218,7 +12138,7 @@
   "Floor Jansen|2027-02-05": "Slutsålt",
   "Judas Priest|2027-07-01": "Slutsålt",
   "Sabaton|2027-02-07": "Slutsålt",
-  "Sabaton|2027-02-06": "Slutsålt",
+  "Sabaton|2027-02-06": "Få biljetter kvar",
   "Five Finger Death Punch|2027-02-22": "Slutsålt",
   "Kaleo|2027-02-27": "Slutsålt",
   "Kaleo|2027-03-01": "Slutsålt",
@@ -11228,7 +12148,12 @@
   "Bruce Dickinson|2027-11-12": "Slutsålt",
   "Rod Stewart|2027-06-15": "Slutsålt",
   "Karnivool|2027-09-01": "Slutsålt",
-  "Frantic Amber|2027-03-06": "Få biljetter kvar"
+  "Slomosa|2027-02-07": "Få biljetter kvar",
+  "Nationalteatern|2027-01-15": "Slutsålt",
+  "Lars Winnerbäck|2027-03-10": "Få biljetter kvar",
+  "Lars Winnerbäck|2027-03-12": "Få biljetter kvar",
+  "Rush|2027-04-10": "Slutsålt",
+  "GRÖNWALL|2027-07-16": "Slutsålt"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -11471,7 +12396,20 @@
   "Takida|2027-07-31": "645 SEK",
   "Smash Into Pieces|2027-03-19": "345 SEK",
   "Smash Into Pieces|2027-03-20": "380 SEK",
-  "Smash Into Pieces|2027-03-21": "345 SEK"
+  "Smash Into Pieces|2027-03-21": "345 SEK",
+  "Sabaton|2027-02-27": "545 SEK",
+  "Grade 2|2027-03-24": "295 SEK",
+  "Mgła|2027-03-28": "466 SEK",
+  "Big Country|2027-04-20": "430 SEK",
+  "Vintersorg|2027-05-02": "333 SEK",
+  "Bokassa|2027-05-06": "250 SEK",
+  "Winterfylleth|2027-05-12": "333 SEK",
+  "Sadness|2027-05-14": "225 SEK",
+  "Dweezil Zappa|2027-06-08": "595 SEK",
+  "Simple Plan|2027-06-22": "85 SEK",
+  "I Prevail|2027-06-23": "495 SEK",
+  "The Hives|2027-07-29": "75 SEK",
+  "The Dead Daisies|2027-09-19": "365 DKK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -11693,7 +12631,15 @@
   "Nekrogoblikon": "USA",
   "Thorbjørn Risager": "Danmark",
   "Bullet For My Valentine": "Storbritannien",
-  "Smokie": "Storbritannien"
+  "Smokie": "Storbritannien",
+  "Black Oak County": "Danmark",
+  "GRÖNWALL": "Sverige",
+  "Kjell Höglund": "Sverige",
+  "Meat Loaf": "USA",
+  "Nationalteatern": "Sverige",
+  "Röyksopp": "Norge",
+  "The Cassandra Complex": "Storbritannien",
+  "Windhand": "USA"
  },
  "RA": {
   "Afsky": [
@@ -12507,10 +13453,10 @@
   "Prince Daddy": [
    "Michael Cera Palin",
    "Harrison Gordon",
-   "Remo Drive",
-   "PUP",
    "Joyce Manor",
-   "Sorority Noise"
+   "Remo Drive",
+   "Carly Cosgrove",
+   "PUP"
   ],
   "Revocation": [
    "Psycroptic",
@@ -13468,6 +14414,70 @@
    "Racey",
    "Clout",
    "Middle Of The Road"
+  ],
+  "Black Oak County": [
+   "Junkyard Drive",
+   "Shotgun Revolution",
+   "Koritni",
+   "Florence Black",
+   "Doomsday Outlaw",
+   "Screaming Eagles"
+  ],
+  "GRÖNWALL": [
+   "Tommy J",
+   "Robert Pettersson",
+   "Jay Smith",
+   "Peter Johansson",
+   "Erik Ekström",
+   "Peter & Bruno"
+  ],
+  "Kjell Höglund": [
+   "Kenta",
+   "Ola Magnell",
+   "Nationalteatern",
+   "Fred Åkerström",
+   "Hoola Bandoola Band",
+   "Pierre Isacsson"
+  ],
+  "Meat Loaf": [
+   "John Parr",
+   "Pat Benatar",
+   "Heart",
+   "Sweet",
+   "Don Henley",
+   "Alice Cooper"
+  ],
+  "Nationalteatern": [
+   "Kenta",
+   "Imperiet",
+   "Cornelis Vreeswijk",
+   "Ebba Grön",
+   "Hoola Bandoola Band",
+   "Kjell Höglund"
+  ],
+  "Röyksopp": [
+   "Moby",
+   "Moderat",
+   "trentemøller",
+   "The Knife",
+   "UNKLE",
+   "GusGus"
+  ],
+  "The Cassandra Complex": [
+   "Click Click",
+   "The Invincible Spirit",
+   "à;Grumh...",
+   "Days of Sorrow",
+   "The Arch",
+   "The Klinik"
+  ],
+  "Windhand": [
+   "Dopelord",
+   "Monolord",
+   "Acid King",
+   "Cough",
+   "Belzebong",
+   "Witch"
   ]
  },
  "RA_datum": {
@@ -13572,7 +14582,7 @@
   "Palaye Royale": "2026-12-16",
   "Party Cannon": "2026-12-17",
   "Powerwolf": "2026-12-16",
-  "Prince Daddy": "2026-12-17",
+  "Prince Daddy": "2026-12-21",
   "Revocation": "2026-12-17",
   "Robert Plant": "2026-12-17",
   "Rod Stewart": "2026-12-17",
@@ -13703,7 +14713,15 @@
   "The Headlines": "2026-12-18",
   "Thorbjørn Risager": "2026-12-18",
   "Bullet For My Valentine": "2026-12-18",
-  "Smokie": "2026-12-20"
+  "Smokie": "2026-12-20",
+  "Black Oak County": "2026-12-21",
+  "GRÖNWALL": "2026-12-21",
+  "Kjell Höglund": "2026-12-21",
+  "Meat Loaf": "2026-12-21",
+  "Nationalteatern": "2026-12-21",
+  "Röyksopp": "2026-12-21",
+  "The Cassandra Complex": "2026-12-21",
+  "Windhand": "2026-12-21"
  },
  "WP": {
   "Afsky": {
@@ -15715,6 +16733,66 @@
    "y": 1965,
    "w": "https://sv.wikipedia.org/wiki/Smokie",
    "t": "2026-12-20"
+  },
+  "Black Oak County": {
+   "q": "Q138412071",
+   "y": 2012,
+   "t": "2026-12-21"
+  },
+  "GRÖNWALL": {
+   "q": "Q3050838",
+   "d": "Svensk sångare och låtskrivare",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/Erik_Gr%C3%B6nwall",
+   "t": "2026-12-21"
+  },
+  "Kjell Höglund": {
+   "q": "Q2494623",
+   "d": "Svensk sångare, låtskrivare och författare",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/Kjell_H%C3%B6glund",
+   "t": "2026-12-21"
+  },
+  "Meat Loaf": {
+   "q": "Q152929",
+   "d": "Amerikansk sångare och skådespelare",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/Meat_Loaf",
+   "t": "2026-12-21"
+  },
+  "Nationalteatern": {
+   "q": "Q2425672",
+   "d": "Svensk teatergrupp och rockband",
+   "sv": true,
+   "y": 1972,
+   "w": "https://sv.wikipedia.org/wiki/Nationalteatern",
+   "t": "2026-12-21"
+  },
+  "Röyksopp": {
+   "q": "Q193218",
+   "d": "Norsk musikduo",
+   "sv": true,
+   "y": 1998,
+   "o": "Tromsø Municipality",
+   "w": "https://sv.wikipedia.org/wiki/R%C3%B6yksopp",
+   "t": "2026-12-21"
+  },
+  "The Cassandra Complex": {
+   "q": "Q475265",
+   "d": "Brittisk musikgrupp",
+   "sv": true,
+   "y": 1980,
+   "o": "Leeds",
+   "w": "https://sv.wikipedia.org/wiki/Cassandra_Complex",
+   "t": "2026-12-21"
+  },
+  "Windhand": {
+   "q": "Q23139176",
+   "d": "American musical group; doom metal band",
+   "y": 2009,
+   "o": "Richmond",
+   "w": "https://en.wikipedia.org/wiki/Windhand",
+   "t": "2026-12-21"
   }
  },
  "SP": {
@@ -16344,7 +17422,10 @@
    60.1884,
    24.944
   ],
-  "Kulturhuset Studion|Stockholm": null,
+  "Kulturhuset Studion|Stockholm": [
+   59.332,
+   18.0651
+  ],
   "LANXESS arena|Köln": [
    50.9385,
    6.9829
@@ -16357,8 +17438,14 @@
    60.678,
    17.1785
   ],
-  "Lilla Scen|Stockholm": null,
-  "Lilla salen|Luleå": null,
+  "Lilla Scen|Stockholm": [
+   59.3231,
+   18.097
+  ],
+  "Lilla salen|Luleå": [
+   65.5962,
+   22.1572
+  ],
   "Lille Sal, Pumpehuset|Köpenhamn": null,
   "Lille VEGA|Köpenhamn": [
    55.6681,
@@ -16389,7 +17476,10 @@
    51.2616,
    6.7332
   ],
-  "Makasiinin Baari|Kurikka": null,
+  "Makasiinin Baari|Kurikka": [
+   62.5015,
+   22.739
+  ],
   "Makeriet|Örebro": [
    59.2721,
    15.216
@@ -16402,7 +17492,10 @@
    55.6074,
    12.9936
   ],
-  "Medborgarhuset|Arvidsjaur": null,
+  "Medborgarhuset|Arvidsjaur": [
+   65.5932,
+   19.1723
+  ],
   "Medley|Malmö": null,
   "Mejeriet|Lund": [
    55.6962,
@@ -16789,6 +17882,130 @@
   "Kollektivet Livet – Lilla Scen|Stockholm": [
    59.3193,
    18.0783
+  ],
+  "Arena Älvhögsborg|Trollhättan": [
+   58.2895,
+   12.2923
+  ],
+  "Babel|Malmö": [
+   55.5961,
+   13.0109
+  ],
+  "Björneborg Folkets Park|Björneborg": [
+   59.2388,
+   14.25
+  ],
+  "Bolbro hallen|Odense": [
+   55.3922,
+   10.3449
+  ],
+  "Byscenen|Trondheim": [
+   63.4301,
+   10.3917
+  ],
+  "DEBASER NOVA|Stockholm": [
+   59.3145,
+   18.0324
+  ],
+  "Folkan|Ljusne": null,
+  "Folkets Park|Jönköping": [
+   57.7843,
+   14.2637
+  ],
+  "Folkparksteatern Gamla Linköping|Linköping": [
+   58.4054,
+   15.5877
+  ],
+  "Gustavsvik|Örebro": [
+   59.2604,
+   15.1934
+  ],
+  "Karlstad CCC|Karlstad": [
+   59.3838,
+   13.5103
+  ],
+  "Katalin and all that Jazz|Uppsala": [
+   59.8599,
+   17.6458
+  ],
+  "Krusmyntagården|Visby": [
+   57.7197,
+   18.3834
+  ],
+  "Linköping Arena|Linköping": [
+   58.4178,
+   15.649
+  ],
+  "Lyse Netter|Moss": [
+   59.4145,
+   10.6816
+  ],
+  "Lögarängen|Västerås": [
+   59.5999,
+   16.5382
+  ],
+  "Nefertiti|Göteborg": [
+   57.7014,
+   11.9618
+  ],
+  "Ocean Concert|Smögen": null,
+  "Rörstrand Center|Lidköping": [
+   58.5082,
+   13.1603
+  ],
+  "Sandskogens Idrottsplats|Ystad": [
+   55.4272,
+   13.8499
+  ],
+  "Skyltenlkpg|Linköping": null,
+  "Slottsruinen|Borgholm": [
+   56.8707,
+   16.6447
+  ],
+  "Societetsparken|Varberg": [
+   57.1069,
+   12.2439
+  ],
+  "Sofiero Slott|Helsingborg": [
+   56.0839,
+   12.6597
+  ],
+  "Stage 1|Skellefteå": [
+   64.7437,
+   20.9744
+  ],
+  "Stage Umeå|Umeå": [
+   63.8257,
+   20.2631
+  ],
+  "Stora salen|Luleå": [
+   65.4929,
+   22.5364
+  ],
+  "Södra Fästningshörnan|Varberg": [
+   57.083,
+   12.2821
+  ],
+  "Trädgårdsföreningen|Göteborg": [
+   57.7051,
+   11.9751
+  ],
+  "Tullikamarin Klubi|Tampere": [
+   61.4986,
+   23.7766
+  ],
+  "Utescenen|Jönköping": null,
+  "Utescenen, Huskvarna Folkets Park|Huskvarna": [
+   57.7843,
+   14.2637
+  ],
+  "Zinkensdamms IP|Stockholm": [
+   59.3157,
+   18.0502
+  ],
+  "Åhaga|Borås": [
+   57.7096,
+   12.9462
   ]
  }
 }
