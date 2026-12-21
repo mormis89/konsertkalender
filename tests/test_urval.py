@@ -4,7 +4,7 @@ import json, os, sys, tempfile
 
 HAR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HAR), "verktyg"))
-import grund, bandinfo, rapport, auto, berika  # noqa: E402
+import grund, bandinfo, rapport, auto, berika, kvalitet  # noqa: E402
 from unittest.mock import patch  # noqa: E402
 from grund import norm, unika, huvudband  # noqa: E402
 
@@ -56,6 +56,41 @@ dubblett = rapport.sla_ihop([samma, samma_arena])
 kolla(len(dubblett) == 1 and "Support" in dubblett[0]["band"], "samma spelning slås ihop och support behålls")
 flytt = {**samma_arena, "datum": "2027-03-11"}
 kolla(len(rapport.sla_ihop([samma, flytt])) == 2, "olika datum får inte slås ihop")
+
+
+# Malmös Saluhallen är en del av Slagthuset; en evenemangskod bekräftar
+# att olika lokalnamn faktiskt avser samma spelning.
+kod = "abcdef123456789"
+direkt = "https://secure.tickster.com/" + kod
+publik = "https://www.tickster.com/se/sv/events/" + kod + "/2027-03-10/band"
+malmo = {**samma, "stad": "Malmö", "arena": "Slagthuset", "biljett": direkt}
+saluhall = {**samma_arena, "stad": "Malmö", "arena": "Saluhallen", "biljett": publik}
+ihop = rapport.sla_ihop([malmo, saluhall])
+kolla(len(ihop) == 1 and ihop[0]["arena"] == rapport.SALUHALLEN
+      and "Support" in ihop[0]["band"], "Saluhallen: samma Tickster-kod och support bevaras")
+kolla(len(rapport.sla_ihop([malmo, {**saluhall, "biljett": direkt + "x"}])) == 2,
+      "Saluhallen: olika Tickster-koder får inte slå ihop Slagthusets scener")
+kolla(len(rapport.sla_ihop([malmo, {**saluhall, "arena": "Slagthuset", "biljett": direkt + "x"}])) == 2,
+      "separata event-ID:n på samma arena samma dag bevaras")
+kolla(rapport.saluhallen_namn("Saluhallen", "Lund") == "Saluhallen",
+      "Saluhallen i Lund påverkas inte")
+kal_test = {"C": [
+    {"a": "Band", "c": "Malmö", "v": "Slagthuset", "i": "2027-03-10", "ad": "2026-12-16", "u": direkt},
+    {"a": "Band", "c": "Malmö", "v": "Saluhallen", "i": "2027-03-10", "ad": "2026-12-18", "u": publik, "s": "Support"},
+    {"a": "Band", "c": "Malmö", "v": "Slagthuset", "i": "2027-03-10", "ad": "2026-12-18", "u": direkt + "x"},
+    {"a": "Band", "c": "Lund", "v": "Saluhallen", "i": "2027-03-10", "ad": "2026-12-18", "u": direkt},
+], "VP": {"Saluhallen|Malmö": [55.7017, 13.1946], "Slagthuset|Malmö": [55.6112, 13.0019],
+          "Saluhallen|Lund": [55.7017, 13.1946]}}
+kvalitet.rensa_kalender(kal_test)
+kolla(len(kal_test["C"]) == 3 and kal_test["C"][0]["v"] == rapport.SALUHALLEN
+      and kal_test["C"][0]["s"] == "Support" and kal_test["C"][0]["ad"] == "2026-12-16",
+      "Saluhallen: befintliga dubbletter sammanslås utan förlorad support")
+kolla(kal_test["VP"][rapport.SALUHALLEN + "|Malmö"] == [55.6112, 13.0019]
+      and kal_test["VP"]["Saluhallen|Lund"] == [55.7017, 13.1946]
+      and "Saluhallen|Malmö" not in kal_test["VP"], "Saluhallen: felaktig Malmö-cache tas bort")
+fore = json.dumps(kal_test, sort_keys=True)
+kvalitet.rensa_kalender(kal_test)
+kolla(fore == json.dumps(kal_test, sort_keys=True), "Saluhallen: rättningen är idempotent")
 
 
 regler = json.load(open(grund.REGLER, encoding="utf-8"))
@@ -118,7 +153,8 @@ kolla("Rätt Namne" in kand, "matchande ID får fortfarande kvalificera")
 kolla("Ghost" not in kand, "Ghost-evenemanget har okänd siffra och ska inte med utan 80k")
 kolla(unika(["Ghost", "Ghost Bath"]) == ["Ghost", "Ghost Bath"], "båda banden i en line-up ska bevaras")
 # siffran sparas på rätt band när kandidaten läggs in
-rapport.cmd_lagg_till([c["id"]] if c else [])
+with patch.object(rapport, "spelning_biljett", return_value=None):
+    rapport.cmd_lagg_till([c["id"]] if c else [])
 kal = json.load(open(rapport.KAL, encoding="utf-8"))
 kolla("Okänd Head" not in kal["LS"], "stödbandets tal ska inte sparas som huvudbandets lyssnare (LS)")
 kolla(any(x["a"] == "Okänd Head" and x["s"] == "Stor Support" for x in kal["C"]), "evenemanget ska läggas in med sitt stödband")

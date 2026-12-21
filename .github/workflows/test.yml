@@ -20,6 +20,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
+      - name: Offline-kvalitetskontroll och provbygg
+        run: |
+          python3 tests/test_kvalitet.py
+          python3 tests/test_validera_data.py
+          python3 verktyg/kvalitet.py --prov
+          python3 tests/provbygg.py --roktestdata
       - name: Installera Playwright och Chromium
         working-directory: ${{ runner.temp }}
         run: |

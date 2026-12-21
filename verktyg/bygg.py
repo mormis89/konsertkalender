@@ -8,6 +8,7 @@ import sys
 from grund import DATA, DATAJS, IDAG, KAL, MAN, huvudband, las, skriv
 from kallor import cmd_hamta, geokoda_arenor, geokoda_stader
 from rapport import cmd_rapport
+from kvalitet import rensa_kalender
 from bandinfo import band_db, rensa_bildfiler
 from berika import BILJETTLANKAR, cmd_status
 
@@ -44,6 +45,12 @@ def cmd_bygg(_args):
     kal = las(KAL)
     kal.setdefault("LB", {})
     rensa_passerade(kal)
+    tidigare = (kal["C"][:], dict(kal.get("VP", {})), dict(kal["CO"]))
+    bort = rensa_kalender(kal)
+    if bort:
+        print(f"Kvalitet: {bort} bekräftade dubbletter sammanslagna")
+    if tidigare != (kal["C"], kal.get("VP", {}), kal["CO"]):
+        skriv(KAL, kal)
     rensa_bildfiler(kal)
     geokoda_stader(kal)
     geokoda_arenor(kal)
