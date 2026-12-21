@@ -241,7 +241,7 @@ def skriv_mejl_html():
 <tr><td style="padding:16px 2px 0">{"".join(delar)}</td></tr>
 <tr><td align="center" style="padding:22px 0 8px"><a href="{SAJT}" style="display:inline-block;background:#e0652f;color:#ffffff;text-decoration:none;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:11px">Öppna hela kalendern &rsaquo;</a></td></tr>
 {halsoruta()}
-<tr><td align="center" style="padding:8px 0 0;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#b4bcc6">Skickas automatiskt måndag, onsdag och fredag när något nytt har lagts till.</td></tr>
+<tr><td align="center" style="padding:8px 0 0;font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:11px;color:#b4bcc6">Skickas automatiskt när något nytt har lagts till.</td></tr>
 </table></td></tr></table></body></html>"""
     with open(AVISERING_HTML, "w", encoding="utf-8") as f:
         f.write(html)

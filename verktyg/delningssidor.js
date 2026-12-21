@@ -48,9 +48,10 @@ function sida(x) {
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(i.titel)} · ${esc(besk)}</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="description" content="${esc(besk)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Rockkalendern">
+<meta property="og:site_name" content="Riffkalendern">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:title" content="${esc(i.titel)}">
 <meta property="og:description" content="${esc(besk)}">
@@ -66,7 +67,7 @@ ${bild ? `<meta property="og:image" content="${esc(bild)}">
 <style>body{font:18px/1.4 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem}a{color:#b3261e}</style>
 </head><body>
 <h1>${esc(i.titel)}</h1><p>${esc(besk)}</p>
-<p><a href="${esc(mal)}">Öppna i Rockkalendern</a></p>
+<p><a href="${esc(mal)}">Öppna i Riffkalendern</a></p>
 </body></html>
 `;
 }
