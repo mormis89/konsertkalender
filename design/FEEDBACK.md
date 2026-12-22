@@ -41,3 +41,4 @@
 - 2026-12-21 (Tim): vill att namnet på fokusbilden lyfter vid hover och infon dyker upp där; rutan till höger utgår från förslag 7; små kort avvaktar. Förslag 8 "Namnet lyfter" publicerat.
 - 2026-12-21 (Tim): älskar namnlyftet. Ville ha Spotifyikoner, kort artistruta (ej liknande), mjukare rörelse, nedtoning bara bakom texten, samma för festivaler; bort med Fredag/lördag. Infört i förslag 8.
 - 2026-12-21 (Tim): förslag 8 godkänt och infört på riktiga sajten.
+- 2026-12-22 (Tim): slumphjulet passar inte för festivaler (få). Valde förslag 12 (nedräkning, prickrad, nya line-uper); favoritbaserade idéer avvisade. Infört på sajten.

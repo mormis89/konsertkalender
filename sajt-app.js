@@ -2625,80 +2625,173 @@
     const hero = ev.target.closest(".ld-hero.lift");
     if (hero) heroBio(hero);
   });
-  /* Slumphjulet bredvid fokusbilden (dator) */
-  const WH = { mode: "", i: 0, pick: null };
+  /* Slumphjulet bredvid fokusbilden på konsertsidan (dator) */
+  const WH = { i: 0, pick: null };
   const sek = (c) => {
     const m = String(K.price(c)).match(/(\d[\d ]*)\s*(kr|SEK)/i);
     return m ? +m[1].replace(/ /g, "") : 0;
   };
-  function wheelSets(f) {
-    const up = (f ? F : C).filter((x) => K.daysTo(x.i) >= 0),
-      nordic = ["Sverige", "Norge", "Danmark", "Finland"];
-    return f
-      ? [
-          ["Överraska mig", up],
-          ["I Sverige", up.filter((x) => x.co === "Sverige")],
-          ["Grannländerna", up.filter((x) => x.co !== "Sverige" && nordic.includes(x.co))],
-          ["Ute i Europa", up.filter((x) => !nordic.includes(x.co))],
-          ["Jättelineup", up.filter((x) => (x.b || []).length >= 30)],
-          ["Liten och mysig", up.filter((x) => (x.b || []).length > 0 && x.b.length < 15)],
-        ]
-      : [
-          ["Överraska mig", up],
-          ["Under 300 kr", up.filter((x) => sek(x) > 0 && sek(x) < 300)],
-          ["Inom en månad", up.filter((x) => K.daysTo(x.i) <= 31)],
-          ["Okänt guld", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
-          ["Sista biljetterna", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
-        ];
+  function wheelSets() {
+    const up = C.filter((x) => K.daysTo(x.i) >= 0);
+    return [
+      ["Överraska mig", up],
+      ["Under 300 kr", up.filter((x) => sek(x) > 0 && sek(x) < 300)],
+      ["Inom en månad", up.filter((x) => K.daysTo(x.i) <= 31)],
+      ["Okänt guld", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
+      ["Sista biljetterna", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
+    ];
   }
   function wheelHTML(mode) {
-    if (WH.mode !== mode) Object.assign(WH, { mode: mode, i: 0, pick: null });
-    const f = mode == "f",
-      sets = wheelSets(f),
+    if (mode == "f") return wayHTML();
+    const sets = wheelSets(),
       list = sets[WH.i][1];
     if (list.indexOf(WH.pick) < 0) WH.pick = list[Math.floor(Math.random() * list.length)] || null;
     const x = WH.pick;
     let card = "<p>Inget just nu.</p>";
     if (x) {
       const nm = K.name(x),
-        img = f ? K.pic(x) : K.img(x.a);
+        img = K.img(x.a);
       card =
         '<div class="wh-card"' +
         (img
           ? " style=\"background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url('" + e(img) + "')\""
           : "") +
         "><em>" + list.length + " att välja på</em><h3>" + e(nm) + "</h3><p>" +
-        e(f ? x.d : dShort(x.i) + " · " + x.v + ", " + x.c) +
+        e(dShort(x.i) + " · " + x.v + ", " + x.c) +
         '</p><p class="wh-x">' +
-        e(
-          f
-            ? x.pl + ", " + x.co + ((x.b || []).length ? " · " + x.b.length + " band" : "")
-            : [GN[x.a], K.price(x)].filter(Boolean).join(" · "),
-        ) +
-        '</p><div><button type="button" class="ld-btn" data-again>Slumpa igen</button><button type="button" class="ld-btn g" data-nq="' +
-        mode + '" data-q="' + e(nm) + '">Visa</button></div></div>';
+        e([GN[x.a], K.price(x)].filter(Boolean).join(" · ")) +
+        '</p><div><button type="button" class="ld-btn" data-again>Slumpa igen</button><button type="button" class="ld-btn g" data-nq="c" data-q="' +
+        e(nm) + '">Visa</button></div></div>';
     }
     return (
-      '<div class="ld-wheel"><h3>' + (f ? "Slumpa en festival" : "Slumpa en spelning") + '</h3><div class="wh-chips">' +
+      '<div class="ld-wheel"><h3>Slumpa en spelning</h3><div class="wh-chips">' +
       sets
         .map((o, i) => '<button type="button" data-wf="' + i + '" aria-pressed="' + (i === WH.i) + '">' + o[0] + "</button>")
         .join("") +
       "</div>" + card + "</div>"
     );
   }
+  /* Vägen till sommaren (festivalsidan): nedräkning, prickrad över festivalerna och senaste line-up-släppen */
+  const MON = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  const daysTxt = (n) => (n === 0 ? "i dag" : n === 1 ? "i morgon" : "om " + n + " dagar");
+  function wayTop(f) {
+    const n = K.daysTo(f.i);
+    return (
+      (n > 1 ? "<b>" + n + "</b><span>dagar till " : '<b class="w">' + (n ? "I morgon" : "I dag") + "</b><span>") +
+      "<strong>" + e(f.n.replace(/ Festival$/, "")) + "</strong><small>" + e(f.d.replace(/ \d{4}$/, "") + " · " + f.co) + "</small></span><i>›</i>"
+    );
+  }
+  function wayDots(list, span) {
+    const lanes = [-9, -9, -9];
+    return list
+      .map((f) => {
+        const x = (K.daysTo(f.i) / span) * 100;
+        let l = lanes.findIndex((end) => x - end >= 2.6);
+        if (l < 0) l = lanes.indexOf(Math.min(...lanes));
+        lanes[l] = x;
+        const t = f.n + ", " + f.d + " (" + daysTxt(K.daysTo(f.i)) + ")";
+        return (
+          '<button type="button" style="left:' + x.toFixed(2) + "%;top:" + l * 9 + 'px" data-nq="f" data-q="' + e(f.n) +
+          '" title="' + e(t) + '" aria-label="' + e(t) + '"></button>'
+        );
+      })
+      .join("");
+  }
+  /* Senaste släppet per festival, högst en månad gammalt */
+  function wayNews(up) {
+    return up
+      .map((f) => {
+        const added = Object.entries(f.bad || {}).filter(([b, d]) => b !== f.n && (f.b || []).includes(b) && K.daysTo(d) >= -30),
+          d = added.map((x) => x[1]).sort().pop();
+        return d && { f: f, d: d, l: added.filter((x) => x[1] === d).map((x) => x[0]) };
+      })
+      .filter(Boolean)
+      .sort((p, q) => q.d.localeCompare(p.d) || q.l.length - p.l.length)
+      .slice(0, 3);
+  }
+  function wayRow(f, sub, when) {
+    return (
+      '<button type="button" class="wy-row" data-nq="f" data-q="' + e(f.n) + '"><span><b>' + e(f.n) + "</b><small>" + e(sub) +
+      "</small></span><em>" + e(when) + "</em></button>"
+    );
+  }
+  function wayHTML() {
+    const up = F.filter((f) => K.daysTo(f.i) >= 0).sort((p, q) => p.i.localeCompare(q.i));
+    if (!up.length) return '<div class="ld-wheel"></div>';
+    /* Målet för nedräkningen: den största svenska festivalen (flest band), annars den närmaste */
+    const se = up.filter((f) => f.co == "Sverige"),
+      main = se.slice().sort((p, q) => (q.b || []).length - (p.b || []).length)[0] || up[0],
+      /* Raden går från i dag till sommarens slut det år huvudfestivalen ligger */
+      span = Math.max(90, K.daysTo(main.i.slice(0, 4) + "-09-01")),
+      shownUp = up.filter((f) => K.daysTo(f.i) <= span),
+      now = new Date(),
+      months = [];
+    for (let m = 1; m < 13; m++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + m, 1),
+        x = (Math.round((d - now) / 864e5) / span) * 100;
+      if (x < 93) months.push('<span style="left:' + x.toFixed(2) + '%">' + MON[d.getMonth()] + "</span>");
+    }
+    const row = (lab, cls, list) =>
+      '<div class="wy-line ' + cls + '"><em>' + lab + "</em><div>" + wayDots(list, span) + "</div></div>";
+    const news = wayNews(up),
+      rows = news.length
+        ? news.map((x) => {
+            const n = -K.daysTo(x.d),
+              p = x.d.split("-");
+            return wayRow(
+              x.f,
+              "+ " + x.l.slice(0, 2).join(" · ") + (x.l.length > 2 ? " och " + (x.l.length - 2) + " till" : ""),
+              n <= 0 ? "i dag" : n === 1 ? "i går" : +p[2] + " " + MON[+p[1] - 1],
+            );
+          })
+        : up.slice(0, 3).map((f) => wayRow(f, f.d + " · " + f.co, daysTxt(K.daysTo(f.i))));
+    return (
+      '<div class="ld-wheel ld-way"><h3>Vägen till sommaren</h3><div class="wy">' +
+      '<button type="button" class="wy-top" data-nq="f" data-q="' + e(main.n) + '" data-main="' + e(main.n) + '">' +
+      wayTop(main) +
+      '</button><div class="wy-tl">' +
+      row("Sverige", "se", shownUp.filter((f) => f.co == "Sverige")) +
+      row("Utland", "ut", shownUp.filter((f) => f.co != "Sverige")) +
+      '<div class="wy-mon"><em></em><div>' + months.join("") + "</div></div></div>" +
+      '<div class="wy-h">' + (news.length ? "Nytt i line-uperna" : "Närmast i tur") + "</div>" +
+      rows.join("") +
+      "</div></div>"
+    );
+  }
+  /* Peka på en prick (mus eller tangentbord): nedräkningen visar den festivalen */
+  function wayShow(dot, name) {
+    const box = dot.closest(".ld-way"),
+      top = box && box.querySelector(".wy-top"),
+      f = top && F.find((x) => x.n === (name || top.dataset.main));
+    if (!f || top.dataset.q === f.n) return;
+    top.dataset.q = f.n;
+    top.innerHTML = wayTop(f);
+  }
+  ["pointerover", "focusin"].forEach((t) =>
+    document.addEventListener(t, (ev) => {
+      const d = ev.target.closest && ev.target.closest(".wy-line button");
+      if (d) wayShow(d, d.dataset.q);
+    }),
+  );
+  ["pointerout", "focusout"].forEach((t) =>
+    document.addEventListener(t, (ev) => {
+      const tl = ev.target.closest && ev.target.closest(".wy-tl");
+      if (tl && !tl.contains(ev.relatedTarget)) wayShow(tl);
+    }),
+  );
   function wheelClick(b) {
     if (b.dataset.wf !== undefined) {
       WH.i = +b.dataset.wf;
       WH.pick = null;
     } else {
-      const list = wheelSets(WH.mode == "f")[WH.i][1],
+      const list = wheelSets()[WH.i][1],
         other = list.filter((x) => x !== WH.pick);
       WH.pick = other[Math.floor(Math.random() * other.length)] || WH.pick;
     }
     const box = b.closest(".ld-wheel"),
       sel = b.dataset.wf !== undefined ? '[data-wf="' + b.dataset.wf + '"]' : "[data-again]";
     const wrap = box.parentNode;
-    box.outerHTML = wheelHTML(WH.mode);
+    box.outerHTML = wheelHTML("c");
     const f = wrap.querySelector(".ld-wheel " + sel);
     if (f) f.focus({ preventScroll: true });
   }
