@@ -19,7 +19,7 @@ GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/
 - Uppdatera detta avsnitt kort i samma PR vid väsentliga beslut. Duplicera ingen historik som redan finns i GitHub, och gör inga separata statuscommits för ordinarie datakörningar. Ingen del av driften beror på denna fil eller på AI.
 
 ## Designstudio
-- Gemensamt designminne: [design/DESIGN.md](design/DESIGN.md) och [design/FEEDBACK.md](design/FEEDBACK.md). Designvarianter i design/varianter.js. Designförslag görs i /design/, inte som artifacts; små förslag visas som bilder direkt i tråden. Förhandsvisning via /design/ efter Pages-publicering; produktionen ändras först efter Tims godkännande. Kör node tests/designstudio.js vid designändringar.
+- Gemensamt designminne: [design/DESIGN.md](design/DESIGN.md) och [design/FEEDBACK.md](design/FEEDBACK.md). Designvarianter i design/varianter.js. Designförslag visas som små bilder direkt i tråden; /design/ används när Tim vill klicka och prova. Artifacts används inte för designförslag. Förhandsvisning via /design/ efter Pages-publicering; produktionen ändras först efter Tims godkännande. Kör node tests/designstudio.js vid designändringar.
 
 ## Datakvalitet (PR #230)
 - `verktyg/kvalitet.py`: nätverksfri identifiering av kända biljettleverantörers event-ID, ortsvarianter för samma fysiska arena och exakta källverifierade rättningar i `kvalitetsfixar.json`. Separata datum, orter, artister och olika ID:n slås inte ihop av byggkontrollen. Inga nya nätanrop eller ändrat körschema.
