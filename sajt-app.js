@@ -2677,21 +2677,22 @@
   function wayTop(f) {
     const n = K.daysTo(f.i);
     return (
-      (n > 1 ? "<b>" + n + "</b><span>dagar till " : '<b class="w">' + (n ? "I morgon" : "I dag") + "</b><span>") +
-      "<strong>" + e(f.n.replace(/ Festival$/, "")) + "</strong><small>" + e(f.d.replace(/ \d{4}$/, "") + " · " + f.co) + "</small></span><i>›</i>"
+      (n > 1 ? "<b>" + n + "</b>" : '<b class="w">' + (n ? "I morgon" : "I dag") + "</b>") +
+      "<span><strong>" + e(f.n.replace(/ Festival$/, "")) + "</strong><small>" +
+      e((n > 1 ? "dagar kvar · " : "") + f.d.replace(/ \d{4}$/, "") + " · " + f.co) + "</small></span><i>›</i>"
     );
   }
   function wayDots(list, span) {
-    const lanes = [-9, -9, -9];
+    const lanes = [-9, -9, -9, -9];
     return list
       .map((f) => {
         const x = (K.daysTo(f.i) / span) * 100;
-        let l = lanes.findIndex((end) => x - end >= 2.6);
+        let l = lanes.findIndex((end) => x - end >= 4);
         if (l < 0) l = lanes.indexOf(Math.min(...lanes));
         lanes[l] = x;
         const t = f.n + ", " + f.d + " (" + daysTxt(K.daysTo(f.i)) + ")";
         return (
-          '<button type="button" style="left:' + x.toFixed(2) + "%;top:" + l * 9 + 'px" data-nq="f" data-q="' + e(f.n) +
+          '<button type="button" style="left:' + x.toFixed(2) + "%;top:" + l * 7 + 'px" data-nq="f" data-q="' + e(f.n) +
           '" title="' + e(t) + '" aria-label="' + e(t) + '"></button>'
         );
       })
@@ -2746,16 +2747,23 @@
           })
         : up.slice(0, 3).map((f) => wayRow(f, f.d + " · " + f.co, daysTxt(K.daysTo(f.i))));
     return (
-      '<div class="ld-wheel ld-way"><h3>Vägen till sommaren</h3><div class="wy">' +
+      '<div class="ld-wheel ld-way"><h3>Vägen till festivalsommaren</h3>' +
+      /* De osynliga knapparna håller samma höjd som slumphjulets, så att rutan under blir lika stor på båda sidorna */
+      '<div class="wy-head"><div class="wh-chips" aria-hidden="true">' +
+      wheelSets()
+        .map((o) => '<button type="button" tabindex="-1">' + o[0] + "</button>")
+        .join("") +
+      "</div>" +
       '<button type="button" class="wy-top" data-nq="f" data-q="' + e(main.n) + '" data-main="' + e(main.n) + '">' +
       wayTop(main) +
-      '</button><div class="wy-tl">' +
+      '</button></div><div class="wy"><div class="wy-tl">' +
       row("Sverige", "se", shownUp.filter((f) => f.co == "Sverige")) +
       row("Utland", "ut", shownUp.filter((f) => f.co != "Sverige")) +
       '<div class="wy-mon"><em></em><div>' + months.join("") + "</div></div></div>" +
       '<div class="wy-h">' + (news.length ? "Nytt i line-uperna" : "Närmast i tur") + "</div>" +
+      '<div class="wy-list">' +
       rows.join("") +
-      "</div></div>"
+      "</div></div></div>"
     );
   }
   /* Peka på en prick (mus eller tangentbord): nedräkningen visar den festivalen */
