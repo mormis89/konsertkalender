@@ -19,11 +19,7 @@ class Testval(unittest.TestCase):
         self.assertTrue({"syntax-app", "syntax-logik", "genre-filter", "roktest"} <= set(S.valj(["sajt-logik.js"])))
 
     def test_kallor(self):
-        self.assertEqual(S.valj(["verktyg/kallor.py"]), ["ruff", "kallsvar", "tickster", "urval"])
-
-    def test_tickster(self):
-        self.assertEqual(S.valj(["verktyg/tickster.py"]), ["ruff", "kallsvar", "tickster", "urval"])
-        self.assertEqual(S.valj(["tests/test_tickster.py"]), ["ruff", "tickster"])
+        self.assertEqual(S.valj(["verktyg/kallor.py"]), ["ruff", "kallsvar", "urval"])
 
     def test_genre(self):
         self.assertTrue({"genre", "genretax", "genre-filter"} <= set(S.valj(["verktyg/genretax.py"])))
@@ -33,7 +29,7 @@ class Testval(unittest.TestCase):
         self.assertEqual(S.valj([".github/workflows/uppdatera.yml"]), ["actionlint"])
 
     def test_union(self):
-        self.assertEqual(S.valj(["sajt.css", "verktyg/kallor.py", "index.html"]), ["ruff", "kallsvar", "tickster", "urval", "roktest"])
+        self.assertEqual(S.valj(["sajt.css", "verktyg/kallor.py", "index.html"]), ["ruff", "kallsvar", "urval", "roktest"])
 
     def test_nya_och_borttagna_filer(self):
         with patch.object(S, "git", side_effect=[b"verktyg/grund.py\0sajt.css\0", b"tests/test_snabbtest.py\0"]):
