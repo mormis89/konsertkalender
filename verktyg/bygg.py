@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 import sys
-from grund import DATA, DATAJS, IDAG, KAL, MAN, huvudband, las, skriv
+from grund import DATA, DATAJS, IDAG, KAL, MAN, akt, las, skriv
 from kallor import cmd_hamta, geokoda_arenor, geokoda_stader, tillampa_rattningar
 from rapport import cmd_rapport
 from kvalitet import rensa_kalender
@@ -56,7 +56,7 @@ def cmd_bygg(_args):
     geokoda_arenor(kal)
     tillampa_rattningar(kal)
     db = band_db()
-    kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({huvudband(c["a"]) for c in kal["C"]})
+    kal["DF"] = {b: db[b]["deezer_fans"] for b in sorted({akt(c["a"], kal["SID"]) for c in kal["C"]})
                  if db.get(b, {}).get("deezer_fans")}  # reserv när lyssnare/mån saknas
     try:
         with open(BILJETTLANKAR, encoding="utf-8") as f:

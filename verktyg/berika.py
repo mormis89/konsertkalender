@@ -5,7 +5,7 @@ import re
 import sys
 import unicodedata
 from kvalitet import event_id
-from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, huvudband, las, norm, skriv, svdatum, unika
+from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, akt, huvudband, las, norm, skriv, svdatum, unika
 from kallor import festival_match, liknar, spelning_biljett, tickster_kod, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
@@ -168,7 +168,7 @@ def cmd_berika(_args):
     mat_steg("Festivalbilder", festivalbilder, kal, db)
     mat_steg("Bandbilder", uppgradera_bilder, kal, db)
     topplatar_fran_spotapi(kal)
-    hb_lista = sorted({huvudband(b) for b in band})
+    hb_lista = sorted({akt(b, kal["SID"]) for b in band})
     for hb in hb_lista:
         db.setdefault(hb, {})  # alla poster finns innan trådarna startar
     mat_steg("Land och lyssnare", land_och_lyssnare, kal, db, hb_lista)  # fyller i Spotify-ID som de andra stegen använder
