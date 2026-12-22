@@ -256,6 +256,12 @@ with patch.object(berika, "las", side_effect=[kal, {"evenemang": []}, {kod: post
 kolla(berika.tickster_kod("https://example.org/tickster.com/abcdef123456") is None,
       "endast Ticksters egna värdar")
 
+# ---------- festivalens eget namn är inget band ----------
+import bygg  # noqa: E402
+_f = {"F": [{"n": "Download Festival", "b": ["Download Festival", "Download", "Ghost"], "bad": {"Download Festival": "2026-12-18"}}]}
+kolla(bygg.rensa_festivalnamn(_f) == 1 and _f["F"][0]["b"] == ["Download", "Ghost"] and _f["F"][0]["bad"] == {},
+      "bara exakt festivalnamn ska bort ur line-upen")
+
 kolla(innehall() == FORE, "testet ändrade repots datafiler")
 
 print("OK urval" if not fel else f"{len(fel)} FEL")

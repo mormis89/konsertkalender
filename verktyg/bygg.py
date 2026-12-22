@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 import sys
-from grund import DATA, DATAJS, IDAG, KAL, MAN, akt, las, skriv
+from grund import DATA, DATAJS, IDAG, KAL, MAN, akt, las, norm, skriv
 from kallor import cmd_hamta, geokoda_arenor, geokoda_stader, tillampa_rattningar
 from rapport import cmd_rapport
 from kvalitet import rensa_kalender
@@ -41,6 +41,21 @@ def rensa_passerade(kal):
         print(f"Arkiverade {len(gamla_c)} konserter och {len(gamla_f)} festivaler som redan varit.")
 
 
+def rensa_festivalnamn(kal):
+    """Källorna listar ibland festivalens eget namn som ett band i line-upen ("Download Festival" på Download).
+    Bara exakt samma namn tas bort, så att band som bara liknar festivalen står kvar."""
+    bort = 0
+    for f in kal["F"]:
+        eget = norm(f["n"])
+        kvar = [b for b in f.get("b") or [] if norm(b) != eget]
+        bort += len(f.get("b") or []) - len(kvar)
+        if "b" in f:
+            f["b"] = kvar
+        for b in [b for b in f.get("bad") or {} if norm(b) == eget]:
+            del f["bad"][b]
+    return bort
+
+
 def cmd_bygg(_args):
     kal = las(KAL)
     kal.setdefault("LB", {})
@@ -49,7 +64,10 @@ def cmd_bygg(_args):
     bort = rensa_kalender(kal)
     if bort:
         print(f"Kvalitet: {bort} bekräftade dubbletter sammanslagna")
-    if tidigare != (kal["C"], kal.get("VP", {}), kal["CO"]):
+    egna = rensa_festivalnamn(kal)
+    if egna:
+        print(f"Kvalitet: {egna} festivalnamn borttagna ur line-uperna")
+    if egna or tidigare != (kal["C"], kal.get("VP", {}), kal["CO"]):
         skriv(KAL, kal)
     rensa_bildfiler(kal)
     geokoda_stader(kal)
