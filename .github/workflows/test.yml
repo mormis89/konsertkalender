@@ -1,29 +1,33 @@
-name: Röktest av sajten
+name: Tester
 
 on:
-  # Körs bara manuellt (Actions → Röktest av sajten → Run workflow), t.ex. vid större ändringar
+  pull_request: {}
+  workflow_call: {}       # körs av sajt-publicera.yml före publicering
   workflow_dispatch: {}
 
 permissions:
   contents: read
 
 concurrency:
-  group: rok-${{ github.ref }}
+  group: test-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  rok:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - uses: actions/setup-node@v7
         with:
           node-version: "20"
       - name: Offline-kvalitetskontroll och provbygg
         run: |
-          python3 tests/test_kvalitet.py
-          python3 tests/test_validera_data.py
           python3 verktyg/kvalitet.py --prov
           python3 tests/provbygg.py --roktestdata
       - name: Installera Playwright och Chromium
@@ -32,7 +36,16 @@ jobs:
           npm init -y >/dev/null
           npm i playwright@1.49 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-      - name: Röktest
-        run: node tests/smoke.js
+      - name: Installera Ruff och Actionlint (fastlåsta versioner)
+        working-directory: ${{ runner.temp }}
+        run: |
+          pip install --quiet ruff==0.17.6
+          curl -sSfL --retry 3 -o actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz" | sha256sum -c -
+          mkdir -p bin
+          tar xzf actionlint.tar.gz -C bin actionlint
+          echo "$PWD/bin" >> "$GITHUB_PATH"
+      - name: Alla tester
+        run: python3 verktyg/snabbtest.py --all
         env:
           NODE_PATH: ${{ runner.temp }}/node_modules

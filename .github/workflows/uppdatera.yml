@@ -5,7 +5,8 @@ on:
     # Svensk tid ca 05–06 hela året, med en slumpad starttid utan att en runner behöver vänta. GitHub-cron är i UTC.
     # Det finns sex starttider (var tionde minut) kl 03 och 04 UTC. Jobbet "tid" väljer en av dem per dag
     # (slumpad av datumet) och släpper bara igenom den körning som ligger på rätt timme för svensk sommar-/vintertid.
-    # De övriga elva körningarna avslutas inom några sekunder.
+    # De övriga avslutas inom några sekunder. Den sista tiden är en reserv: den kör bara om dagens uppdatering
+    # inte redan är sparad på main, t.ex. när GitHub hoppat över den valda starten eller körningen misslyckats.
     - cron: "0 3 * * *"
     - cron: "10 3 * * *"
     - cron: "20 3 * * *"
@@ -18,9 +19,9 @@ on:
     - cron: "30 4 * * *"
     - cron: "40 4 * * *"
     - cron: "50 4 * * *"
+    - cron: "35 5 * * *"   # reserv
   workflow_dispatch: {}   # knappen "Run workflow" för att köra när du vill
-  push:
-    branches: [main]
+  # Ändringar som slås ihop till main testas och publiceras av sajt-publicera.yml.
 
 permissions:
   contents: write
@@ -33,24 +34,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Väljer rätt av de två schemalagda körningarna (svensk tid 05 sommar- och vintertid).
+  # Väljer dagens slumpade starttid (svensk tid 05 sommar- och vintertid) eller reserven om dagens körning saknas.
   tid:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    permissions: {}
+    permissions:
+      contents: read
     outputs:
       kor: ${{ steps.kolla.outputs.kor }}
     steps:
       - id: kolla
         env:
           SCHEMA: ${{ github.event.schedule }}
+          RESERV: "35 5 * * *"
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$(TZ=Europe/Stockholm date +%z)" = "+0200" ]; then mal=3; else mal=4; fi
+          idag=$(date -u +%Y-%m-%d)
           # Slumpad minut (0, 10, ... 50) som bara beror på datumet, så att alla körningar samma dag är överens.
           minut=$(( $(date -u +%Y%m%d | cksum | cut -d' ' -f1) % 6 * 10 ))
-          if [ "$SCHEMA" = "$minut $mal * * *" ]; then echo "kor=true" >> "$GITHUB_OUTPUT"; else echo "kor=false" >> "$GITHUB_OUTPUT"; fi
-          echo "Schema '$SCHEMA', dagens tid '$minut $mal * * *', kör: $(grep kor= "$GITHUB_OUTPUT" | tail -1)"
+          kor=false
+          if [ "$SCHEMA" = "$minut $mal * * *" ] || [ "$SCHEMA" = "$RESERV" ]; then
+            # Går frågan inte att ställa körs uppdateringen hellre en gång för mycket än ingen gång.
+            klar=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&since=${idag}T00:00:00Z&per_page=100" \
+              --jq "any(.[]; .commit.message | startswith(\"Automatisk uppdatering $idag\"))") || klar=okant
+            echo "Dagens uppdatering redan sparad: $klar"
+            if [ "$klar" != "true" ]; then kor=true; fi
+          fi
+          echo "kor=$kor" >> "$GITHUB_OUTPUT"
+          echo "Schema '$SCHEMA', dagens tid '$minut $mal * * *', kör: $kor"
 
   # SpotAPI är inofficiell tredjepartskod. Den körs här för sig: utan hemligheter, bara läsrätt och utan
   # sparade git-uppgifter. Hämtningen delas i fyra parallella jobb (olika servrar, alltså olika IP-adresser hos
@@ -59,7 +72,7 @@ jobs:
   # fortsätter ändå.
   konserter:
     needs: tid
-    if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15   # själva insamlingen tar några minuter; ingen väntetid ingår längre (starttiden slumpas av schemat)
     continue-on-error: true
@@ -101,7 +114,7 @@ jobs:
 
   spotapi:
     needs: [tid, konserter]
-    if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     continue-on-error: true
@@ -141,7 +154,7 @@ jobs:
 
   ihop:
     needs: [tid, konserter, spotapi]
-    if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     continue-on-error: true
@@ -185,7 +198,7 @@ jobs:
   uppdatera:
     needs: [tid, ihop]
     timeout-minutes: 60   # en hängd körning ska inte gå i flera timmar
-    if: ${{ !cancelled() && github.event_name != 'push' && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || (needs.tid.result == 'success' && needs.tid.outputs.kor == 'true')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -205,13 +218,46 @@ jobs:
         env:
           BILLETTO_API_KEY: ${{ secrets.BILLETTO_API_KEY }}
           BILLETTO_API_SECRET: ${{ secrets.BILLETTO_API_SECRET }}
+          TICKSTER_API_KEY: ${{ secrets.TICKSTER_API_KEY }}   # behövs när källhämtningen ovan misslyckats och görs om här
           STREAMCLOUT_API_KEY: ${{ secrets.STREAMCLOUT_API_KEY }}
         run: python3 -u verktyg/konsert.py auto   # -u: loggen visas direkt, inte först när jobbet är klart
       - name: Validera kalenderdata före avisering och sparning
         run: python3 verktyg/validera_data.py
+      - name: Larma om en källa slutat fungera
+        if: hashFiles('larm.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "@${{ github.repository_owner }}"; echo; cat larm.md; } > larmtext.md
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Larm: en källa gick inte att läsa $(date -u +%Y-%m-%d)" --body-file larmtext.md
+          rm larmtext.md
+      - name: Spara ändringarna i repot
+        run: |
+          rm -f spotapi.json
+          git config user.name "kalender-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Inga ändringar."
+          else
+            git commit -m "Automatisk uppdatering $(date -u +%Y-%m-%d)"
+            # Nytt försök om GitHub krånglar eller om någon annan hann pusha emellan
+            for n in 1 2 3 4; do
+              git push && break
+              [ "$n" = 4 ] && exit 1
+              sleep $((n * 15))
+              git pull --rebase --no-edit origin main || exit 1
+              python3 verktyg/validera_data.py || exit 1
+            done
+          fi
       - name: Skicka nyhetsbrev om nya konserter
+        # Efter sparandet: misslyckas det ska samma nyheter inte mejlas både i dag och vid nästa körning.
+        # Ett mejlfel stoppar inte publiceringen av data som redan är sparad, men larmas nedan.
         # Med RESEND_API_KEY och MAIL_TILL skickas ett riktigt HTML-mejl.
         # Utan dem skickas i stället ett ärende (issue), så att GitHub mejlar en enkel lista.
+        id: mejl
+        continue-on-error: true
         if: hashFiles('nya-i-sverige.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -243,15 +289,16 @@ jobs:
             gh issue create --repo "${{ github.repository }}" --title "$RUBRIK" --body-file avisering.md
             rm avisering.md
           fi
-      - name: Larma om en källa slutat fungera
-        if: hashFiles('larm.md') != ''
+      - name: Larma om nyhetsbrevet inte kunde skickas
+        if: steps.mejl.outcome == 'failure'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          { echo "@${{ github.repository_owner }}"; echo; cat larm.md; } > larmtext.md
+          echo "::warning::Nyhetsbrevet kunde inte skickas"
           gh issue create --repo "${{ github.repository }}" \
-            --title "Larm: en källa gick inte att läsa $(date -u +%Y-%m-%d)" --body-file larmtext.md
-          rm larmtext.md
+            --title "Larm: nyhetsbrevet kunde inte skickas $(date -u +%Y-%m-%d)" \
+            --body "@${{ github.repository_owner }} Kalendern är uppdaterad, men mejlet gick inte iväg. Logg: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
       - name: Larma om körningen kraschade
         if: failure()
         env:
@@ -260,82 +307,16 @@ jobs:
           gh issue create --repo "${{ github.repository }}" \
             --title "Larm: uppdateringen misslyckades $(date -u +%Y-%m-%d)" \
             --body "@${{ github.repository_owner }} Körningen gick inte igenom. Logg: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      - name: Spara ändringarna i repot
-        run: |
-          rm -f spotapi.json
-          git config user.name "kalender-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Inga ändringar."
-          else
-            git commit -m "Automatisk uppdatering $(date -u +%Y-%m-%d)"
-            # Nytt försök om GitHub krånglar eller om någon annan hann pusha emellan
-            for n in 1 2 3 4; do
-              git push && break
-              [ "$n" = 4 ] && exit 1
-              sleep $((n * 15))
-              git pull --rebase --no-edit origin main || exit 1
-              python3 verktyg/validera_data.py || exit 1
-            done
-          fi
 
+  # Samma publicering som vid ändringar på main, så att stegen bara finns på ett ställe.
+  # Testerna hoppas över: de har körts när koden ändrades, och dagens data är redan validerad ovan.
   publicera:
     needs: uppdatera
-    if: always() && (needs.uppdatera.result == 'success' || (github.event_name == 'push' && needs.uppdatera.result == 'skipped'))
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - name: Validera kalenderdata före publicering
-        run: python3 verktyg/validera_data.py
-      - name: Samla sajtens filer
-        run: |
-          mkdir _site
-          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
-          if [ -d bilder ]; then cp -r bilder _site/; fi
-      - name: Samla designstudion (oberoende av produktionssajten)
-        continue-on-error: true
-        run: |
-          if [ -f design/index.html ] && [ -f design/varianter.js ]; then
-            mkdir -p _site/design
-            cp design/index.html design/varianter.js _site/design/
-            if [ -d design/panel ]; then cp -r design/panel _site/design/; fi
-          fi
-      - name: Samla experimentella Design Lab
-        continue-on-error: true
-        run: if [ -f design/lab/publicera.sh ]; then bash design/lab/publicera.sh _site; fi
-      - id: pages
-        uses: actions/configure-pages@v5
-      - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)
-        # Går det fel publiceras sajten ändå, bara utan förhandsvisningarna.
-        continue-on-error: true
-        run: node verktyg/delningssidor.js data.js _site "${{ steps.pages.outputs.base_url }}"
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      # GitHub hittar ibland inte den nyss uppladdade sidan ("Fetching artifact metadata failed").
-      # Det går över efter en stund, så publiceringen provas upp till tre gånger.
-      - id: deploy1
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - name: Vänta en minut och försök igen
-        if: steps.deploy1.outcome == 'failure'
-        run: sleep 60
-      - id: deploy2
-        if: steps.deploy1.outcome == 'failure'
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - name: Vänta tre minuter och försök en sista gång
-        if: steps.deploy2.outcome == 'failure'
-        run: sleep 180
-      - id: deploy3
-        if: steps.deploy2.outcome == 'failure'
-        uses: actions/deploy-pages@v4
-      - id: deploy
-        name: Adress till sajten
-        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}" >> "$GITHUB_OUTPUT"
+    if: ${{ !cancelled() && needs.uppdatera.result == 'success' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/sajt-publicera.yml
+    with:
+      hoppa_over_tester: true

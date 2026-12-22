@@ -108,12 +108,6 @@ DEEZER_GENRE_SV = {"Rock": "Rock", "Metal": "Metal", "Alternative": "Alternativ 
                    "Folk": "Folk", "Electro": "Elektroniskt"}
 
 
-def valj_genre(namn):
-    """Genre ur en lista engelska namn utan antal (t.ex. Wikidata): viktad enligt genretaxonomin, högst tre
-    genrer, en vald undergenre ersätter sin förälder. Ingen gissning på ordlängd."""
-    return genre_text({"wikidata": [(n, 0) for n in namn]})
-
-
 def wd_genrer(nycklar):
     """Genre från samma gemensamma Wikidata-uppslag som land och fakta."""
     return {n: p["genrer"] for n, p in wd_artister(nycklar).items() if p["genrer"]}

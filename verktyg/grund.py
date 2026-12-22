@@ -160,11 +160,6 @@ def nat_vanta(url):
                 return
 
 
-def spelning_vanta():
-    """Bakåtkompatibel paus; anrop via hamta_url pausar automatiskt."""
-    nat_vanta("https://spelning.se")
-
-
 def _nat_fel(url, e):
     """Dela en 429/503-paus med andra trådar; 403 eller upprepad 429 avbryter värden."""
     if e.code not in (403, 429, 503):
