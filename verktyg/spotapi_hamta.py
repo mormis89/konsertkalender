@@ -154,7 +154,7 @@ async def sok_artist(kl, namn):
 
 
 async def hamta_band(kl, kal, db, ut):
-    kommande = sorted({K.huvudband(c["a"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
+    kommande = sorted({K.akt(c["a"], kal["SID"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
     t0 = time.time()
     alla, n_nya, n_gamla = att_hamta(kommande, kal, db)
     sidar = dict(min_del(list(alla.items())))

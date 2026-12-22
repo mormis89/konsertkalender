@@ -316,6 +316,19 @@ def huvudband(a):
     return re.split(r" & | – |: | \+ ", a)[0].strip()
 
 
+def akt(a, sid):
+    """Som huvudband, men en akt med "&" i namnet som har en egen Spotify-artist (annat ID än första delen)
+    behåller hela namnet: "Sofie Svensson & Dom Där" är inte soloartisten Sofie Svensson, och "Adolphson & Falk"
+    är inte "Adolphson". sid är kalenderns SID (namn -> Spotify-ID)."""
+    hb = huvudband(a)
+    hel = re.sub(r"\s*\((.*)\)\s*$", "", str(a)).strip()
+    if hel != hb and " & " in hel and not re.search(r" – |: | \+ ", hel):
+        egen = sid.get(hel)
+        if egen and egen != sid.get(hb):
+            return hel
+    return hb
+
+
 def svdatum(iso):
     d = dt.date.fromisoformat(iso)
     return f"{d.day} {MAN[d.month - 1]} {d.year}"
