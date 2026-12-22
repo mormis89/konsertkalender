@@ -2147,13 +2147,13 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
 @media(min-width:1000px){
   #dt .ld.nw>.ld-tiles{display:none}
   #dt .ld.nw>.ld-wheel{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:.4rem;min-width:0;min-height:0;overflow:hidden;container-type:inline-size}
-  #dt .ld-wheel>h3{margin:0;font-size:1.15rem}
+  #dt .ld-wheel>h3{margin:0;font-size:min(1.15rem,5.3cqi);letter-spacing:.02em;white-space:nowrap;padding-right:0}
   .wh-chips{display:flex;flex-wrap:wrap;gap:.3rem}
   .wh-chips button{font:inherit;font-size:.75rem;color:inherit;background:var(--soft);border:0;border-radius:99px;padding:.25rem .65rem;cursor:pointer}
   .wh-chips button[aria-pressed="true"]{background:var(--ac);color:#111}
   .wh-card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.5rem .9rem;border-radius:12px;background:var(--sf) center 25%/cover;color:#dde2e8}
   .wh-card em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-  #dt .wh-card h3{font:600 1.7rem/1.05 Teko,sans-serif;margin:.1rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+  #dt .wh-card h3{font:600 1.7rem/1.05 Teko,sans-serif;letter-spacing:.02em;margin:.1rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
   .wh-card p{margin:0 0 .2rem;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
   .wh-card div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
   .wh-card .ld-btn{font-size:.75rem;padding:.3rem .65rem;cursor:pointer}
@@ -2170,41 +2170,44 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
     .wh-card div{gap:.25rem}
   }
   /* Vägen till sommaren: nedräkning, prickrad och nytt i line-uperna */
+  .wy-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+  .wy-head>*{grid-area:1/1}
+  .wy-head>.wh-chips{visibility:hidden}
   .wy{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:.45rem .7rem;border-radius:12px;background:var(--sf)}
-  .wy button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
-  .wy small{display:block;font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wy .wy-top{display:flex;align-items:center;gap:.7rem;flex:none;border-radius:8px;padding:.1rem .3rem;margin:0 -.3rem}
-  .wy-top>b{font:600 3rem/1 Teko,sans-serif;color:var(--ac)}
+  .wy-top,.wy-row,.wy-line button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+  .ld-way small{display:block;font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wy-head .wy-top{display:flex;align-items:center;gap:.7rem;flex:none;border-radius:8px;padding:.1rem .3rem;margin:0 -.3rem}
+  .wy-top>b{font:600 2.5rem/.9 Teko,sans-serif;color:var(--ac)}
   .wy-top>b.w{font-size:1.8rem}
   .wy-top>span{flex:1;min-width:0;font-size:.78rem;line-height:1.3}
   .wy-top strong{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wy-top>i{font-style:normal;font-size:1.3rem;color:var(--mu)}
-  .wy .wy-top:hover,.wy .wy-row:hover,.wy .wy-top:focus-visible,.wy .wy-row:focus-visible{background:var(--soft)}
-  .wy-tl{flex:none;margin:.3rem 0}
+  .wy-head .wy-top:hover,.wy .wy-row:hover,.wy-head .wy-top:focus-visible,.wy .wy-row:focus-visible{background:var(--soft)}
+  .wy-tl{flex:none;margin:0 0 .15rem}
   .wy-line,.wy-mon{display:flex;gap:.3rem}
   .wy-line>em,.wy-mon>em{flex:none;width:3.1rem;font-style:normal;font-size:.66rem;line-height:14px;color:var(--mu)}
   .wy-line>div,.wy-mon>div{flex:1;position:relative;margin-right:8px}
-  .wy-line>div{height:32px;border-bottom:1px solid var(--bd)}
-  .wy-line.ut>div{margin-top:3px}
-  .wy .wy-line button{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%}
-  .wy-line button:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ac)}
+  .wy-line>div{height:29px;border-bottom:1px solid var(--bd)}
+  .wy-line.ut>div{margin-top:2px}
+  .wy .wy-line button{position:absolute;width:10px;height:10px;margin-left:-5px;border-radius:50%}
+  .wy-line button:before{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--ac)}
   .wy-line.ut button:before{background:var(--mu)}
   .wy .wy-line button:hover,.wy .wy-line button:focus-visible{z-index:1}
-  .wy-line button:hover:before,.wy-line button:focus-visible:before{inset:1px;background:#fff}
+  .wy-line button:hover:before,.wy-line button:focus-visible:before{inset:-1px;background:#fff}
   .wy-mon>div{height:14px}
   .wy-mon span{position:absolute;font-size:.64rem;text-transform:uppercase;color:var(--mu)}
   .wy-h{flex:none;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:.1rem}
-  .wy .wy-row{display:flex;align-items:center;gap:.5rem;flex:1;min-height:0;overflow:hidden;border-radius:6px;padding:0 .3rem;margin:0 -.3rem}
+  /* Bara hela rader visas: det som inte får plats hamnar i en dold spalt bredvid */
+  .wy-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;flex-wrap:wrap;margin:0 -.3rem}
+  .wy .wy-row{display:flex;align-items:center;gap:.5rem;flex:1 0 auto;width:100%;border-radius:6px;padding:0 .3rem}
   .wy .wy-row+.wy-row{border-top:1px solid var(--bd);border-radius:0}
   .wy-row>span{flex:1;min-width:0}
   .wy-row b{display:block;font:600 1.05rem/1.15 Teko,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wy-row em{flex:none;font-style:normal;font-size:.68rem;color:var(--mu)}
-  #dt .ld.nw:has(>.ld-way){grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}
   @container (max-width:300px){
-    #dt .ld-way>h3{font-size:.95rem}
     .wy-mon span:nth-child(even){display:none}
     .wy{padding:.3rem .5rem}
-    .wy-top>b{font-size:2.2rem}
+    .wy-top>b{font-size:2rem}
     .wy-line>em,.wy-mon>em{width:2.6rem;font-size:.6rem}
     .wy-row em{display:none}
   }
