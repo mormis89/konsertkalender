@@ -20,8 +20,8 @@ Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
   Skilj mätvärden från uppskattningar. Kontrollera aktuell PR, testad
   version och konflikter före merge. Respektera gränser och giltighetstid
   för uttryckliga godkännanden. Erbjud godkännande i chatten när det stöds.
-- Läs aktuella urvalsregler och arbetsflöden i repot. Ändringar av urval
-  eller körschema kräver separat godkännande. Bevara slumpade starttider.
+- Läs aktuella urvalsregler och arbetsflöden i repot. Urval styrs av skripten
+  och kräver bara tester. Ändringar av schema, körschema eller kostnader kräver separat godkännande. Bevara slumpade starttider.
   Använd isolerade manuella tester vid behov. Skydda hemligheter i loggar.
 
 ## Självständig drift
