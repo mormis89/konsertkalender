@@ -5756,7 +5756,16 @@
   "lyssnare": 137753,
   "datum": "2026-12-18",
   "kalla": "spotapi",
-  "hamtad": "2026-12-18"
+  "hamtad": "2026-12-18",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-22"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "dB – the Bowie Experience": {
   "deezer_fans": 0,
@@ -8021,7 +8030,16 @@
   "lyssnare": 99810,
   "datum": "2026-12-16",
   "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "hamtad": "2026-12-16",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-22"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Alternativ rock"
  },
  "HENGE": {
   "deezer_fans": 2916,
@@ -10740,7 +10758,33 @@
   "lyssnare": 97488,
   "datum": "2026-12-18",
   "kalla": "spotapi",
-  "hamtad": "2026-12-18"
+  "hamtad": "2026-12-18",
+  "mbid": "abdad1b2-f4c6-4d13-a67a-f8e4219f83d8",
+  "mb_land_kod": "SE",
+  "mb_omrade": "23d10872-f5ae-3f0c-bf55-332788a16ecb",
+  "mb_deezer": 13572,
+  "wikidata": "Q2128599",
+  "land": "Sverige",
+  "land_datum": "2026-12-22",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [
+    [
+     "crust punk",
+     1
+    ],
+    [
+     "hardcore punk",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-22"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Hardcore punk"
  },
  "En kväll med Mikael Rickfors - LIVE": {
   "deezer_fans": 0,
@@ -11523,5 +11567,94 @@
   "datum": "2026-12-22",
   "kalla": "spotapi",
   "hamtad": "2026-12-22"
+ },
+ "Tore Elgarøy": {
+  "spotify": "1hpjI8z6aF6YLadYjPCOKs",
+  "lyssnare": 103,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Devious Bastards": {
+  "spotify": "55N5dpZYNIvGJO8yXez2XD",
+  "lyssnare": 167,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Bottenhavet": {
+  "spotify": "2kA0uC0XeZORs8jtAAPRV4",
+  "lyssnare": 2254,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Murderbird": {
+  "spotify": "6OChkoCn5ryIJ7mVIaEsQO",
+  "lyssnare": 84,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Canola": {
+  "spotify": "35lNMWCyMGeGuUB9o7yea3",
+  "lyssnare": 485,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Creeping flesh": {
+  "spotify": "5g2s6JoEBYFTbHOYOadbt3",
+  "lyssnare": 840,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Palace on Wheels": {
+  "spotify": "0uZC41CwMO6fAbyQQzmjcv",
+  "lyssnare": 28112,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Convulsions": {
+  "deezer_fans": 94,
+  "deezer_id": 1410852,
+  "deezer_datum": "2026-12-22"
+ },
+ "Retorsion": {
+  "deezer_fans": 15,
+  "deezer_id": 297286301,
+  "deezer_datum": "2026-12-22"
+ },
+ "Psudoku": {
+  "deezer_fans": 152,
+  "deezer_id": 7363212,
+  "deezer_datum": "2026-12-22"
+ },
+ "Butcher ABC": {
+  "deezer_fans": 47,
+  "deezer_id": 80483772,
+  "deezer_datum": "2026-12-22"
+ },
+ "Axis of despair": {
+  "deezer_fans": 97,
+  "deezer_id": 11187458,
+  "deezer_datum": "2026-12-22"
+ },
+ "Tunkio": {
+  "deezer_fans": 31,
+  "deezer_id": 9402742,
+  "deezer_datum": "2026-12-22"
+ },
+ "Cryptic Brood": {
+  "deezer_fans": 160,
+  "deezer_id": 7250752,
+  "deezer_datum": "2026-12-22"
+ },
+ "Bastard Grave": {
+  "deezer_fans": 173,
+  "deezer_id": 9182014,
+  "deezer_datum": "2026-12-22"
  }
 }

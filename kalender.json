@@ -308,6 +308,34 @@
    }
   },
   {
+   "n": "Öland Rots",
+   "co": "Sverige",
+   "pl": "Kultdjurhuset, Färjestaden",
+   "d": "27–29 maj 2027",
+   "i": "2027-05-27",
+   "p": "från 750 SEK",
+   "u": "https://www.spelning.se/konsert/oland-rots-2027",
+   "b": [
+    "Convulsions",
+    "Retorsion",
+    "Psudoku",
+    "Butcher ABC",
+    "Axis of despair",
+    "Tunkio",
+    "Cryptic Brood",
+    "Bastard Grave",
+    "Hermit Dreams",
+    "Fecundation",
+    "Sewer Haul",
+    "Övervåld",
+    "Gonadectomy",
+    "SACRELIGIOUS",
+    "Decorticate"
+   ],
+   "nt": "Hämtad automatiskt från spelning.se.",
+   "ad": "2026-12-22"
+  },
+  {
    "n": "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel",
    "co": "Sverige",
    "pl": "Klubb Fredagsmangel, Järfälla",
@@ -1669,12 +1697,16 @@
     "Silveroller",
     "The Mind Palace",
     "Johan Tell",
-    "Bat 50 Celebrating Meat Loaf"
+    "Bat 50 Celebrating Meat Loaf",
+    "Neverland Express",
+    "Andrew Polec"
    ],
    "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa).",
    "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne.",
    "bad": {
-    "Bat 50 Celebrating Meat Loaf": "2026-12-18"
+    "Bat 50 Celebrating Meat Loaf": "2026-12-18",
+    "Neverland Express": "2026-12-22",
+    "Andrew Polec": "2026-12-22"
    }
   },
   {
@@ -5251,6 +5283,16 @@
    "u": "https://www.ticketmaster.de/artist/1236?venueId=21647&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Mgła",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Plan B",
+   "d": "30 mars 2027",
+   "i": "2027-03-30",
+   "u": "https://secure.tickster.com/b9grjxh25pzmk1d"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Takida",
    "co": "Sverige",
@@ -7216,6 +7258,17 @@
    "u": "https://secure.tickster.com/f8k2l1av2hmfuea"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Raised Fist",
+   "co": "Sverige",
+   "c": "Nyköping",
+   "v": "Hamnplan",
+   "d": "19 juni 2027",
+   "i": "2027-06-19",
+   "u": "https://secure.tickster.com/f8k2l1av2hmfuea",
+   "s": "Korslagda, Huggorm"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -8629,6 +8682,17 @@
    "u": "https://www.monument031.com/event/septicflesh-old-mans-child-hellripper-18-11/"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Septicflesh",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Monument",
+   "d": "18 nov 2027",
+   "i": "2027-11-18",
+   "u": "https://www.monument031.com/event/septicflesh-old-mans-child-hellripper-18-11/",
+   "s": "Old Man's Child, Hellripper"
+  },
+  {
    "ad": "2026-12-21",
    "a": "Smokie",
    "co": "Sverige",
@@ -9348,7 +9412,8 @@
   "Sahara Hotnights": "2VPvWVAiP9GICmwh4bLUuE",
   "Meat Loaf": "7dnB1wSxbYa8CejeVg98hz",
   "GRÖNWALL": "5dg3YtsiR8ux6amJv9m9AG",
-  "Petra Marklund": "2ZX1rncu0C7WOuSFC1aEbh"
+  "Petra Marklund": "2ZX1rncu0C7WOuSFC1aEbh",
+  "Raised Fist": "7ik758oYwkKmQtbZtAdOOm"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -9580,7 +9645,10 @@
   "Black Oak County": "Alternativ metal / Alternativ rock / Hårdrock",
   "Meat Loaf": "Hårdrock",
   "The Cassandra Complex": "Industrial",
-  "Windhand": "Doom metal"
+  "Windhand": "Doom metal",
+  "Kenneth & The Knutters": "Alternativ rock",
+  "Raised Fist": "Hardcore punk",
+  "Thorbjørn Risager & The Black Tornado": "Rock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -10736,6 +10804,11 @@
    "Orchard",
    "Diablerie",
    "Grey Garden"
+  ],
+  "Raised Fist": [
+   "Friends & Traitors",
+   "Anthem",
+   "Into This World"
   ]
  },
  "CO": {
@@ -11737,7 +11810,8 @@
   "Röyksopp": "cirka 3 miljoner",
   "Meat Loaf": "cirka 3,6 miljoner",
   "GRÖNWALL": "cirka 378 000",
-  "Mgła": "cirka 236 000"
+  "Mgła": "cirka 236 000",
+  "Raised Fist": "cirka 97 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -12048,7 +12122,8 @@
   "Nationalteatern": "https://i.scdn.co/image/ab67616d0000b27377e2729f5435fc8b778ed924",
   "Röyksopp": "https://i.scdn.co/image/ab6761610000e5eb6bc3053447db6b61f3fe444c",
   "The Cassandra Complex": "https://i.scdn.co/image/ab6761610000e5eb72302c2937cd01577675bba4",
-  "Windhand": "https://i.scdn.co/image/ab6761610000e5eb853b1f51d3ac14c46a62e416"
+  "Windhand": "https://i.scdn.co/image/ab6761610000e5eb853b1f51d3ac14c46a62e416",
+  "Raised Fist": "https://cdn-images.dzcdn.net/images/artist/2f688e66db24f56820a94a32a35adfbb/500x500-000000-80-0-0.jpg"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -12419,7 +12494,13 @@
   "GRÖNWALL|2027-08-07": "650 SEK",
   "Smash Into Pieces|2027-08-07": "199 SEK",
   "Korslagda|2027-08-13": "450 SEK",
-  "Thorbjørn Risager & The Black Tornado|2027-10-23": "425 SEK"
+  "Thorbjørn Risager & The Black Tornado|2027-10-23": "425 SEK",
+  "Nationalteatern|2027-01-16": "495 SEK",
+  "Korslagda|2027-06-19": "495 SEK",
+  "Smokie|2027-06-27": "595 SEK",
+  "GRÖNWALL|2027-07-24": "650 SEK",
+  "GRÖNWALL|2027-07-31": "595 SEK",
+  "GRÖNWALL|2027-08-14": "650 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -12649,7 +12730,8 @@
   "Nationalteatern": "Sverige",
   "Röyksopp": "Norge",
   "The Cassandra Complex": "Storbritannien",
-  "Windhand": "USA"
+  "Windhand": "USA",
+  "Raised Fist": "Sverige"
  },
  "RA": {
   "Afsky": [
@@ -14488,6 +14570,14 @@
    "Cough",
    "Belzebong",
    "Witch"
+  ],
+  "Raised Fist": [
+   "Sick of It All",
+   "Comeback Kid",
+   "Blood for Blood",
+   "Madball",
+   "Wisdom in Chains",
+   "Agnostic Front"
   ]
  },
  "RA_datum": {
@@ -14731,7 +14821,8 @@
   "Nationalteatern": "2026-12-21",
   "Röyksopp": "2026-12-21",
   "The Cassandra Complex": "2026-12-21",
-  "Windhand": "2026-12-21"
+  "Windhand": "2026-12-21",
+  "Raised Fist": "2026-12-22"
  },
  "WP": {
   "Afsky": {
@@ -16803,6 +16894,22 @@
    "o": "Richmond",
    "w": "https://en.wikipedia.org/wiki/Windhand",
    "t": "2026-12-21"
+  },
+  "Kenneth & The Knutters": {
+   "t": "2026-12-22"
+  },
+  "Raised Fist": {
+   "q": "Q2128599",
+   "d": "Swedish hardcore punk band",
+   "y": 1993,
+   "w": "https://sv.wikipedia.org/wiki/Raised_Fist",
+   "t": "2026-12-22"
+  },
+  "Thorbjørn Risager & The Black Tornado": {
+   "t": "2026-12-22"
+  },
+  "Öland Rots": {
+   "t": "2026-12-22"
   }
  },
  "SP": {
