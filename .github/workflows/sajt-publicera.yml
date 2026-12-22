@@ -1,7 +1,7 @@
 name: Publicera sajten
 
-# Publicerar sajten när sajtfilerna ändras på main, utan att hämta någon konsertdata.
-# Den schemalagda uppdateringen (uppdatera.yml) är orörd och publicerar fortfarande sin egen data.
+# Enda stället som publicerar sajten. Körs när sajtfilerna ändras på main (efter testerna) och anropas
+# av den dagliga uppdateringen (uppdatera.yml), eftersom robotens egna pushar inte startar arbetsflöden.
 on:
   push:
     branches: [main]
@@ -16,6 +16,12 @@ on:
       - "design/**"
       - "verktyg/delningssidor.js"
       - ".github/workflows/sajt-publicera.yml"
+      - ".github/workflows/test.yml"
+  workflow_call:
+    inputs:
+      hoppa_over_tester:
+        type: boolean
+        default: false
   workflow_dispatch: {}   # kör för hand när sidan behöver publiceras om utan ändring i filerna
 
 permissions:
@@ -28,11 +34,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: ${{ !inputs.hoppa_over_tester }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+
   publicera:
+    needs: test
+    if: ${{ !cancelled() && (needs.test.result == 'success' || (inputs.hoppa_over_tester && needs.test.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy1.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,11 +57,14 @@ jobs:
         run: |
           mkdir _site
           cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
-          if [ -d bilder ]; then cp -r bilder _site/; fi
+          if [ -d bilder ]; then cp -R bilder _site/; fi
+      - name: Samla designstudion (oberoende av produktionssajten)
+        continue-on-error: true
+        run: |
           if [ -f design/index.html ] && [ -f design/varianter.js ]; then
             mkdir -p _site/design
             cp design/index.html design/varianter.js _site/design/
-            if [ -d design/panel ]; then cp -r design/panel _site/design/; fi
+            if [ -d design/panel ]; then cp -R design/panel _site/design/; fi
           fi
       - name: Samla experimentella Design Lab
         continue-on-error: true
@@ -61,7 +78,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      # Samma återförsök som i uppdatera.yml: GitHub hittar ibland inte den nyss uppladdade sidan.
+      # GitHub hittar ibland inte den nyss uppladdade sidan ("Fetching artifact metadata failed").
+      # Det går över efter en stund, så publiceringen provas upp till tre gånger.
       - id: deploy1
         uses: actions/deploy-pages@v4
         continue-on-error: true

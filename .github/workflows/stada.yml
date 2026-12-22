@@ -21,7 +21,7 @@ jobs:
           gh api --paginate "repos/${{ github.repository }}/actions/runs?per_page=100" \
             --jq '.workflow_runs[] | [.id, .workflow_id, .created_at] | @tsv' > runs.tsv
           grans=$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)
-          sort -k2,2n -k3,3r runs.tsv | awk -v g="$grans" '{n[$2]++; if (n[$2] > 20 && $3 < g) print $1}' | while read id; do
+          sort -k2,2n -k3,3r runs.tsv | awk -v g="$grans" '{n[$2]++; if (n[$2] > 20 && $3 < g) print $1}' | while read -r id; do
             gh api -X DELETE "repos/${{ github.repository }}/actions/runs/$id" --silent && echo "borta: $id"
           done
       - name: Ta bort gamla artefakter (över 7 dagar)
@@ -30,7 +30,7 @@ jobs:
         run: |
           grans=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
-            --jq ".artifacts[] | select(.created_at < \"$grans\") | .id" | while read id; do
+            --jq ".artifacts[] | select(.created_at < \"$grans\") | .id" | while read -r id; do
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" --silent && echo "borta: $id"
           done
       - name: Ta bort grenar vars PR redan är sammanslagen (och som inte fått nya commits efteråt)
@@ -41,7 +41,7 @@ jobs:
           for sida in 1 2 3 4 5; do
             gh api "repos/$REPO/pulls?state=closed&per_page=100&page=$sida" \
               --jq ".[] | select(.merged_at != null and .head.repo.full_name == \"$REPO\") | [.head.ref, .head.sha] | @tsv"
-          done | sort -u | while IFS=$'\t' read gren sha; do
+          done | sort -u | while IFS=$'\t' read -r gren sha; do
             [ "$gren" = "main" ] && continue
             nu=$(gh api "repos/$REPO/git/ref/heads/$gren" --jq .object.sha 2>/dev/null) || continue
             if [ "$nu" = "$sha" ]; then
