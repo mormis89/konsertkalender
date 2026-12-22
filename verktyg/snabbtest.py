@@ -17,7 +17,6 @@ PYTHON = sys.executable
 TESTER = {
     "ruff": ("ruff", "check", "--select", "F821,F822,F823", "--no-cache", "verktyg", "tests"),
     "kallsvar": (PYTHON, "tests/test_kallsvar.py"),
-    "tickster": (PYTHON, "tests/test_tickster.py"),
     "nat": (PYTHON, "tests/test_nat.py"),
     "urval": (PYTHON, "tests/test_urval.py"),
     "kvalitet": (PYTHON, "tests/test_kvalitet.py"),
@@ -33,7 +32,7 @@ TESTER = {
     "actionlint": ("actionlint",),
     "roktest": ("node", "tests/smoke.js"),
 }
-PYTESTER = {"tickster", "kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild"}
+PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild"}
 
 
 def valj(filer):
@@ -52,9 +51,7 @@ def valj(filer):
         elif fil in {"verktyg/genre.py", "verktyg/genretax.py", "verktyg/genre_filter.py"}:
             valda.update({"genre", "genretax", "genre-filter", "urval"})
         elif fil in {"verktyg/kallor.py", "verktyg/regler.json"}:
-            valda.update({"kallsvar", "tickster", "urval"})
-        elif fil in {"verktyg/tickster.py", "tests/tickster_http.py", "tests/tickster_jamfor.py"}:
-            valda.update({"tickster", "kallsvar", "urval"})
+            valda.update({"kallsvar", "urval"})
         elif fil == "verktyg/grund.py":
             valda.update(PYTESTER | {"genretax", "genre-filter"})
         elif fil == "verktyg/bandinfo.py":
