@@ -36,9 +36,6 @@ class Kallsvar(unittest.TestCase):
         self.addCleanup(kallor.FESTIVALER_FRAN_LIVENATION.clear)
         self.addCleanup(kallor.LN_SETT.clear)
         # Ingen väntan i test, inga okända anrop får nå nätet.
-        paus = patch.object(grund, "spelning_vanta")
-        paus.start()
-        self.addCleanup(paus.stop)
         sov = patch.object(grund.time, "sleep")
         sov.start()
         self.addCleanup(sov.stop)

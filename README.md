@@ -19,7 +19,7 @@ Kalendern uppdateras automatiskt **varje dag**, normalt på morgonen med start m
 
 Information samlas in från flera typer av källor, till exempel:
 
-- **Biljett- och arrangörssidor:** Live Nation, Billetto, Nortic och All Things Live.
+- **Biljett- och arrangörssidor:** Live Nation, Billetto, Tickster och All Things Live.
 - **Konsertkalendrar och arenor:** spelning.se, MetalGigs, VEGA och Kafé de luxe.
 - **Festivaler:** festivalernas egna sajter, bland annat Hellfest, Graspop Metal Meeting och Summer Breeze.
 - **Artistinformation:** bland annat Spotify, MusicBrainz, Wikidata, Metal Archives och Deezer.

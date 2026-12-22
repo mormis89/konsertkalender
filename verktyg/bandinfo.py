@@ -195,15 +195,6 @@ def gammal(datum, dagar):
     return not datum or datum < (IDAG - dt.timedelta(days=dagar)).isoformat()
 
 
-def wikidata_land(sids):
-    """Kompatibel wrapper för samlat artistuppslag via Spotify-ID."""
-    try:
-        return wd_artister([(sid, "P1902", sid) for sid in sids if sid])
-    except Exception as e:
-        print(f"Wikidata svarade inte ({e})", file=sys.stderr)
-        return {}
-
-
 def mb_omrade_land(area):
     """Landkod för ett MusicBrainz-område. Städer ('Bristol') följs uppåt via 'part of' till landet."""
     for _ in range(5):
@@ -257,7 +248,7 @@ def mb_namnsok(band):
 
 def band_land(db, band, sid, wd=None):
     """Bandets ursprungsland (på svenska), sparat i band.json som "land". Källor i ordning:
-    1. Wikidata via Spotify-ID (wd, från wikidata_land), 2. MusicBrainz via Spotify-länk,
+    1. Wikidata via Spotify-ID (wd, från wd_artister), 2. MusicBrainz via Spotify-länk,
     3. MusicBrainz via namn (se mb_namnsok). Band utan träff provas igen efter FORSOK_IGEN_DAGAR.
     Misslyckade anrop sparas inte, så de provas igen nästa körning."""
     post = db.setdefault(band, {})

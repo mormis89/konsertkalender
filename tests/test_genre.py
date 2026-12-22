@@ -22,7 +22,6 @@ def mb(*par):
 
 
 # ---------- 1. de tre kända felfallen ur granskningen ----------
-kolla(G.valj_genre(["metalcore", "hardcore punk"]) not in (None, "Hardcore punk"), "valj_genre ska inte välja på ordlängd")
 g = T.valj_genrer({"wikidata": [("metalcore", 0), ("hardcore punk", 0)]})
 kolla(set(g) == {"Metalcore", "Hardcore punk"}, f"metalcore+hardcore punk ska ge båda, inte ordlängdsvinnare: {g}")
 g = T.valj_genrer({"wikidata": [("black metal", 0), ("symphonic metal", 0)]})
