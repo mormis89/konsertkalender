@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(npx skills:*)",
+      "Bash(npx skills@*:*)",
+      "Bash(npx -y skills:*)",
+      "Bash(npx -y skills@*:*)",
+      "Bash(npx --yes skills:*)",
+      "Bash(npx --yes skills@*:*)",
+      "Bash(bunx skills:*)",
+      "Bash(bunx -y skills:*)",
+      "Bash(pnpm dlx:*)",
+      "Bash(pnpx skills:*)",
+      "Bash(npx surge:*)",
+      "Bash(npx -y surge:*)",
+      "Bash(surge:*)",
+      "Bash(curl *skills.sh*)",
+      "Bash(curl *surge.sh*)",
+      "Bash(wget *skills.sh*)",
+      "Bash(wget *surge.sh*)",
+      "WebFetch(domain:skills.sh)",
+      "WebFetch(domain:surge.sh)"
+    ]
+  }
+}
