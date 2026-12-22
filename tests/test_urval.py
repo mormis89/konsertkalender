@@ -33,6 +33,9 @@ kolla(huvudband("Dead by April (Tribute)") == "Dead by April (Tribute)", "huvudb
 kolla(huvudband("Judas Priest & In Flames (Göteborg Brinner)") == "Judas Priest", "huvudband: vanlig parentes ska bort")
 for namn, svar in (("Celebrating Meat Loaf – Bat50", True), ("Meat Loaf: Celebrating 30 years", False)):
     kolla(rapport.ar_tribute({"namn": namn, "band": ["Meat Loaf"]}) is svar, f"ar_tribute: {namn}")
+for namn, svar in (("The Very Best of Thin Lizzy, Phil Lynott and Gary Moore", True), ("Europe – Best of Tour", False),
+                   ("Kee Marcello – The Best of Kee Marcello", False), ("Kee Marcello: Best of 40 years", False)):
+    kolla(rapport.ar_tribute({"namn": namn, "band": ["Kee Marcello"]}) is svar, f"ar_tribute: {namn}")
 kolla(not rapport.samma_band("Dead By April", "Dead By April (Tribute)"), "samma_band: tributeband är inte originalet")
 kolla(rapport.samma_band("Slash", "SLASH featuring Myles Kennedy"), "samma_band: featuring ska fortfarande matcha")
 kolla(rapport.samma_band("Uncle Acid & The Deadbeats", "Uncle Acid and The Deadbeats"), "samma_band: & = and")
