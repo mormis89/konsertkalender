@@ -2169,6 +2169,50 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
     .wh-card .ld-btn{font-size:.68rem;padding:.2rem .45rem}
     .wh-card div{gap:.25rem}
   }
+  /* Vägen till sommaren: nedräkning, prickrad och nytt i line-uperna */
+  .wy{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:.45rem .7rem;border-radius:12px;background:var(--sf)}
+  .wy button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+  .wy small{display:block;font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wy .wy-top{display:flex;align-items:center;gap:.7rem;flex:none;border-radius:8px;padding:.1rem .3rem;margin:0 -.3rem}
+  .wy-top>b{font:600 3rem/1 Teko,sans-serif;color:var(--ac)}
+  .wy-top>b.w{font-size:1.8rem}
+  .wy-top>span{flex:1;min-width:0;font-size:.78rem;line-height:1.3}
+  .wy-top strong{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wy-top>i{font-style:normal;font-size:1.3rem;color:var(--mu)}
+  .wy .wy-top:hover,.wy .wy-row:hover,.wy .wy-top:focus-visible,.wy .wy-row:focus-visible{background:var(--soft)}
+  .wy-tl{flex:none;margin:.3rem 0}
+  .wy-line,.wy-mon{display:flex;gap:.3rem}
+  .wy-line>em,.wy-mon>em{flex:none;width:3.1rem;font-style:normal;font-size:.66rem;line-height:14px;color:var(--mu)}
+  .wy-line>div,.wy-mon>div{flex:1;position:relative;margin-right:8px}
+  .wy-line>div{height:32px;border-bottom:1px solid var(--bd)}
+  .wy-line.ut>div{margin-top:3px}
+  .wy .wy-line button{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+  .wy-line button:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ac)}
+  .wy-line.ut button:before{background:var(--mu)}
+  .wy .wy-line button:hover,.wy .wy-line button:focus-visible{z-index:1}
+  .wy-line button:hover:before,.wy-line button:focus-visible:before{inset:1px;background:#fff}
+  .wy-mon>div{height:14px}
+  .wy-mon span{position:absolute;font-size:.64rem;text-transform:uppercase;color:var(--mu)}
+  .wy-h{flex:none;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:.1rem}
+  .wy .wy-row{display:flex;align-items:center;gap:.5rem;flex:1;min-height:0;overflow:hidden;border-radius:6px;padding:0 .3rem;margin:0 -.3rem}
+  .wy .wy-row+.wy-row{border-top:1px solid var(--bd);border-radius:0}
+  .wy-row>span{flex:1;min-width:0}
+  .wy-row b{display:block;font:600 1.05rem/1.15 Teko,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wy-row em{flex:none;font-style:normal;font-size:.68rem;color:var(--mu)}
+  #dt .ld.nw:has(>.ld-way){grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}
+  @container (max-width:300px){
+    #dt .ld-way>h3{font-size:.95rem}
+    .wy-mon span:nth-child(even){display:none}
+    .wy{padding:.3rem .5rem}
+    .wy-top>b{font-size:2.2rem}
+    .wy-line>em,.wy-mon>em{width:2.6rem;font-size:.6rem}
+    .wy-row em{display:none}
+  }
+  /* Smalt fönster: ingen plats för prickraden, fokusbilden får hela bredden */
+  @media(max-width:1199px){
+    #dt .ld.nw>.ld-way{display:none}
+    #dt .ld.nw:has(>.ld-way)>.ld-hero{grid-column:1/-1}
+  }
   /* Höjden räcker för hoverinfo och slumphjul även på lägre fönster */
   #dt .ld.nw{--hh:340px}
 }
