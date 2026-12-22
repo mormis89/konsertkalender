@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 import urllib.error, urllib.parse, urllib.request
-from grund import BAND, BILDER, DATA, IDAG, ISOLAND, KAL, OGILTIG_OMFORSOK_DAGAR, SPOTAPI_OGILTIGA, UA_BOT, hamta_json, huvudband, las, lyssnare_tal, lyssnare_text, norm, skriv
+from grund import BAND, BILDER, DATA, IDAG, ISOLAND, KAL, OGILTIG_OMFORSOK_DAGAR, SPOTAPI_OGILTIGA, UA_BOT, akt, hamta_json, huvudband, las, lyssnare_tal, lyssnare_text, norm, skriv
 
 
 SPOTAPI_FIL = os.environ.get("SPOTAPI_FIL") or os.path.join(DATA, "spotapi.json")
@@ -515,7 +515,7 @@ def land_och_lyssnare(kal, db, band):
 def cmd_land_lyssnare(_args):
     """Bara land och lyssnare för alla band i kalendern (utan Spotify-nycklar)."""
     kal, db = las(KAL), band_db()
-    land_och_lyssnare(kal, db, sorted({huvudband(c["a"]) for c in kal["C"]}))
+    land_och_lyssnare(kal, db, sorted({akt(c["a"], kal["SID"]) for c in kal["C"]}))
     skriv(KAL, kal)
     skriv(BAND, db)
 
