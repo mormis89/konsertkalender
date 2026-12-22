@@ -373,6 +373,30 @@ def streamclout_lyssnare(sid):
         return None
 
 
+SPOTIFY_SENAST = [0.0]
+
+
+def spotify_sida_lyssnare(sid):
+    """Månadslyssnare ur artistens öppna sida på open.spotify.com (beskrivningen "Artist · 235.8K monthly
+    listeners.", robots.txt tillåter /artist/). Tar band som SpotAPI inte kan läsa. Ger (antal, datum) eller None."""
+    vanta = 1.0 - (time.time() - SPOTIFY_SENAST[0])
+    if vanta > 0:
+        time.sleep(vanta)
+    SPOTIFY_SENAST[0] = time.time()
+    req = urllib.request.Request(f"https://open.spotify.com/artist/{sid}",
+                                 headers={"User-Agent": UA_BOT, "Accept-Language": "en"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            t = r.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.search(r'content="Artist · ([\d.,]+)([KMB]?) monthly listeners?\.?"', t)
+    if not m:
+        return None
+    n = int(round(float(m.group(1).replace(",", "")) * {"K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2), 1)))
+    return (n, IDAG.isoformat()) if n else None
+
+
 MMV_SENAST = [0.0]
 ENHET_DAGAR = {"second": 0, "minute": 0, "hour": 0, "day": 1, "week": 7, "month": 30, "year": 365}
 
@@ -409,8 +433,8 @@ def mmv_lyssnare(sid):
 
 def band_lyssnare(db, band, sid):
     """Månadslyssnare på Spotify, sparade i band.json ("lyssnare", "datum", "kalla"). Källor i ordning: SpotAPI
-    (alltid färskast), streamclout-API:t (om nyckel finns, hämtas när siffran är äldre än LYSSNARE_MAX_ALDER dagar),
-    Music Metrics Vault. "datum" är källans datum för siffran, "hamtad" när den senast hämtades.
+    (alltid färskast), artistens sida på Spotify, streamclout-API:t (om nyckel finns), Music Metrics Vault. De tre
+    sista hämtas när siffran saknas eller är äldre än LYSSNARE_MAX_ALDER dagar. "datum" är källans datum för siffran, "hamtad" när den senast hämtades.
     Ger (antal, hämtad) där hämtad är True om ett anrop gjordes."""
     post = db.setdefault(band, {})
     if not sid:
@@ -424,9 +448,15 @@ def band_lyssnare(db, band, sid):
         return post["lyssnare"], True
     if post.get("lyssnare") and not gammal(post.get("hamtad") or post.get("datum"), LYSSNARE_MAX_ALDER):
         return post["lyssnare"], False
-    if not post.get("lyssnare") and not gammal(post.get("lyssnare_provad"), 7):
-        return None, False
-    svar, kalla = streamclout_lyssnare(sid), "streamclout"
+    # Spotifys egen sida provas även om reservkällorna nyligen gav noll träff, en gång per dag
+    svar, kalla = None, "spotify"
+    if post.get("spotify_sida_provad") != IDAG.isoformat():
+        svar = spotify_sida_lyssnare(sid)
+    if not svar:
+        post["spotify_sida_provad"] = IDAG.isoformat()
+        if not post.get("lyssnare") and not gammal(post.get("lyssnare_provad"), 7):
+            return None, False
+        svar, kalla = streamclout_lyssnare(sid), "streamclout"
     if not svar:
         svar, kalla = mmv_lyssnare(sid), "musicmetricsvault"
     if svar:

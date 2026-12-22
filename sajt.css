@@ -774,6 +774,7 @@ nav button.on{color:var(--ac)}
 /* putsning: hover, Spotify-märkning, spelningsbadge */
 a.spa svg{width:.95em;height:.95em;flex:none;color:var(--spotify);margin:0 .35rem -.12em 0;vertical-align:baseline}
 .sg .spa svg{width:.95em;height:.95em;color:var(--spotify);margin:0 .35rem -.12em 0;vertical-align:baseline}
+.om{margin:.2rem 0 .6rem;font-size:.92rem;line-height:1.55;color:var(--mu)}
 .xi small.spn{display:inline;margin:0 0 0 .2rem;color:var(--mu);font-size:.78rem;font-weight:400}
 .sg a.f{
   display:inline-flex;

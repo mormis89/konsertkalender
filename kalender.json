@@ -11843,7 +11843,8 @@
   "Windhand": "cirka 127 000",
   "Röyksopp": "cirka 3 miljoner",
   "Meat Loaf": "cirka 3,6 miljoner",
-  "GRÖNWALL": "cirka 378 000"
+  "GRÖNWALL": "cirka 378 000",
+  "Mgła": "cirka 236 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -17838,7 +17839,10 @@
    57.6964,
    11.9939
   ],
-  "Stora salen|Uppsala": null,
+  "Stora salen|Uppsala": [
+   59.8586,
+   17.6389
+  ],
   "Store VEGA|Köpenhamn": null,
   "Strawberry Arena|Solna": [
    59.3725,
