@@ -1252,6 +1252,50 @@
           "</span></div>"
       : "";
   }
+  /* Längre text om bandet/festivalen: ingressen från Wikipedia, hämtas först när raden öppnas */
+  function omRad(n, fest) {
+    const w = (typeof WP != "undefined" && pick(WP, n)) || {},
+      m = /^https:\/\/(sv|en)\.wikipedia\.org\/wiki\/([^?#]+)/.exec(w.w || ""),
+      lang = m ? m[1] : "sv",
+      title = m ? m[2] : fest ? encodeURIComponent(n.replace(/ /g, "_")) : "";
+    if (!title) return "";
+    return (
+      '<p class="om" hidden data-om="' +
+      e(title) +
+      '" data-lang="' +
+      lang +
+      '"' +
+      (fest ? ' data-must="festival"' : "") +
+      "></p>"
+    );
+  }
+  function omFill(box) {
+    box.querySelectorAll(".om[data-om]").forEach((el) => {
+      wikiIntro(el.dataset.lang, el.dataset.om, el.dataset.must).then((t) => {
+        if (!t) return;
+        el.textContent = (el.dataset.lang === "en" ? "(På engelska) " : "") + t;
+        el.hidden = false;
+      });
+    });
+  }
+  function festRad(a) {
+    const n = a.replace(/\s*\(.*\)\s*$/, "").toLowerCase(),
+      L = F.filter((f) => K.daysTo(f.i) >= 0 && f.b.some((b) => b.toLowerCase() === n));
+    return L.length
+      ? "<div>" +
+          IC.cal +
+          "<span>Spelar också på festival<small>" +
+          L.map((f) => e(f.n) + " · " + e(f.d) + ", " + e(f.co)).join("<br>") +
+          "</small></span></div>"
+      : "";
+  }
+  function topRad(x) {
+    const top = x.b
+      .filter((b) => lsn(b))
+      .sort((p, q) => lsn(q) - lsn(p))
+      .slice(0, 5);
+    return top.length > 2 ? "<div>" + IC.hp + "<span>Största namnen<small>" + top.map(e).join(" · ") + "</small></span></div>" : "";
+  }
   function facts(k, inner) {
     return inner ? '<div class="fx">' + inner + "</div>" : "";
   }
@@ -1521,6 +1565,7 @@
     if (f) {
       info =
         fdesc(x) +
+        omRad(x.n, true) +
         '<div class="xi"><div>' +
         IC.cal +
         "<span>" +
@@ -1537,6 +1582,7 @@
         (x.b.length ? x.b.length + " bokade band" : "Line-up ej släppt än") +
         "</span></div>" +
         wpRow(x.n, true) +
+        topRad(x) +
         tkRow(st, pr, x) +
         "</div>" +
         (x.b.length
@@ -1559,6 +1605,7 @@
         (x.s && !T ? "<div>" + IC.users + '<span class="inl">Med ' + supLinks(x.s) + "</span></div>" : "") +
         (!T ? tkRow(st, pr) : "") +
         wpRow(x.a, false, gn, lb) +
+        omRad(x.a) +
         (ls
           ? "<div>" +
             IC.hp +
@@ -1587,6 +1634,7 @@
               .join("") +
             "</span></span></div>"
           : "") +
+        festRad(x.a) +
         similar(x) +
         "</div>";
     }
@@ -2123,6 +2171,7 @@
       hd = $("dt").querySelector(".dh > div:last-child");
     if (hb && hd) hd.appendChild(hb);
     $("dt").scrollTop = 0;
+    omFill($("dt"));
     anim($("dt"));
     tabs();
     if (DESK() && typeof mapOn !== "undefined" && mapOn && MAP) {
@@ -2500,6 +2549,19 @@
   }
   /* Längre text: ingressen från svenska Wikipedia hämtas först när man håller över bilden; annars står våra egna uppgifter kvar */
   const BIO = {};
+  function wikiIntro(lang, title, must) {
+    const k = lang + ":" + title;
+    BIO[k] =
+      BIO[k] ||
+      fetch("https://" + lang + ".wikipedia.org/api/rest_v1/page/summary/" + title)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j) => (j.type === "standard" && j.extract) || "")
+        .catch(() => {
+          delete BIO[k];
+          return "";
+        });
+    return BIO[k].then((t) => (!must || t.toLowerCase().includes(must) ? t : ""));
+  }
   function heroBio(hero) {
     const x = hero.querySelector(".hx[data-wiki]"),
       el = x && x.querySelector(".about .txt");
@@ -2507,16 +2569,7 @@
     x.dataset.done = "1";
     const title = x.dataset.wiki,
       must = x.dataset.must;
-    BIO[title] =
-      BIO[title] ||
-      fetch("https://sv.wikipedia.org/api/rest_v1/page/summary/" + title)
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((j) => (j.type === "standard" && (!must || j.extract.toLowerCase().includes(must)) && j.extract) || "")
-        .catch(() => {
-          delete BIO[title];
-          return "";
-        });
-    BIO[title].then((t) => {
+    wikiIntro("sv", title, must).then((t) => {
       if (t) el.textContent = t;
     });
   }
@@ -2958,6 +3011,7 @@
       b.setAttribute("aria-expanded", String(!x.hidden));
       if (!x.hidden) {
         limitOpen(x, b);
+        omFill(x);
         anim(x);
       }
     } else if (b.dataset.a != null) {

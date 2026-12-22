@@ -6098,7 +6098,11 @@
    "ma": [],
    "status": "osaker",
    "ts": "2026-12-18"
-  }
+  },
+  "lyssnare": 235800,
+  "datum": "2026-12-22",
+  "kalla": "spotify",
+  "hamtad": "2026-12-22"
  },
  "Bernt Andersson": {
   "deezer_fans": 0,
