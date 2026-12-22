@@ -2157,6 +2157,8 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   .wh-card p{margin:0 0 .2rem;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
   .wh-card div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
   .wh-card .ld-btn{font-size:.75rem;padding:.3rem .65rem;cursor:pointer}
+  .wh-card [data-again]{display:inline-flex;align-items:center;gap:.35rem}
+  #dt .wh-card [data-again] svg{color:inherit;fill:none;flex:none}
   @container (max-width:300px){
     .wh-chips button{font-size:.68rem;padding:.15rem .45rem}
     #dt .wh-card h3{font-size:1.35rem}

@@ -2626,6 +2626,8 @@
     if (hero) heroBio(hero);
   });
   /* Slumphjulet bredvid fokusbilden på konsertsidan (dator) */
+  const DICE =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14" /><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" /></svg>';
   const WH = { i: 0, pick: null };
   const sek = (c) => {
     const m = String(K.price(c)).match(/(\d[\d ]*)\s*(kr|SEK)/i);
@@ -2638,7 +2640,7 @@
       ["Under 300 kr", up.filter((x) => sek(x) > 0 && sek(x) < 300)],
       ["Inom en månad", up.filter((x) => K.daysTo(x.i) <= 31)],
       ["Okänt guld", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
-      ["Sista biljetterna", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
+      ["Snart slutsålt", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
     ];
   }
   function wheelHTML(mode) {
@@ -2660,7 +2662,7 @@
         e(dShort(x.i) + " · " + x.v + ", " + x.c) +
         '</p><p class="wh-x">' +
         e([GN[x.a], K.price(x)].filter(Boolean).join(" · ")) +
-        '</p><div><button type="button" class="ld-btn" data-again>Slumpa igen</button><button type="button" class="ld-btn g" data-nq="c" data-q="' +
+        '</p><div><button type="button" class="ld-btn" data-again>' + DICE + 'Slumpa</button><button type="button" class="ld-btn g" data-nq="c" data-q="' +
         e(nm) + '">Visa</button></div></div>';
     }
     return (
