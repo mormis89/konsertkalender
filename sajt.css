@@ -644,6 +644,15 @@ nav button.on{color:var(--ac)}
 }
 .td{display:grid;grid-template-columns:2.4rem 1fr auto auto;gap:.65rem;align-items:center;padding:.6rem .85rem}
 .td+.td{border-top:1px solid var(--bd)}
+.fe-b{
+  font-size:.6rem;
+  font-weight:800;
+  text-transform:uppercase;
+  border:1px solid var(--ac);
+  color:var(--ac);
+  border-radius:.3rem;
+  padding:.05rem .3rem;
+}
 .tdd{text-align:center;line-height:1}
 .tdd b{display:block;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif}
 .tdd i{

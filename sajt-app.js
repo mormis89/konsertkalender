@@ -1269,25 +1269,21 @@
       "></p>"
     );
   }
+  /* Lika lång text för alla: hela meningar upp till ca 300 tecken */
+  function kortText(t) {
+    const M = t.split(/(?<=[.!?])\s+(?=[A-ZÅÄÖ0-9])/);
+    let ut = M[0];
+    for (let i = 1; i < M.length && (ut + " " + M[i]).length <= 300; i++) ut += " " + M[i];
+    return ut.length > 360 ? ut.slice(0, 340).replace(/\s+\S*$/, "") + " …" : ut;
+  }
   function omFill(box) {
     box.querySelectorAll(".om[data-om]").forEach((el) => {
       wikiIntro(el.dataset.lang, el.dataset.om, el.dataset.must).then((t) => {
         if (!t) return;
-        el.textContent = (el.dataset.lang === "en" ? "(På engelska) " : "") + t;
+        el.textContent = (el.dataset.lang === "en" ? "(På engelska) " : "") + kortText(t);
         el.hidden = false;
       });
     });
-  }
-  function festRad(a) {
-    const n = a.replace(/\s*\(.*\)\s*$/, "").toLowerCase(),
-      L = F.filter((f) => K.daysTo(f.i) >= 0 && f.b.some((b) => b.toLowerCase() === n));
-    return L.length
-      ? "<div>" +
-          IC.cal +
-          "<span>Spelar också på festival<small>" +
-          L.map((f) => e(f.n) + " · " + e(f.d) + ", " + e(f.co)).join("<br>") +
-          "</small></span></div>"
-      : "";
   }
   function topRad(x) {
     const top = x.b
@@ -1399,12 +1395,44 @@
       "</span></span></div>"
     );
   }
-  function tourList(T) {
+  /* Kommande festivaler där bandet är bokat, som rader i turnélistan (märkta Festival) */
+  function bandFests(a) {
+    const n = a.replace(/\s*\(.*\)\s*$/, "").toLowerCase();
+    return F.filter((f) => K.daysTo(f.i) >= 0 && f.b.some((b) => b.toLowerCase() === n));
+  }
+  function festTd(f) {
+    const d = K.dt(f.i);
     return (
-      '<div class="tl"><div class="tlh">Turnén · ' +
-      T.length +
-      " datum</div>" +
-      T.map((y) => {
+      '<div class="td fe"><span class="tdd"><b>' +
+      +f.i.slice(8) +
+      "</b><i>" +
+      K.MO[d.getMonth()] +
+      '</i></span><span class="tdt"><b>' +
+      e(f.n) +
+      ' <span class="fe-b">Festival</span></b><small>' +
+      e([f.d, f.pl, f.co].filter(Boolean).join(" · ")) +
+      '</small></span><a class="tdb" href="#' +
+      slug(f) +
+      '">Visa festivalen</a><span></span></div>'
+    );
+  }
+  function tourList(T, a) {
+    const FS = a ? bandFests(a) : [];
+    if (!T && !FS.length) return "";
+    const rows = (T || [])
+      .map((y) => [y.i, tourTd(y)])
+      .concat(FS.map((f) => [f.i, festTd(f)]))
+      .sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0));
+    const fl = FS.length ? FS.length + (FS.length > 1 ? " festivaler" : " festival") : "";
+    return (
+      '<div class="tl"><div class="tlh">' +
+      (T && T.length > 1 ? "Turnén · " + T.length + " datum" : "Spelningen") + (fl ? " + " + fl : "") +
+      "</div>" +
+      rows.map((r) => r[1]).join("") +
+      "</div>"
+    );
+  }
+  function tourTd(y) {
         const d = K.dt(y.i),
           st = K.status(y),
           pr = K.price(y),
@@ -1432,9 +1460,6 @@
           IC.cal +
           "</button></div>"
         );
-      }).join("") +
-      "</div>"
-    );
   }
   /* Spellistor: färdig lista från Spotify (SP, hittas av uppdateringsskriptet). Ingen inloggning hos Spotify. */
   const SPOT =
@@ -1599,7 +1624,7 @@
         gn = pick(GN, x.a),
         lb = K.land(x);
       info =
-        (T ? tourList(T) : "") +
+        tourList(T || (bandFests(x.a).length ? [x] : null), x.a) +
         '<div class="xi">' +
         (T ? "" : "<div>" + IC.pin + "<span>" + e(x.v) + ", " + e(x.c) + " (" + e(x.co) + ")</span></div>") +
         (x.s && !T ? "<div>" + IC.users + '<span class="inl">Med ' + supLinks(x.s) + "</span></div>" : "") +
@@ -1634,7 +1659,6 @@
               .join("") +
             "</span></span></div>"
           : "") +
-        festRad(x.a) +
         similar(x) +
         "</div>";
     }

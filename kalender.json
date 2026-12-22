@@ -3070,17 +3070,6 @@
   },
   {
    "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Gävle",
-   "v": "Gevaliasalen",
-   "d": "5 feb 2027",
-   "i": "2027-02-05",
-   "u": "https://secure.tickster.com/tgy4ftuvgfu7ujw",
-   "s": "Peter M Smith"
-  },
-  {
-   "ad": "2026-12-16",
    "a": "Floor Jansen",
    "co": "Sverige",
    "c": "Stockholm",
@@ -3129,17 +3118,6 @@
    "d": "6 feb 2027",
    "i": "2027-02-06",
    "u": "https://secure.tickster.com/a18fteubfzfv1am"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Uppsala",
-   "v": "Stora salen",
-   "d": "6 feb 2027",
-   "i": "2027-02-06",
-   "u": "https://secure.tickster.com/3xd3kt3rd5y68z8",
-   "s": "Peter M Smith"
   },
   {
    "ad": "2026-12-16",
@@ -4569,17 +4547,6 @@
   },
   {
    "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Örebro",
-   "v": "Konsertsalen",
-   "d": "5 mars 2027",
-   "i": "2027-03-05",
-   "u": "https://secure.tickster.com/pp7gvm3gh07aad1",
-   "s": "Peter M Smith"
-  },
-  {
-   "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
    "c": "Östersund",
@@ -4608,17 +4575,6 @@
    "d": "6 mars 2027",
    "i": "2027-03-06",
    "u": "https://secure.tickster.com/nfbn43ryay0ug1t"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Halmstad",
-   "v": "Halmstads Teater",
-   "d": "6 mars 2027",
-   "i": "2027-03-06",
-   "u": "https://www.ticketmaster.se/event/the-very-best-of-thin-lizzy-phil-lynott-and-gary-moore-biljetter/791843323",
-   "s": "Peter M Smith"
   },
   {
    "ad": "2026-12-16",
@@ -4722,17 +4678,6 @@
    "d": "10 mars 2027",
    "i": "2027-03-10",
    "u": "https://secure.tickster.com/bccz60hhu02etrp"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Lorensbergsteatern",
-   "d": "10 mars 2027",
-   "i": "2027-03-10",
-   "u": "https://showtic.se/evenemangskalender/the-very-best-of-thin-lizzy-phil-lynott-and-gary",
-   "s": "Peter M Smith"
   },
   {
    "ad": "2026-12-16",
@@ -5355,17 +5300,6 @@
    "d": "1 apr 2027",
    "i": "2027-04-01",
    "u": "https://www.ticketmaster.de/artist/1236?venueId=24745&subchannel_id=11911&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Kee Marcello",
-   "co": "Sverige",
-   "c": "Umeå",
-   "v": "Idun",
-   "d": "2 apr 2027",
-   "i": "2027-04-02",
-   "u": "https://secure.tickster.com/2udwz7heg6nw8kt",
-   "s": "Peter M Smith"
   },
   {
    "ad": "2026-12-16",
@@ -17881,7 +17815,10 @@
    12.6907
   ],
   "Theaterplatz vor der Semperoper|Dresden": null,
-  "Toppilan Klubi|Oulu": null,
+  "Toppilan Klubi|Oulu": [
+   65.0316,
+   25.4431
+  ],
   "Train|Århus C": [
    56.1493,
    10.2112
@@ -17906,7 +17843,10 @@
    59.199,
    17.6366
   ],
-  "UFO im Velodrom|Berlin": null,
+  "UFO im Velodrom|Berlin": [
+   52.4995,
+   13.3816
+  ],
   "Uber Arena|Berlin": [
    52.5064,
    13.4438
@@ -17944,7 +17884,10 @@
    52.5307,
    13.4511
   ],
-  "Volvo CE Arena|Eskilstuna": null,
+  "Volvo CE Arena|Eskilstuna": [
+   59.4108,
+   16.4291
+  ],
   "Voxhall|Århus C": [
    56.1558,
    10.1988

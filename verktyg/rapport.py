@@ -148,6 +148,9 @@ def ar_tribute(e):
     return (bool(tagg & {"arts-and-culture", "tribute"})
             or bool(TRIBUTE_ORD.search(f"{e['namn']} {e['band'][0]}"))
             or bool(re.search(r"\bkrogshow(?:en|er|erna)?\b", e["namn"], re.I))
+            # "The Very Best of Thin Lizzy" med Kee Marcello är en hyllning; bandets eget "Best of" är det inte
+            or bool(re.search(r"\b(?:very )?best of\s+(?!" + re.escape(e["band"][0]) + r")\w", e["namn"], re.I)
+                    and not re.search(r"\bbest of\s+(?:the\s+)?(?:\d|tour|hits|songs|years|all)", e["namn"], re.I))
             # "Celebrating Meat Loaf" är en hyllning, men "Celebrating 30 years" är bandets egen turné
             or bool(re.search(r"\bcelebrat(?:ing|ion of)\s+(?:the (?:music|songs) of\s+)?" + re.escape(e["band"][0]), e["namn"], re.I)))
 
