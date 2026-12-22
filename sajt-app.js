@@ -1270,6 +1270,28 @@
     );
   }
   /* Lika lång text för alla: hela meningar upp till ca 300 tecken */
+  /* Kort ingress (t.ex. en mening): ta början av hela artikeln, utan rubriker */
+  function wikiMer(lang, title) {
+    let n = title;
+    try {
+      n = decodeURIComponent(title).replace(/_/g, " ");
+    } catch (er) {}
+    return fetch(
+      "https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exchars=1200&redirects=1&format=json&origin=*&titles=" +
+        encodeURIComponent(n),
+    )
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => {
+        const p = Object.values((j.query && j.query.pages) || {})[0] || {};
+        return String(p.extract || "")
+          .split("\n")
+          .filter((l) => l.trim() && !/^=+.*=+$/.test(l.trim()))
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim();
+      })
+      .catch(() => "");
+  }
   function kortText(t) {
     const M = t.split(/(?<=[.!?])\s+(?=[A-ZÅÄÖ0-9])/);
     let ut = M[0];
@@ -1278,7 +1300,9 @@
   }
   function omFill(box) {
     box.querySelectorAll(".om[data-om]").forEach((el) => {
-      wikiIntro(el.dataset.lang, el.dataset.om, el.dataset.must).then((t) => {
+      wikiIntro(el.dataset.lang, el.dataset.om, el.dataset.must)
+        .then((t) => (t && t.length < 200 ? wikiMer(el.dataset.lang, el.dataset.om).then((m) => (m.length > t.length ? m : t)) : t))
+        .then((t) => {
         if (!t) return;
         el.textContent = (el.dataset.lang === "en" ? "(På engelska) " : "") + kortText(t);
         el.hidden = false;
