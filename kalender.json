@@ -2720,6 +2720,16 @@
    "u": "https://biljett.debaser.se/8y5lxjfdfcnw5mu"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Nationalteatern",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "16 jan 2027",
+   "i": "2027-01-16",
+   "u": "https://secure.tickster.com/j6tcb199jgevuab"
+  },
+  {
    "a": "The Black Dahlia Murder",
    "co": "Danmark",
    "c": "Köpenhamn",
@@ -5244,6 +5254,16 @@
    "s": "Rabbitology"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Mustasch",
+   "co": "Sverige",
+   "c": "Krylbo",
+   "v": "Torp",
+   "d": "27 mars 2027",
+   "i": "2027-03-27",
+   "u": "https://secure.tickster.com/kvug6hn8y0du41k"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Mgła",
    "co": "Sverige",
@@ -7272,6 +7292,16 @@
    "s": "Don Broco, The Props"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Nyköping",
+   "v": "Hamnplan",
+   "d": "19 juni 2027",
+   "i": "2027-06-19",
+   "u": "https://secure.tickster.com/f8k2l1av2hmfuea"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -7374,6 +7404,17 @@
    "u": "https://www.ticketmaster.de/artist/415153?venueId=20553&subchannel_id=11945&brand=de_livenation"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Slash",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Stora Scen",
+   "d": "23 juni 2027",
+   "i": "2027-06-23",
+   "u": "https://www.gronalund.com/konserter/slash",
+   "s": "Myles Kennedy and The Conspirators"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Bryan Adams",
    "co": "Tyskland",
@@ -7392,6 +7433,16 @@
    "d": "27 juni 2027",
    "i": "2027-06-27",
    "u": "https://www.ticketmaster.de/artist/1629?venueId=39683&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-22",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "27 juni 2027",
+   "i": "2027-06-27",
+   "u": "https://secure.tickster.com/6dmw79ar71y7pma"
   },
   {
    "ad": "2026-12-16",
@@ -7785,6 +7836,16 @@
    "s": "Sahara Hotnights"
   },
   {
+   "ad": "2026-12-22",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Vadstena",
+   "v": "Vadstena Slott",
+   "d": "24 juli 2027",
+   "i": "2027-07-24",
+   "u": "https://secure.tickster.com/t3k4rb3h5kte7mh"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -7836,6 +7897,17 @@
    "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/ocean-concert/3756497"
   },
   {
+   "ad": "2026-12-22",
+   "a": "Lars Winnerbäck",
+   "co": "Sverige",
+   "c": "Smögen",
+   "v": "Havsvallen",
+   "d": "29 juli 2027",
+   "i": "2027-07-29",
+   "u": "https://nortic.se/ticket/event/89438",
+   "s": "Sahara Hotnights, Petra Marklund"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Five Finger Death Punch",
    "co": "Tyskland",
@@ -7854,6 +7926,16 @@
    "d": "31 juli 2027",
    "i": "2027-07-31",
    "u": "https://nortic.se/ticket/event/90321"
+  },
+  {
+   "ad": "2026-12-22",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Mariebergsskogen",
+   "d": "31 juli 2027",
+   "i": "2027-07-31",
+   "u": "https://secure.tickster.com/zfxpr2pfyzjpu20"
   },
   {
    "ad": "2026-12-16",
@@ -8009,6 +8091,16 @@
    "i": "2027-08-14",
    "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/folkets-park/3756520",
    "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-22",
+   "a": "GRÖNWALL",
+   "co": "Sverige",
+   "c": "Örebro",
+   "v": "Gustavsvik",
+   "d": "14 aug 2027",
+   "i": "2027-08-14",
+   "u": "https://secure.tickster.com/8vvwm3phcul6xy2"
   },
   {
    "ad": "2026-12-16",
@@ -9362,7 +9454,8 @@
   "Omar Souleyman": "11dMqVZY4PHgVL80tejvHK",
   "Sahara Hotnights": "2VPvWVAiP9GICmwh4bLUuE",
   "Meat Loaf": "7dnB1wSxbYa8CejeVg98hz",
-  "GRÖNWALL": "5dg3YtsiR8ux6amJv9m9AG"
+  "GRÖNWALL": "5dg3YtsiR8ux6amJv9m9AG",
+  "Petra Marklund": "2ZX1rncu0C7WOuSFC1aEbh"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -9540,7 +9633,7 @@
   "Iceage": "Noiserock / Post-hardcore / Postpunk",
   "Lambrini Girls": "Garagepunk",
   "MØL": "Atmosfärisk black metal / Postmetal / Blackgaze",
-  "Sadness": "Post-black metal",
+  "Sadness": "Blackgaze",
   "YONAKA": "Indierock",
   "Boundaries": "Metal",
   "Sparzanza": "Stonermetal",
@@ -11224,6 +11317,14 @@
   "Ystad": [
    55.43,
    13.82
+  ],
+  "Krylbo": [
+   60.16,
+   16.19
+  ],
+  "Nyköping": [
+   58.75,
+   17.02
   ]
  },
  "FC": {
@@ -12388,7 +12489,43 @@
   "Simple Plan|2027-06-22": "85 SEK",
   "I Prevail|2027-06-23": "495 SEK",
   "The Hives|2027-07-29": "75 SEK",
-  "The Dead Daisies|2027-09-19": "365 DKK"
+  "The Dead Daisies|2027-09-19": "365 DKK",
+  "Nationalteatern|2027-01-15": "495 SEK",
+  "Slomosa|2027-01-23": "420 NOK",
+  "Thorbjørn Risager & The Black Tornado|2027-01-30": "350 SEK",
+  "TX2|2027-02-15": "395 SEK",
+  "Prince Daddy & The Hyena|2027-02-20": "200 SEK",
+  "Kjell Höglund|2027-02-27": "295 SEK",
+  "The Cassandra Complex|2027-02-27": "475 SEK",
+  "Jethro Tull|2027-02-28": "795 SEK",
+  "250kg Kärlek|2027-03-06": "250 SEK",
+  "Black Oak County|2027-03-06": "299 DKK",
+  "Dead By April|2027-03-06": "510 NOK",
+  "Lars Winnerbäck|2027-03-10": "725 SEK",
+  "The Chameleons|2027-03-12": "295 SEK",
+  "Lars Winnerbäck|2027-03-12": "725 SEK",
+  "Thorbjørn Risager & The Black Tornado|2027-03-12": "395 SEK",
+  "Kalandra|2027-03-18": "350 SEK",
+  "Eivør|2027-03-27": "450 SEK",
+  "Korslagda|2027-04-03": "450 SEK",
+  "Korslagda|2027-04-09": "410 SEK",
+  "Adolphson & Falk|2027-04-10": "495 SEK",
+  "The Brian Jonestown Massacre|2027-05-03": "425 SEK",
+  "Windhand|2027-05-09": "310 SEK",
+  "Korslagda|2027-05-14": "450 SEK",
+  "Quicksand|2027-05-27": "350 SEK",
+  "Love|2027-06-05": "495 SEK",
+  "250kg Kärlek|2027-07-02": "395 SEK",
+  "Lars Winnerbäck|2027-07-14": "590 SEK",
+  "Lars Winnerbäck|2027-07-15": "590 SEK",
+  "GRÖNWALL|2027-07-16": "695 SEK",
+  "Korslagda|2027-07-16": "295 SEK",
+  "GRÖNWALL|2027-07-17": "695 SEK",
+  "Lars Winnerbäck|2027-07-29": "795 SEK",
+  "GRÖNWALL|2027-08-07": "650 SEK",
+  "Smash Into Pieces|2027-08-07": "199 SEK",
+  "Korslagda|2027-08-13": "450 SEK",
+  "Thorbjørn Risager & The Black Tornado|2027-10-23": "425 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -17644,7 +17781,10 @@
    59.9155,
    10.7518
   ],
-  "Skråen i Nordkraft|Aalborg": null,
+  "Skråen i Nordkraft|Aalborg": [
+   57.0571,
+   9.8963
+  ],
   "Slagthuset|Malmö": [
    55.6112,
    13.0019
@@ -17686,8 +17826,14 @@
   "Stage|Umeå": null,
   "Stora Hjortstorps gård|Örebro": null,
   "Stora Salen|Stockholm": null,
-  "Stora Scen|Göteborg": null,
-  "Stora Scen|Stockholm": null,
+  "Stora Scen|Göteborg": [
+   57.6964,
+   11.9939
+  ],
+  "Stora Scen|Stockholm": [
+   59.3231,
+   18.097
+  ],
   "Stora Scenen|Göteborg": [
    57.6964,
    11.9939
@@ -17854,7 +18000,10 @@
    59.3952,
    15.8388
   ],
-  "Stora Salongen|Finspång": null,
+  "Stora Salongen|Finspång": [
+   58.701,
+   15.8165
+  ],
   "Hammarskjöldsalen|Jönköping Konsert & Kongress": null,
   "Nalen – Stora Salen|Stockholm": [
    59.337,
@@ -17991,6 +18140,23 @@
   "Åhaga|Borås": [
    57.7096,
    12.9462
+  ],
+  "Hamnplan|Nyköping": null,
+  "Havsvallen|Smögen": [
+   58.3565,
+   11.2292
+  ],
+  "Mariebergsskogen|Karlstad": [
+   59.3689,
+   13.4871
+  ],
+  "Torp|Krylbo": [
+   60.1303,
+   16.2767
+  ],
+  "Vadstena Slott|Vadstena": [
+   58.446,
+   14.8826
   ]
  }
 }

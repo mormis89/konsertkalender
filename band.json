@@ -7260,20 +7260,55 @@
   "datum": "2026-12-17",
   "kalla": "spotapi",
   "mb_deezer": 1688805,
-  "genre_kalla": "metalarchives",
+  "genre_kalla": "musicbrainz+metalarchives",
   "hamtad": "2026-12-17",
-  "genre": "Post-black metal",
+  "genre": "Blackgaze",
   "genre_data": {
-   "mb": [],
+   "mb": [
+    [
+     "blackgaze",
+     8
+    ],
+    [
+     "depressive black metal",
+     7
+    ],
+    [
+     "black metal",
+     3
+    ],
+    [
+     "metal",
+     3
+    ],
+    [
+     "post-metal",
+     3
+    ],
+    [
+     "atmospheric black metal",
+     1
+    ],
+    [
+     "emo",
+     1
+    ],
+    [
+     "post-rock",
+     1
+    ],
+    [
+     "shoegaze",
+     1
+    ]
+   ],
    "wd": [],
    "ma": [
     "metal",
     "post-black metal"
    ],
-   "status": "osaker",
-   "ts": "2026-12-20",
-   "felantal": 1,
-   "prova_igen": "2026-12-21"
+   "status": "ok",
+   "ts": "2026-12-22"
   }
  },
  "Rumours of Fleetwood Mac": {
@@ -11428,5 +11463,61 @@
    "status": "ingen",
    "ts": "2026-12-21"
   }
+ },
+ "Hagel": {
+  "spotify": "61nm4usiYZKQC0ZbLTBsvV",
+  "lyssnare": 111,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Vik Hædan": {
+  "spotify": "68DxbEei3p5Jn9s8RSs9P2",
+  "lyssnare": 128,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Eradikated": {
+  "spotify": "2Wkrxc76KEe3vvTBtSsG3h",
+  "lyssnare": 2047,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Askegraf": {
+  "spotify": "6amxBufY4bIZiDsiKU2SbC",
+  "lyssnare": 33,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Golvad Grävling": {
+  "spotify": "7AwlY6rYdnLc8HmX1RYbkp",
+  "lyssnare": 2581,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Mami Umami": {
+  "spotify": "1gXudtIPsBxon00193AQb9",
+  "lyssnare": 2694,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "Sonic Temple": {
+  "spotify": "7uBkE22yYHTCDvoAdboecs",
+  "lyssnare": 71,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
+ },
+ "MOLIOR SUPERUM": {
+  "spotify": "61Rdij6g0FBcoU3F6wmsoB",
+  "lyssnare": 203,
+  "datum": "2026-12-22",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-22"
  }
 }
