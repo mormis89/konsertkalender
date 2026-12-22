@@ -26,7 +26,7 @@ Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
 
 ## Säkerhet för verktyg och paket
 
-Inget från skills.sh eller surge.sh. Installera, kör eller hämta inte skills, plugins, MCP-servrar eller tredjepartspaket därifrån utan Tims uttryckliga godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver Tims godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
+Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver Tims godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
 
 ## Självständig drift
 
