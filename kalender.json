@@ -4337,16 +4337,6 @@
    "u": "https://kauppa.patoklubi.fi/fi_FI/keikat/uniklubi-encore-levyjulkkarikiertue-la-7"
   },
   {
-   "ad": "2026-12-16",
-   "a": "Sofie svensson & Dom där",
-   "co": "Sverige",
-   "c": "Linköping",
-   "v": "Platens Bar",
-   "d": "27 feb 2027",
-   "i": "2027-02-27",
-   "u": "https://secure.tickster.com/6v1bwzyuhuan44e"
-  },
-  {
    "ad": "2026-12-21",
    "a": "Kjell Höglund",
    "co": "Sverige",
@@ -7572,16 +7562,6 @@
    "d": "3 juli 2027",
    "i": "2027-07-03",
    "u": "https://www.livenation.de/event/oasis-live-27-münchen-tickets-edp1697255"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Sofie svensson & Dom där",
-   "co": "Sverige",
-   "c": "Vansbro",
-   "v": "Värdshuset Flottaren",
-   "d": "3 juli 2027",
-   "i": "2027-07-03",
-   "u": "https://secure.tickster.com/lt983fh97nnyre2"
   },
   {
    "ad": "2026-12-16",
@@ -17777,7 +17757,10 @@
    59.8586,
    17.6389
   ],
-  "Store VEGA|Köpenhamn": null,
+  "Store VEGA|Köpenhamn": [
+   55.6091,
+   12.651
+  ],
   "Strawberry Arena|Solna": [
    59.3725,
    18.0017
@@ -17814,7 +17797,10 @@
    56.0453,
    12.6907
   ],
-  "Theaterplatz vor der Semperoper|Dresden": null,
+  "Theaterplatz vor der Semperoper|Dresden": [
+   51.054,
+   13.7343
+  ],
   "Toppilan Klubi|Oulu": [
    65.0316,
    25.4431
@@ -17859,7 +17845,10 @@
    58.3469,
    11.9312
   ],
-  "Umeå Energi Arena Vind|Umeå": null,
+  "Umeå Energi Arena Vind|Umeå": [
+   63.8285,
+   20.2866
+  ],
   "Unity Arena|Oslo": [
    59.9031,
    10.6239
@@ -17909,7 +17898,10 @@
    63.196,
    14.6609
   ],
-  "TRACK|Aarhus": null,
+  "TRACK|Aarhus": [
+   56.1687,
+   10.222
+  ],
   "Tivoli Friheden|Aarhus": [
    56.1363,
    10.1979
