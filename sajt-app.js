@@ -2637,9 +2637,9 @@
     const up = C.filter((x) => K.daysTo(x.i) >= 0);
     return [
       ["Överraska mig", up],
-      ["Under 300 kr", up.filter((x) => sek(x) > 0 && sek(x) < 300)],
-      ["Inom en månad", up.filter((x) => K.daysTo(x.i) <= 31)],
-      ["Okänt guld", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
+      ["Prisvärda spelningar", up.filter((x) => sek(x) > 0 && sek(x) < 300), "under 300\u00a0kr"],
+      ["Närmaste veckorna", up.filter((x) => K.daysTo(x.i) <= 31)],
+      ["Dolda guldkorn", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
       ["Snart slutsålt", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
     ];
   }
@@ -2658,7 +2658,7 @@
         (img
           ? " style=\"background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url('" + e(img) + "')\""
           : "") +
-        "><em>" + list.length + " att välja på</em><h3>" + e(nm) + "</h3><p>" +
+        "><em>" + list.length + " att välja på" + (sets[WH.i][2] ? " · " + sets[WH.i][2] : "") + "</em><h3>" + e(nm) + "</h3><p>" +
         e(dShort(x.i) + " · " + x.v + ", " + x.c) +
         '</p><p class="wh-x">' +
         e([GN[x.a], K.price(x)].filter(Boolean).join(" · ")) +
