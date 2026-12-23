@@ -1317,9 +1317,6 @@
       .slice(0, 5);
     return top.length > 2 ? "<div>" + IC.hp + "<span>Största namnen<small>" + top.map(e).join(" · ") + "</small></span></div>" : "";
   }
-  function facts(k, inner) {
-    return inner ? '<div class="fx">' + inner + "</div>" : "";
-  }
   function pick(D, a) {
     const b = a.replace(/\s*\(.*\)\s*$/, "");
     return D[a] != null ? D[a] : D[b] != null ? D[b] : D[b.split(/ & | – |: | \+ /)[0].trim()];
@@ -2339,13 +2336,6 @@
         b.textContent = "Skicka";
       });
   };
-  function placeCnt() {
-    const d = matchMedia("(min-width:1000px)").matches,
-      c = $("cntw"),
-      b = $("srchb");
-    if (!c || !b) return;
-    if (c.parentNode === b && !matchMedia("(min-width:1200px)").matches) $("act").after(c);
-  }
   /* Från 1000 px ligger Lista/Karta överst i listkolumnen och kartan i detaljytan (listan syns kvar till vänster); ‹ Startsidan ligger på samma rad som Lista/Karta */
   function placeMs() {
     const d = matchMedia("(min-width:1000px)").matches,
@@ -2423,10 +2413,6 @@
     qxv();
   };
   const NWM = ["jan", "feb", "mars", "apr", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"];
-  const nwDate = (d) => {
-    const p = String(d).split("-");
-    return +p[2] + " " + NWM[+p[1] - 1];
-  };
   const HEAVY =
       /metal|hård|core|punk|thrash|doom|sludge|grunge|stoner|death|black|heavy|industri|garage|psyk|djent|nwobhm/i,
     SOFT = /pop|rhythm|dance|soul|hip/i;

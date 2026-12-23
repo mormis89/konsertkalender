@@ -152,8 +152,6 @@
     <div class="bar"><select id="review-sort" aria-label="Sortera feedback"><option value="rating">Högst betyg</option><option value="recent">Senast ändrad</option><option value="name">Designordning</option></select>
       <button id="quality-open">Historik &amp; kvalitet</button><button id="export-feedback">Exportera JSON</button><button id="import-feedback">Importera JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden>
     </div>
-    <p id="sync-status" role="status">Feedback sparas lokalt. GitHub-synk är ännu inte aktiverad.</p>
-    <div class="bar"><button id="connect-sync" disabled>Anslut GitHub</button><button id="disconnect-sync" hidden>Koppla från</button><button id="retry-sync" hidden>Synka nu</button><a id="sync-issue" hidden target="_blank" rel="noopener">Visa feedback på GitHub ↗</a></div>
     <div id="overview-list"></div>
   </dialog>
   <dialog id="quality-dialog">
@@ -351,7 +349,6 @@
     function update(patch) {
       feedback[selected] = {...meta(selected), ...patch, updated:new Date().toISOString()};
       save();
-      queueSync(selected);
     }
     function filtered(i) {
       const m = meta(i), filter = $('filter').value;
@@ -522,7 +519,7 @@
         if(imported.version!==2)throw Error('Okänt filformat');
         const clean=cleanFeedback(imported.feedback);
         for(const [key,value] of Object.entries(clean)){
-          if(!feedback[key]||(value.updated&&value.updated>(feedback[key].updated||''))){feedback[key]=value;queueSync(Number(key));}
+          if(!feedback[key]||(value.updated&&value.updated>(feedback[key].updated||''))){feedback[key]=value;}
         }
         save();render();showOverview();$('review-summary').textContent+=' · Import klar (senaste ändring per design bevarad)';
       }catch(error){$('review-summary').textContent='Import misslyckades: '+error.message;}
@@ -645,79 +642,6 @@
         apply(view);
       }
     });
-    // Sätt till den verifierade backendens HTTPS-origin efter driftsättning.
-    const syncOrigin = '';
-    const syncKey = 'riffstudio.sync.pending.v1', sessionKey = 'riffstudio.sync.session.v1';
-    let queued = {}, session='', syncTimer, syncing=false;
-    try{queued=cleanFeedback(JSON.parse(localStorage.getItem(syncKey)||'{}'));session=sessionStorage.getItem(sessionKey)||'';}catch{}
-    function persistQueue(){
-      try{localStorage.setItem(syncKey,JSON.stringify(queued));}catch{}
-    }
-    function queueSync(index){
-      queued[index]=meta(index);persistQueue();
-      if(session){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,2500);}
-    }
-    function syncMessage(text){$('sync-status').textContent=text;}
-    function setupSync(){
-      if(!syncOrigin)return;
-      $('connect-sync').disabled=false;
-      $('connect-sync').onclick=()=>{
-        // Offentlig feedback publiceras först när ägaren uttryckligen ansluter.
-        if(!confirm('Synkronisera din feedback till ett publikt GitHub-ärende? Skriv inga privata uppgifter i feedbacken.'))return;
-        const nonce=crypto.randomUUID();
-        try{sessionStorage.setItem('riffstudio.sync.nonce',nonce);}
-        catch{syncMessage('Inloggning kräver sessionslagring.');return;}
-        location.assign(syncOrigin+'/login?nonce='+encodeURIComponent(nonce));
-      };
-      const fragment=new URLSearchParams(location.hash.slice(1));
-      if(fragment.has('riffstudio-session')){
-        history.replaceState(null,'',location.pathname+location.search);
-        try{
-          const nonce=sessionStorage.getItem('riffstudio.sync.nonce');
-          sessionStorage.removeItem('riffstudio.sync.nonce');
-          if(nonce&&fragment.get('nonce')===nonce){
-            session=fragment.get('riffstudio-session');
-            sessionStorage.setItem(sessionKey,session);
-            for(const i of Object.keys(feedback))queueSync(Number(i));
-          }
-        }catch{session='';}
-      }
-      $('disconnect-sync').onclick=()=>{
-        session='';try{sessionStorage.removeItem(sessionKey);}catch{}
-        clearTimeout(syncTimer);syncControls();syncMessage('Frånkopplad. Feedback och osynkade ändringar finns kvar lokalt.');
-      };
-      $('retry-sync').onclick=syncNow;
-      addEventListener('online',()=>{if(session)syncNow();});
-      syncControls();if(session)syncNow();
-    }
-    function syncControls(){
-      $('connect-sync').hidden=!!session;$('disconnect-sync').hidden=!session;$('retry-sync').hidden=!session;
-    }
-    async function syncNow(){
-      if(!syncOrigin||!session||syncing)return;
-      if(!Object.keys(queued).length){syncMessage('Ansluten · inga osynkade ändringar.');return;}
-      syncing=true;clearTimeout(syncTimer);
-      const current=session, batch={};
-      const encoder=new TextEncoder();
-      for(const [key,value] of Object.entries(queued)){
-        batch[key]=value;
-        if(encoder.encode(JSON.stringify({version:2,feedback:batch})).length>40000){delete batch[key];break;}
-      }
-      if(!Object.keys(batch).length){syncing=false;syncMessage('En design har för mycket feedback för GitHub. Exportera som reserv.');return;}
-      syncMessage('Synkroniserar…');
-      try{
-        const res=await fetch(syncOrigin+'/feedback',{method:'POST',headers:{Authorization:'Bearer '+current,'Content-Type':'application/json'},
-          body:JSON.stringify({version:2,feedback:batch})});
-        if(res.status===401){if(session===current){session='';try{sessionStorage.removeItem(sessionKey);}catch{}syncControls();}throw Error('Logga in igen');}
-        if(!res.ok)throw Error('HTTP '+res.status);
-        const result=await res.json();
-        if(typeof result.url!=='string'||!result.url.startsWith('https://github.com/mormis89/konsertkalender/issues/'))throw Error('Ogiltigt svar');
-        for(const key of Object.keys(batch))if(JSON.stringify(queued[key])===JSON.stringify(batch[key]))delete queued[key];
-        persistQueue();$('sync-issue').href=result.url;$('sync-issue').hidden=false;
-        syncMessage('Synkad '+new Date().toLocaleTimeString('sv-SE'));
-      }catch(error){syncMessage('Synk pausad – '+error.message+'. Feedbacken finns kvar lokalt.');}
-      finally{syncing=false;if(session&&Object.keys(queued).length&&Object.keys(batch).some(k=>!queued[k]||queued[k].updated!==batch[k].updated))syncTimer=setTimeout(syncNow,2500);}
-    }
     const draftKey='riffstudio.drafts.v1';
     let drafts={},undoHistory={},baseValues={},builders={};
     try{const data=JSON.parse(localStorage.getItem('riffstudio.builder.v1')||'{}');for(const [key,value] of Object.entries(data))if(Number(key)>0&&Number(key)<variants.length)builders[key]=cleanBuilder(value);}catch{}
@@ -925,7 +849,7 @@
         };
         importNamed(bundle.drafts,drafts,cleanDraft);importNamed(bundle.builders,builders,cleanBuilder);
         for(const [index,value] of Object.entries(cleanFeedback(bundle.feedback))){
-          if(!feedback[index]||(value.updated&&value.updated>(feedback[index].updated||''))){feedback[index]=value;queueSync(Number(index));}
+          if(!feedback[index]||(value.updated&&value.updated>(feedback[index].updated||''))){feedback[index]=value;}
         }
         const imported=bundle.history.map(cleanVersion).filter(Boolean).filter(v=>!versions.some(r=>r.id===v.id));
         versions=[...versions,...imported].sort((a,b)=>a.date.localeCompare(b.date)).slice(-200);
@@ -980,7 +904,6 @@
       }
       showQuality();
     };
-    setupSync();
     render();
     async function init() {
       try {
