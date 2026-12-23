@@ -2303,8 +2303,17 @@
     const d = matchMedia("(min-width:1000px)").matches,
       ms = document.querySelector(".ms"),
       c = $("cntw"),
-      m = $("map");
+      m = $("map"),
+      v = document.querySelector(".vw");
     if (!ms || !c || !m) return;
+    /* Under 700 px: Lista/Karta i sökraden och uppdateringsdatumet i inforutan, så att toppen blir låg */
+    if (matchMedia("(max-width:699px)").matches) {
+      $("srchb").appendChild(v);
+      $("src").querySelector(".srcb").prepend($("upd"));
+    } else if (v.parentNode === $("srchb")) {
+      $("cnt").after(v);
+      if (!d) $("src").before($("upd"));
+    }
     if (d) {
       if (c.parentNode !== ms) ms.prepend(c);
       if (m.parentNode !== ms) ms.appendChild(m);
@@ -2318,6 +2327,9 @@
   }
   placeMs();
   matchMedia("(min-width:1000px)").addEventListener("change", placeMs);
+  matchMedia("(max-width:699px)").addEventListener("change", placeMs);
+  /* antalsraden göms när den är tom: månadsrubrikernas fäste räknas om när höjden ändras */
+  if (window.ResizeObserver) new ResizeObserver(() => setSh()).observe($("cntw"));
   placeNav();
   matchMedia("(min-width:1200px)").addEventListener("change", placeNav);
   function anim(n) {
