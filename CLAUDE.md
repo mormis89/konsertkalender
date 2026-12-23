@@ -38,7 +38,7 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - Datafälten i `kalender.json`/`data.js` (C, F, SID, GN …) förklaras i [DATAFALT.md](DATAFALT.md)
 - Data: `regler.json` (källregler), `id_overrides.json`, `biljettlankar.json`, i roten `kalender.json` (källa till data.js), `band.json`, `hoppade.json`, `kallhalsa.json`, `spotapi_ogiltiga.json`, `streamclout_anrop.json`, `favoriter.txt`
 - Sajten: `index.html` (HTML), `sajt.css`, `sajt-logik.js` (K: gemensam logik), `sajt-app.js` (appen). `data.js` genereras – redigera aldrig för hand.
-- `.github/workflows/`: `uppdatera.yml` (dagligen ca kl. 05–06 svensk tid, slumpad start plus en reserv: hämta, SpotAPI, auto, bygg, spara, nyhetsbrev), `sajt-publicera.yml` (enda stället som publicerar; vid ändrade sajtfiler på main och från `uppdatera.yml`), `test.yml` (alla tester, på varje PR och före publicering av ändrade sajtfiler), `lankkoll`, `felvarning`, `stada`, `tagga`, `testmejl`.
+- `.github/workflows/`: `uppdatera.yml` (dagligen ca kl. 13–14 svensk tid, slumpad start plus en reserv: hämta, SpotAPI, auto, bygg, spara, nyhetsbrev), `sajt-publicera.yml` (enda stället som publicerar; vid ändrade sajtfiler på main och från `uppdatera.yml`), `test.yml` (alla tester, på varje PR och före publicering av ändrade sajtfiler), `lankkoll`, `felvarning`, `stada`, `tagga`, `testmejl`.
 
 ## Var finns vad i sajten (sök med `grep -n`, radnummer är ungefärliga)
 Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CSS: en deklaration per rad i längre regler), så `grep -n` och `sed -n 'A,Bp'` ger precis rätt stycke. Färger är variabler överst i `sajt.css` (`--ac` accent, `--spotify`, `--stjarna`, `--mu2` m.fl.); byt färg där, inte i reglerna.
