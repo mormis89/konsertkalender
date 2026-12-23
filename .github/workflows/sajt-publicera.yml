@@ -65,7 +65,6 @@ jobs:
           if [ -f design/index.html ] && [ -f design/varianter.js ]; then
             mkdir -p _site/design
             cp design/index.html design/varianter.js _site/design/
-            if [ -d design/panel ]; then cp -R design/panel _site/design/; fi
           fi
       - id: pages
         uses: actions/configure-pages@v5
