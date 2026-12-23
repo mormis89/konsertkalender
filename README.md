@@ -13,7 +13,7 @@ Hårdrock, metal och rock – konserter och festivaler samlade på ett ställe. 
 
 ## Hur ofta uppdateras kalendern?
 
-Kalendern uppdateras automatiskt **varje dag**, normalt på morgonen med start mellan kl. 05.00 och 06.00 svensk tid. Nya bokningar och ändrad information publiceras när uppdateringen har slutförts. Vid tillfälliga källfel kan enskilda uppgifter dröja.
+Kalendern uppdateras automatiskt **varje dag**, normalt efter lunch med start mellan kl. 13.00 och 14.00 svensk tid. Nya bokningar och ändrad information publiceras när uppdateringen har slutförts. Vid tillfälliga källfel kan enskilda uppgifter dröja.
 
 ## Var kommer informationen ifrån?
 
