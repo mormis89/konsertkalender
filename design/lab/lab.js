@@ -202,6 +202,18 @@ document.addEventListener('click',e=>{
     });
   },0);
 },true);
+// Stiländringar från Stil-panelen ska vinna över sajtens egna regler (till exempel .srch label #fb), för alla element.
+// Värden som saknar !important får det här, en gång. Snabbval använder redan !important.
+editor.on('component:styleUpdate',component=>{
+  const style=component.getStyle();
+  let changed=false;
+  const next={};
+  for(const [prop,value] of Object.entries(style)){
+    if(typeof value==='string'&&value.trim()&&!/!important/.test(value)){next[prop]=value.trim()+' !important';changed=true;}
+    else next[prop]=value;
+  }
+  if(changed)component.setStyle(next);
+});
 // Tydligt besked om vilket element som är markerat, och ett sätt att gå upp till överordnat element.
     editor.on('component:selected component:deselected',updateSelection);
     try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.version===2){projects=saved.projects;activeDevice=Object.hasOwn(widths,saved.activeDevice)?saved.activeDevice:'Dator';$('lab-device').value=activeDevice;if(projects[activeDevice])editor.loadProjectData(projects[activeDevice]);}}
