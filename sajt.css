@@ -2340,3 +2340,6 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   .tdt{grid-column:2/-1}
   .td>.tdb,.td.fe .tdb{grid-column:2;justify-self:start}
 }
+
+/* Taglinen står i inforaden på mobil; från 1000 px syns den under namnet i stället */
+@media(min-width:1000px){.info .purp{display:none}}
