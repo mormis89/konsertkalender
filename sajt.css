@@ -2300,3 +2300,9 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   #dt .ld-hero .hx p.txt{-webkit-line-clamp:4}
 }
 @media(prefers-reduced-motion:reduce){.ld-hero.lift *,#dt .ld-hero.lift::after{transition:none!important}}
+
+/* ‹ Startsidan: på dator en vanlig knapp till höger om Lista/Karta (täcker inte listan), på mobil flytande nere till vänster */
+@media(min-width:1000px){
+  .cntw .tp.bk{position:static;flex:none;margin-left:auto;width:auto;height:2.3rem;border-radius:.7rem;box-shadow:none;font-size:.85rem}
+  .cntw .tp.bk[hidden]{display:none}
+}
