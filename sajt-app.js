@@ -2291,6 +2291,25 @@
       d.querySelector("summary").focus();
     }
   });
+  /* Kontaktformuläret (Google) i en ruta på sidan. Det laddas först när rutan öppnas och ligger kvar, så att text man skrivit inte försvinner */
+  $("kfl").onclick = (ev) => {
+    const d = $("kf");
+    if (!d.showModal || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    if (!d.querySelector("iframe")) {
+      const f = document.createElement("iframe");
+      f.title = "Kontaktformulär";
+      f.src =
+        "https://docs.google.com/forms/d/e/1FAIpQLSckDdpse3OiWjgZNqsMxGn-OA5wSX-QOYoNtJPcGVpgy89JDA/viewform?embedded=true&hl=sv";
+      $("kff").appendChild(f);
+    }
+    $("src").open = false;
+    d.showModal();
+  };
+  $("kfx").onclick = () => $("kf").close();
+  $("kf").onclick = (ev) => {
+    if (ev.target === $("kf")) $("kf").close();
+  };
   function placeCnt() {
     const d = matchMedia("(min-width:1000px)").matches,
       c = $("cntw"),
