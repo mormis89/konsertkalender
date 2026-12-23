@@ -2157,7 +2157,7 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   .wh-chips,.wy-head{flex:none;height:2.6rem}
   .wh-chips{display:flex;align-items:center;gap:.3rem;overflow-x:auto;scrollbar-width:none}
   .wh-chips i{display:none;font-style:normal}
-  .wh-chips button{flex:none;white-space:nowrap;font:inherit;font-size:.75rem;color:inherit;background:var(--soft);border:0;border-radius:99px;padding:.25rem .65rem;cursor:pointer}
+  .wh-chips button{flex:1 0 auto;text-align:center;white-space:nowrap;font:inherit;font-size:.75rem;color:inherit;background:var(--soft);border:0;border-radius:99px;padding:.25rem .65rem;cursor:pointer}
   .wh-chips button[aria-pressed="true"]{background:var(--ac);color:#111}
   .wh-card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.5rem .9rem;border-radius:12px;background:var(--sf) center 25%/cover;color:#dde2e8}
   .wh-card em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
@@ -2255,7 +2255,8 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   #dt .ld.nw>.ld-wheel{grid-column:3}
 }
 @media(min-width:1000px){
-  #dt .ld.nw>.ld-wheel{align-self:start;height:340px}
+  /* Kategorierna fyller raden, så att rutan under slutar exakt där sista kategorin slutar (37,5rem = alla fem med hela namnen) */
+  #dt .ld.nw>.ld-wheel{align-self:start;height:340px;width:100%;max-width:37.5rem}
 }
 /* Den högre fokusbilden får inte klippa korten under: lägre kort på mellanhöga skärmar */
 @media(min-width:1000px) and (min-height:901px) and (max-height:1060px){
