@@ -32,6 +32,14 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     // startsida: Konserter är första fliken, med fokusbild och "nytt senaste veckan"
     kolla(await pg.locator("#mc.on").count() === 1 && await pg.locator("#mn").count() === 0, `${namn}: Konserter är första fliken och Nyheter-fliken är borta`);
     kolla(await pg.locator((namn === "dator" ? "#dt" : "#land") + " .ld-tiles").count() === 1, `${namn}: startsidan visar nya spelningar senaste veckan`);
+    if (namn === "dator") {
+      const akt = () => pg.locator(".wh-card h3").innerText();
+      const fore = await akt();
+      for (let i = 0; i < 4; i++) await pg.click('.wh-chips [aria-pressed="true"]');
+      kolla(await akt() === fore, `${namn}: klick på redan vald kategori slumpar inte om`);
+      const rad = await pg.locator(".wh-chips button").evaluateAll((l) => new Set(l.map((b) => b.offsetTop)).size);
+      kolla(rad === 1, `${namn}: slumphjulets kategorier får plats på en rad`);
+    }
     if (namn === "mobil") await pg.click("#mc");
     const rader = await pg.locator(".r").count();
     kolla(rader >= 10, `${namn}: listan visar ${rader} rader (minst 10)`);
