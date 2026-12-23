@@ -2180,6 +2180,8 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
     .wh-chips button{font-size:.66rem;padding:.2rem .35rem}
   }
   @container (max-width:300px){
+    .wh-chips{gap:.15rem}
+    .wh-chips button{font-size:.62rem;padding:.2rem .26rem}
     #dt .wh-card h3{font-size:1.35rem}
     .wh-card .wh-x{display:none}
   }
@@ -2248,7 +2250,12 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   #dt .ld.nw{--hh:clamp(340px,calc(100dvh - var(--dtt,14rem) - 240px),410px)}
 }
 @media(min-width:1300px){
-  #dt .ld.nw{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  /* Bara fokusbilden är smalare; rutan till höger behåller sin storlek (1/2,7 av bredden, 340 px hög) och ligger i linje med kortens högerkant */
+  #dt .ld.nw{grid-template-columns:minmax(0,59.8fr) minmax(0,3.3fr) minmax(0,37fr);column-gap:.6rem}
+  #dt .ld.nw>.ld-wheel{grid-column:3}
+}
+@media(min-width:1000px){
+  #dt .ld.nw>.ld-wheel{align-self:start;height:340px}
 }
 /* Den högre fokusbilden får inte klippa korten under: lägre kort på mellanhöga skärmar */
 @media(min-width:1000px) and (min-height:901px) and (max-height:1060px){
