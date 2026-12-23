@@ -1,18 +1,18 @@
-# Konsertrapport 2026-12-22
+# Konsertrapport 2026-12-23
 
-Källor hämtade 2026-12-22T12:06. 2290 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 317 dubbletter mellan källor slogs ihop, 597 finns redan i kalendern, 261 har under 80 000 lyssnare på alla band och 84 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-23T04:44. 2335 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 322 dubbletter mellan källor slogs ihop, 598 finns redan i kalendern, 270 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
 
 ## Nya konserter som klarar gränsen (3)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-03-30 | Mgła | Malmö | Plan B | 235 800 | Till salu | Tickster API |
-| K2 | 2027-06-19 | Raised Fist, Korslagda, Huggorm | Nyköping | Hamnplan | 97 488 * (kval: Korslagda 328 351) | Till salu | spelning.se |
-| K3 | 2027-11-18 | Septicflesh, Old Man's Child, Hellripper | Göteborg | Monument | 128 886 | Okänd | spelning.se |
+| K1 | 2027-04-12 | Eyehategod, Bl'ast! | Köpenhamn | Ideal Bar, VEGA | 139 228 | Till salu | vega.dk |
+| K2 | 2027-05-13 | Goat | Stockholm | Orionteatern | 151 302 | Till salu | spelning.se |
+| K3 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
-## Band som saknar lyssnarsiffra (84)
+## Band som saknar lyssnarsiffra (90)
 
 Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.
 
@@ -31,10 +31,11 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Bowhead - Khaion - Moondrifter (2027-01-15, saknar Spotify-lyssnare)
 - Brit Floyd (2027-10-08, saknar Spotify-lyssnare, 2027-10-09, saknar Spotify-lyssnare, 2027-10-11, saknar Spotify-lyssnare, 2027-10-18, saknar Spotify-lyssnare, 2027-10-19, saknar Spotify-lyssnare)
 - Bruno Hansen (2027-02-27, saknar Spotify-lyssnare)
-- CRAWL (2027-04-02, saknar Spotify-lyssnare)
+- Chelsea (2027-05-09, saknar Spotify-lyssnare)
 - Chelsea (UK) + Dead Pollys (2027-05-09, saknar Spotify-lyssnare)
 - City Of Ashes 2027 (2027-04-03, saknar Spotify-lyssnare)
 - Country, lite rock & Elvis (2027-05-12, saknar Spotify-lyssnare)
+- Danny Seraphine's Chicago Legacy (2027-09-04, saknar Spotify-lyssnare)
 - David Carbe (2027-04-25, saknar Spotify-lyssnare)
 - Dead Pollys (2027-05-06, saknar Spotify-lyssnare)
 - En kväll med Mikael Rickfors - LIVE (2027-07-23, saknar Spotify-lyssnare)
@@ -51,8 +52,10 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Hårdrock för Helvete (2027-02-27, saknar Spotify-lyssnare)
 - Inte Helt Hundra vol. 10: Hotet + Stabber + Molbo + Kurt i Kuvös + Svart Samtid (2027-01-30, saknar Spotify-lyssnare)
 - Inåt Bakåt & Klubb Död: Linear Movement + VAR + Kinder Aus Asbest (2027-03-04, saknar Spotify-lyssnare)
+- Jamie Perrett & Band (UK) (2027-03-11, saknar Spotify-lyssnare)
 - KOALA BAR + ODESSA K (2027-02-19, saknar Spotify-lyssnare)
-- Kent Wennman (2027-01-17, saknar Spotify-lyssnare, 2027-04-05, saknar Spotify-lyssnare)
+- Katakomba-Disarray-Mutated Infection (2027-01-23, saknar Spotify-lyssnare)
+- Kent Wennman (2027-01-17, saknar Spotify-lyssnare, 2027-04-05, saknar Spotify-lyssnare, 2027-10-30, saknar Spotify-lyssnare)
 - Knock-Out Greg & The Blue Flames (2027-03-24, saknar Spotify-lyssnare)
 - Lechery (2027-01-30, saknar Spotify-lyssnare)
 - Los Bitchos & Friends (2027-02-15, saknar Spotify-lyssnare)
@@ -60,6 +63,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - MADE IN IRON (2027-02-06, saknar Spotify-lyssnare)
 - MR EXPERIMENT (2027-01-23, saknar Spotify-lyssnare)
 - Maiden Sweden (2027-01-09, saknar Spotify-lyssnare)
+- Malum (2027-10-29, saknar Spotify-lyssnare)
 - Mighty Queen (2027-03-20, saknar Spotify-lyssnare)
 - Nationalteaterns Rockorkester (2027-01-15, saknar Spotify-lyssnare, 2027-01-16, saknar Spotify-lyssnare)
 - Neverland Express (2027-07-11, saknar Spotify-lyssnare)
@@ -68,7 +72,9 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Per Persson & Sigge Hill (2027-07-03, saknar Spotify-lyssnare)
 - Phantoms of Lillsjön (2027-01-23, saknar Spotify-lyssnare)
 - Phantoms of Lillsjön - hårdrock på Gränden 23/1 (2027-01-23, saknar Spotify-lyssnare)
+- Poseidon (2027-01-09, saknar Spotify-lyssnare)
 - RELEASEFEST - Kardborrebandet (Support: Krigsstigen + MENUDÅ) (2027-02-20, saknar Spotify-lyssnare)
+- RUNA (2027-02-13, saknar Spotify-lyssnare)
 - Rock Sensation (2027-02-12, saknar Spotify-lyssnare, 2027-02-16, saknar Spotify-lyssnare)
 - Rydell and Quick (2027-03-06, saknar Spotify-lyssnare)
 - SYL (2027-01-08, saknar Spotify-lyssnare)
@@ -90,7 +96,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Temptation (2027-02-06, saknar Spotify-lyssnare)
 - The Cruisers (2027-01-30, saknar Spotify-lyssnare)
 - The Cruisers Rock 'n' Roll Winter Party (2027-01-30, saknar Spotify-lyssnare)
-- The Daltones (2027-04-02, saknar Spotify-lyssnare)
+- The Daltones (2027-04-02, saknar Spotify-lyssnare, 2027-04-03, saknar Spotify-lyssnare, 2027-05-29, saknar Spotify-lyssnare)
 - The Floor Is Made Of Lava (2027-05-08, saknar Spotify-lyssnare)
 - Tiny Lizard (2027-02-06, saknar Spotify-lyssnare)
 - Troublemakers (2027-03-06, saknar Spotify-lyssnare)
@@ -105,9 +111,9 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 229 | 75 | 1 |
-| allthingslive.se | 232 | 190 | 0 |
-| billetto.se | 48 | 30 | 0 |
+| Tickster API | 229 | 71 | 0 |
+| allthingslive.se | 232 | 189 | 0 |
+| billetto.se | 49 | 32 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 123 | 99 | 0 |
@@ -115,16 +121,16 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | livenation.no | 104 | 96 | 0 |
 | livenation.se | 124 | 38 | 0 |
 | metalgigs.se | 73 | 22 | 0 |
-| spelning.se | 1492 | 1230 | 2 |
-| vega.dk | 45 | 37 | 0 |
+| spelning.se | 1540 | 1273 | 2 |
+| vega.dk | 46 | 38 | 1 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 949; redan i kalendern 597; under 80 000 lyssnare på alla band 261; ingen rock/metal-genre i källan 189; saknar lyssnardata (prövas igen) 118; uteslutet band 89; hoppad av Tim 44; tribute/cover 40
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 970; redan i kalendern 598; under 80 000 lyssnare på alla band 270; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 94; hoppad av Tim 44; tribute/cover 41
 
 
-## Körning 2026-12-22T12:08
+## Körning 2026-12-23T04:46
 
 Inlagda automatiskt: 3. Festivalspelningar som hoppades över: 0.
-- 2027-03-30 Mgła, Malmö (Plan B)
-- 2027-06-19 Raised Fist, Nyköping (Hamnplan)
-- 2027-11-18 Septicflesh, Göteborg (Monument)
-Nya festivaler: Öland Rots 2027-05-27 (15 band). Utökad line-up: Time to Rock (+2 band).
+- 2027-04-12 Eyehategod, Köpenhamn (Ideal Bar, VEGA)
+- 2027-05-13 Goat, Stockholm (Orionteatern)
+- 2027-08-07 Smash Into Pieces, Linköping (Skylten)
+Nya festivaler: inga. Utökad line-up: Alive Festival (+1 band), Orsa Rockfest (+1 band), House of Metal (+2 band), Graspop Metal Meeting (+1 band).

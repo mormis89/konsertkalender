@@ -5765,7 +5765,10 @@
    "ts": "2026-12-22"
   },
   "genre_kalla": "deezer",
-  "genre": "Rock"
+  "genre": "Rock",
+  "mbid": "98da87f8-a4de-4dfb-a79e-a4c68370a48c",
+  "land": null,
+  "land_datum": "2026-12-23"
  },
  "dB – the Bowie Experience": {
   "deezer_fans": 0,
@@ -11656,5 +11659,160 @@
   "deezer_fans": 173,
   "deezer_id": 9182014,
   "deezer_datum": "2026-12-22"
+ },
+ "Katakomba": {
+  "spotify": "6odb6JOVKBnYrwMUmnAPab",
+  "lyssnare": 671,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Mutated Infection": {
+  "spotify": "3iAqJ8xrgX904Bfg2fcx5e",
+  "lyssnare": 194,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Thunder Machine": {
+  "spotify": "1qJUXm0N0dstbmXe1yUYHP",
+  "lyssnare": 578,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Pittman Cole": {
+  "spotify": "41TtKGI4hHEqCOahs9gbyl",
+  "lyssnare": 118,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Arkado": {
+  "spotify": "1AcAP3scIOUKVaRyqCWlre",
+  "lyssnare": 31057,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "No Tears": {
+  "spotify": "6m7p3Hy4FDGO686sNvrMqk",
+  "lyssnare": 2831,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Ebbot Lundberg": {
+  "spotify": "1bbQonthjOgjcUc1vyy1XZ",
+  "lyssnare": 17539,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Devourer": {
+  "spotify": "4xDNAX6RQoYYD1M0gK56mS",
+  "lyssnare": 69,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Eyehategod": {
+  "spotify": "3BRjxpDVT56Y2G5dS3xYZS",
+  "lyssnare": 139228,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23",
+  "wikidata": "Q973113",
+  "mbid": "742e54f5-debd-4fc1-a7c1-00edf9b673a5",
+  "land": "USA",
+  "land_datum": "2026-12-23",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "mb": [],
+   "wd": [
+    "sludge metal"
+   ],
+   "ma": [
+    "sludge metal",
+    "doom metal"
+   ],
+   "status": "ok",
+   "ts": "2026-12-23"
+  },
+  "genre_kalla": "metalarchives+wikidata",
+  "genre": "Sludge metal"
+ },
+ "Tigern & Kobran": {
+  "spotify": "71uGBH2PFQ4nsoFl1nNCle",
+  "lyssnare": 201,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Transzendenz": {
+  "spotify": "3Pv6z1qcCL5Pl5e97ljuw0",
+  "lyssnare": 2,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "LOK": {
+  "spotify": "5uRpuam7iVOrU2hCnvL2fs",
+  "lyssnare": 24042,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Doedsdans": {
+  "spotify": "6NAjkRbEGVzqAKXWSyOXH7",
+  "lyssnare": 131,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Goat": {
+  "spotify": "6jP9Z7o6WlbYvKUOeO5SbP",
+  "lyssnare": 151302,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23",
+  "wikidata": "Q25778",
+  "mbid": "6738d800-5160-4959-b78a-ae12c5dba3d0",
+  "land": "Sverige",
+  "land_datum": "2026-12-23",
+  "land_kalla": "wikidata",
+  "genre_data": {
+   "status": "natfel",
+   "felantal": 1,
+   "prova_igen": "2026-12-24"
+  }
+ },
+ "The Sonic Dawn": {
+  "spotify": "0qCSLDFoRtGoaHHSxfuMay",
+  "lyssnare": 1572,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Highland Caliber": {
+  "spotify": "52moHigReouZ0R0Uyc05dw",
+  "lyssnare": 65,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Wildie": {
+  "spotify": "0lCZ0S7Jh7ZZEJ0NuSUaKX",
+  "lyssnare": 4524,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
+ },
+ "Siture": {
+  "spotify": "0FALVtURJCArQwf0YPvJS2",
+  "lyssnare": 140,
+  "datum": "2026-12-23",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-23"
  }
 }

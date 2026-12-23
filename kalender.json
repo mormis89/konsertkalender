@@ -1629,10 +1629,14 @@
     "aNtik",
     "Huggorm",
     "AM STAR",
-    "Petra Marklund"
+    "Petra Marklund",
+    "Valter Nilsson"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-16"
+   "ad": "2026-12-16",
+   "bad": {
+    "Valter Nilsson": "2026-12-23"
+   }
   },
   {
    "n": "Time to Rock",
@@ -2635,10 +2639,14 @@
     "Wasted Wizards",
     "Bäddsoffan Brinner",
     "Thyrfing",
-    "The Old"
+    "The Old",
+    "Hellzephyrs"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-16"
+   "ad": "2026-12-16",
+   "bad": {
+    "Hellzephyrs": "2026-12-23"
+   }
   },
   {
    "n": "Copenhagen Metal Fest",
@@ -2690,10 +2698,16 @@
     "Anaal Nathrakh",
     "Sportlov",
     "Man Machine Industry",
-    "Invaders"
+    "Invaders",
+    "Eclipse",
+    "Malakhim"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-16"
+   "ad": "2026-12-16",
+   "bad": {
+    "Eclipse": "2026-12-23",
+    "Malakhim": "2026-12-23"
+   }
   }
  ],
  "C": [
@@ -5635,6 +5649,17 @@
    "u": "https://www.ticketmaster.de/artist/18794?venueId=18919&brand=de_livenation"
   },
   {
+   "ad": "2026-12-23",
+   "a": "Eyehategod",
+   "co": "Danmark",
+   "c": "Köpenhamn",
+   "v": "Ideal Bar, VEGA",
+   "d": "12 apr 2027",
+   "i": "2027-04-12",
+   "u": "https://www.billetlugen.dk/event/22566312/?affiliate=VGA",
+   "s": "Bl'ast!"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Moonspell",
    "co": "Sverige",
@@ -6579,6 +6604,16 @@
    "i": "2027-05-13",
    "u": "https://www.monument031.com/event/dragged-into-sunlight-uk-mizmor-us-this-gift-is-a-curse-13-5/",
    "s": "Mizmor, This Gift Is A Curse"
+  },
+  {
+   "ad": "2026-12-23",
+   "a": "Goat",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Orionteatern",
+   "d": "13 maj 2027",
+   "i": "2027-05-13",
+   "u": "https://secure.tickster.com/e0t06zlyp5atee2"
   },
   {
    "ad": "2026-12-16",
@@ -9409,7 +9444,9 @@
   "Meat Loaf": "7dnB1wSxbYa8CejeVg98hz",
   "GRÖNWALL": "5dg3YtsiR8ux6amJv9m9AG",
   "Petra Marklund": "2ZX1rncu0C7WOuSFC1aEbh",
-  "Raised Fist": "7ik758oYwkKmQtbZtAdOOm"
+  "Raised Fist": "7ik758oYwkKmQtbZtAdOOm",
+  "Eyehategod": "3BRjxpDVT56Y2G5dS3xYZS",
+  "Goat": "6jP9Z7o6WlbYvKUOeO5SbP"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -9644,7 +9681,8 @@
   "Windhand": "Doom metal",
   "Kenneth & The Knutters": "Alternativ rock",
   "Raised Fist": "Hardcore punk",
-  "Thorbjørn Risager & The Black Tornado": "Rock"
+  "Thorbjørn Risager & The Black Tornado": "Rock",
+  "Eyehategod": "Sludge metal"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -10805,6 +10843,16 @@
    "Friends & Traitors",
    "Anthem",
    "Into This World"
+  ],
+  "Eyehategod": [
+   "New Orleans Is the New Vietnam",
+   "Southern Discomfort - Demo",
+   "Sister Fucker (Pt. I)"
+  ],
+  "Goat": [
+   "Run To Your Mama",
+   "Let it Burn",
+   "Gathering of Ancient Tribes"
   ]
  },
  "CO": {
@@ -11807,7 +11855,9 @@
   "Meat Loaf": "cirka 3,6 miljoner",
   "GRÖNWALL": "cirka 378 000",
   "Mgła": "cirka 236 000",
-  "Raised Fist": "cirka 97 000"
+  "Raised Fist": "cirka 97 000",
+  "Eyehategod": "cirka 139 000",
+  "Goat": "cirka 151 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -12119,7 +12169,9 @@
   "Röyksopp": "https://i.scdn.co/image/ab6761610000e5eb6bc3053447db6b61f3fe444c",
   "The Cassandra Complex": "https://i.scdn.co/image/ab6761610000e5eb72302c2937cd01577675bba4",
   "Windhand": "https://i.scdn.co/image/ab6761610000e5eb853b1f51d3ac14c46a62e416",
-  "Raised Fist": "https://cdn-images.dzcdn.net/images/artist/2f688e66db24f56820a94a32a35adfbb/500x500-000000-80-0-0.jpg"
+  "Raised Fist": "https://cdn-images.dzcdn.net/images/artist/2f688e66db24f56820a94a32a35adfbb/500x500-000000-80-0-0.jpg",
+  "Eyehategod": "https://i.scdn.co/image/ab6761610000e5eb97415899caab92fc7511a64d",
+  "Goat": "https://i.scdn.co/image/ab6761610000e5eb89d9a98c31c1efa260d6eb13"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -12198,7 +12250,9 @@
   "Lars Winnerbäck|2027-03-10": "Få biljetter kvar",
   "Lars Winnerbäck|2027-03-12": "Få biljetter kvar",
   "Rush|2027-04-10": "Slutsålt",
-  "GRÖNWALL|2027-07-16": "Slutsålt"
+  "GRÖNWALL|2027-07-16": "Slutsålt",
+  "Kjell Höglund|2027-02-27": "Få biljetter kvar",
+  "Mgła|2027-03-29": "Få biljetter kvar"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -12496,7 +12550,9 @@
   "Smokie|2027-06-27": "595 SEK",
   "GRÖNWALL|2027-07-24": "650 SEK",
   "GRÖNWALL|2027-07-31": "595 SEK",
-  "GRÖNWALL|2027-08-14": "650 SEK"
+  "GRÖNWALL|2027-08-14": "650 SEK",
+  "Mgła|2027-03-30": "399 SEK",
+  "Raised Fist|2027-06-19": "495 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -12727,7 +12783,9 @@
   "Röyksopp": "Norge",
   "The Cassandra Complex": "Storbritannien",
   "Windhand": "USA",
-  "Raised Fist": "Sverige"
+  "Raised Fist": "Sverige",
+  "Eyehategod": "USA",
+  "Goat": "Sverige"
  },
  "RA": {
   "Afsky": [
@@ -14574,6 +14632,22 @@
    "Madball",
    "Wisdom in Chains",
    "Agnostic Front"
+  ],
+  "Eyehategod": [
+   "Buzzov•en",
+   "Sofa King Killer",
+   "Leechmilk",
+   "Weedeater",
+   "Soilent Green",
+   "Iron Monkey"
+  ],
+  "Goat": [
+   "WITCH",
+   "Wooden Shjips",
+   "Moon Duo",
+   "Wand",
+   "Snapped Ankles",
+   "Night Beats"
   ]
  },
  "RA_datum": {
@@ -14818,7 +14892,9 @@
   "Röyksopp": "2026-12-21",
   "The Cassandra Complex": "2026-12-21",
   "Windhand": "2026-12-21",
-  "Raised Fist": "2026-12-22"
+  "Raised Fist": "2026-12-22",
+  "Eyehategod": "2026-12-23",
+  "Goat": "2026-12-23"
  },
  "WP": {
   "Afsky": {
@@ -16906,6 +16982,22 @@
   },
   "Öland Rots": {
    "t": "2026-12-22"
+  },
+  "Eyehategod": {
+   "q": "Q973113",
+   "d": "Amerikansk band",
+   "sv": true,
+   "y": 1988,
+   "o": "New Orleans",
+   "w": "https://sv.wikipedia.org/wiki/Eyehategod",
+   "t": "2026-12-23"
+  },
+  "Goat": {
+   "q": "Q25778",
+   "d": "Svenskt fusionrockband",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/Goat",
+   "t": "2026-12-23"
   }
  },
  "SP": {
@@ -17084,10 +17176,10 @@
    "id": "4EestUjWGbtKQSxuS1oyfy",
    "namn": "Alive Festival 2027 (official)",
    "av": "Alive Festival (Official)",
-   "latar": 102,
+   "latar": 110,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-11",
+   "kollad": "2026-12-23"
   },
   "Time to Rock": {
    "id": "5W9umXXIHdrXHi5PYp6QIn",
@@ -17140,17 +17232,17 @@
    "av": "Nick Kempster",
    "latar": 730,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-23",
+   "kollad": "2026-12-23"
   },
   "Alcatraz Metal Festival": {
    "id": "0Z0zX7pKE7svmjVUnjLXzO",
    "namn": "Alcatraz Open Air 2027 Line-Up! ",
    "av": "Kurt Wenes",
-   "latar": 1526,
+   "latar": 1537,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-19",
+   "kollad": "2026-12-23"
   },
   "Reload Festival": {
    "id": "1ioujJFjNMEcNMDhwE6V2n",
@@ -17649,8 +17741,8 @@
   ],
   "Nova Arena|Trollhättan": null,
   "Nya Cirkus|Stockholm": [
-   59.3704,
-   18.0045
+   59.3249,
+   18.0999
   ],
   "Nöjesfabriken|Karlstad": [
    59.3796,
@@ -18178,6 +18270,10 @@
   "Vadstena Slott|Vadstena": [
    58.446,
    14.8826
+  ],
+  "Orionteatern|Stockholm": [
+   59.3083,
+   18.0902
   ]
  }
 }
