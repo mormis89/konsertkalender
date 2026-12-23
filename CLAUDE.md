@@ -78,8 +78,8 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
   manuella steg. Inga nya kostnader utan Tims uttryckliga godkännande.
 
 ## Regler
-- Tim ger både Claude och ChatGPT/Codex stående tillåtelse att merga små och medelstora ändringar med låg risk automatiskt efter relevanta kontroller. Stora, riskabla eller driftkritiska ändringar kräver separat godkännande; stanna vid testfel eller väsentlig osäkerhet. Urval styrs av skripten och kräver bara tester. Ändringar av schema (datafält) och kostnader kräver fortsatt uttryckligt godkännande.
+- Tim ger både Claude och ChatGPT/Codex stående tillåtelse att merga små och medelstora ändringar med låg risk automatiskt efter relevanta kontroller. Stora, riskabla eller driftkritiska ändringar samlas i en enda PR som lämnas till Tim för separat godkännande; stanna vid testfel eller väsentlig osäkerhet. Urval styrs av skripten och kräver bara tester. Ändringar av schema (datafält) och kostnader kräver fortsatt uttryckligt godkännande.
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
-- Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic).
+- Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic). Tickster är gratis (Tim bekräftade 2026-12-23).
 - Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver Tims godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
 - PR-text: börja med attributionsraderna som projektet kräver.
