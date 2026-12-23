@@ -5,7 +5,6 @@ const { readFileSync } = require("fs");
 const path = require("path");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
-require("node:child_process").execFileSync(process.execPath,[path.join(root,"design/backend/test.mjs")],{stdio:"inherit"});
 const server = createServer((req,res) => {
   const name = new URL(req.url,"http://localhost").pathname;
   const rel = name.endsWith("/") ? name + "index.html" : name;
@@ -228,27 +227,6 @@ const server = createServer((req,res) => {
     assert.equal(await page.inputValue("#review-status"),"doing");
     assert.equal(await page.locator("#point-list select").inputValue(),"done");
     await page.click("#close-feedback");
-    // Simulera återinloggning och ett avbrutet GitHub-anrop utan riktig nyckel.
-    const syncPage=await context.newPage();
-    const backend="https://studio-sync.example";
-    let failSync=true, sent=null;
-    await syncPage.addInitScript(()=>sessionStorage.setItem("riffstudio.sync.session.v1","mock-session"));
-    await syncPage.route(url+"/design/",r=>r.fulfill({contentType:"text/html",body:readFileSync(path.join(root,"design/index.html"),"utf8").replace("const syncOrigin = '';","const syncOrigin = '"+backend+"';")}));
-    await syncPage.route(backend+"/feedback",async r=>{
-      if(r.request().method()==="OPTIONS")return r.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST","access-control-allow-headers":"Authorization, Content-Type"}});
-      sent=r.request().postDataJSON();
-      return r.fulfill({status:failSync?502:200,headers:{"access-control-allow-origin":"*","content-type":"application/json"},body:JSON.stringify({url:"https://github.com/mormis89/konsertkalender/issues/999#issuecomment-1"})});
-    });
-    await syncPage.goto(url+"/design/");
-    await syncPage.click("#overview");
-    await syncPage.waitForFunction(()=>document.querySelector("#sync-status").textContent.includes("Synk pausad"));
-    assert.ok(await syncPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("riffstudio.sync.pending.v1"))).length));
-    failSync=false;
-    await syncPage.click("#retry-sync");
-    await syncPage.waitForFunction(()=>document.querySelector("#sync-status").textContent.startsWith("Synkad"));
-    assert.ok(sent.feedback[11]);
-    assert.deepEqual(await syncPage.evaluate(()=>JSON.parse(localStorage.getItem("riffstudio.sync.pending.v1"))),{});
-    await syncPage.close();
     await page.click("#edit-design");
     await page.locator("#design-editor").waitFor();
     await page.locator("#edit-accent").fill("#2288cc");

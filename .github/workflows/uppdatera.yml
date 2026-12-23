@@ -108,7 +108,6 @@ jobs:
             kallor.json
             kallhalsa.json
             metalgigs_cache.json
-            nortic_cache.json
             spotapi-kandidater.json
           if-no-files-found: ignore
           retention-days: 3
@@ -191,7 +190,6 @@ jobs:
             kallor.json
             kallhalsa.json
             metalgigs_cache.json
-            nortic_cache.json
           if-no-files-found: ignore
           retention-days: 3
 

@@ -20,6 +20,7 @@
 - Tim vill att feedback kan läsas från GitHub utan manuella filexporter.
   Kostnadsfri GitHub App med separat backend och säker inloggning godkänd
   för förberedelse. Lokal feedback och export ska finnas kvar som reserv.
+  2026-12-23: Synken togs bort oanvänd när Tim godkände städningen.
 
 - Tim vill testa en separat GrapesJS-studio för att utvärdera färdiga
   redigeringsverktyg i stället för att bygga om all funktionalitet själva.
@@ -37,7 +38,7 @@
 
 - 2026-12-21: Tim vill använda Fokus 8 (Spotify-header) nu när bilderna är 1000 px. Fokus 11–14 testar fyra sätt att hålla texten läsbar: gradient-scrim, glasruta, progressiv blur, textskugga.
 
-- 2026-12-21 (Tim bad om visuella förslag för statistikytan bredvid fokusbilden): fem förslag på /design/panel/ (Riffpulsen, Upptäck mer, Vad är du sugen på?, Nästa för dig + Just nu, Blandningen). Väntar på Tims val; produktionen oförändrad.
+- 2026-12-21 (Tim bad om visuella förslag för statistikytan bredvid fokusbilden): fem förslag (sidan borttagen 2026-12-23) (Riffpulsen, Upptäck mer, Vad är du sugen på?, Nästa för dig + Just nu, Blandningen). Väntar på Tims val; produktionen oförändrad.
 - 2026-12-21 (Tim): gillar 1 (Riffpulsen) men befarar dubbelinfo mot startsidans listor, och slump/roliga filter i 3. Frågade efter inforuta kopplad till fokusbilden: nya förslag 6 (Bandet i fokus) och 7 (Slumphjulet).
 - 2026-12-21 (Tim): 6 delar uppmärksamheten; vill ha infon vid hover på fokusbilden. Gillar 7 men rubrikerna ska slipas och småbilderna kanske bli mindre. Skiss 8 (hover, lugnare rubrik, små kort) skickad som bild, inte publicerad.
 - 2026-12-21 (Tim): vill att namnet på fokusbilden lyfter vid hover och infon dyker upp där; rutan till höger utgår från förslag 7; små kort avvaktar. Förslag 8 "Namnet lyfter" publicerat.
