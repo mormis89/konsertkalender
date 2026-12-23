@@ -24,3 +24,6 @@ button:hover,a:hover{border-color:#e77b44}button:disabled{opacity:.45;cursor:def
 dialog{width:min(900px,95vw);max-height:90vh;background:#23262d;color:#eee;border:1px solid #59616f;border-radius:8px}dialog::backdrop{background:#000a}dialog label{display:block;margin:10px 0}dialog textarea{display:block;width:100%;font:13px monospace;background:#15171c;color:#eee;border:1px solid #59616f;padding:8px}dialog p{font-size:13px}.tabs{flex-wrap:wrap}
 
 .quick{padding:10px;font-size:13px}.quick p{color:#bfc5cf;line-height:1.4}.quick label{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;border-bottom:1px solid #383d46}.quick input[type=color]{width:44px;height:30px;padding:1px;border:1px solid #59616f;background:#23262d}.quick input[type=number]{width:54px;padding:5px}.quick select{max-width:130px}
+
+.selection{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;padding:8px;border:1px solid #3a4150;border-radius:6px;font-size:13px}
+.selection button{white-space:nowrap}
