@@ -2,6 +2,8 @@
   const S = K.S,
     e = K.esc,
     $ = (id) => document.getElementById(id);
+  /* Gårdagens spelningar ska bort vid midnatt, inte först när dagens uppdatering körs efter lunch */
+  C = C.filter((x) => K.daysTo(x.i) >= 0);
   let shown = 80,
     cur = [];
   const I = (p, x) =>

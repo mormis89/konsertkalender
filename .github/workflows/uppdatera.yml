@@ -2,24 +2,24 @@ name: Uppdatera kalendern
 
 on:
   schedule:
-    # Svensk tid ca 05–06 hela året, med en slumpad starttid utan att en runner behöver vänta. GitHub-cron är i UTC.
-    # Det finns sex starttider (var tionde minut) kl 03 och 04 UTC. Jobbet "tid" väljer en av dem per dag
+    # Svensk tid ca 13–14 hela året, med en slumpad starttid utan att en runner behöver vänta. GitHub-cron är i UTC.
+    # Det finns sex starttider (var tionde minut) kl 11 och 12 UTC. Jobbet "tid" väljer en av dem per dag
     # (slumpad av datumet) och släpper bara igenom den körning som ligger på rätt timme för svensk sommar-/vintertid.
-    # De övriga avslutas inom några sekunder. Den sista tiden är en reserv: den kör bara om dagens uppdatering
-    # inte redan är sparad på main, t.ex. när GitHub hoppat över den valda starten eller körningen misslyckats.
-    - cron: "0 3 * * *"
-    - cron: "10 3 * * *"
-    - cron: "20 3 * * *"
-    - cron: "30 3 * * *"
-    - cron: "40 3 * * *"
-    - cron: "50 3 * * *"
-    - cron: "0 4 * * *"
-    - cron: "10 4 * * *"
-    - cron: "20 4 * * *"
-    - cron: "30 4 * * *"
-    - cron: "40 4 * * *"
-    - cron: "50 4 * * *"
-    - cron: "35 5 * * *"   # reserv
+    # De övriga avslutas inom några sekunder. Den sista tiden är en reserv: den kör bara om eftermiddagens uppdatering
+    # inte redan är sparad på main (en manuell körning på förmiddagen räknas inte), t.ex. när GitHub hoppat över den valda starten eller körningen misslyckats.
+    - cron: "0 11 * * *"
+    - cron: "10 11 * * *"
+    - cron: "20 11 * * *"
+    - cron: "30 11 * * *"
+    - cron: "40 11 * * *"
+    - cron: "50 11 * * *"
+    - cron: "0 12 * * *"
+    - cron: "10 12 * * *"
+    - cron: "20 12 * * *"
+    - cron: "30 12 * * *"
+    - cron: "40 12 * * *"
+    - cron: "50 12 * * *"
+    - cron: "35 13 * * *"   # reserv
   workflow_dispatch: {}   # knappen "Run workflow" för att köra när du vill
   # Ändringar som slås ihop till main testas och publiceras av sajt-publicera.yml.
 
@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Väljer dagens slumpade starttid (svensk tid 05 sommar- och vintertid) eller reserven om dagens körning saknas.
+  # Väljer dagens slumpade starttid (svensk tid 13 sommar- och vintertid) eller reserven om dagens körning saknas.
   tid:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -47,17 +47,19 @@ jobs:
       - id: kolla
         env:
           SCHEMA: ${{ github.event.schedule }}
-          RESERV: "35 5 * * *"
+          RESERV: "35 13 * * *"
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(TZ=Europe/Stockholm date +%z)" = "+0200" ]; then mal=3; else mal=4; fi
+          if [ "$(TZ=Europe/Stockholm date +%z)" = "+0200" ]; then mal=11; else mal=12; fi
           idag=$(date -u +%Y-%m-%d)
           # Slumpad minut (0, 10, ... 50) som bara beror på datumet, så att alla körningar samma dag är överens.
           minut=$(( $(date -u +%Y%m%d | cksum | cut -d' ' -f1) % 6 * 10 ))
           kor=false
           if [ "$SCHEMA" = "$minut $mal * * *" ] || [ "$SCHEMA" = "$RESERV" ]; then
+            # Bara körningar sparade efter kl 13 svensk tid räknas, så att en manuell körning på morgonen inte
+            # gör att förmiddagens nya spelningar får vänta till nästa dag.
             # Går frågan inte att ställa körs uppdateringen hellre en gång för mycket än ingen gång.
-            klar=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&since=${idag}T00:00:00Z&per_page=100" \
+            klar=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&since=${idag}T${mal}:00:00Z&per_page=100" \
               --jq "any(.[]; .commit.message | startswith(\"Automatisk uppdatering $idag\"))") || klar=okant
             echo "Dagens uppdatering redan sparad: $klar"
             if [ "$klar" != "true" ]; then kor=true; fi
