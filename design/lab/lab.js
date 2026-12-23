@@ -187,7 +187,22 @@ async function init(){
       // Stilsektionerna startar ihopfällda, vilket gjorde att färg- och bakgrundsfälten inte syntes.
       editor.StyleManager.getSectors().forEach(sector=>sector.set('open',true));
     });
-    // Tydligt besked om vilket element som är markerat, och ett sätt att gå upp till överordnat element.
+    // Färgväljaren (Spectrum) placeras med en gammal position från när den skapades, så den hamnar långt utanför bilden.
+// Vid öppning flyttas den till fältets position i bilden.
+document.addEventListener('click',e=>{
+  const swatch=e.target.closest?.('.gjs-field-colorp');
+  if(!swatch)return;
+  setTimeout(()=>{
+    const r=swatch.getBoundingClientRect();
+    document.querySelectorAll('.sp-container').forEach(c=>{
+      if(getComputedStyle(c).display==='none')return;
+      const h=c.offsetHeight||0;
+      const top=Math.min(r.bottom+6,innerHeight-h-8);
+      Object.assign(c.style,{position:'fixed',top:Math.max(8,top)+'px',left:Math.max(8,Math.min(r.left-120,innerWidth-c.offsetWidth-8))+'px',zIndex:'10000'});
+    });
+  },0);
+},true);
+// Tydligt besked om vilket element som är markerat, och ett sätt att gå upp till överordnat element.
     editor.on('component:selected component:deselected',updateSelection);
     try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.version===2){projects=saved.projects;activeDevice=Object.hasOwn(widths,saved.activeDevice)?saved.activeDevice:'Dator';$('lab-device').value=activeDevice;if(projects[activeDevice])editor.loadProjectData(projects[activeDevice]);}}
     catch{status('Lokalt utkast kunde inte läsas. Originalkopian visas.');}
