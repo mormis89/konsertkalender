@@ -2307,3 +2307,36 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
   .cntw .tp.bk{position:static;flex:none;margin-left:auto;width:auto;height:2.3rem;border-radius:.7rem;box-shadow:none;font-size:.85rem}
   .cntw .tp.bk[hidden]{display:none}
 }
+
+/* Mobil: datumkolumnen får plats, turnélistans rader, siffrorna på startsidan och sökfält utan iOS-zoom */
+@media(max-width:699px){
+  .r{grid-template-columns:2.9rem 2.7rem minmax(0,1fr) auto}
+  .d{min-width:0}
+  .d.w b{font-size:.92rem}
+  .d.w i{font-size:.58rem}
+  .info{display:block}
+  .intro,.upd{display:inline}
+  .intro:not(:empty)+.upd{margin-left:.35rem}
+  .info .src{margin-top:.25rem}
+  .srch input,#pb input{font-size:16px}
+  .td{grid-template-columns:2.2rem minmax(0,1fr) auto auto;gap:.5rem;padding:.6rem .5rem}
+  .tdb{padding:0 .65rem}
+  .tdt>b{display:block}
+  .tdt .fe-b,.tdt .ny{display:inline-block;vertical-align:.1em}
+  .td.fe{grid-template-columns:2.2rem minmax(0,1fr)}
+  .td.fe .tdb{grid-column:2;justify-self:start}
+  .td.fe>span:empty{display:none}
+  .ld-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .8rem}
+  .ld-tiles div{flex-direction:column;align-items:flex-start;gap:.1rem;padding:0;line-height:1.25}
+  .ld-tiles div+div{border-left:0}
+  .ld-hero>div{max-width:90%}
+  .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:360px){
+  .ld-hero{height:310px}
+  .ld-hero p{-webkit-line-clamp:1}
+  .td,.td.fe{grid-template-columns:2.2rem auto auto minmax(0,1fr)}
+  .tdd{grid-row:1/3}
+  .tdt{grid-column:2/-1}
+  .td>.tdb,.td.fe .tdb{grid-column:2;justify-self:start}
+}
