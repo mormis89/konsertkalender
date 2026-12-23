@@ -321,14 +321,13 @@
   function shareInfo(x) {
     const p = x.i.split("-"),
       nar = x.n ? x.d : +p[2] + " " + K.MOL[+p[1] - 1] + " " + p[0];
-    /* Länken i delningen går till själva spelningen (biljett- eller eventsidan), inte till Riffkalendern */
+    /* Länken går till spelningens delningssida (s/<slug>, förhandsbild i chatten), som öppnar spelningen på Riffkalendern */
     const dir = location.href
         .split("#")[0]
         .split("?")[0]
-        .replace(/[^/]*$/, ""),
-      g = K.safe(x.n ? W[x.n] || x.u : x.u);
+        .replace(/[^/]*$/, "");
     return {
-      url: g && g != "#" ? g : dir + "s/" + slug(x),
+      url: dir + "s/" + slug(x),
       txt: [K.name(x), x.n ? x.pl : x.v + ", " + x.c, nar].join(" · "),
     };
   }
