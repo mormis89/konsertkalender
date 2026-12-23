@@ -66,9 +66,6 @@ jobs:
             cp design/index.html design/varianter.js _site/design/
             if [ -d design/panel ]; then cp -R design/panel _site/design/; fi
           fi
-      - name: Samla experimentella Design Lab
-        continue-on-error: true
-        run: if [ -f design/lab/publicera.sh ]; then bash design/lab/publicera.sh _site; fi
       - id: pages
         uses: actions/configure-pages@v5
       - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)

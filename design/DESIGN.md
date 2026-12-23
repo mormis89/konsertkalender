@@ -88,44 +88,6 @@ kan skilja sig. Inga extra runtime-beroenden eller ändringar av produktion.
 
 Original 0 är fortsatt skyddad. Redigera kopia skapar en lokal variant med bas 0, öppnar redigeraren och lämnar produktionsdesignen oförändrad. Kopian kan återställas och sparas som en ny variant.
 
-### Separat experiment – Design Lab (GrapesJS)
-
-Tim vill pröva en färdig visuell redigerare innan Studio byggs vidare.
-Labbet publiceras på `/design-lab/` utan att ersätta `/design/` eller
-produktionssajten. Källfiler finns under design/lab/. Originalets kalender
-renderas i en separat sandbox och blir en statisk, redigerbar kopia med samma
-artistbilder och CSS (de första 20 konsertraderna för snabb redigering; testvyn har full kalender). Dator, surfplatta och mobil har egna utkast eftersom
-originalets JavaScript flyttar komponenter vid olika brytpunkter. Lokal
-lagring och export (projektdata, HTML och CSS för aktiv vy) skriver aldrig till
-GitHub. Testvyn kör originalets kalenderfunktioner isolerat; struktur- och
-stiländringar i editorn överförs inte dit eller till produktion. Ingen import
-av godtycklig HTML eller JavaScript. Labbet är ett experiment, inte en ersättare
-för nuvarande Studio eller en färdig publiceringsprocess.
-
-GrapesJS Core 0.23.9 (BSD-3-Clause), oförändrade gzip-komprimerade
-distributionsfiler och licens från npm-paketet. `publicera.sh` packar upp dem
-lokalt vid Pages-publicering; ingen npm-installation, CDN, extern
-redigerartjänst eller ny datainsamling krävs. Båda publiceringsflödena kopierar
-labbet som separat, icke driftkritisk katalog. Test: `node tests/designlab.js`.
-
-### Fler GrapesJS-verktyg
-
-Labbet har en panel för komponentegenskaper, bildväljare med bilder från
-originalet, lokal projektimport och redigering av HTML och CSS för aktiv
-skärmstorlek. Innehåll med aktiva skript och inbäddade ramar avvisas.
-GrapesJS Basic Blocks 1.0.2 (BSD-3-Clause) paketeras lokalt med licens.
-Enheterna har fortfarande separata utkast och testvyn visar originalet.
-
-### Design Lab – snabbval för kalenderns befintliga CSS
-
-Menyytan på dator ritas av ett pseudoelement, så snabbvalet ändrar både
-det och menybakgrunden. Snabbval finns även för turnémärkning, korttext
-och startsidans NY-märken. Reglerna sparas i det aktuella GrapesJS-utkastet.
-Kortens snabbval gäller hela vyn och följer med kort som flyttas till ett
-annat block. Ursprungs-CSS som bygger på andra föräldrar kan fortfarande
-ändras när andra element flyttas. Dator, surfplatta och mobil är fortsatt
-separata utkast. Interaktiv testvy visar fortfarande originalet.
-
 ### Fyra nya fokusförslag
 
 Konsertbiljetten, Scenen, Affischen och Upptäck har lagts till som 14–17.
