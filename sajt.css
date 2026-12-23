@@ -2367,3 +2367,31 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
 .kff iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .kfn{flex:none;margin:0;padding:.6rem 1.1rem;font-size:.82rem;color:var(--mu)}
 .kfn a{color:inherit}
+
+/* Mobil: låg topp. Info och kontakt uppe till höger, bara slogan under, sök och knappar på en rad */
+@media(max-width:699px){
+  main{position:relative}
+  .info{padding-block:.3rem}
+  .purp{font-size:.74rem}
+  .info .intro{display:none}
+  .info .src{margin:0}
+  .info .src summary{position:absolute;top:.6rem;right:var(--gx);display:flex;align-items:center;gap:.3rem;min-height:2rem;padding:0 .6rem;border:1px solid var(--ac);border-radius:.6rem;font-size:.74rem;white-space:nowrap}
+  .info .src[open] .srcb{margin-top:.4rem}
+  .info>.upd{display:none}
+  .info .srcb .upd{display:block;margin-bottom:.4rem}
+  .srch{gap:.35rem;padding-bottom:.45rem}
+  .srch label{min-width:0}
+  .srch .fb{flex:none;width:2.4rem;padding:0;justify-content:center;font-size:0;position:relative}
+  .srch .fb svg{width:1.15rem;height:1.15rem}
+  .srch .fb b{position:absolute;top:-.3rem;right:-.3rem;font-size:.65rem}
+  .srch .nb span{display:none}
+  .srch .vw{flex:none}
+  .srch .vw button{font-size:0;min-height:2.1rem;padding:0 .55rem}
+  .srch .vw button svg{width:1.15rem;height:1.15rem}
+  .cntw:has(.cnt:empty){display:none}
+}
+@media(max-width:360px){
+  h1{font-size:1.3rem;letter-spacing:.03em}
+  .logo{width:1.6rem;height:1.6rem}
+  .info .src summary{font-size:.66rem;padding:0 .4rem;gap:.2rem}
+}
