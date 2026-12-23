@@ -39,7 +39,7 @@
 <h4>Så fungerar kalendern</h4>
 <p>Uppdateras automatiskt varje morgon.</p>
 <h4>Kontakt</h4>
-<p>Saknar du en spelning, är något fel eller har du ett förslag? <a href="https://forms.gle/gB6f82WiUtKVMaRDA" target="_blank" rel="noopener">Skriv i kontaktformuläret</a>.</p>
+<p>Saknar du en spelning, är något fel eller har du ett förslag? <a id="kfl" href="https://forms.gle/gB6f82WiUtKVMaRDA" target="_blank" rel="noopener" aria-haspopup="dialog">Skriv i kontaktformuläret</a>.</p>
 <h4>Källor</h4>
 <ul>
 <li><b>Konserter och biljetter:</b> <a href="https://www.livenation.se" target="_blank" rel="noopener">Live Nation</a>, <a href="https://spelning.se" target="_blank" rel="noopener">spelning.se</a>, <a href="https://metalgigs.se" target="_blank" rel="noopener">MetalGigs</a> och <a href="https://allthingslive.se" target="_blank" rel="noopener">All Things Live</a>.</li>
@@ -62,6 +62,9 @@
 
 <div class="sh" id="sh" hidden><div class="pn" role="dialog" aria-label="Filter"><div class="ph"><h2>Filter</h2><button id="px" aria-label="Stäng">×</button></div>
 <div class="pb" id="pb"></div><div class="pf"><button id="pr">Rensa</button><button class="ok" id="po">Visa</button></div></div></div>
+<dialog class="kf" id="kf" aria-label="Kontakt"><div class="ph"><h2>Kontakt</h2><button id="kfx" type="button" aria-label="Stäng">×</button></div>
+<div class="kff" id="kff"><p>Laddar formuläret …</p></div>
+<p class="kfn">Formuläret ligger hos Google. <a href="https://forms.gle/gB6f82WiUtKVMaRDA" target="_blank" rel="noopener">Öppna i ny flik</a></p></dialog>
 <div class="sh dsh" id="dsh" hidden><div class="pn dpn" id="dpn" role="dialog" aria-label="Dela"><div class="ph"><h2>Dela</h2><button id="dx" aria-label="Stäng">×</button></div><div class="pb"><div class="dpv" id="dpv"></div><div class="dgr" id="dgr"></div><p class="dnote" id="dnote" hidden></p></div></div></div>
 <button class="tp bk" id="bk" type="button" hidden>‹ Startsidan</button>
 <button class="tp" id="tp" type="button" aria-label="Hoppa längst upp" title="Hoppa längst upp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6 -6l6 6" /></svg></button>
