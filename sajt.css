@@ -2344,6 +2344,30 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
 /* Taglinen står i inforaden på mobil; från 1000 px syns den under namnet i stället */
 @media(min-width:1000px){.info .purp{display:none}}
 
+/* Kontaktrutan: Googles formulär inbäddat i en liten ruta */
+.kf{
+  width:min(34rem,calc(100vw - 1.5rem));
+  height:min(44rem,calc(100dvh - 2rem));
+  max-width:none;
+  max-height:none;
+  padding:0;
+  border:1px solid var(--bd);
+  border-radius:1.1rem;
+  background:var(--bg);
+  color:var(--ink);
+  box-shadow:0 14px 40px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.kf[open]{display:flex;flex-direction:column}
+.kf::backdrop{background:rgba(0,0,0,.6)}
+.kf .ph{flex:none;padding-bottom:.7rem}
+.kf .ph button{color:inherit}
+.kff{position:relative;flex:1;min-height:0;background:#fff}
+.kff p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#444}
+.kff iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kfn{flex:none;margin:0;padding:.6rem 1.1rem;font-size:.82rem;color:var(--mu)}
+.kfn a{color:inherit}
+
 /* Mobil: låg topp. Info och kontakt uppe till höger, bara slogan under, sök och knappar på en rad */
 @media(max-width:699px){
   main{position:relative}
