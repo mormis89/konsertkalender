@@ -62,9 +62,18 @@
 
 <div class="sh" id="sh" hidden><div class="pn" role="dialog" aria-label="Filter"><div class="ph"><h2>Filter</h2><button id="px" aria-label="Stäng">×</button></div>
 <div class="pb" id="pb"></div><div class="pf"><button id="pr">Rensa</button><button class="ok" id="po">Visa</button></div></div></div>
-<dialog class="kf" id="kf" aria-label="Kontakt"><div class="ph"><h2>Kontakt</h2><button id="kfx" type="button" aria-label="Stäng">×</button></div>
-<div class="kff" id="kff"><p>Laddar formuläret …</p></div>
-<p class="kfn">Formuläret ligger hos Google. <a href="https://forms.gle/gB6f82WiUtKVMaRDA" target="_blank" rel="noopener">Öppna i ny flik</a></p></dialog>
+<dialog class="kf" id="kf" aria-labelledby="kfh"><form id="kff" novalidate>
+<div class="ph"><h2 id="kfh">Kontakt</h2><button class="kfx" type="button" aria-label="Stäng">×</button></div>
+<div class="kfb">
+<p class="kfi">Saknar du en spelning, är något fel eller har du ett förslag?</p>
+<fieldset><legend>Vad gäller det? <small>(frivilligt)</small></legend><div class="kfv"><label><input type="radio" name="entry.739930693" value="Fel i en spelning"><span>Fel i en spelning</span></label><label><input type="radio" name="entry.739930693" value="Tipsa om spelning eller festival"><span>Tipsa om spelning eller festival</span></label><label><input type="radio" name="entry.739930693" value="Ta bort en uppgift"><span>Ta bort en uppgift</span></label><label><input type="radio" name="entry.739930693" value="Annat"><span>Annat</span></label></div></fieldset>
+<label class="kfl" for="kfm">Meddelande</label><textarea id="kfm" name="entry.1201580039" rows="4" maxlength="4000" required aria-describedby="kfe"></textarea>
+<label class="kfl" for="kfp">Din mejl om du vill ha svar <small>(frivilligt)</small></label><input id="kfp" name="entry.2106496639" type="email" autocomplete="email" aria-describedby="kfe">
+<p class="kfe" id="kfe" role="alert" hidden></p>
+<p class="kfn">Meddelandet skickas via ett <a href="https://forms.gle/gB6f82WiUtKVMaRDA" target="_blank" rel="noopener">Google-formulär</a>.</p>
+<div class="kfk"><button class="kfs" type="submit">Skicka</button><button class="kfx" type="button">Stäng</button></div>
+</div></form>
+<div class="kfb kft" id="kft" hidden><h2 tabindex="-1">Tack!</h2><p>Ditt meddelande har skickats iväg.</p><div class="kfk"><button class="kfx" type="button">Stäng</button></div></div></dialog>
 <div class="sh dsh" id="dsh" hidden><div class="pn dpn" id="dpn" role="dialog" aria-label="Dela"><div class="ph"><h2>Dela</h2><button id="dx" aria-label="Stäng">×</button></div><div class="pb"><div class="dpv" id="dpv"></div><div class="dgr" id="dgr"></div><p class="dnote" id="dnote" hidden></p></div></div></div>
 <button class="tp bk" id="bk" type="button" hidden>‹ Startsidan</button>
 <button class="tp" id="tp" type="button" aria-label="Hoppa längst upp" title="Hoppa längst upp" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6 -6l6 6" /></svg></button>

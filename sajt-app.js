@@ -2291,24 +2291,51 @@
       d.querySelector("summary").focus();
     }
   });
-  /* Kontaktformuläret (Google) i en ruta på sidan. Det laddas först när rutan öppnas och ligger kvar, så att text man skrivit inte försvinner */
+  /* Kontaktrutan skickar till Tims Google-formulär. Fältens namn (entry.…) och svarsalternativen i index.html
+     måste stämma med formuläret; ändras frågorna där behöver de bytas här också. */
+  const KFU =
+    "https://docs.google.com/forms/d/e/1FAIpQLSckDdpse3OiWjgZNqsMxGn-OA5wSX-QOYoNtJPcGVpgy89JDA/formResponse";
+  const kfErr = (t, falt) => {
+    $("kfe").textContent = t;
+    $("kfe").hidden = !t;
+    [$("kfm"), $("kfp")].forEach((f) => f.setAttribute("aria-invalid", f === falt));
+    if (falt) falt.focus();
+  };
   $("kfl").onclick = (ev) => {
     const d = $("kf");
     if (!d.showModal || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault();
-    if (!d.querySelector("iframe")) {
-      const f = document.createElement("iframe");
-      f.title = "Kontaktformulär";
-      f.src =
-        "https://docs.google.com/forms/d/e/1FAIpQLSckDdpse3OiWjgZNqsMxGn-OA5wSX-QOYoNtJPcGVpgy89JDA/viewform?embedded=true&hl=sv";
-      $("kff").appendChild(f);
-    }
     $("src").open = false;
+    $("kff").hidden = false;
+    $("kft").hidden = true;
     d.showModal();
+    if (matchMedia("(pointer:fine)").matches) $("kfm").focus();
   };
-  $("kfx").onclick = () => $("kf").close();
   $("kf").onclick = (ev) => {
-    if (ev.target === $("kf")) $("kf").close();
+    if (ev.target === $("kf") || ev.target.closest(".kfx")) $("kf").close();
+  };
+  $("kff").onsubmit = (ev) => {
+    ev.preventDefault();
+    const b = $("kff").querySelector(".kfs");
+    if (b.disabled) return;
+    if (!$("kfm").value.trim()) return kfErr("Skriv ett meddelande först.", $("kfm"));
+    if (!$("kfp").validity.valid) return kfErr("Mejladressen ser inte rätt ut.", $("kfp"));
+    kfErr("");
+    b.disabled = true;
+    b.textContent = "Skickar …";
+    /* Google låter inte sidan läsa svaret (no-cors): vi ser bara om anropet kom iväg */
+    fetch(KFU, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData($("kff"))) })
+      .then(() => {
+        $("kff").reset();
+        $("kff").hidden = true;
+        $("kft").hidden = false;
+        $("kft").querySelector("h2").focus();
+      })
+      .catch(() => kfErr("Det gick inte att skicka. Försök igen eller använd Google-formuläret nedan."))
+      .then(() => {
+        b.disabled = false;
+        b.textContent = "Skicka";
+      });
   };
   function placeCnt() {
     const d = matchMedia("(min-width:1000px)").matches,

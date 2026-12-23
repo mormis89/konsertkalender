@@ -2344,29 +2344,56 @@ html:not(.ds) #dt .ld-hero p{white-space:normal;display:-webkit-box;-webkit-line
 /* Taglinen står i inforaden på mobil; från 1000 px syns den under namnet i stället */
 @media(min-width:1000px){.info .purp{display:none}}
 
-/* Kontaktrutan: Googles formulär inbäddat i en liten ruta */
+/* Kontaktrutan: eget formulär som skickar till Google-formuläret */
 .kf{
-  width:min(34rem,calc(100vw - 1.5rem));
-  height:min(44rem,calc(100dvh - 2rem));
+  width:min(30rem,calc(100vw - 1.5rem));
   max-width:none;
-  max-height:none;
+  max-height:calc(100dvh - 1.5rem);
   padding:0;
   border:1px solid var(--bd);
   border-radius:1.1rem;
-  background:var(--bg);
+  background:var(--sf);
   color:var(--ink);
   box-shadow:0 14px 40px rgba(0,0,0,.5);
-  overflow:hidden;
+  overflow:auto;
 }
-.kf[open]{display:flex;flex-direction:column}
 .kf::backdrop{background:rgba(0,0,0,.6)}
-.kf .ph{flex:none;padding-bottom:.7rem}
+.kf .ph{padding-bottom:0}
 .kf .ph button{color:inherit}
-.kff{position:relative;flex:1;min-height:0;background:#fff}
-.kff p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#444}
-.kff iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.kfn{flex:none;margin:0;padding:.6rem 1.1rem;font-size:.82rem;color:var(--mu)}
-.kfn a{color:inherit}
+.kfb{padding:.3rem 1.1rem 1.1rem}
+.kfb p{margin:0}
+.kf fieldset{border:0;margin:1rem 0 0;padding:0}
+.kf legend,.kfl{display:block;padding:0;margin:0 0 .4rem;font-weight:700;font-size:.92rem}
+label.kfl{margin-top:1rem}
+.kf small{font-weight:400;color:var(--mu)}
+.kfv{display:flex;flex-wrap:wrap;gap:.4rem}
+.kfv label{cursor:pointer}
+.kfv input{position:absolute;opacity:0;pointer-events:none}
+.kfv span{display:block;padding:.35rem .75rem;border:1px solid var(--bd);border-radius:99px;background:var(--soft);font-size:.85rem}
+.kfv input:checked+span{background:var(--ac);border-color:var(--ac);color:#111;font-weight:700}
+.kfv input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.kf textarea,.kf input[type=email]{
+  display:block;
+  width:100%;
+  padding:.6rem .75rem;
+  border:1px solid var(--bd);
+  border-radius:.7rem;
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+}
+.kf textarea{min-height:6rem;resize:vertical}
+.kf textarea:focus,.kf input[type=email]:focus{outline:2px solid var(--ac);outline-offset:0;border-color:var(--ac)}
+.kf [aria-invalid=true]{border-color:#ff8a75}
+.kfb .kfe{margin-top:.4rem;color:#ff9c8a;font-size:.88rem}
+.kfb .kfn{margin-top:1rem;font-size:.82rem;color:var(--mu)}
+.kfn a{color:var(--acx)}
+.kfk{display:flex;gap:.6rem;margin-top:1rem}
+.kfk button{padding:.6rem 1.2rem;border:1px solid var(--bd);border-radius:.7rem;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.kfk .kfs{background:var(--ac);border-color:var(--ac);color:#111}
+.kfk button:disabled{opacity:.6;cursor:default}
+.kft{padding-top:1.1rem}
+.kft h2{margin:0 0 .3rem;font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;outline:0}
 
 /* Mobil: låg topp. Info och kontakt uppe till höger, bara slogan under, sök och knappar på en rad */
 @media(max-width:699px){
