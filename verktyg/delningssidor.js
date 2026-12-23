@@ -43,7 +43,8 @@ function info(x) {
 function sida(x) {
   const s = slug(x), i = info(x), mal = "../#" + s;
   const besk = i.plats + " · " + i.nar;
-  const bild = i.bild ? (/^https:/.test(i.bild) ? i.bild : BAS + "/" + i.bild) : "";
+  // Saknas bandbild används sajtens egen delningsbild
+  const bild = i.bild ? (/^https:/.test(i.bild) ? i.bild : BAS + "/" + i.bild) : BAS + "/delningsbild.png";
   return `<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,10 +57,10 @@ function sida(x) {
 <meta property="og:title" content="${esc(i.titel)}">
 <meta property="og:description" content="${esc(besk)}">
 <meta property="og:url" content="${esc(BAS + "/s/" + s)}">
-${bild ? `<meta property="og:image" content="${esc(bild)}">
+<meta property="og:image" content="${esc(bild)}">
 <meta property="og:image:alt" content="${esc(i.titel)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${esc(bild)}">` : `<meta name="twitter:card" content="summary">`}
+<meta name="twitter:image" content="${esc(bild)}">
 <meta name="twitter:title" content="${esc(i.titel)}">
 <meta name="twitter:description" content="${esc(besk)}">
 <script>location.replace(${JSON.stringify(mal)})</script>

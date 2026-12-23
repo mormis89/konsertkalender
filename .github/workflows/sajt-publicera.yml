@@ -12,6 +12,7 @@ on:
       - "sajt-app.js"
       - "data.js"
       - "favicon.svg"
+      - "delningsbild.png"
       - "bilder/**"
       - "design/**"
       - "verktyg/delningssidor.js"
@@ -56,7 +57,7 @@ jobs:
       - name: Samla sajtens filer
         run: |
           mkdir _site
-          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg _site/
+          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg delningsbild.png _site/
           if [ -d bilder ]; then cp -R bilder _site/; fi
       - name: Samla designstudion (oberoende av produktionssajten)
         continue-on-error: true
