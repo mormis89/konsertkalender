@@ -2445,7 +2445,9 @@
   function landNew(mode) {
     const f = mode == "f",
       A = f ? F : C,
-      N = A.filter(K.isNew).sort((p, q) => (p.ad < q.ad ? 1 : p.ad > q.ad ? -1 : 0)),
+      /* Senast inlagda först; raden fylls alltid, även när inget nytt kommit på länge */
+      L = A.filter((x) => x.ad).sort((p, q) => (p.ad < q.ad ? 1 : p.ad > q.ad ? -1 : 0)),
+      N = L.filter(K.isNew),
       tot = A.length;
     let o =
       wheelHTML(mode) +
@@ -2464,14 +2466,16 @@
       "</b></span>Olika städer och länder</div><div><b>" +
       K.genres(false).filter((g) => g != "Okänd genre" && g != "Annat").length +
       "</b>Olika genrer</div></div>";
-    if (!N.length) return o;
+    if (!L.length) return o;
     const seen = new Set(),
       cards = [];
-    N.forEach((x) => {
+    L.forEach((x) => {
       const nm = K.name(x);
-      if (seen.has(nm)) return;
+      if (cards.length >= 16 || seen.has(nm)) return;
       seen.add(nm);
-      const n = N.filter((y) => K.name(y) == nm).length;
+      const ny = K.isNew(x),
+        tag = ny ? "Ny" : "",
+        n = (ny ? N : L.filter((y) => y.ad == x.ad)).filter((y) => K.name(y) == nm).length;
       cards.push(
         f
           ? ldCard(
@@ -2481,7 +2485,7 @@
               nm,
               x.d + " · " + x.co,
               (x.b || []).length ? x.b.length + " band" : "Line-up ej släppt",
-              "Ny",
+              tag,
               (x.b || [])[0],
             )
           : ldCard(
@@ -2489,16 +2493,16 @@
               "c",
               K.img(nm),
               nm,
-              (n > 1 ? n + " nya datum" : dShort(x.i)) + " · " + x.c,
+              (n > 1 ? n + (ny ? " nya datum" : " datum") : dShort(x.i)) + " · " + x.c,
               lsTxt(nm),
-              "Ny",
+              tag,
             ),
       );
     });
     return (
       o +
-      '<div class="ld-sec">Nytt senaste veckan</div><div class="ld-cards">' +
-      cards.slice(0, 16).join("") +
+      '<div class="ld-sec">Senast inlagda</div><div class="ld-cards">' +
+      cards.join("") +
       "</div>"
     );
   }
@@ -2635,18 +2639,19 @@
   };
   function wheelSets() {
     const up = C.filter((x) => K.daysTo(x.i) >= 0);
+    /* [namn, kort namn för smala rutor, urval, tillägg] */
     return [
-      ["Överraska mig", up],
-      ["Prisvärda spelningar", up.filter((x) => sek(x) > 0 && sek(x) < 300), "under 300\u00a0kr"],
-      ["Närmaste veckorna", up.filter((x) => K.daysTo(x.i) <= 31)],
-      ["Dolda guldkorn", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
-      ["Snart slutsålt", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
+      ["Överraska mig", "Överraska", up],
+      ["Prisvärda spelningar", "Prisvärda", up.filter((x) => sek(x) > 0 && sek(x) < 300), "under 300\u00a0kr"],
+      ["Närmaste veckorna", "Närmast", up.filter((x) => K.daysTo(x.i) <= 31)],
+      ["Dolda guldkorn", "Guldkorn", up.filter((x) => lsn(x.a) > 0 && lsn(x.a) < 150000)],
+      ["Snart slutsålt", "Få kvar", up.filter((x) => /få/i.test(K.status(x)) && !K.soldOut(x))],
     ];
   }
   function wheelHTML(mode) {
     if (mode == "f") return wayHTML();
     const sets = wheelSets(),
-      list = sets[WH.i][1];
+      list = sets[WH.i][2];
     if (list.indexOf(WH.pick) < 0) WH.pick = list[Math.floor(Math.random() * list.length)] || null;
     const x = WH.pick;
     let card = "<p>Inget just nu.</p>";
@@ -2658,7 +2663,7 @@
         (img
           ? " style=\"background-image:linear-gradient(90deg,rgba(14,16,21,.95) 40%,rgba(14,16,21,.4)),url('" + e(img) + "')\""
           : "") +
-        "><em>" + list.length + " att välja på" + (sets[WH.i][2] ? " · " + sets[WH.i][2] : "") + "</em><h3>" + e(nm) + "</h3><p>" +
+        "><em>" + list.length + " att välja på" + (sets[WH.i][3] ? " · " + sets[WH.i][3] : "") + "</em><h3>" + e(nm) + "</h3><p>" +
         e(dShort(x.i) + " · " + x.v + ", " + x.c) +
         '</p><p class="wh-x">' +
         e([GN[x.a], K.price(x)].filter(Boolean).join(" · ")) +
@@ -2668,7 +2673,7 @@
     return (
       '<div class="ld-wheel"><h3>Slumpa en spelning</h3><div class="wh-chips">' +
       sets
-        .map((o, i) => '<button type="button" data-wf="' + i + '" aria-pressed="' + (i === WH.i) + '">' + o[0] + "</button>")
+        .map((o, i) => '<button type="button" data-wf="' + i + '" aria-pressed="' + (i === WH.i) + '" aria-label="' + o[0] + '"><span>' + o[0] + "</span><i>" + o[1] + "</i></button>")
         .join("") +
       "</div>" + card + "</div>"
     );
@@ -2750,17 +2755,12 @@
         : up.slice(0, 3).map((f) => wayRow(f, f.d + " · " + f.co, daysTxt(K.daysTo(f.i))));
     return (
       '<div class="ld-wheel ld-way"><h3>Vägen till festivalsommaren</h3>' +
-      /* De osynliga knapparna håller samma höjd som slumphjulets, så att rutan under blir lika stor på båda sidorna */
-      '<div class="wy-head"><div class="wh-chips" aria-hidden="true">' +
-      wheelSets()
-        .map((o) => '<button type="button" tabindex="-1">' + o[0] + "</button>")
-        .join("") +
-      "</div>" +
+      '<div class="wy-head">' +
       '<button type="button" class="wy-top" data-nq="f" data-q="' + e(main.n) + '" data-main="' + e(main.n) + '">' +
       wayTop(main) +
       '</button></div><div class="wy"><div class="wy-tl">' +
       row("Sverige", "se", shownUp.filter((f) => f.co == "Sverige")) +
-      row("Utland", "ut", shownUp.filter((f) => f.co != "Sverige")) +
+      row("Europa", "ut", shownUp.filter((f) => f.co != "Sverige")) +
       '<div class="wy-mon"><em></em><div>' + months.join("") + "</div></div></div>" +
       '<div class="wy-h">' + (news.length ? "Nytt i line-uperna" : "Närmast i tur") + "</div>" +
       '<div class="wy-list">' +
@@ -2791,10 +2791,12 @@
   );
   function wheelClick(b) {
     if (b.dataset.wf !== undefined) {
+      /* Redan vald kategori: bara Slumpa-knappen ger en ny spelning */
+      if (+b.dataset.wf === WH.i) return;
       WH.i = +b.dataset.wf;
       WH.pick = null;
     } else {
-      const list = wheelSets()[WH.i][1],
+      const list = wheelSets()[WH.i][2],
         other = list.filter((x) => x !== WH.pick);
       WH.pick = other[Math.floor(Math.random() * other.length)] || WH.pick;
     }
