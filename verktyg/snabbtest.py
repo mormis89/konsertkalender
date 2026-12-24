@@ -20,6 +20,7 @@ TESTER = {
     "nat": (PYTHON, "tests/test_nat.py"),
     "urval": (PYTHON, "tests/test_urval.py"),
     "kvalitet": (PYTHON, "tests/test_kvalitet.py"),
+    "lankkoll": (PYTHON, "tests/test_lankkoll.py"),
     "datavalidering": (PYTHON, "tests/test_validera_data.py"),
     "spotapi": (PYTHON, "tests/test_spotapi_delning.py"),
     "genre": (PYTHON, "tests/test_genre.py"),
@@ -52,6 +53,8 @@ def valj(filer):
             valda.update({"genre", "genretax", "genre-filter", "urval"})
         elif fil in {"verktyg/kallor.py", "verktyg/regler.json"}:
             valda.update({"kallsvar", "urval"})
+        elif fil == "verktyg/lankkoll.py":
+            valda.add("lankkoll")
         elif fil == "verktyg/grund.py":
             valda.update(PYTESTER | {"genretax", "genre-filter"})
         elif fil == "verktyg/bandinfo.py":
