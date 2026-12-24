@@ -672,6 +672,7 @@
       toast("Spelningen finns inte längre i kalendern.");
       return;
     }
+    visaDatum(h);
     S.mode = m;
     S.fav = false;
     S.q = "";
@@ -1241,12 +1242,13 @@
       m = [];
     if (w.y) m.push((f ? "Sedan " : "Bildat ") + w.y);
     if (w.o) m.push(e(w.o));
-    if (ls) m.push(ls);
     if (w.w && /^https:\/\/(sv|en)\.wikipedia\.org\//.test(w.w))
       m.push('<a href="' + K.safe(w.w) + '" target="_blank" rel="noopener">Wikipedia</a>');
     return (
       (w.d && !redund(w.d, gn, lb) ? '<p class="wd">' + e(stor(w.d)) + "</p>" : "") +
-      (m.length ? '<p class="mu">' + m.join(" · ") + "</p>" : "")
+      (m.length ? '<p class="mu">' + m.join(" · ") + "</p>" : "") +
+      /* Lyssnarna kommer från Spotify och får en egen rad */
+      (ls ? '<p class="mu">' + ls + "</p>" : "")
     );
   }
   /* Längre text om bandet/festivalen: ingressen från Wikipedia, hämtas först när raden öppnas */
@@ -1437,16 +1439,37 @@
       '">Visa festivalen</a><span></span></div>'
     );
   }
+  /* Fler än 7 datum: de första 7 visas, resten bakom "Visa fler datum".
+     Ett datum som öppnats via länk eller karta (VALD) syns alltid. */
+  const MAXD = 7;
+  let VALD = "";
+  function visaDatum(s) {
+    VALD = s;
+    document.querySelectorAll(".td.dold [data-kal]").forEach((b) => {
+      if (b.dataset.kal === s) b.closest(".td").classList.remove("dold");
+    });
+  }
+  function merDatum(b) {
+    const alla = b.previousElementSibling.classList.toggle("alla");
+    b.setAttribute("aria-expanded", String(alla));
+    b.textContent = alla ? "Visa färre datum" : "Visa fler datum";
+    if (!alla) b.scrollIntoView({ block: "nearest" });
+  }
   function tourList(T, a) {
     const FS = a ? bandFests(a) : [];
     if (!T && !FS.length) return "";
     const rows = (T || [])
-      .map((y) => [y.i, tourTd(y)])
+      .map((y) => [y.i, tourTd(y), slug(y)])
       .concat(FS.map((f) => [f.i, festTd(f)]))
       .sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0));
     return rad(
       !T ? "Spelar även" : FS.length ? "Turné och " + (FS.length > 1 ? "festivaler" : "festival") : "Turnén",
-      '<div class="tl">' + rows.map((r) => r[1]).join("") + "</div>",
+      '<div class="tl">' +
+        rows
+          .map((r, n) => (n >= MAXD && r[2] !== VALD ? r[1].replace('class="td', 'class="td dold') : r[1]))
+          .join("") +
+        "</div>" +
+        (rows.length > MAXD ? '<button type="button" class="mer" data-mer aria-expanded="false">Visa fler datum</button>' : ""),
     );
   }
   function tourTd(y) {
@@ -1968,6 +1991,8 @@
           return (
             '<button class="kp-i" data-g="' +
             k +
+            '" data-d="' +
+            slug(x) +
             '"><span class="kp-d"><b>' +
             e(K.dayTxt(x)) +
             "</b><i>" +
@@ -2128,6 +2153,7 @@
           const b = e2.target.closest("[data-g]");
           if (b) {
             MAP.closePopup();
+            visaDatum(b.dataset.d);
             showRow(+b.dataset.g);
           }
         };
@@ -2235,6 +2261,7 @@
       b.setAttribute("aria-pressed", String(!!on));
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
+    else if (b.dataset.mer != null) merDatum(b);
     else if (b.dataset.s != null) shareX(x, b);
     else if (b.dataset.all != null) {
       const k = cur.indexOf(x);
@@ -3220,6 +3247,7 @@
       b.setAttribute("aria-pressed", String(!!on));
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
+    else if (b.dataset.mer != null) merDatum(b);
     else if (b.dataset.s != null) shareX(cur[+b.dataset.s], b);
     else if (b.dataset.all != null) {
       const k = +b.dataset.all;

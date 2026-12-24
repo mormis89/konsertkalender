@@ -92,6 +92,16 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       await mh.click();
       kolla(await mg.isVisible() && await pg.locator(".r:visible").count() === n0, "dator: andra klicket fäller ut månaden igen");
       kolla(await pg.locator("#dt .rd").count() > 0 && await pg.locator("#dt .dh .fkn").count() === 1 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
+      // Turnéer med fler än 7 datum: resten ligger bakom "Visa fler datum" (hoppas över om ingen sådan turné finns)
+      const lang = await pg.evaluate(() => { const m = [...document.querySelectorAll("#out .x .mer")][0]; return m ? m.closest(".x").id.slice(1) : null; });
+      if (lang !== null) {
+        await pg.evaluate((k) => document.querySelector('.r[data-o="' + k + '"]').click(), lang);
+        const alla = await pg.locator("#dt .td").count(), forst = await pg.locator("#dt .td:visible").count();
+        await pg.locator("#dt .mer").click();
+        kolla(forst === 7 && alla > 7 && await pg.locator("#dt .td:visible").count() === alla, `dator: lång turné visar 7 datum, knappen visar alla ${alla}`);
+      }
+      const kort = await pg.evaluate(() => [...document.querySelectorAll("#out .x")].filter(x => (x.querySelectorAll(".td").length > 7) !== !!x.querySelector(".mer")).length);
+      kolla(kort === 0, "dator: knappen för fler datum finns bara vid fler än 7");
       const dela = pg.locator("#dt button[data-s]");
       kolla(await dela.count() > 0, "dator: Dela-knapp finns i detaljvyn");
       if (await dela.count()) { await dela.click(); await pg.waitForTimeout(300); kolla(await pg.locator("#dsh:not([hidden])").count() === 1, "dator: delningsrutan öppnas"); await pg.keyboard.press("Escape"); }
