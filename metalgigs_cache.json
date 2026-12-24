@@ -259,6 +259,34 @@
     "lank": "https://metalgigs.se/gig/bloodstain-bomber-bar-2027-02-27"
    }
   },
+  "bloodstain-droskan-2027-04-16": {
+   "finger": "f49375c95b23236794cecdfe7544b015c84de809f1f96cd3a7c30bef1170daf1",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-droskan-2027-04-16",
+    "datum": "2027-04-16",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Umeå",
+    "arena": "Droskan",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-droskan-2027-04-16"
+   }
+  },
   "bloodstain-highland-vetlanda-2027-03-05": {
    "finger": "d0e979cbd6416a18d49759cbc4a5c902e1014dfce9b642eb473f06a628d0fe91",
    "datum": "2026-12-19",
@@ -343,6 +371,34 @@
     "lank": "https://metalgigs.se/gig/bloodstain-lokstallet-2027-03-19"
    }
   },
+  "bloodstain-musikhuset-h1-sliperiet-2027-04-03": {
+   "finger": "de607d8bc08455bb51f3845f10292f35b7f1adf61426bbe91dc9a31cfc1b7e07",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-musikhuset-h1-sliperiet-2027-04-03",
+    "datum": "2027-04-03",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Örnsköldsvik",
+    "arena": "Musikhuset / H1 Sliperiet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://www.livenation.se/event/bloodstain-%C3%B6rnsk%C3%B6ldsvik-tickets-edp1717919",
+    "lank": "https://metalgigs.se/gig/bloodstain-musikhuset-h1-sliperiet-2027-04-03"
+   }
+  },
   "bloodstain-plan-b-2027-02-19": {
    "finger": "2f608b1c91e37f0a1107e28a29d9c3a19604f174ec4da15b6a2c6f1252de7498",
    "datum": "2026-12-19",
@@ -369,6 +425,34 @@
     "pris": "250 SEK",
     "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
     "lank": "https://metalgigs.se/gig/bloodstain-plan-b-2027-02-19"
+   }
+  },
+  "bloodstain-storsjoteatern-2027-04-02": {
+   "finger": "b48132fbad26efd1abadfde2cdb1aa66fb683c20e1087c1c86f8171658d6f54c",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "bloodstain-storsjoteatern-2027-04-02",
+    "datum": "2027-04-02",
+    "namn": "Bloodstain",
+    "band": [
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Östersund",
+    "arena": "Storsjöteatern",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.livenation.se/bloodstain-tickets-adp1618603",
+    "lank": "https://metalgigs.se/gig/bloodstain-storsjoteatern-2027-04-02"
    }
   },
   "chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30": {
@@ -551,6 +635,34 @@
     "lank": "https://metalgigs.se/gig/dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01"
    }
   },
+  "dead-kosmonaut-bomber-bar-2027-02-12": {
+   "finger": "3d7e5e40b34e648afb938cede57e87519395316c706d6e9e0762adc02f18554b",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dead-kosmonaut-bomber-bar-2027-02-12",
+    "datum": "2027-02-12",
+    "namn": "Dead Kosmonaut",
+    "band": [
+     "Dead Kosmonaut"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Motala",
+    "arena": "Bomber Bar",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "200 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/ldjv098chyd37gm/2027-02-12/dead-kosmonaut",
+    "lank": "https://metalgigs.se/gig/dead-kosmonaut-bomber-bar-2027-02-12"
+   }
+  },
   "dead-poet-society-debaser-strand-2027-03-03": {
    "finger": "39509386f84bd3a7fcc2012902aca9e2d8484d3937217c7a783af8d3edbf2a23",
    "datum": "2026-12-19",
@@ -577,6 +689,66 @@
     "pris": "320 SEK",
     "biljett": "https://www.tickster.com/se/sv/events/47h8cwly5njrj5p/2027-03-03/3-3-dead-poet-society-debaser-strand",
     "lank": "https://metalgigs.se/gig/dead-poet-society-debaser-strand-2027-03-03"
+   }
+  },
+  "dragged-into-sunlight-mizmor-this-gift-is-a-curse-monument-2027-05-13": {
+   "finger": "bcd9ad767ee42063af047d621b43b1ae515eacde54f78c889ab0e8abf89a51f0",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dragged-into-sunlight-mizmor-this-gift-is-a-curse-monument-2027-05-13",
+    "datum": "2027-05-13",
+    "namn": "Dragged Into Sunlight + Mizmor + This Gift Is A Curse",
+    "band": [
+     "Dragged Into Sunlight",
+     "Mizmor",
+     "This Gift Is A Curse"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "395 SEK",
+    "biljett": "https://tickets.nortic.se/ticket/event/88566",
+    "lank": "https://metalgigs.se/gig/dragged-into-sunlight-mizmor-this-gift-is-a-curse-monument-2027-05-13"
+   }
+  },
+  "dragged-into-sunlight-mizmor-this-gift-is-a-curse-slaktkyrkan-2027-05-14": {
+   "finger": "1290cdad6bb1c0182013d76469f03fdb69e4e2e5fc0c542fb4d434490f38010b",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "dragged-into-sunlight-mizmor-this-gift-is-a-curse-slaktkyrkan-2027-05-14",
+    "datum": "2027-05-14",
+    "namn": "Dragged Into Sunlight + Mizmor + This Gift Is A Curse",
+    "band": [
+     "Dragged Into Sunlight",
+     "Mizmor",
+     "This Gift Is A Curse"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Slaktkyrkan",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "275 SEK",
+    "biljett": "https://billetto.se/e/dragged-into-sunlight-mizmor-this-gift-is-a-curse-slaktkyrkan-biljetter-2044497",
+    "lank": "https://metalgigs.se/gig/dragged-into-sunlight-mizmor-this-gift-is-a-curse-slaktkyrkan-2027-05-14"
    }
   },
   "elder-temple-fang-kollektivet-livet-2027-02-11": {
@@ -692,6 +864,34 @@
     "pris": "540 SEK",
     "biljett": "https://www.tickster.com/se/sv/events/k5ajcm331j2fvn4/2027-02-04/floor-jansen",
     "lank": "https://metalgigs.se/gig/floor-jansen-pustervik-2027-02-04"
+   }
+  },
+  "frantic-amber-bomber-bar-2027-03-06": {
+   "finger": "bf8588ebe0f7437355647b4c445d3cb63ee70f0795b0db79541b4aaafe78faa8",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "frantic-amber-bomber-bar-2027-03-06",
+    "datum": "2027-03-06",
+    "namn": "Frantic Amber",
+    "band": [
+     "Frantic Amber"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Motala",
+    "arena": "Bomber Bar",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "250 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/nuhn0pyw46763y7/2027-03-06/frantic-amber",
+    "lank": "https://metalgigs.se/gig/frantic-amber-bomber-bar-2027-03-06"
    }
   },
   "frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25": {
@@ -928,6 +1128,35 @@
     "lank": "https://metalgigs.se/gig/jayler-mejeriet-2027-03-12"
    }
   },
+  "juneau-kazea-the-abyss-2027-02-28": {
+   "finger": "9f196f2d405dc3078627225c42ecd1037beb3e7dd89ee16acab8e1f4206473ac",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "juneau-kazea-the-abyss-2027-02-28",
+    "datum": "2027-02-28",
+    "namn": "Juneau + Kazea",
+    "band": [
+     "Juneau",
+     "Kazea"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "The Abyss",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Okänd",
+    "pris": null,
+    "biljett": null,
+    "lank": "https://metalgigs.se/gig/juneau-kazea-the-abyss-2027-02-28"
+   }
+  },
   "kamelot-filmstudion-2027-03-12": {
    "finger": "a73bdefcf0f97c54eca8da6657f7d20edafff2e4ae024fb74ee288187914f243",
    "datum": "2026-12-19",
@@ -1038,6 +1267,35 @@
     "pris": null,
     "biljett": "https://www.tickster.com/se/sv/events/zyelmbgtz2k2cy1/2027-04-10/korslagda",
     "lank": "https://metalgigs.se/gig/korslagda-mejeriet-2027-04-10"
+   }
+  },
+  "kreator-mejeriet-2027-06-22": {
+   "finger": "aff40756eda3b7e344d7079348cd2b8ab391aeaeb0d78978d69f6a1673932b82",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "kreator-mejeriet-2027-06-22",
+    "datum": "2027-06-22",
+    "namn": "Kreator",
+    "band": [
+     "Kreator",
+     "Bloodstain"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Lund",
+    "arena": "Mejeriet",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "595 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/6z3m0h4e200u5y8/2027-06-22/kreator",
+    "lank": "https://metalgigs.se/gig/kreator-mejeriet-2027-06-22"
    }
   },
   "lastkaj-14-debaser-strand-2027-01-23": {
@@ -1308,6 +1566,37 @@
     "pris": "895 SEK",
     "biljett": "https://www.mynewsdesk.com/se/livenation/pressreleases/powerwolf-tar-moral-och-madness-world-tour-till-goeteborg-och-stockholm-2027-3476674",
     "lank": "https://metalgigs.se/gig/powerwolf-apocalyptica-majestica-scandinavium-2027-12-12"
+   }
+  },
+  "revocation-defeated-sanity-gorod-carnosus-monument-2027-04-12": {
+   "finger": "c8e207555fde63a9f086fdd43acdba3865199f7551f5ae12064dcc4350c7d51b",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "revocation-defeated-sanity-gorod-carnosus-monument-2027-04-12",
+    "datum": "2027-04-12",
+    "namn": "Revocation + Defeated Sanity + Gorod + Carnosus",
+    "band": [
+     "Revocation",
+     "Defeated Sanity",
+     "Gorod",
+     "Carnosus"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "390 SEK",
+    "biljett": "https://www.eventim.se/en/event/revocation-monument-031-22373686/",
+    "lank": "https://metalgigs.se/gig/revocation-defeated-sanity-gorod-carnosus-monument-2027-04-12"
    }
   },
   "shonen-knife-debaser-strand-2027-04-29": {
@@ -2120,6 +2409,66 @@
     "pris": "500 SEK",
     "biljett": "https://www.eventim.se/event/21411734/?affiliate=FKS",
     "lank": "https://metalgigs.se/gig/whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24"
+   }
+  },
+  "winterfylleth-saor-necronautical-debaser-nova-2027-05-13": {
+   "finger": "af7f61d8484e740056bf86cc9fb91f4e73928371d5dfa51bd77b8a6024368eb8",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "winterfylleth-saor-necronautical-debaser-nova-2027-05-13",
+    "datum": "2027-05-13",
+    "namn": "Winterfylleth + Saor + Necronautical",
+    "band": [
+     "Winterfylleth",
+     "Saor",
+     "Necronautical"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Debaser Nova",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "333 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/vzw3xub1t3ap4gx/2027-05-13/13-5-winterfylleth-saor-debaser-nova",
+    "lank": "https://metalgigs.se/gig/winterfylleth-saor-necronautical-debaser-nova-2027-05-13"
+   }
+  },
+  "winterfylleth-saor-necronautical-monument-2027-05-12": {
+   "finger": "187439c3d30e44c4272dc975a893be86435891107af9126d3e2d23b6e6713d47",
+   "datum": "2026-12-24",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "winterfylleth-saor-necronautical-monument-2027-05-12",
+    "datum": "2027-05-12",
+    "namn": "Winterfylleth + Saor + Necronautical",
+    "band": [
+     "Winterfylleth",
+     "Saor",
+     "Necronautical"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Göteborg",
+    "arena": "Monument",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "333 SEK",
+    "biljett": "https://www.tickster.com/se/sv/events/5t0y5jkt8f8hcbl/2027-05-12/winterfylleth-and-saor-i-goteborg",
+    "lank": "https://metalgigs.se/gig/winterfylleth-saor-necronautical-monument-2027-05-12"
    }
   }
  }
