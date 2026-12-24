@@ -1565,29 +1565,40 @@
     const t = x.ds || clean(x.nt);
     return t ? '<p class="desc">' + e(t) + "</p>" : "";
   }
+  /* Bokade band i raka kolumner. Nya i line-upen ligger överst under egen rubrik och är märkta Ny */
   function bands(x, k, all) {
-    const L = all ? x.b : x.b.slice(0, 12);
+    const nya = x.b.filter((q) => K.newBand(x, q)),
+      grupp = nya.length > 0 && nya.length < x.b.length,
+      B = grupp ? nya.concat(x.b.filter((q) => nya.indexOf(q) < 0)) : x.b,
+      bas = Math.max(DESK() ? 36 : 20, grupp ? nya.length : 0),
+      /* Göm inte bara några få bakom knappen */
+      kort = B.length > bas + 4,
+      L = all || !kort ? B : B.slice(0, bas);
+    const lank = (q) =>
+      '<a href="' +
+      K.sp(q) +
+      '" target="_blank" rel="noopener" class="fa' +
+      (K.fav(q) ? " f" : "") +
+      (grupp && nya.indexOf(q) > -1 && q.length > 22 ? " lng" : "") +
+      '" title="Öppna ' +
+      e(q) +
+      ' på Spotify"><span>' +
+      e(q) +
+      "</span>" +
+      (grupp && nya.indexOf(q) > -1 ? '<b class="ny" translate="yes">Ny</b>' : "") +
+      "</a>";
     return (
-      L.map(
-        (q) =>
-          '<a href="' +
-          K.sp(q) +
-          '" target="_blank" rel="noopener" class="fa' +
-          (K.fav(q) ? " f" : "") +
-          '" title="Öppna ' +
-          e(q) +
-          ' på Spotify">' +
-          e(q) +
-          (K.newBand(x, q) ? '<i class="nbd" title="Nytt i line-upen"></i>' : "") +
-          "</a>",
-      ).join("") +
-      (x.b.length > 12
+      (grupp ? '<h4 translate="yes">Nya i line-upen</h4>' : "") +
+      L.slice(0, grupp ? nya.length : 0).map(lank).join("") +
+      (grupp && L.length > nya.length ? '<h4 translate="yes">Övriga band</h4>' : "") +
+      L.slice(grupp ? nya.length : 0).map(lank).join("") +
+      (kort
         ? '<button class="sm" data-all="' +
           k +
           '" data-open="' +
           (all ? 1 : 0) +
           '">' +
-          (all ? "Visa färre" : "+" + (x.b.length - 12) + " till") +
+          (all ? "Visa färre" : "+" + (B.length - bas) + " till") +
           "</button>"
         : "")
     );
