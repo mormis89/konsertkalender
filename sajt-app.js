@@ -768,6 +768,16 @@
   function nAct() {
     return [S.co, S.ci.length, S.ge.length, S.from || S.to, S.ny, S.free, S.fav, NR.o].filter(Boolean).length;
   }
+  /* Hela månader skrivs som "mars–juni 2027", andra perioder med datum */
+  function datumTxt() {
+    const a = S.from.slice(0, 7),
+      b = S.to.slice(0, 7);
+    if (!a || !b || a > b || S.from != a + "-01" || S.to != MD(b)) return (S.from || "…") + " – " + (S.to || "…");
+    const m = (k) => K.MOL[+k.slice(5) - 1],
+      ya = a.slice(0, 4),
+      yb = b.slice(0, 4);
+    return a == b ? m(a) + " " + ya : ya == yb ? m(a) + "–" + m(b) + " " + ya : m(a) + " " + ya + " – " + m(b) + " " + yb;
+  }
   function filtLabel() {
     const a = [];
     if (S.co)
@@ -796,7 +806,7 @@
     );
     if (S.from || S.to)
       a.push([
-        (S.from || "…") + " – " + (S.to || "…"),
+        datumTxt(),
         () => {
           S.from = S.to = "";
         },
@@ -899,8 +909,200 @@
   };
   /* Mobil: datumfälten fälls ut med "Egna datum" (på dator syns de alltid) */
   let DTV = false;
+  /* Nära mig i filtret: stad, GPS, avstånd och ordning (samma på mobil och dator) */
+  const narHtml = () =>
+    '<div class="ns"><h4 id="nsec">Nära mig</h4><div class="cbw gw"><input id="pno" class="cbi" type="search" autocomplete="off" placeholder="' +
+    (NR.o && NR.o.me ? "Din position" : "Din stad") +
+    '" value="' +
+    e(NR.o && !NR.o.me ? NR.o.n : "") +
+    '" aria-label="Din stad"><button type="button" class="gps' +
+    (NR.o && NR.o.me ? " on" : "") +
+    '" id="pgps" title="Använd GPS" aria-label="Använd GPS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M12 2v3" /><path d="M12 19v3" /><path d="M2 12h3" /><path d="M19 12h3" /><path d="M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /></svg></button><div id="pnos" class="sug"></div></div><p class="hint err" id="pnh"></p>' +
+    (NR.o
+      ? '<div class="ops" style="margin-top:.6rem">' +
+        [
+          [0, "Alla avstånd"],
+          [50, "Inom 50 km"],
+          [100, "Inom 100 km"],
+          [200, "Inom 200 km"],
+          [400, "Inom 400 km"],
+        ]
+          .map(
+            (r) =>
+              '<button class="op' +
+              (NR.r == r[0] ? " on" : "") +
+              '" data-r="' +
+              r[0] +
+              '">' +
+              r[1] +
+              "</button>",
+          )
+          .join("") +
+        '</div><div class="ops" style="margin-top:.5rem"><button class="op' +
+        (NR.sort ? " on" : "") +
+        '" data-ns="1">Närmast först</button><button class="op' +
+        (NR.sort ? "" : " on") +
+        '" data-ns="0">Datumordning</button></div>'
+      : "");
+  /* Dator: brett filter till höger om listan. De vanligaste städerna och genrerna samt alla månader
+     går att klicka på direkt; sökrutorna finns kvar för resten. Antalet räknas med övriga filterval. */
+  const MD = (k) => k + "-" + String(new Date(+k.slice(0, 4), +k.slice(5), 0).getDate()).padStart(2, "0");
+  function utan(o) {
+    const sp = {};
+    Object.keys(o).forEach((k) => {
+      sp[k] = S[k];
+      S[k] = o[k];
+    });
+    const a = L0();
+    Object.assign(S, sp);
+    return a;
+  }
+  function antal(A, fn) {
+    const o = {};
+    A.forEach((x) => [].concat(fn(x)).forEach((v) => (o[v] = (o[v] || 0) + 1)));
+    return o;
+  }
+  function vanliga(id) {
+    const f = id == "pci",
+      sel = S[CHK[id]],
+      n = f ? 14 : 16,
+      fn = f ? K.city : K.genresOf,
+      tot = antal(
+        (S.mode == "f" ? F : C).filter((x) => !f || !S.co || x.co == S.co),
+        fn,
+      ),
+      nu = antal(utan(f ? { ci: [] } : { ge: [] }), fn),
+      alla = Object.keys(tot)
+        .filter((v) => v != "Okänd genre" && v != "Annat")
+        .sort((a, b) => tot[b] - tot[a] || a.localeCompare(b, "sv"));
+    /* Valda som inte hör till de vanligaste läggs sist, så att de alltid syns och kan väljas bort */
+    return alla
+      .slice(0, n)
+      .concat(sel.filter((v) => alla.indexOf(v) < 0 || alla.indexOf(v) >= n))
+      .map(
+        (v) =>
+          '<button type="button" class="bv' +
+          (sel.indexOf(v) > -1 ? " on" : nu[v] ? "" : " noll") +
+          '" aria-pressed="' +
+          (sel.indexOf(v) > -1) +
+          '" data-val="' +
+          id +
+          '" data-v="' +
+          e(v) +
+          '"><span>' +
+          e(v) +
+          "</span><small>" +
+          (nu[v] || 0) +
+          "</small></button>",
+      )
+      .join("");
+  }
+  function manader() {
+    const alla = K.groupMonth((S.mode == "f" ? F : C).slice().sort((a, b) => (a.i < b.i ? -1 : a.i > b.i ? 1 : 0))),
+      nu = antal(utan({ from: "", to: "" }), (x) => x.i.slice(0, 7)),
+      mx = Math.max(1, ...Object.values(nu));
+    let y = "";
+    return alla
+      .map((g) => {
+        const n = nu[g.k] || 0,
+          on = !!(S.from || S.to) && (!S.from || MD(g.k) >= S.from) && (!S.to || g.k + "-01" <= S.to),
+          ny = g.y != y;
+        y = g.y;
+        return (
+          '<button type="button" class="' +
+          (on ? "on" : "") +
+          '" aria-pressed="' +
+          on +
+          '" aria-label="' +
+          e(g.label) +
+          ", " +
+          n +
+          (S.mode == "f" ? " festivaler" : " konserter") +
+          '" data-man="' +
+          g.k +
+          '"><em>' +
+          n +
+          '</em><i style="height:' +
+          (n ? Math.max(4, Math.round((n / mx) * 56)) : 2) +
+          'px"></i><span>' +
+          e(K.MO[+g.k.slice(5) - 1]) +
+          "</span><small>" +
+          (ny ? g.y : "") +
+          "</small></button>"
+        );
+      })
+      .join("");
+  }
+  /* Första klicket väljer månaden, nästa klick sträcker ut perioden dit. Klick på en ensam vald månad tar bort valet. */
+  function valjManad(k) {
+    const a = S.from.slice(0, 7),
+      b = S.to.slice(0, 7);
+    if (a && a == b && S.from == a + "-01" && S.to == MD(a)) {
+      if (k == a) S.from = S.to = "";
+      else if (k > a) S.to = MD(k);
+      else S.from = k + "-01";
+    } else {
+      S.from = k + "-01";
+      S.to = MD(k);
+    }
+  }
+  function brettFilter() {
+    const op = (id, on, t) =>
+      '<button type="button" class="bt' + (on ? " on" : "") + '" aria-pressed="' + !!on + '" id="' + id + '">' + t + "</button>";
+    return (
+      '<section><h3>Var</h3><div class="bl">' +
+      K.countries()
+        .map(
+          (c) =>
+            '<button type="button" class="bt' +
+            (S.co == c ? " on" : "") +
+            '" aria-pressed="' +
+            (S.co == c) +
+            '" data-co="' +
+            e(c) +
+            '">' +
+            e(c) +
+            "</button>",
+        )
+        .join("") +
+      '</div><div class="bg" id="pciv">' +
+      vanliga("pci") +
+      '</div><div class="cbw"><input id="pci" class="cbi" type="search" autocomplete="off" placeholder="Annan stad" aria-label="Annan stad"><div id="pcis" class="sug"></div></div></section>' +
+      '<section><h3>Vad</h3><div class="bg" id="pgev">' +
+      vanliga("pge") +
+      '</div><div class="cbw"><input id="pge" class="cbi" type="search" autocomplete="off" placeholder="Annan genre" aria-label="Annan genre"><div id="pges" class="sug"></div></div></section>' +
+      '<section class="bn"><h3>När</h3><div class="bm">' +
+      manader() +
+      '</div><div class="bl"><button type="button" class="bt" data-pre="0">' +
+      PRE[0][0] +
+      '</button><button type="button" class="bt' +
+      (DTV ? " on" : "") +
+      '" id="pdv" aria-expanded="' +
+      DTV +
+      '">Egna datum</button></div>' +
+      (DTV
+        ? '<div class="dts pa"><div><label for="pdf">Från</label><input type="date" id="pdf" value="' +
+          S.from +
+          '"></div><div><label for="pdt">Till</label><input type="date" id="pdt" value="' +
+          S.to +
+          '"></div></div>'
+        : "") +
+      "</section><section>" +
+      narHtml() +
+      '</div></section><section><h4>Visa bara</h4><div class="bl">' +
+      op("pfv", S.fav, "Favoriter") +
+      op("pny", S.ny, "Nyligen tillagda") +
+      op("pfr", S.free, "Dölj slutsålda") +
+      "</div></section>"
+    );
+  }
   function panel() {
     $("po").textContent = poTxt();
+    $("pb").classList.toggle("brett", DESK());
+    if (DESK()) {
+      $("pb").innerHTML = brettFilter();
+      return;
+    }
     $("pb").innerHTML =
       '<h4>Land</h4><div class="ops">' +
       K.countries()
@@ -923,39 +1125,7 @@
       '"></div><div><label for="pdt">Till</label><input type="date" id="pdt" value="' +
       S.to +
       '"></div></div>' +
-      '<div class="ns"><h4 id="nsec">Nära mig</h4><div class="cbw gw"><input id="pno" class="cbi" type="search" autocomplete="off" placeholder="' +
-      (NR.o && NR.o.me ? "Din position" : "Din stad") +
-      '" value="' +
-      e(NR.o && !NR.o.me ? NR.o.n : "") +
-      '" aria-label="Din stad"><button type="button" class="gps' +
-      (NR.o && NR.o.me ? " on" : "") +
-      '" id="pgps" title="Använd GPS" aria-label="Använd GPS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M12 2v3" /><path d="M12 19v3" /><path d="M2 12h3" /><path d="M19 12h3" /><path d="M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" /></svg></button><div id="pnos" class="sug"></div></div><p class="hint err" id="pnh"></p>' +
-      (NR.o
-        ? '<div class="ops" style="margin-top:.6rem">' +
-          [
-            [0, "Alla avstånd"],
-            [50, "Inom 50 km"],
-            [100, "Inom 100 km"],
-            [200, "Inom 200 km"],
-            [400, "Inom 400 km"],
-          ]
-            .map(
-              (r) =>
-                '<button class="op' +
-                (NR.r == r[0] ? " on" : "") +
-                '" data-r="' +
-                r[0] +
-                '">' +
-                r[1] +
-                "</button>",
-            )
-            .join("") +
-          '</div><div class="ops" style="margin-top:.5rem"><button class="op' +
-          (NR.sort ? " on" : "") +
-          '" data-ns="1">Närmast först</button><button class="op' +
-          (NR.sort ? "" : " on") +
-          '" data-ns="0">Datumordning</button></div>'
-        : "") +
+      narHtml() +
       '</div><h4>Övrigt</h4><div class="ops"><button class="op' +
       (S.fav ? " on" : "") +
       '" id="pfv">Favoriter</button><button class="op' +
@@ -971,22 +1141,27 @@
     sh.hidden = false;
     pn.removeAttribute("style");
     sh.classList.toggle("pop", DESK());
-    if (DESK()) {
-      const r = $("fb").getBoundingClientRect(),
-        w = Math.min(26 * 17, innerWidth - 16),
-        L = Math.max(8, Math.min(r.left, innerWidth - w - 8));
-      pn.style.cssText =
-        "left:" +
-        L +
-        "px;top:" +
-        (r.bottom + 8) +
-        "px;width:" +
-        w +
-        "px;max-height:calc(100dvh - " +
-        (r.bottom + 24) +
-        "px)";
-    }
+    platsFilter();
   }
+  /* Dator: rutan ligger till höger om listan, så att listan syns medan man väljer */
+  function platsFilter() {
+    if (!DESK() || $("sh").hidden) return;
+    const t = $("srchb").getBoundingClientRect().bottom + 10,
+      h = $("out").getBoundingClientRect().right + 8,
+      w = Math.min(840, Math.max(660, innerWidth - h - 16)),
+      L = Math.min(h, innerWidth - w - 16);
+    $("sh").firstElementChild.style.cssText =
+      "left:" + L + "px;top:" + t + "px;width:" + w + "px;max-height:calc(100dvh - " + (t + 12) + "px)";
+  }
+  addEventListener("resize", () => {
+    if ($("sh").hidden) return;
+    if ($("sh").classList.contains("pop") != DESK()) openFilter();
+    else platsFilter();
+  });
+  /* Rutan täcker inte sidan på dator: listan går att rulla, och ett klick utanför stänger */
+  document.addEventListener("pointerdown", (ev) => {
+    if (!$("sh").hidden && $("sh").classList.contains("pop") && !ev.target.closest("#sh,#fb,#act")) shut();
+  });
   function openNear(msg) {
     openFilter();
     const n = $("nsec");
@@ -1039,7 +1214,7 @@
   function shut() {
     $("sh").hidden = true;
   }
-  $("fb").onclick = openFilter;
+  $("fb").onclick = () => (DESK() && !$("sh").hidden ? shut() : openFilter());
   $("px").onclick = shut;
   $("po").onclick = shut;
   $("sh").onclick = (ev) => {
@@ -1068,6 +1243,10 @@
       cbToggle(b.dataset.rm, b.dataset.v);
       return;
     }
+    if (b.dataset.val) {
+      cbToggle(b.dataset.val, b.dataset.v);
+      return;
+    }
     if (b.dataset.cb) {
       b.dataset.cb == "pno" ? cbApply("pno", b.dataset.v) : cbToggle(b.dataset.cb, b.dataset.v);
       return;
@@ -1085,7 +1264,8 @@
     if (b.dataset.co != null) {
       S.co = S.co == b.dataset.co ? "" : b.dataset.co;
       S.ci = [];
-    } else if (b.dataset.pre != null) {
+    } else if (b.dataset.man) valjManad(b.dataset.man);
+    else if (b.dataset.pre != null) {
       const p = PRE[+b.dataset.pre];
       if (p[1] === 0) {
         const t = new Date();
@@ -1108,7 +1288,15 @@
     } else return;
     go();
     panel();
+    behall(b);
   };
+  /* Panelen ritas om vid varje val: sätt tillbaka tangentbordsfokus på samma knapp */
+  function behall(b) {
+    const d = b.dataset,
+      k = ["co", "man", "pre", "r", "ns"].find((n) => d[n] != null),
+      n = b.id ? $(b.id) : k && [...$("pb").querySelectorAll("[data-" + k + "]")].find((q) => q.dataset[k] == d[k]);
+    if (n) n.focus({ preventScroll: true });
+  }
   /* Sökrutor med förslag (skriv för att söka): stad i filtret och utgångsstad för Nära mig */
   const SGL = (items, v, all) => {
     v = v.trim().toLowerCase();
@@ -1127,6 +1315,24 @@
     if (i > -1) S[k].splice(i, 1);
     else S[k].push(v);
     go();
+    if (DESK()) {
+      const q = $(id).value,
+        f = document.activeElement,
+        fv = f && f.dataset.val == id ? f.dataset.v : null,
+        y = $("pb").scrollTop;
+      panel();
+      $("pb").scrollTop = y;
+      const nf = fv != null && [...$(id + "v").children].find((x) => x.dataset.v == fv);
+      if (nf) nf.focus({ preventScroll: true });
+      else if (f && f.id == id) {
+        $(id).focus({ preventScroll: true });
+        if (id == "pge") {
+          $(id).value = q;
+          $("pges").innerHTML = sugHtml("pge", q);
+        }
+      }
+      return;
+    }
     $("po").textContent = poTxt();
     $(id + "c").innerHTML = chips(id);
     const t = $(id);

@@ -2575,3 +2575,50 @@ label.kfl{margin-top:1rem}
   .dtv{display:block}
   #pb .dts:not(.pa){display:none}
 }
+
+/* Filter på dator: brett, till höger om listan. Städer, genrer och månader klickas direkt i stället för att skrivas */
+@media(min-width:1000px){
+  .sh.pop{pointer-events:none}
+  .sh.pop .pn{pointer-events:auto;max-width:none}
+  .sh.pop:has(.brett) .ph{position:absolute;right:.5rem;top:.35rem;padding:0;z-index:7;border-radius:50%;background:var(--sf)}
+  .sh.pop:has(.brett) .ph h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .brett{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2.4rem;padding:1.3rem 1.6rem 1.2rem}
+  .brett h3{margin:0 0 .5rem;font:500 1.5rem/1 Teko,"Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+  .brett h4{margin:0 0 .5rem;font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .brett .bn{grid-column:1/-1}
+  .bl{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem}
+  .bt{border:0;border-bottom:2px solid transparent;background:none;padding:.3rem 0;font-size:.86rem;font-weight:600;color:var(--mu);cursor:pointer}
+  .bt:hover{color:var(--ink)}
+  .bt.on{color:var(--ink);border-color:var(--ac)}
+  .bg{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem;margin:.35rem -.5rem .5rem}
+  .bv{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;border:0;border-radius:.4rem;background:none;padding:.26rem .5rem;font-size:.9rem;text-align:left;cursor:pointer}
+  .bv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bv small{color:var(--mu2);font-size:.76rem;font-variant-numeric:tabular-nums}
+  .bv:hover{background:var(--soft)}
+  .bv.noll{color:#8d97a3}
+  .bv.on{background:var(--ac);color:var(--onac);font-weight:700}
+  .bv.on small{color:inherit}
+  .brett .cbi{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:.35rem .3rem;font-size:.88rem}
+  .brett .gw .cbi{padding-right:2.9rem}
+  .brett .sug{max-height:15rem;overflow:auto}
+  .bm{display:flex;align-items:flex-end;gap:3px;margin-bottom:.4rem}
+  .bm button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;background:none;padding:0;color:var(--mu);cursor:pointer}
+  .bm em{font-style:normal;font-size:.68rem;font-variant-numeric:tabular-nums;color:var(--mu2)}
+  .bm i{width:100%;margin-top:.15rem;border-radius:3px 3px 0 0;background:#46505c}
+  .bm button:hover i{background:#606c7a}
+  .bm span{margin-top:.3rem;font-size:.76rem;font-weight:600;line-height:1.1;text-transform:capitalize}
+  .bm small{height:.95rem;font-size:.68rem;color:var(--mu2)}
+  .bm .on i,.bm button.on:hover i{background:var(--ac)}
+  .bm .on,.bm .on em{color:var(--ink)}
+  .brett .dts{max-width:24rem}
+  .brett .op{font-size:.8rem;min-height:2rem;padding:.25rem .7rem}
+  .sh.pop:has(.brett) .pf{justify-content:flex-end;padding:.65rem 1.6rem}
+  .sh.pop:has(.brett) .pf .ok{flex:none;min-width:15rem}
+  .sh.pop:has(.brett) .pf button{min-height:2.6rem}
+}
+@media(min-width:1000px) and (max-width:1420px){
+  .brett{column-gap:1.6rem}
+  .bg{column-gap:.4rem}
+  .bv{font-size:.84rem}
+  .bl{column-gap:.85rem}
+}
