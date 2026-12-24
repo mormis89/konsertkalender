@@ -353,7 +353,7 @@ def cmd_festivaler(_args):
         f = festival_match(kal, e["namn"])
         if f:
             fore = len(f["b"])
-            tillagda = [b for b in e["band"] if norm(b) not in {norm(x) for x in f["b"]}]
+            tillagda = [b for b in e["band"] if norm(b) not in {norm(x) for x in f["b"] + [f["n"]]}]
             f["b"] = unika(f["b"] + tillagda)
             markera_nya_band(f, unika(tillagda))
             if len(f["b"]) > fore:
@@ -386,7 +386,7 @@ def cmd_festivaler(_args):
         if not f:
             continue
         fore = len(f["b"])
-        har = [norm(x) for x in f["b"]]
+        har = [norm(x) for x in f["b"] + [f["n"]]]  # festivalens eget namn är inget band
         # stavfel i källan ("Kanonefieber") ska inte bli en dubblett av "Kanonenfieber"
         tillagda = [b for b in e["band"] if not liknar(norm(b), har)]
         f["b"] = unika(f["b"] + tillagda)

@@ -306,9 +306,10 @@ def cmd_auto(args):
         med = [c["id"] for c in kand if c["id"] not in fest]
         if fest:
             cmd_hoppa(fest)
-        nya_band = [c["band"][0] for c in kand if c["id"] in med]
         if med:
-            mat_steg("Lägg till konserter", cmd_lagg_till, med)
+            redan = mat_steg("Lägg till konserter", cmd_lagg_till, med)
+            med = [i for i in med if i not in redan]  # räknas och mejlas inte som nya
+        nya_band = [c["band"][0] for c in kand if c["id"] in med]
         with open(RAPPORT, "a", encoding="utf-8") as f:
             f.write(f"\n## Körning {dt.datetime.now().isoformat(timespec='minutes')}\n\n"
                     f"Inlagda automatiskt: {len(med)}. Festivalspelningar som hoppades över: {len(fest)}.\n")
