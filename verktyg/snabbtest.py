@@ -25,6 +25,7 @@ TESTER = {
     "spotapi": (PYTHON, "tests/test_spotapi_delning.py"),
     "genre": (PYTHON, "tests/test_genre.py"),
     "fokusbild": (PYTHON, "tests/test_fokusbild.py"),
+    "festivalband": (PYTHON, "tests/test_festivalband.py"),
     "genretax": (PYTHON, "verktyg/genre_filter.py", "--check"),
     "genre-filter": ("node", "tests/test_genre_filter.js"),
     "syntax-app": ("node", "--check", "sajt-app.js"),
@@ -35,7 +36,7 @@ TESTER = {
     "roktest": ("node", "tests/smoke.js"),
     "bakat": ("node", "tests/bakat.js"),
 }
-PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild"}
+PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild", "festivalband"}
 
 
 def valj(filer):
@@ -54,7 +55,7 @@ def valj(filer):
         elif fil in {"sajt-app.js", "sajt-logik.js"}:
             valda.update({"syntax-app", "syntax-logik", "genre-filter", "genretax", "sidor", "roktest", "bakat"})
         elif fil in {"verktyg/genre.py", "verktyg/genretax.py", "verktyg/genre_filter.py"}:
-            valda.update({"genre", "genretax", "genre-filter", "urval"})
+            valda.update({"genre", "genretax", "genre-filter", "urval", "festivalband"})
         elif fil in {"verktyg/kallor.py", "verktyg/regler.json"}:
             valda.update({"kallsvar", "urval"})
         elif fil == "verktyg/lankkoll.py":
@@ -62,7 +63,9 @@ def valj(filer):
         elif fil == "verktyg/grund.py":
             valda.update(PYTESTER | {"genretax", "genre-filter"})
         elif fil == "verktyg/bandinfo.py":
-            valda.update({"genre", "urval", "spotapi"})
+            valda.update({"genre", "urval", "spotapi", "festivalband"})
+        elif fil == "verktyg/festivalband.py":
+            valda.update({"festivalband", "genre"})
         elif fil == "verktyg/fokusbild.py":
             valda.update({"fokusbild", "urval"})
         elif fil in {"verktyg/spotapi_hamta.py", "verktyg/spotapi_ihop.py"}:

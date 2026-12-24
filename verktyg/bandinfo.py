@@ -1,6 +1,7 @@
 """Bandinfo: SpotAPI-data, MusicBrainz/Wikidata-land, lyssnare, bilder och liknande artister."""
 import datetime as dt
 from artistmetadata import artistnycklar, wd_artister, WD_ANROP
+import html
 import json
 import os
 import re
@@ -367,9 +368,9 @@ def streamclout_lyssnare(sid):
 SPOTIFY_SENAST = [0.0]
 
 
-def spotify_sida_lyssnare(sid):
-    """Månadslyssnare ur artistens öppna sida på open.spotify.com (beskrivningen "Artist · 235.8K monthly
-    listeners.", robots.txt tillåter /artist/). Tar band som SpotAPI inte kan läsa. Ger (antal, datum) eller None."""
+def spotify_sida(sid):
+    """(artistnamn, månadslyssnare eller None) ur artistens öppna sida på open.spotify.com (beskrivningen
+    "Artist · 235.8K monthly listeners.", robots.txt tillåter /artist/). None om sidan inte finns. Nätfel kastas."""
     vanta = 1.0 - (time.time() - SPOTIFY_SENAST[0])
     if vanta > 0:
         time.sleep(vanta)
@@ -379,13 +380,23 @@ def spotify_sida_lyssnare(sid):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             t = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    titel = re.search(r'<meta property="og:title" content="([^"]*)"', t)
+    m = re.search(r'content="Artist · ([\d.,]+)([KMB]?) monthly listeners?\.?"', t)
+    n = int(round(float(m.group(1).replace(",", "")) * {"K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2), 1))) if m else None
+    return html.unescape(titel.group(1)) if titel else "", n
+
+
+def spotify_sida_lyssnare(sid):
+    """Månadslyssnare från artistens Spotify-sida. Tar band som SpotAPI inte kan läsa. Ger (antal, datum) eller None."""
+    try:
+        sida = spotify_sida(sid)
     except Exception:  # noqa: BLE001
         return None
-    m = re.search(r'content="Artist · ([\d.,]+)([KMB]?) monthly listeners?\.?"', t)
-    if not m:
-        return None
-    n = int(round(float(m.group(1).replace(",", "")) * {"K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2), 1)))
-    return (n, IDAG.isoformat()) if n else None
+    return (sida[1], IDAG.isoformat()) if sida and sida[1] else None
 
 
 MMV_SENAST = [0.0]
