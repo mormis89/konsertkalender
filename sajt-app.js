@@ -1613,15 +1613,12 @@
       info =
         fakta("", e(x.d), e(x.pl + ", " + x.co), x.b.length ? x.b.length + " bokade band" : "Line-up ej släppt än") +
         "@KNAPPAR@" +
-        '<div class="sd">' +
         rad("Om festivalen", fdesc(x) + omRad(x.n, true) + wpRow(x.n, true)) +
         rad("Största namnen", topRad(x)) +
-        "</div>" +
-        (x.b.length ? '<div class="hv">' + rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") + "</div>" : "");
+        (x.b.length ? rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") : "");
     } else {
       const t = pick(TT, x.a) || [],
         ls = K.listeners(x),
-        tl = tourList(T, x.a),
         slut = T && K.dt(T[T.length - 1].i),
         dag = (q) => q.getDate() + " " + K.MOL[q.getMonth()];
       pris = T ? "" : tkRow(st, pr);
@@ -1643,8 +1640,7 @@
           x.s && !T ? "Med " + supLinks(x.s) : "",
         ) +
         "@KNAPPAR@" +
-        (tl ? '<div class="hv">' + tl + "</div>" : "") +
-        '<div class="sd">' +
+        tourList(T, x.a) +
         rad(
           "Om bandet",
           omRad(x.a) +
@@ -1677,8 +1673,7 @@
                 "</div>"
             : "",
         ) +
-        rad("Liknande artister", similar(x)) +
-        "</div>";
+        rad("Liknande artister", similar(x));
     }
     const knappar =
       '<div class="btns' + (T ? " t" : "") + '">' +

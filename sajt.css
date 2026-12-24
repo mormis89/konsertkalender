@@ -2389,7 +2389,7 @@ label.kfl{margin-top:1rem}
 .btns .akt>*{flex-direction:column;justify-content:center;gap:.3rem;min-height:3.4rem;min-width:4rem;padding:.35rem .45rem;border:0;background:none;font-size:.82rem;font-weight:500;line-height:1.2}
 .btns .akt svg{width:1.3rem;height:1.3rem;margin:0}
 .rd{padding:1rem 0;border-bottom:1px solid var(--bd)}
-.db>:last-child .rd:last-child,.x>:last-child .rd:last-child{border-bottom:0;padding-bottom:0}
+.rd:last-child{border-bottom:0;padding-bottom:0}
 .rd:not(:has(.rdi>:not([hidden]))){display:none}
 .rdt{font-weight:700;margin-bottom:.35rem}
 .rd p{margin:0;font-size:1rem;line-height:1.5;max-width:68ch}
@@ -2452,15 +2452,4 @@ label.kfl{margin-top:1rem}
   .akt{flex:0 1 auto;flex-wrap:wrap;margin-left:-.45rem}
   .rd{grid-template-columns:8.5rem minmax(0,1fr);gap:1.25rem}
   .dh{gap:1.25rem}
-}
-/* Riktigt breda skärmar: datum och band till vänster, fakta om bandet till höger */
-@media(min-width:2000px){
-  #dt>.db:has(.hv .rd):has(.sd .rd){max-width:86rem;display:grid;grid-template-columns:minmax(0,52rem) minmax(0,1fr);column-gap:3.5rem;grid-template-rows:auto 1fr}
-  .db:has(.hv .rd) .btns{grid-column:1}
-  .db .hv{grid-column:1}
-  .db:has(.hv .rd) .sd{grid-column:2;grid-row:1/3}
-  .db:has(.hv .rd) .sd .rd{display:block;border-bottom:0;padding:0 0 1.75rem}
-  .db:has(.hv .rd) .sd .rdt{margin-bottom:.4rem}
-  .db:has(.hv .rd) .hv .rd{border-bottom:0}
-  .db:has(.btns.t):has(.hv .rd) .sd{padding-top:1.25rem}
 }
