@@ -562,5 +562,97 @@
    "v": "K.B. Hallen",
    "u": "https://www.billetlugen.dk/event/in-flames-european-tour-2027-k-b-hallen-22033769/"
   }
+ },
+ {
+  "källa": "https://www.gronalund.com/konserter/slash",
+  "rader": [
+   [
+    "Slash",
+    "2027-06-23",
+    "Stockholm",
+    "Gröna Lund",
+    "https://www.gronalund.com/konserter"
+   ],
+   [
+    "Slash",
+    "2027-06-23",
+    "Stockholm",
+    "Stora Scen",
+    "https://www.gronalund.com/konserter/slash"
+   ]
+  ],
+  "satt": {
+   "v": "Gröna Lund",
+   "u": "https://www.gronalund.com/konserter/slash"
+  }
+ },
+ {
+  "källa": "https://www.liseberg.se/underhallning/live-pa-liseberg/simple-plan",
+  "rader": [
+   [
+    "Simple Plan",
+    "2027-06-22",
+    "Göteborg",
+    "Liseberg",
+    "https://www.liseberg.se/underhallning/live-pa-liseberg/simple-plan"
+   ],
+   [
+    "Simple Plan",
+    "2027-06-22",
+    "Göteborg",
+    "Stora Scenen",
+    "https://secure.tickster.com/5m0u1rddyvzfv7a"
+   ]
+  ],
+  "satt": {
+   "v": "Liseberg",
+   "u": "https://secure.tickster.com/5m0u1rddyvzfv7a"
+  }
+ },
+ {
+  "källa": "https://secure.tickster.com/zv0x9g33538vv90",
+  "rader": [
+   [
+    "ZZ Top",
+    "2027-07-01",
+    "Huskvarna",
+    "Huskvarna Folkets Park",
+    "https://secure.tickster.com/zv0x9g33538vv90"
+   ],
+   [
+    "ZZ Top",
+    "2027-07-01",
+    "Jönköping",
+    "Utescenen",
+    "https://secure.tickster.com/zv0x9g33538vv90"
+   ]
+  ],
+  "satt": {
+   "c": "Jönköping",
+   "v": "Huskvarna Folkets Park"
+  }
+ },
+ {
+  "källa": "https://nortic.se/ticket/event/89438",
+  "rader": [
+   [
+    "Lars Winnerbäck",
+    "2027-07-29",
+    "Smögen",
+    "Ocean Concert",
+    "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/ocean-concert/3756497"
+   ],
+   [
+    "Lars Winnerbäck",
+    "2027-07-29",
+    "Smögen",
+    "Havsvallen",
+    "https://nortic.se/ticket/event/89438"
+   ]
+  ],
+  "satt": {
+   "v": "Havsvallen",
+   "u": "https://nortic.se/ticket/event/89438"
+  }
  }
 ]

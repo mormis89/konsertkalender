@@ -90,6 +90,30 @@ def hamta_spelning(regler):
     return ut
 
 
+def _huvudbiljett(html):
+    """Biljettlänken för sidans egen konsert: alltid den första ticketUrl, resten hör till tips om andra konserter.
+    Värden som upprepas på sidan skrivs som en variabel (ticketUrl:a) och slås upp i sidans argumentlista."""
+    m = re.search(r'ticketUrl\\?"?:\\?(?:"(https?://[^"\\]+)|([A-Za-z_$][\w$]*))', html)
+    if not m:
+        return None
+    lank = m[1]
+    if not lank:
+        start = html.rfind("(function(", 0, m.start())
+        namn = re.match(r"\(function\(([^)]*)\)", html[start:]) if start >= 0 else None
+        slut = re.search(r"\}\}?\((?=[\"'\d\[{ntfv-])(.*)", html[m.end():], re.S)
+        if not namn or not slut or m[2] not in namn[1].split(","):
+            return None
+        varden = re.findall(r'"(?:[^"\\]|\\.)*"|[^,()"]+', slut[1])
+        plats = namn[1].split(",").index(m[2])
+        if plats >= len(varden) or not varden[plats].startswith('"http'):
+            return None
+        lank = json.loads(varden[plats])
+    # Spårningsparametrar behövs inte för att komma till biljetten.
+    p = urllib.parse.urlsplit(lank)
+    fraga = "&".join(d for d in p.query.split("&") if d and not d.lower().startswith("utm_"))
+    return urllib.parse.urlunsplit(p._replace(query=fraga))
+
+
 def spelning_biljett(url):
     """Direkt biljettlänk från en eventsida på spelning.se (ticketUrl)."""
     try:
@@ -105,8 +129,7 @@ def spelning_biljett(url):
                     raise
         if html is None:
             return None
-        m = re.search(r'ticketUrl\\?"?:\\?"(https?://[^"\\]+)', html)
-        return m.group(1) if m else None
+        return _huvudbiljett(html)
     except Exception:  # noqa: BLE001
         return None
 

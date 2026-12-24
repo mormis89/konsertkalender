@@ -65,6 +65,19 @@ class Kvalitet(unittest.TestCase):
             self.assertEqual(K.rensa_kalender(k), 1)
             self.assertEqual(k["C"][0]["s"], "Ny Support")
 
+    def test_support_med_egen_rad(self):
+        huvud = rad(arena="Hamnplan", s="Support, Tredje")
+        sup = {**rad(arena="Hamnplan"), "a": "Support"}
+        k = {"C": [sup, huvud], "VP": {}, "CO": {}}
+        self.assertEqual(K.rensa_kalender(k), 1)
+        self.assertEqual(k["C"][0]["a"], huvud["a"])
+        # Annan biljett, eller två huvudband som anger varandra: båda raderna finns kvar.
+        annan = {**sup, "u": "https://www.ticketmaster.se/event/987"}
+        k = {"C": [annan, huvud], "VP": {}, "CO": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)
+        k = {"C": [{**sup, "s": huvud["a"]}, huvud], "VP": {}, "CO": {}}
+        self.assertEqual(K.rensa_kalender(k), 0)
+
     def test_kartcache(self):
         k = {"C": [rad(arena="Saluhallen")], "CO": {},
              "VP": {"Saluhallen|Malmö": [55.7017, 13.1946], "Slagthuset|Malmö": [55.6112, 13.0019],

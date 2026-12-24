@@ -2885,16 +2885,6 @@
    "s": "Lamb of God, Bleed From Within"
   },
   {
-   "a": "Sabaton – Den Stora Sverigeturnén III",
-   "co": "Sverige",
-   "c": "Flera städer",
-   "v": "Se orten",
-   "d": "29 jan–27 feb 2027",
-   "i": "2027-01-29",
-   "u": "https://kulturbolaget.se/nyheter/2026/sabaton-presenterar-den-stora-sverigeturnen-iii/",
-   "l": "21 spelningar i bland annat Kiruna, Umeå, Sundsvall, Östersund, Karlskrona, Linköping, Örebro och Lund. Datum per stad finns på länken."
-  },
-  {
    "ad": "2026-12-16",
    "a": "Artillery",
    "co": "Sverige",
@@ -2923,7 +2913,7 @@
    "v": "K.B. Hallen",
    "d": "30 jan 2027",
    "i": "2027-01-30",
-   "u": "https://fkpscorpio.se/evenemang/detail/bullet-for-my-valentine/",
+   "u": "https://kbhallen.dk/event/bullet-for-my-valentine_2027-01-30/",
    "s": "Pendulum"
   },
   {
@@ -4573,7 +4563,7 @@
    "v": "Amager Bio",
    "d": "5 mars 2027",
    "i": "2027-03-05",
-   "u": "https://concerts50.com/show/saxon-in-copenhagen-tickets-mar-05-2027"
+   "u": "https://ab-b.dk/k/saxon/"
   },
   {
    "ad": "2026-12-16",
@@ -5197,16 +5187,6 @@
    "i": "2027-03-26",
    "u": "https://biljett.debaser.se/9a9wgvblkb93lvt",
    "s": "Rotten Sound, BAT"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "KMFDM",
-   "co": "Sverige",
-   "c": "Malmö",
-   "v": "Moriska Paviljongen",
-   "d": "26 mars 2027",
-   "i": "2027-03-26",
-   "u": "https://billetto.se/en/e/kmfdm-biljetter-1652346"
   },
   {
    "ad": "2026-12-16",
@@ -7274,7 +7254,7 @@
    "v": "Hus 7",
    "d": "17 juni 2027",
    "i": "2027-06-17",
-   "u": "https://www.ticketmaster.se/event/james-marriott-biljetter/1900964643"
+   "u": "https://billetto.se/e/the-grogans-hus-7-biljetter-2096762"
   },
   {
    "ad": "2026-12-16",
@@ -7306,16 +7286,6 @@
    "i": "2027-06-19",
    "u": "https://www.livenation.de/event/nickelback-everything-under-the-sun-tour-münchen-tickets-edp1704142",
    "s": "Don Broco, The Props"
-  },
-  {
-   "ad": "2026-12-22",
-   "a": "Korslagda",
-   "co": "Sverige",
-   "c": "Nyköping",
-   "v": "Hamnplan",
-   "d": "19 juni 2027",
-   "i": "2027-06-19",
-   "u": "https://secure.tickster.com/f8k2l1av2hmfuea"
   },
   {
    "ad": "2026-12-22",
@@ -7367,7 +7337,7 @@
    "v": "Liseberg",
    "d": "22 juni 2027",
    "i": "2027-06-22",
-   "u": "https://www.liseberg.se/underhallning/live-pa-liseberg/simple-plan"
+   "u": "https://secure.tickster.com/5m0u1rddyvzfv7a"
   },
   {
    "ad": "2026-12-16",
@@ -7378,16 +7348,6 @@
    "d": "22 juni 2027",
    "i": "2027-06-22",
    "u": "https://www.ticketmaster.de/artist/415153?venueId=18965&subchannel_id=11945&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-24",
-   "a": "Simple Plan",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Stora Scenen",
-   "d": "22 juni 2027",
-   "i": "2027-06-22",
-   "u": "https://secure.tickster.com/5m0u1rddyvzfv7a"
   },
   {
    "a": "Scorpions",
@@ -7417,7 +7377,7 @@
    "v": "Gröna Lund",
    "d": "23 juni 2027",
    "i": "2027-06-23",
-   "u": "https://www.gronalund.com/konserter",
+   "u": "https://www.gronalund.com/konserter/slash",
    "s": "Myles Kennedy and The Conspirators"
   },
   {
@@ -7439,17 +7399,6 @@
    "d": "23 juni 2027",
    "i": "2027-06-23",
    "u": "https://www.ticketmaster.de/artist/415153?venueId=20553&subchannel_id=11945&brand=de_livenation"
-  },
-  {
-   "ad": "2026-12-22",
-   "a": "Slash",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Stora Scen",
-   "d": "23 juni 2027",
-   "i": "2027-06-23",
-   "u": "https://www.gronalund.com/konserter/slash",
-   "s": "Myles Kennedy and The Conspirators"
   },
   {
    "ad": "2026-12-16",
@@ -7552,14 +7501,14 @@
    "s": "Wolf Alice"
   },
   {
+   "ad": "2026-12-18",
    "a": "ZZ Top",
    "co": "Sverige",
-   "c": "Huskvarna",
+   "c": "Jönköping",
    "v": "Huskvarna Folkets Park",
    "d": "1 juli 2027",
    "i": "2027-07-01",
-   "u": "https://secure.tickster.com/zv0x9g33538vv90",
-   "ad": "2026-12-18"
+   "u": "https://secure.tickster.com/zv0x9g33538vv90"
   },
   {
    "ad": "2026-12-16",
@@ -7582,16 +7531,6 @@
    "i": "2027-07-01",
    "u": "https://www.ticketmaster.de/artist/2257?venueId=19495&brand=de_livenation",
    "s": "Wolf Alice"
-  },
-  {
-   "ad": "2026-12-21",
-   "a": "ZZ Top",
-   "co": "Sverige",
-   "c": "Jönköping",
-   "v": "Utescenen",
-   "d": "1 juli 2027",
-   "i": "2027-07-01",
-   "u": "https://secure.tickster.com/zv0x9g33538vv90"
   },
   {
    "ad": "2026-12-16",
@@ -7915,16 +7854,6 @@
   },
   {
    "ad": "2026-12-21",
-   "a": "Lars Winnerbäck",
-   "co": "Sverige",
-   "c": "Smögen",
-   "v": "Ocean Concert",
-   "d": "29 juli 2027",
-   "i": "2027-07-29",
-   "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/ocean-concert/3756497"
-  },
-  {
-   "ad": "2026-12-22",
    "a": "Lars Winnerbäck",
    "co": "Sverige",
    "c": "Smögen",
@@ -8489,7 +8418,7 @@
    "v": "K.B. Hallen",
    "d": "10 okt 2027",
    "i": "2027-10-10",
-   "u": "https://www.eventworld.com/till-lindemann-copenhagen-frederiksberg-tickets-10-10-2027/event/596326"
+   "u": "https://www.billetlugen.dk/event/22298673/"
   },
   {
    "ad": "2026-12-18",
@@ -8597,16 +8526,6 @@
    "d": "6 nov 2027",
    "i": "2027-11-06",
    "u": "https://secure.tickster.com/azxgm7nhzzbfhax"
-  },
-  {
-   "a": "Good Charlotte",
-   "co": "Sverige",
-   "c": "Stockholm",
-   "v": "Hovet",
-   "d": "8 nov 2027",
-   "i": "2027-11-08",
-   "u": "https://hurbra.se/konserter-sverige-2027/",
-   "l": "Länken går till en sammanställning, direkt biljettlänk saknas."
   },
   {
    "ad": "2026-12-15",
@@ -8740,16 +8659,6 @@
    "i": "2027-11-17",
    "u": "https://www.ticketmaster.no/event/1687450814?brand=no_livenation",
    "s": "Old Man's Child, Hellripper"
-  },
-  {
-   "ad": "2026-12-16",
-   "a": "Hellripper",
-   "co": "Sverige",
-   "c": "Göteborg",
-   "v": "Monument",
-   "d": "18 nov 2027",
-   "i": "2027-11-18",
-   "u": "https://www.monument031.com/event/septicflesh-old-mans-child-hellripper-18-11/"
   },
   {
    "ad": "2026-12-22",
@@ -12311,7 +12220,6 @@
   "In Flames & Trivium|2027-05-01": "595 SEK",
   "The Black Dahlia Murder|2027-01-21": "495 SEK",
   "Bullet for My Valentine|2027-01-31": "695 SEK",
-  "Sabaton – Den Stora Sverigeturnén III|2027-01-29": "545 SEK",
   "Sabaton|2027-02-14": "545 SEK",
   "Five Finger Death Punch|2027-02-20": "650 SEK",
   "Rush: Fifty Something|2027-04-08": "625 SEK",
@@ -17996,10 +17904,7 @@
    57.6964,
    11.9939
   ],
-  "Stora Scen|Stockholm": [
-   59.3231,
-   18.097
-  ],
+  "Stora Scen|Stockholm": null,
   "Stora Scenen|Göteborg": [
    57.6964,
    11.9939

@@ -168,6 +168,22 @@ def slå_ihop_salsuffix(ut, vp):
     return ut2
 
 
+def slå_ihop_support(ut):
+    """Ett band som redan står som support på en annan rad med samma event-ID, datum och lokal är samma
+    konsert och behöver ingen egen rad. Anger båda raderna varandra som support rörs ingen av dem."""
+    def support(c):
+        return {norm(n) for n in re.split(r"\s*,\s*", c.get("s") or "") if norm(n)}
+
+    per = collections.defaultdict(list)
+    for c in ut:
+        if (eid := event_id(c.get("u"))):
+            per[(eid, c["i"], ortnyckel(c["c"], c.get("v")), norm(c.get("v")))].append(c)
+    bort = {id(b) for rader in per.values() for a in rader for b in rader
+            if a is not b and norm(b["a"]) in support(a) and norm(a["a"]) not in support(b)
+            and support(b) <= support(a)}
+    return [c for c in ut if id(c) not in bort]
+
+
 def rensa_kalender(kal):
     """En linjär genomgång, utan nätverk. Endast säkra ID:n eller exakta verifierade rättningar."""
     vp = kal.setdefault("VP", {})
@@ -205,7 +221,7 @@ def rensa_kalender(kal):
                 grupper[nyckel] = len(ut)
             ut.append(c)
 
-    ut = slå_ihop_salsuffix(ut, vp)
+    ut = slå_ihop_support(slå_ihop_salsuffix(ut, vp))
 
     # Korrekt lokalförälder för namngivna rum. Återanvänd verifierade befintliga punkter.
     for barn, foralder in (

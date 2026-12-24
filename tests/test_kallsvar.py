@@ -383,5 +383,22 @@ class GlesHamtning(unittest.TestCase):
         self.assertFalse(kallor.ar_livenation_festival("Turné", band[:4]))
 
 
+class Biljettlank(unittest.TestCase):
+    """spelning.se: länken ska vara sidans egen, aldrig den från tipsen om andra konserter."""
+    TIPS = '{ticketUrl:"https://www.ticketmaster.se/event/annat-band/222"}'
+
+    def test_egen_lank(self):
+        html = '{ticketUrl:"https://secure.tickster.com/abc?utm_source=x&lang=sv"},' + self.TIPS
+        self.assertEqual(kallor._huvudbiljett(html), "https://secure.tickster.com/abc?lang=sv")
+
+    def test_lank_som_variabel(self):
+        html = '(function(a,b,c){return {x:b,ticketUrl:c,y:[' + self.TIPS + ']}}("Ett, \\"två\\" (tre)",null,"https://billetto.se/e/bandet-1?utm_source=x"))'
+        self.assertEqual(kallor._huvudbiljett(html), "https://billetto.se/e/bandet-1")
+
+    def test_saknad_lank_ger_inte_tipsets(self):
+        self.assertIsNone(kallor._huvudbiljett("(function(a){return {ticketUrl:a,y:[" + self.TIPS + "]}}(null))"))
+        self.assertIsNone(kallor._huvudbiljett("{ticketUrl:null}," + self.TIPS))
+
+
 if __name__ == "__main__":
     unittest.main()
