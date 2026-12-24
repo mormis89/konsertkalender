@@ -2415,6 +2415,24 @@ label.kfl{margin-top:1rem}
 .rd .td:first-child{padding-top:0}
 .rd .td:last-child{padding-bottom:0}
 .rd .td:hover{background:none}
+.tl:not(.alla) .td.dold{display:none}
+.mer{
+  min-height:2.75rem;
+  margin-top:.6rem;
+  padding:0 1.1rem;
+  border:1px solid var(--bd);
+  border-radius:.65rem;
+  background:none;
+  color:var(--ink);
+  font-size:.9rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.tl:not(:has(.dold))+.mer{display:none}
+@media(hover:hover){
+  .tdk,.mer{transition:background .15s,color .15s,border-color .15s}
+  .tdk:hover,.mer:hover{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+}
 .rd .td.fe>span:empty{display:none}
 .rd .td.fe .tdb{background:none;color:var(--ink);border:1px solid var(--bd)}
 /* Slutsålt: egen grå färg i stället för opacitet, så att texten går att läsa (minst 4,5:1) */
