@@ -33,6 +33,8 @@ body.sida{padding:0 0 env(safe-area-inset-bottom)}
 .sb-knappar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .sb-knapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border:1px solid var(--bd);border-radius:.7rem;background:var(--sf);font-weight:700;font-size:.95rem;text-decoration:none}
 .sb-knapp:hover{border-color:var(--ink)}
+.sb-spot{gap:.5rem}
+.sb-spot svg{color:var(--spotify);flex:none}
 .sb-knapp.fylld{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 
 /* Rader */
@@ -95,4 +97,27 @@ body.sida{padding:0 0 env(safe-area-inset-bottom)}
   .sb-meny a:hover{color:#3a2a1c;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6)}
   .sb-meny a[aria-current]{background:#3a2a1c;color:#f1e8d6}
   .sb-stig{margin-top:1.6rem}
+}
+.sb-med{display:block}
+
+/* Mobil, luftigare (Tim 2026-12-24): samma lugna rader som i kalendern, inget som upprepas i raderna under */
+@media(max-width:699px){
+  .sb-stig,.sb-nast,.sb-med,.sida .td.so .tpr{display:none}
+  .sida main{padding-top:1.4rem}
+  .sida .dh{align-items:center}
+  .sida .dh:has(+.rd .tl) .fkv{display:none}
+  .sida .fk{margin-top:.35rem}
+  .sida .fkn{font-size:1rem;font-weight:500}
+  .sb-knappar:has(.fylld) .sb-knapp:last-child:not(:only-child){display:none}
+  .sida .rd{padding:1.3rem 0}
+  .sida .tl .td+.td{border-top:0}
+  .sida .td,.sida .td.bi,.sida .td.fe{padding:.55rem 0}
+  .sida .td.bi{grid-template-columns:2.4rem 3rem minmax(0,1fr) auto}
+  .sb-mini{width:3rem;height:3rem}
+  .sida .tdt b a,.sida .tdt small a{text-decoration:none}
+  .sida .td:not(.fe)>.tdb,.sida .td:not(.so):not(.fe)>.tdb{padding:0 0 0 .3rem;border:0;background:none;color:var(--acx)}
+  .sida .td.so>.tdb{color:#8d97a3;font-weight:500}
+  .sb-man{margin-bottom:1.6rem}
+  .sb-man h2{padding:0;border:0;border-radius:0;background:none;font-size:1.05rem;letter-spacing:0;text-transform:none}
+  .sb-rut a{border-bottom:0}
 }
