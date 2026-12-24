@@ -15,6 +15,7 @@ import asyncio, datetime as dt, hashlib, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import konsert as K  # bara hjälpfunktioner (norm, huvudband); gör inga anrop vid import
+from festivalband import spotapi_ko
 
 UT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(K.DATA, "spotapi.json")
 MAX_MIN = float(os.environ.get("SPOTAPI_MAX_MIN", "25"))
@@ -157,7 +158,9 @@ async def hamta_band(kl, kal, db, ut):
     kommande = sorted({K.akt(c["a"], kal["SID"]) for c in kal["C"] if c["i"] >= K.IDAG.isoformat()})
     t0 = time.time()
     alla, n_nya, n_gamla = att_hamta(kommande, kal, db)
-    sidar = dict(min_del(list(alla.items())))
+    fest = {b: sid for b, sid in spotapi_ko(kal, db).items() if b not in alla}
+    print(f"Festivalband: {len(fest)} lyssnarsiffror förnyas (alla delar tillsammans).")
+    sidar = dict(min_del(list(alla.items()) + list(fest.items())))  # konsertbanden först
     ut["band"], fel_i_rad, fel, klara = {}, 0, 0, 0
     for b, sid in sidar.items():
         if K.norm(b) in OGILTIGA:

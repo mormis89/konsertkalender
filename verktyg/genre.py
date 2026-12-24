@@ -1,5 +1,6 @@
 """Wikidata/Wikipedia-fakta och genre."""
 import datetime as dt
+import html
 import json
 import re
 import subprocess
@@ -178,9 +179,8 @@ def ma_traffar(rader, namn, land_en):
     return (lika[0][1], "ensam") if len(lika) == 1 else (None, None)
 
 
-def ma_genre(namn, land_sv):
-    """Genretext från Metal Archives (söksvar i JSON) för en artist. (text|None, fel). Ett anrop, högst ett per 1,5 s.
-    fel=True vid nätfel/blockering (då sparas inget om artisten)."""
+def ma_rader(namn):
+    """[(namn, genre, land)] från Metal Archives (söksvar i JSON), None vid nätfel/blockering. Högst ett anrop per 1,5 s."""
     vanta = 1.5 - (time.time() - _MA_SENAST[0])
     if vanta > 0:
         time.sleep(vanta)
@@ -190,12 +190,21 @@ def ma_genre(namn, land_sv):
                             capture_output=True, timeout=45)
         d = json.loads(ut.stdout.decode("utf-8"))
     except Exception:  # noqa: BLE001
-        return None, None, True
+        return None
     rader = []
     for r in d.get("aaData", []):
         m = re.search(r">([^<]+)</a>", r[0])
         if m and len(r) >= 3:
-            rader.append((m.group(1).strip(), r[1].strip(), r[2].strip()))
+            rader.append((html.unescape(m.group(1)).strip(), r[1].strip(), r[2].strip()))
+    return rader
+
+
+def ma_genre(namn, land_sv):
+    """Genretext från Metal Archives för en artist: (text|None, hur, fel). fel=True vid nätfel/blockering
+    (då sparas inget om artisten)."""
+    rader = ma_rader(namn)
+    if rader is None:
+        return None, None, True
     text, hur = ma_traffar(rader, namn, MA_LAND.get(land_sv))
     return text, hur, False
 
