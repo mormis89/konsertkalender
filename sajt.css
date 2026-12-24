@@ -66,7 +66,7 @@ h1{font:400 1.9rem/1 "Metal Mania",Georgia,serif;margin:0;letter-spacing:.01em}
   border-radius:.7rem;
   background:var(--soft);
 }
-.srch label svg{position:absolute;left:.8rem;top:50%;translate:0 -50%;width:1.1rem;color:var(--mu)}
+.srch label svg{position:absolute;left:.8rem;top:50%;translate:0 -50%;width:1.1rem;height:1.1rem;color:var(--mu)}
 .fb{
   flex:none;
   display:inline-flex;
@@ -80,7 +80,7 @@ h1{font:400 1.9rem/1 "Metal Mania",Georgia,serif;margin:0;letter-spacing:.01em}
   min-height:2.8rem;
   cursor:pointer;
 }
-.fb svg{width:1.1rem}
+.fb svg{width:1.1rem;height:1.1rem}
 .fb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fb b[hidden]{display:none}
 .fb b{
@@ -189,7 +189,7 @@ h3 span{font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--m
   gap:.25rem;
 }
 .ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
-.pl .ic{width:.95em;color:var(--ac)}
+.pl .ic{width:.95em;height:.95em;color:var(--ac)}
 .r .pl{color:#dadada}
 .r .pl>.ic{display:none}
 .st{font-size:.8rem;font-weight:700;color:var(--ac)}
@@ -456,7 +456,7 @@ nav button.on{color:var(--ac)}
 
 /* Nära mig-knapp och karta */
 .nb{padding:0 .75rem;gap:.35rem;white-space:nowrap}
-.nb svg{width:1.1rem}
+.nb svg{width:1.1rem;height:1.1rem}
 .nb.busy svg{animation:nbp 1s ease-in-out infinite}
 @keyframes nbp{50%{opacity:.3}}
 @media(max-width:420px){
@@ -1452,7 +1452,7 @@ nav button{position:relative}
   padding:0;
 }
 .srch label #qx[hidden]{display:none}
-.srch label #qx svg{position:static;translate:none;width:1.1rem}
+.srch label #qx svg{position:static;translate:none;width:1.1rem;height:1.1rem}
 .srch label #qx:hover{color:var(--ink);background:var(--bd)}
 
 /* startsidor (fokusbild) för Nyheter, Konserter och Festivaler */
@@ -1803,7 +1803,7 @@ nav button{position:relative}
   .srch input{padding-right:7.6rem!important}
   .srch label #qx{right:6.8rem}
   .srch label #fb{position:absolute;right:.3rem;top:50%;translate:0 -50%;min-height:0;padding:.3rem .65rem;border:0;border-left:1px solid #363e48;border-radius:0 .45rem .45rem 0;background:none;color:var(--mu2);font-size:.88rem;gap:.35rem}
-  .srch label #fb svg{position:static;translate:none;width:1.05rem;color:inherit}
+  .srch label #fb svg{position:static;translate:none;width:1.05rem;height:1.05rem;color:inherit}
   .srch label #fb:hover{color:#fff;background:none;transform:none;box-shadow:none}
   .srch label #fb.on{color:var(--ac);background:none;border-color:#363e48}
   .srch nav{margin-left:.6rem}
