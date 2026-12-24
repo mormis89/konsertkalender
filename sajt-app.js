@@ -1297,10 +1297,17 @@
   }
   function omFill(box) {
     box.querySelectorAll(".om[data-om]").forEach((el) => {
+      /* platsen hålls medan texten hämtas, så att resten av panelen inte hoppar */
+      el.classList.add("vant");
+      el.hidden = false;
       wikiIntro(el.dataset.lang, el.dataset.om, el.dataset.must)
         .then((t) => (t && t.length < 200 ? wikiMer(el.dataset.lang, el.dataset.om).then((m) => (m.length > t.length ? m : t)) : t))
         .then((t) => {
-        if (!t) return;
+        el.classList.remove("vant");
+        if (!t) {
+          el.hidden = true;
+          return;
+        }
         el.textContent = (el.dataset.lang === "en" ? "(På engelska) " : "") + kortText(t);
         el.hidden = false;
       });
@@ -1386,7 +1393,7 @@
     const R = (typeof RA != "undefined" && (RA[x.a] || RA[x.a.replace(/\s*\(.*\)\s*$/, "")])) || [];
     if (!R.length) return "";
     return (
-      '<div class="lnk">' +
+      '<div class="lnk" translate="no">' +
       R.map((b) => {
         const c = INC[b.toLowerCase()];
         return c
@@ -1462,11 +1469,13 @@
           e([y.v, K.WDL[d.getDay()], km, fast(pr), so ? "" : st].filter(Boolean).join(" · ")) +
           '</small></span><a class="tdb" href="' +
           K.safe(y.u) +
-          '" target="_blank" rel="noopener">' +
+          '" target="_blank" rel="noopener" aria-label="' +
+          (so ? "Slutsålt" : "Biljetter") + ", " + e(y.c) + " " + +y.i.slice(8) + " " + K.MOL[d.getMonth()] +
+          '">' +
           (so ? "Slutsålt" : "Biljetter") +
           '</a><button type="button" class="tdk" data-kal="' +
           slug(y) +
-          '" title="Lägg i kalender" aria-label="Lägg i kalender">' +
+          '" title="Lägg i kalender" aria-label="Lägg i kalender, ' + e(y.c) + " " + +y.i.slice(8) + " " + K.MOL[d.getMonth()] + '">' +
           IC.cal +
           "</button></div>"
         );
@@ -1575,7 +1584,7 @@
     );
   }
   function rad(rubrik, inne) {
-    return inne ? '<div class="rd"><div class="rdt">' + rubrik + '</div><div class="rdi">' + inne + "</div></div>" : "";
+    return inne ? '<div class="rd"><h3 class="rdt">' + rubrik + '</h3><div class="rdi">' + inne + "</div></div>" : "";
   }
   function row(x, k) {
     const f = !!x.n,
@@ -1615,7 +1624,7 @@
         "@KNAPPAR@" +
         rad("Om festivalen", fdesc(x) + omRad(x.n, true) + wpRow(x.n, true)) +
         rad("Största namnen", topRad(x)) +
-        (x.b.length ? rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") : "");
+        (x.b.length ? rad("Bokade band", '<div class="sg" translate="no" id="sg' + k + '">' + bands(x, k, false) + "</div>") : "");
     } else {
       const t = pick(TT, x.a) || [],
         ls = K.listeners(x),
@@ -1636,8 +1645,8 @@
             : stor(K.WDL[d.getDay()]) + " " + dag(d) + " " + d.getFullYear(),
           T
             ? "Turné med " + T.length + " datum i " + [...new Set(T.map((y) => y.co))].map(e).join(", ").replace(/, ([^,]*)$/, " och $1")
-            : e(x.v + ", " + x.c + ", " + x.co),
-          x.s && !T ? "Med " + supLinks(x.s) : "",
+            : '<span translate="no">' + e(x.v + ", " + x.c + ", " + x.co) + "</span>",
+          x.s && !T ? 'Med <span translate="no">' + supLinks(x.s) + "</span>" : "",
         ) +
         "@KNAPPAR@" +
         tourList(T, x.a) +
@@ -1655,7 +1664,7 @@
         rad(
           "Mest spelade låtar",
           t.length
-            ? '<div class="lnk">' +
+            ? '<div class="lnk" translate="no">' +
                 t
                   .slice(0, 3)
                   .map(
@@ -1706,6 +1715,8 @@
         ? ""
         : '<button class="fv' +
           (K.fav(x.a) ? " on" : "") +
+          '" aria-pressed="' +
+          !!K.fav(x.a) +
           '" data-a="' +
           e(x.a) +
           '">' +
@@ -2174,7 +2185,7 @@
       (img
         ? '<img class="dimg" src="' + e(img) + '" alt="" width="132" height="132" decoding="async">'
         : '<div class="dimg ph0" data-i="' + e(K.ini(nm)) + '" style="--h:' + K.hue(nm) + '">' + e(K.ini(nm)) + "</div>") +
-      '<div><div class="ttl"><h2>' +
+      '<div><div class="ttl"><h2 translate="no">' +
       e(nm) +
       (bg ? ' <span class="bgs">' + bg + "</span>" : "") +
       "</h2>" +
@@ -2221,6 +2232,7 @@
       const on = K.togFav(b.dataset.a);
       favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
+      b.setAttribute("aria-pressed", String(!!on));
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
     else if (b.dataset.s != null) shareX(x, b);
@@ -3205,6 +3217,7 @@
       const on = K.togFav(b.dataset.a);
       favStars(b.dataset.a, on);
       b.className = "fv" + (on ? " on" : "");
+      b.setAttribute("aria-pressed", String(!!on));
       b.innerHTML = STAR + " Favorit";
     } else if (b.dataset.kal != null) calX(b.dataset.kal, b);
     else if (b.dataset.s != null) shareX(cur[+b.dataset.s], b);

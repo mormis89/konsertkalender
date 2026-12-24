@@ -10,6 +10,12 @@ GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/
 ## Designstudio
 - Gemensamt designminne: [design/DESIGN.md](design/DESIGN.md) och [design/FEEDBACK.md](design/FEEDBACK.md). Designvarianter i design/varianter.js. Designförslag visas som små bilder direkt i tråden; /design/ används när Tim vill klicka och prova. Artifacts används inte för designförslag. Förhandsvisning via /design/ efter Pages-publicering; produktionen ändras först efter Tims godkännande. Kör node tests/designstudio.js vid designändringar.
 
+- Lärdomar från detaljpanelen (2026-12-24, gäller nya ytor i sajten):
+  - Mobil: tryckytor minst 44 px höga, köpknappen 48 px.
+  - Innehåll som hämtas i efterhand får sin plats från början, så att sidan inte hoppar.
+  - Tona ned med en egen grå färg, inte med `opacity`. Text ska ha kontrast minst 4,5:1.
+  - Skärmläsare: riktiga rubriker (`h3`), `aria-label` på likadana knappar ("Biljetter, Kiruna 29 jan"), `aria-pressed` på av/på-knappar, `translate="no"` på band- och arenanamn.
+
 ## Datakvalitet (PR #230)
 - `verktyg/kvalitet.py`: nätverksfri identifiering av kända biljettleverantörers event-ID, ortsvarianter för samma fysiska arena och exakta källverifierade rättningar i `kvalitetsfixar.json`. Separata datum, orter, artister och olika ID:n slås inte ihop av byggkontrollen. Inga nya nätanrop eller ändrat körschema.
 - Vid osäkra träffar, kör `python3 verktyg/kvalitet.py --prov` för en skrivskyddad kontroll av utfallet och kvarvarande namn/kartproblem. Utan `--prov` granskas data i befintligt skick. Utöka endast rättningsregistret med källbelägg. Tyngre nätverksvalidering hör hemma i separat körning; ingen destruktiv automatisk gissning.
