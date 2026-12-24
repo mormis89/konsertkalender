@@ -23,4 +23,11 @@ K.S.ge=["Death metal"]; assert.equal(K.list().length,3);
 K.S.ge=["Teknisk death metal"]; assert.equal(K.list().length,2);
 K.S.ge=["Funeral doom"]; assert.equal(K.list().length,1); assert(K.genres().includes("Funeral doom"));
 K.S.mode="f"; assert.equal(K.list().length,1); assert(K.genresOf(F[0]).includes("Death metal"));
+// Stor festival: ett enstaka band räcker inte för genren, men var tjugonde gör det. Liten festival räknar varje band.
+for (let i = 0; i < 27; i++) GN["T" + i] = "Thrash metal";
+for (let i = 0; i < 3; i++) GN["P" + i] = "Power metal";
+const stor = {n: "Stor", i: "2027-07-02", b: Object.keys(GN).filter((n) => /^[TP]\d/.test(n)).concat("E")};
+assert(K.genresOf(stor).includes("Thrash metal"));
+assert(!K.genresOf(stor).includes("Djent"));
+assert(K.genresOf({n: "Liten", i: "2027-07-02", b: ["T1", "E"]}).includes("Djent"));
 console.log("OK: genrepopularitet, alias, hierarki, sökning och filtrering");

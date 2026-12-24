@@ -10,6 +10,7 @@ from kallor import festival_match, liknar, spelning_biljett, tickster_kod, ticks
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
 from genre import genre_och_reserv, wikipedia_fakta
+from festivalband import daglig as daglig_festivalband
 
 
 IDOVERRIDES = os.path.join(MAPP, "id_overrides.json")
@@ -182,6 +183,7 @@ def cmd_berika(_args):
         lambda: mat_steg("Festivalspellistor", festival_spellistor, kal),
         fakta,
     ])
+    mat_steg("Festivalband", daglig_festivalband, kal, db)  # sist: konsertbanden går före i MusicBrainz och Wikidata
     skriv(KAL, kal)
     skriv(BAND, db)
     print(f"Berikade {len(klara)} band" + (" (SpotAPI)" if not spotapi().get("tom") else " (SpotAPI saknades, reservkällor)")

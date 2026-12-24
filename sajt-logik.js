@@ -306,11 +306,17 @@ var K = (function () {
     return [x.a].concat(Array.isArray(x.s) ? x.s : String(x.s || "").split(/,\s*/).filter(Boolean));
   }
   function genres(x) {
-    var s = new Set();
+    var antal = new Map(), kanda = 0;
     artistNames(x).forEach(function (b) {
-      genOf(b).forEach(function (g) { s.add(g); });
+      var l = genOf(b);
+      if (l.length) kanda++;
+      new Set(l).forEach(function (g) { antal.set(g, (antal.get(g) || 0) + 1); });
     });
-    return s.size ? Array.from(s) : ["Okänd genre"];
+    // En stor festival har något enstaka band i nästan varje genre. Då räknas genren först när den märks i
+    // line-upen: minst vart tjugonde band med känd genre (minst två). Små festivaler (under 20 sådana band) räknar varje band.
+    var minst = x.n && kanda >= 20 ? Math.ceil(kanda / 20) : 1;
+    var ut = Array.from(antal.keys()).filter(function (g) { return antal.get(g) >= minst; });
+    return ut.length ? ut : ["Okänd genre"];
   }
   /* Sökningen bortser från prickar, punkter och bindestreck (motley = Mötley, kb = K.B.) */
   function fold(s) {

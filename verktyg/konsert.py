@@ -18,6 +18,7 @@ Kommandon (kör från valfri mapp):
   python3 konsert.py festivalbilder  Bild till festivaler där inget band har någon (Spotify, annars Deezer)
   python3 konsert.py arenor          Koordinater per arena (OpenStreetMap) så att kartan visar rätt plats
   python3 konsert.py land-lyssnare   Land (Wikidata/MusicBrainz) och månadslyssnare (Music Metrics Vault)
+  python3 konsert.py festivalband [N]  Genre och Spotify-lyssnare för festivalbanden, i omgångar (kan återupptas)
   python3 konsert.py fokusbild       Högupplösta Deezer-bilder (1000 px) för toppbanden i fokusbilden
   python3 konsert.py bygg             Skriver data.js från kalender.json och kontrollerar den
   python3 konsert.py allt             hamta + status + rapport
@@ -32,6 +33,7 @@ from berika import cmd_berika, cmd_festivalbilder, cmd_festivaler, cmd_spellisto
 from bygg import cmd_allt, cmd_bygg
 from auto import cmd_auto, cmd_testmejl
 from fokusbild import cmd_fokusbild
+from festivalband import cmd_festivalband
 # Bakåtkompatibilitet: spotapi_hamta.py använder konsert som K.<namn>
 from grund import *  # noqa: F401,F403
 from kallor import *  # noqa: F401,F403
@@ -43,7 +45,7 @@ from bygg import *  # noqa: F401,F403
 from auto import *  # noqa: F401,F403
 
 KOMMANDON = {"auto": cmd_auto, "hamta": cmd_hamta, "rapport": cmd_rapport, "lyssnare": cmd_lyssnare,
-             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "arenor": cmd_arenor, "festivalbilder": cmd_festivalbilder, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "spellistor": cmd_spellistor, "status": cmd_status, "fokusbild": cmd_fokusbild, "bygg": cmd_bygg, "allt": cmd_allt,
+             "lagg-till": cmd_lagg_till, "hoppa": cmd_hoppa, "berika": cmd_berika, "arenor": cmd_arenor, "festivalbilder": cmd_festivalbilder, "land-lyssnare": cmd_land_lyssnare, "festivaler": cmd_festivaler, "spellistor": cmd_spellistor, "status": cmd_status, "fokusbild": cmd_fokusbild, "festivalband": cmd_festivalband, "bygg": cmd_bygg, "allt": cmd_allt,
              "testmejl": cmd_testmejl}
 
 if __name__ == "__main__":
