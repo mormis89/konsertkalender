@@ -2546,9 +2546,10 @@ label.kfl{margin-top:1rem}
   .r.open .nm>span:first-child{white-space:normal}
   .x{margin:0 0 1rem;padding:.2rem var(--gx) 1.4rem;border:0;border-radius:0}
   .x .fk{margin-top:.3rem}
-  .btns .prs .av.no,.x:has(.lnk .spa) .akt .spl{display:none}
-  .btns .akt{display:flex;flex-wrap:wrap;gap:0 1.4rem}
-  .btns .akt>*{flex-direction:row;gap:.45rem;min-height:44px;padding:0;font-size:.9rem}
+  .btns .prs .av.no,.akt .kll{display:none}
+  .akt [data-kal]>span{text-transform:capitalize}
+  .btns .akt{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+  .btns .akt>*{flex-direction:row;gap:.35rem;min-height:44px;padding:0;font-size:.86rem}
   .btns .akt svg{width:1.2rem;height:1.2rem}
   .btns{padding-bottom:.8rem}
   .btns .tkp{font-size:1.15rem}

@@ -141,6 +141,13 @@ const festSlug = new Map([...FEST.values()].map((q) => [q.f, q.slug]));
 /* ---------- Delar ---------- */
 const LOGGA =
   '<svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M14 10v44M32 10v44M50 10v44" stroke="#5a606c" stroke-width="3"/><rect x="8" y="34" width="12" height="7" rx="2" fill="#3a2a1c"/><rect x="26" y="26" width="12" height="7" rx="2" fill="#3a2a1c"/><rect x="44" y="9" width="12" height="7" rx="2" fill="#e0652f"/></svg>';
+const SPOT =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14C9.6 9.9 15 10.56 18.72 12.84c.36.18.54.78.24 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>';
+/* Bandets sida hos Spotify (öppnas i appen på telefonen); saknas id blir det en sökning på bandet */
+const spotKnapp = (n) => {
+  const id = sokUpp(SID, n);
+  return '<a class="sb-knapp sb-spot" href="' + e(id ? "https://open.spotify.com/artist/" + id : K.sp(n)) + '" target="_blank" rel="noopener" aria-label="' + e("Öppna " + n + " i Spotify") + '">' + SPOT + "Spotify</a>";
+};
 const absBild = (u) => (!u ? BAS + "/delningsbild.png" : /^https:/.test(u) ? u : BAS + "/" + u);
 const jsonLd = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>";
 
@@ -288,7 +295,7 @@ for (const b of BAND.values()) {
           ([sla(GN, b), sla(LB, b)].filter(Boolean).length ? '<div class="fkg">' + [sla(GN, b), sla(LB, b)].filter(Boolean).map(e).join(" · ") + "</div>" : "") +
           '<div class="fkn">' + (alla.length > 1 ? antal(alla.length, "konsert", "konserter") + ", " + span(alla) : stor(K.WDL[K.dt(nasta.i).getDay()]) + " " + datumLang(nasta.i)) + "</div>" +
           '<div class="fkv">' + e(alla.length > 1 ? kortLista(stader, 5, "städer till") : nasta.v + ", " + nasta.c + ", " + nasta.co) + "</div>",
-        '<a class="sb-knapp" href="../../#' + slugApp(b.C[0]) + '">Öppna i kalendern</a>') +
+        '<a class="sb-knapp" href="../../#' + slugApp(b.C[0]) + '">Öppna i kalendern</a>' + spotKnapp(n)) +
       rad(b.F.length ? "Konserter och festivaler" : "Konserter", '<div class="tl">' + rader.map((r) => r[1]).join("") + "</div>") +
       rad("Om bandet", om) +
       rad("Mest spelade låtar", latar.length ? '<div class="lnk" translate="no">' + latar.map((t) => '<a href="' + e(K.song(n, t)) + '" target="_blank" rel="noopener">' + e(t) + "</a>").join("") + "</div>" : "") +

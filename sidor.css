@@ -33,6 +33,8 @@ body.sida{padding:0 0 env(safe-area-inset-bottom)}
 .sb-knappar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .sb-knapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border:1px solid var(--bd);border-radius:.7rem;background:var(--sf);font-weight:700;font-size:.95rem;text-decoration:none}
 .sb-knapp:hover{border-color:var(--ink)}
+.sb-spot{gap:.5rem}
+.sb-spot svg{color:var(--spotify);flex:none}
 .sb-knapp.fylld{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 
 /* Rader */

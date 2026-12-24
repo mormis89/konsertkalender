@@ -1765,7 +1765,7 @@
       '">' +
       IC.share +
       "Dela</button>" +
-      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + "Lägg i kalender</button>") +
+      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + '<span><span class="kll">Lägg i </span>kalender</span></button>') +
       (f
         ? ""
         : '<button class="fv' +
