@@ -13,6 +13,9 @@ def las(n):
 
 
 h = las("index.html")
+# De egna sidorna följer inte med i en-fils-versionen: länka till den riktiga sajten
+for typ in ("band", "stad", "festival"):
+    h = h.replace(f'href="{typ}/"', f'href="https://mormis89.github.io/konsertkalender/{typ}/"')
 h = h.replace('<link rel="stylesheet" href="sajt.css">', "<style>\n" + las("sajt.css") + "</style>")
 for n in ("data.js", "sajt-logik.js", "sajt-app.js"):
     tag = f'<script src="{n}"></script>'

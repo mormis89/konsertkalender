@@ -31,7 +31,9 @@ TESTER = {
     "syntax-logik": ("node", "--check", "sajt-logik.js"),
     "snabbtest": (PYTHON, "tests/test_snabbtest.py"),
     "actionlint": ("actionlint",),
+    "sidor": ("node", "tests/test_sidor.js"),
     "roktest": ("node", "tests/smoke.js"),
+    "bakat": ("node", "tests/bakat.js"),
 }
 PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild"}
 
@@ -45,10 +47,12 @@ def valj(filer):
             valda.add("ruff")
         if fil.startswith(".github/workflows/"):
             valda.add("actionlint")
+        elif fil in {"verktyg/sidor.js", "sidor.css"}:
+            valda.update({"sidor", "bakat"})
         elif fil in {"index.html", "sajt.css", "data.js", "delningssidor.js"} or fil.startswith("bilder/"):
             valda.add("roktest")
         elif fil in {"sajt-app.js", "sajt-logik.js"}:
-            valda.update({"syntax-app", "syntax-logik", "genre-filter", "genretax", "roktest"})
+            valda.update({"syntax-app", "syntax-logik", "genre-filter", "genretax", "sidor", "roktest", "bakat"})
         elif fil in {"verktyg/genre.py", "verktyg/genretax.py", "verktyg/genre_filter.py"}:
             valda.update({"genre", "genretax", "genre-filter", "urval"})
         elif fil in {"verktyg/kallor.py", "verktyg/regler.json"}:
