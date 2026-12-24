@@ -1236,11 +1236,12 @@
         );
       });
   }
-  function wpRow(n, f, gn, lb) {
+  function wpRow(n, f, gn, lb, ls) {
     const w = (typeof WP != "undefined" && pick(WP, n)) || {},
       m = [];
     if (w.y) m.push((f ? "Sedan " : "Bildat ") + w.y);
     if (w.o) m.push(e(w.o));
+    if (ls) m.push(ls);
     if (w.w && /^https:\/\/(sv|en)\.wikipedia\.org\//.test(w.w))
       m.push('<a href="' + K.safe(w.w) + '" target="_blank" rel="noopener">Wikipedia</a>');
     return (
@@ -1392,10 +1393,10 @@
           ? '<a href="#' +
               slug(c) +
               '" class="f" title="Har kommande spelning, visa den">' +
-              e(b) +
-              '<span class="on">' +
               IC.cal +
-              "Har kommande spelning</span></a>"
+              "<span>" +
+              e(b) +
+              ' <span class="on">har kommande spelning</span></span></a>'
           : '<a href="' +
               K.sp(b) +
               '" target="_blank" rel="noopener" class="spa" title="Öppna ' +
@@ -1458,7 +1459,7 @@
           e(y.c) +
           (K.isNew(y) ? ' <span class="ny">Ny</span>' : "") +
           "</b><small>" +
-          e([y.v, K.WDL[d.getDay()], km, pr, st].filter(Boolean).join(" · ")) +
+          e([y.v, K.WDL[d.getDay()], km, fast(pr), so ? "" : st].filter(Boolean).join(" · ")) +
           '</small></span><a class="tdb" href="' +
           K.safe(y.u) +
           '" target="_blank" rel="noopener">' +
@@ -1554,13 +1555,15 @@
     const q = x && x.n ? tkParse(x, pr) : { price: pr, types: "" };
     return (
       '<div class="prs"><b class="tkp' + (q.price ? (q.price.length > 24 ? " l" : "") : " no") + '">' +
-      e(q.price || "Pris saknas") +
+      e(fast(q.price) || "Pris saknas") +
       "</b>" +
       (q.types ? '<small class="av">Biljettyper: ' + e(q.types) + "</small>" : "") +
       '<small class="av' + (st ? "" : " no") + '">' + e(st || NOAV) + "</small></div>"
     );
   }
   /* Detaljpanelens delar: fakta (genre, när, var, förband) och rader med rubrik. Tomma rader visas inte. */
+  /* belopp bryts inte mitt i: "3 998 kr" */
+  const fast = (t) => String(t || "").replace(/(\d) (?=\d{3}\b|kr\b|SEK|NOK|DKK|EUR|PLN|€|£)/g, "$1\u00a0");
   const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   function fakta(genre, nar, var_, med) {
     return (
@@ -1610,12 +1613,15 @@
       info =
         fakta("", e(x.d), e(x.pl + ", " + x.co), x.b.length ? x.b.length + " bokade band" : "Line-up ej släppt än") +
         "@KNAPPAR@" +
+        '<div class="sd">' +
         rad("Om festivalen", fdesc(x) + omRad(x.n, true) + wpRow(x.n, true)) +
         rad("Största namnen", topRad(x)) +
-        (x.b.length ? rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") : "");
+        "</div>" +
+        (x.b.length ? '<div class="hv">' + rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") + "</div>" : "");
     } else {
       const t = pick(TT, x.a) || [],
         ls = K.listeners(x),
+        tl = tourList(T, x.a),
         slut = T && K.dt(T[T.length - 1].i),
         dag = (q) => q.getDate() + " " + K.MOL[q.getMonth()];
       pris = T ? "" : tkRow(st, pr);
@@ -1637,14 +1643,18 @@
           x.s && !T ? "Med " + supLinks(x.s) : "",
         ) +
         "@KNAPPAR@" +
-        tourList(T, x.a) +
+        (tl ? '<div class="hv">' + tl + "</div>" : "") +
+        '<div class="sd">' +
         rad(
           "Om bandet",
           omRad(x.a) +
-            wpRow(x.a, false, pick(GN, x.a), K.land(x)) +
-            (ls
-              ? '<p class="mu">' + e(ls) + (K.fans(x) && !LS[x.a] ? ". Reservsiffra, Spotifys egen siffra saknas" : "") + "</p>"
-              : ""),
+            wpRow(
+              x.a,
+              false,
+              pick(GN, x.a),
+              K.land(x),
+              ls ? e(ls.replace(/^Cirka /, "")) + (K.fans(x) && !LS[x.a] ? " (reservsiffra, Spotifys egen siffra saknas)" : "") : "",
+            ),
         ) +
         rad(
           "Mest spelade låtar",
@@ -1667,7 +1677,8 @@
                 "</div>"
             : "",
         ) +
-        rad("Liknande artister", similar(x));
+        rad("Liknande artister", similar(x)) +
+        "</div>";
     }
     const knappar =
       '<div class="btns' + (T ? " t" : "") + '">' +
@@ -2162,7 +2173,7 @@
       img = K.pic(x);
     const bg =
       (K.isNew(x) ? '<span class="bg2 n">NY</span>' : "") +
-      (K.soldOut(x) ? '<span class="bg2 s">Slutsålt</span>' : "");
+      ((x._t ? x._t.every((y) => K.soldOut(y)) : K.soldOut(x)) ? '<span class="bg2 s">Slutsålt</span>' : "");
     return (
       '<div class="dh">' +
       (img
@@ -2170,8 +2181,8 @@
         : '<div class="dimg ph0" data-i="' + e(K.ini(nm)) + '" style="--h:' + K.hue(nm) + '">' + e(K.ini(nm)) + "</div>") +
       '<div><div class="ttl"><h2>' +
       e(nm) +
+      (bg ? ' <span class="bgs">' + bg + "</span>" : "") +
       "</h2>" +
-      (bg ? '<span class="bgs">' + bg + "</span>" : "") +
       '</div>' +
       "</div></div>"
     );
@@ -2195,6 +2206,8 @@
     const hb = $("dt").querySelector(".db .fk"),
       hd = $("dt").querySelector(".dh > div:last-child");
     if (hb && hd) hd.appendChild(hb);
+    const tb = $("dt").querySelector(".db .btns.t");
+    if (tb && hd) hd.appendChild(tb);
     $("dt").scrollTop = 0;
     omFill($("dt"));
     anim($("dt"));
