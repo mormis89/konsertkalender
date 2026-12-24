@@ -531,8 +531,6 @@ nav button.on{color:var(--ac)}
   box-shadow:0 3px 10px rgba(0,0,0,.35);
   transition:transform .15s;
 }
-.mk.f{background:#6a3fb5}
-.mk.fv{box-shadow:0 0 0 3px #ffcf40,0 3px 10px rgba(0,0,0,.35)}
 .leaflet-marker-icon:hover .mk{transform:scale(1.12)}
 .me{
   width:100%;
@@ -560,7 +558,6 @@ nav button.on{color:var(--ac)}
   top:.25rem;
   right:.25rem;
 }
-.mk.cl{outline:3px solid color-mix(in srgb,var(--red) 30%,transparent);outline-offset:2px}
 .kp-h{padding:.75rem 2.2rem .5rem .9rem;border-bottom:1px solid var(--bd)}
 .kp-h b{display:block;font:800 1.05rem "Bricolage Grotesque",system-ui,sans-serif}
 .kp-h span{font-size:.78rem;color:var(--mu)}
@@ -901,22 +898,10 @@ a.spa svg{width:.95em;height:.95em;flex:none;color:var(--spotify);margin:0 .35re
   border:1.5px solid #fff;
   box-shadow:0 0 0 1px rgba(0,0,0,.2);
 }
-.kl .pc{background:var(--red)}
-.kl .pf{background:#6a3fb5}
 .kl .pv{background:var(--red);box-shadow:0 0 0 2px #ffcf40}
-.kl .ps{background:var(--red);box-shadow:0 0 0 2px #2e9e57}
-.kl .kn{color:var(--mu);font-weight:500}
-.mk.sn:not(.fv){box-shadow:0 0 0 3px #2e9e57,0 3px 10px rgba(0,0,0,.35)}
 .mk{transition:transform .15s,box-shadow .15s}
 #map .leaflet-popup-content-wrapper{border:1px solid var(--bd);overflow:hidden}
 #map .leaflet-marker-icon:hover .mk{transform:scale(1.15)}
-.mk.cl::after{
-  content:"";
-  position:absolute;
-  inset:-6px;
-  border-radius:50%;
-  border:2px solid color-mix(in srgb,var(--red) 35%,transparent);
-}
 .mk{position:relative}
 
 /* ===== Design 10: mellanläge (mörk toppbalk, ljus blågrå yta, turkos accent) ===== */
@@ -997,9 +982,7 @@ h3 span{font:500 .72rem "Bricolage Grotesque",system-ui,sans-serif}
 .fb.on:hover,.op.on:hover{background:var(--ac)}
 .srch .fb.on:hover{background:none}
 .mk{background:var(--ac);color:var(--onac)}
-.mk.f{background:#6a3fb5;color:#fff}
-.kl .pc{background:var(--ac)}
-.kl .pv,.kl .ps{background:var(--ac)}
+.kl .pv{background:var(--ac)}
 nav{background:var(--sf);border-top-color:var(--bd)}
 nav button.on{color:var(--ac)}
 .tp{background:var(--sf)}
@@ -2075,8 +2058,6 @@ h1 b{display:inline}
 .mk:not(.cl){border-radius:50% 50% 50% 0;transform:rotate(-45deg);border-width:2.5px}
 .mk:not(.cl)>span{transform:rotate(45deg);display:block}
 #map .leaflet-marker-icon:hover .mk:not(.cl){transform:rotate(-45deg) scale(1.12)}
-.mk.f:not(.cl){background:#7a4fd0}
-.mk.fv:not(.cl){background:#f4b81a;color:#2a2000}
 .mk.cl{border-radius:50%;font-size:.9rem}
 
 /* Fokusbild: rubrikstorlek, kortrubriker */
@@ -2663,3 +2644,45 @@ label.kfl{margin-top:1rem}
   #dt .ld-dt,#dt .ld-cc small.ld-bd{display:none}
   #dt .ld-dd{display:inline}
 }
+
+/* Kartan (Tim 2026-12-25): bara antal utzoomad, bild och bandnamn inzoomad. Orange för både konserter och festivaler, gul kant för favorit */
+.mk.cl{border:0;font-size:1.05rem;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 30%,transparent),0 3px 10px rgba(0,0,0,.35)}
+.mk.fv{border-color:var(--stjarna)}
+.mk.cl.fv{box-shadow:0 0 0 3px var(--stjarna),0 3px 10px rgba(0,0,0,.35)}
+.bn1{position:relative;width:100%;height:100%;transition:transform .15s}
+.bn1 i{
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  border:3px solid var(--ac);
+  border-radius:50%;
+  background:#2c323a center 25%/cover;
+  color:var(--acx);
+  font:500 1.3rem/1 Teko,"Bricolage Grotesque",sans-serif;
+  box-shadow:0 3px 12px rgba(0,0,0,.6);
+}
+.bn1::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:var(--ac);transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0}
+.bn1.fv i{border-color:var(--stjarna)}
+.bn1.fv::after{background:var(--stjarna)}
+.bn1 b,.bn1 span{position:absolute;z-index:2;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.bn1 b{right:-6px;top:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:#1a1d22;font-size:13px;font-weight:700;line-height:22px;text-align:center}
+.bn1 span{
+  left:50%;
+  top:calc(100% + 9px);
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  transform:translateX(-50%);
+  padding:.05rem .4rem;
+  border-radius:.35rem;
+  background:rgba(18,20,26,.9);
+  color:#fff;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.5;
+}
+#map .leaflet-marker-icon:hover .bn1{transform:scale(1.08)}
