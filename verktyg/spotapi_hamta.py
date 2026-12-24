@@ -292,12 +292,15 @@ MAX_SPELLISTOR = int(os.environ.get("SPOTAPI_MAX_SPELLISTOR", "16"))  # festival
 def att_soka_spellistor(kal):
     """Festivaler vars spellista behöver sökas om. konsert.py använder ändå inte ett resultat för en festival
     vars lista kollades för färre än SPELLISTA_MAX_ALDER dagar sedan, så de hoppas över här (sökningen är den
-    långsammaste delen av jobbet). Festivaler utan lista först, sedan de som kollades längst sedan; högst
-    MAX_SPELLISTOR per körning så att arbetet sprids ut. Samma lista i alla parallella jobb."""
+    långsammaste delen av jobbet). Högst MAX_SPELLISTOR per körning. Är de fler turas de om dag för dag: en sökning
+    utan träff sparas inte, så annars skulle samma festivaler ta platserna varje dag. Samma lista i alla jobb."""
     grans = (K.IDAG - dt.timedelta(days=K.SPELLISTA_MAX_ALDER)).isoformat()
     sp = kal.get("SP") or {}
     stale = [f for f in kal["F"] if (sp.get(f["n"]) or {}).get("kollad", "") <= grans]
     stale.sort(key=lambda f: ((sp.get(f["n"]) or {}).get("kollad", ""), f["n"]))
+    if len(stale) > MAX_SPELLISTOR:
+        start = K.IDAG.toordinal() * MAX_SPELLISTOR % len(stale)
+        stale = stale[start:] + stale[:start]
     print(f"Spellistor: {len(stale)} av {len(kal['F'])} festivaler behöver sökas, högst {MAX_SPELLISTOR} tas nu.")
     return stale[:MAX_SPELLISTOR]
 

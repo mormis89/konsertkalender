@@ -49,6 +49,20 @@ def samma_band(a, b):
         r"(featuring|feat|ft|with|med|plus|support|special|live|tour|\d{4})", lang[len(kort):]) is not None
 
 
+def dela_gaster(e, kanda):
+    """"SLASH featuring Myles Kennedy and The Conspirators" blir Slash med gästerna som support, så att bandet inte
+    får en egen dubblett i kalendern. Bara när huvudakten är känd: den står själv i källans bandlista eller i kanda."""
+    delar = re.split(r"\s+(?:featuring|feat\.?|ft\.?)\s+", e["band"][0], maxsplit=1, flags=re.I)
+    if len(delar) < 2:
+        return e
+    hb, gaster = delar
+    egen = next((b for b in e["band"][1:] if norm(b) == norm(hb)), None)
+    if not norm(hb) or not egen and norm(hb) not in kanda:
+        return e
+    ovriga = [b for b in e["band"][1:] if norm(b) != norm(hb) and norm(b) not in norm(gaster)]
+    return {**e, "band": [egen or hb, gaster] + ovriga}
+
+
 KALLRANG = {"livenation.se": 0, "livenation.dk": 0, "livenation.no": 0, "livenation.fi": 0, "livenation.de": 0,
             "livenation.nl": 0, "livenation.be": 0, "livenation.pl": 0, "livenation.co.uk": 0, "livenation.fr": 0,
             "livenation.es": 0, "livenation.it": 0, "livenation.at": 0, "livenation.cz": 0, "vega.dk": 1, "kafedeluxe.se": 2, "allthingslive.se": 2,
@@ -219,6 +233,7 @@ def cmd_rapport(args):
     for e in sla_ihop(x for x in k["evenemang"]
                       if x["land"] in regler["lander"] and fran <= x["datum"] <= till):
         sammanslagna += len(e["kallor"]) - 1
+        e = dela_gaster(e, i_kalendern_band)
         nk = (nyckel(e["band"][0], e["datum"]), norm(stad(e["stad"])), norm(e.get("arena")),
               event_id(e.get("biljett") or e.get("lank")))
         if nk not in grupper or KALLRANG.get(e["kalla"], 9) < KALLRANG.get(grupper[nk]["kalla"], 9):
@@ -395,9 +410,10 @@ def kanon(kal, namn):
 
 
 def cmd_lagg_till(args):
+    """Lägger in kandidaterna. Ger id för dem som visade sig redan finnas: biljettlänken från spelning.se läses först
+    här, och samma biljett kan ligga i kalendern med en annan stavning av lokalen."""
     kal, kand, db = las(KAL), {c["id"]: c for c in las(KAND, [])}, band_db()
-    regler = las(REGLER)
-    lagda, saknas = [], []
+    lagda, saknas, redan = [], [], []
     for kid in args:
         c = kand.get(kid)
         if not c:
@@ -406,6 +422,10 @@ def cmd_lagg_till(args):
         hb = kanon(kal, c["band"][0])
         if not c.get("biljett") and c["kalla"] == "spelning.se":
             c["biljett"] = spelning_biljett(c["lank"])
+        if any(x["i"] == c["datum"] and samma_event(x.get("u"), c.get("biljett")) and samma_band(x["a"], hb)
+               for x in kal["C"]):
+            redan.append(kid)
+            continue
         post = {"ad": IDAG.isoformat(), "a": hb, "co": c["land"], "c": c["stad"], "v": c["arena"],
                 "d": svdatum(c["datum"]), "i": c["datum"], "u": c.get("biljett") or c["lank"]}
         if len(c["band"]) > 1:
@@ -434,9 +454,11 @@ def cmd_lagg_till(args):
     kal["C"].sort(key=lambda x: x["i"])
     skriv(KAL, kal)
     print("Inlagda:\n  " + "\n  ".join(lagda))
+    if redan:
+        print("Fanns redan med samma biljettlänk: " + ", ".join(f"{kand[k]['band'][0]} {kand[k]['datum']}" for k in redan))
     if saknas:
         print("Topplåtar (TT) eller bild (IB) saknas för: " + ", ".join(sorted(set(saknas))))
-    _ = regler
+    return redan
 
 
 SAMMANSTALLNING = ("songkick.com", "hurbra.se", "eventworld.com", "concerts50", "mynewsdesk", "allthingslive")
