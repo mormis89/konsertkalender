@@ -330,10 +330,14 @@
     "Övervåld",
     "Gonadectomy",
     "SACRELIGIOUS",
-    "Decorticate"
+    "Decorticate",
+    "Gangrenated"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-22"
+   "ad": "2026-12-22",
+   "bad": {
+    "Gangrenated": "2026-12-24"
+   }
   },
   {
    "n": "JÄRFÄLLA MANGELFEST @Klubb Fredagsmangel",
@@ -1699,14 +1703,16 @@
     "Johan Tell",
     "Bat 50 Celebrating Meat Loaf",
     "Neverland Express",
-    "Andrew Polec"
+    "Andrew Polec",
+    "Syd Ekman Band"
    ],
    "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa).",
    "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne.",
    "bad": {
     "Bat 50 Celebrating Meat Loaf": "2026-12-18",
     "Neverland Express": "2026-12-22",
-    "Andrew Polec": "2026-12-22"
+    "Andrew Polec": "2026-12-22",
+    "Syd Ekman Band": "2026-12-24"
    }
   },
   {
@@ -1996,13 +2002,15 @@
     "Whispers",
     "Yob",
     "John 5 And The Creatures Featuring Wednesday 13",
-    "Sinister 90"
+    "Sinister 90",
+    "Gorguts"
    ],
    "nt": "34 nya band släpptes 11 december. Sisters of Mercy ställde in en tidigare upplaga, kolla om det gäller 2027.",
    "ds": "Festival för extrem metal inne i den gamla fästningen Josefov i Tjeckien.",
    "bad": {
     "John 5 And The Creatures Featuring Wednesday 13": "2026-12-18",
-    "Sinister 90": "2026-12-18"
+    "Sinister 90": "2026-12-18",
+    "Gorguts": "2026-12-24"
    }
   },
   {
@@ -2842,6 +2850,17 @@
    "d": "23 jan 2027",
    "i": "2027-01-23",
    "u": "https://webshop.byscenen.no/g5b93n5npywrzzt"
+  },
+  {
+   "ad": "2026-12-24",
+   "a": "Melody Club",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Slagthuset – Saluhallen",
+   "d": "23 jan 2027",
+   "i": "2027-01-23",
+   "u": "https://secure.tickster.com/rav0atd0clhrkpp",
+   "s": "Diskopunk"
   },
   {
    "ad": "2026-12-16",
@@ -5798,6 +5817,16 @@
    "u": "https://secure.tickster.com/1lxwrm2z45ghu3j"
   },
   {
+   "ad": "2026-12-24",
+   "a": "Eclipse",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "17 apr 2027",
+   "i": "2027-04-17",
+   "u": "https://secure.tickster.com/wba66c15n30ne7t"
+  },
+  {
    "a": "Mastodon",
    "s": "Monolord",
    "co": "Sverige",
@@ -7349,6 +7378,16 @@
    "d": "22 juni 2027",
    "i": "2027-06-22",
    "u": "https://www.ticketmaster.de/artist/415153?venueId=18965&subchannel_id=11945&brand=de_livenation"
+  },
+  {
+   "ad": "2026-12-24",
+   "a": "Simple Plan",
+   "co": "Sverige",
+   "c": "Göteborg",
+   "v": "Stora Scenen",
+   "d": "22 juni 2027",
+   "i": "2027-06-22",
+   "u": "https://secure.tickster.com/5m0u1rddyvzfv7a"
   },
   {
    "a": "Scorpions",
@@ -9446,7 +9485,9 @@
   "Petra Marklund": "2ZX1rncu0C7WOuSFC1aEbh",
   "Raised Fist": "7ik758oYwkKmQtbZtAdOOm",
   "Eyehategod": "3BRjxpDVT56Y2G5dS3xYZS",
-  "Goat": "6jP9Z7o6WlbYvKUOeO5SbP"
+  "Goat": "6jP9Z7o6WlbYvKUOeO5SbP",
+  "Melody Club": "7ELjk8iRPbhLku2XB6t6kS",
+  "Diskopunk": "5Ck4KWOZsbrSQpiLimooDp"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -9682,7 +9723,9 @@
   "Kenneth & The Knutters": "Alternativ rock",
   "Raised Fist": "Hardcore punk",
   "Thorbjørn Risager & The Black Tornado": "Rock",
-  "Eyehategod": "Sludge metal"
+  "Eyehategod": "Sludge metal",
+  "Goat": "Psykedelisk rock / Hårdrock",
+  "Melody Club": "New wave"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -10853,6 +10896,11 @@
    "Run To Your Mama",
    "Let it Burn",
    "Gathering of Ancient Tribes"
+  ],
+  "Melody Club": [
+   "Electric",
+   "Baby (Stand Up)",
+   "Destiny Calling"
   ]
  },
  "CO": {
@@ -11857,7 +11905,8 @@
   "Mgła": "cirka 236 000",
   "Raised Fist": "cirka 97 000",
   "Eyehategod": "cirka 139 000",
-  "Goat": "cirka 151 000"
+  "Goat": "cirka 151 000",
+  "Melody Club": "cirka 178 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -12171,7 +12220,8 @@
   "Windhand": "https://i.scdn.co/image/ab6761610000e5eb853b1f51d3ac14c46a62e416",
   "Raised Fist": "https://cdn-images.dzcdn.net/images/artist/2f688e66db24f56820a94a32a35adfbb/500x500-000000-80-0-0.jpg",
   "Eyehategod": "https://i.scdn.co/image/ab6761610000e5eb97415899caab92fc7511a64d",
-  "Goat": "https://i.scdn.co/image/ab6761610000e5eb89d9a98c31c1efa260d6eb13"
+  "Goat": "https://i.scdn.co/image/ab6761610000e5eb89d9a98c31c1efa260d6eb13",
+  "Melody Club": "https://i.scdn.co/image/ab67616d0000b273467c5be15f80e04fdfb632a9"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -12252,7 +12302,9 @@
   "Rush|2027-04-10": "Slutsålt",
   "GRÖNWALL|2027-07-16": "Slutsålt",
   "Kjell Höglund|2027-02-27": "Få biljetter kvar",
-  "Mgła|2027-03-29": "Få biljetter kvar"
+  "Mgła|2027-03-29": "Få biljetter kvar",
+  "Scorpions|2027-06-23": "Slutsålt",
+  "Korslagda|2027-07-16": "Få biljetter kvar"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -12552,7 +12604,12 @@
   "GRÖNWALL|2027-07-31": "595 SEK",
   "GRÖNWALL|2027-08-14": "650 SEK",
   "Mgła|2027-03-30": "399 SEK",
-  "Raised Fist|2027-06-19": "495 SEK"
+  "Raised Fist|2027-06-19": "495 SEK",
+  "Revocation|2027-04-12": "390 SEK",
+  "Eyehategod|2027-04-12": "260 DKK",
+  "Dragged Into Sunlight|2027-05-13": "395 SEK",
+  "Goat|2027-05-13": "495 SEK",
+  "Scorpions|2027-06-23": "1190 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -12785,7 +12842,9 @@
   "Windhand": "USA",
   "Raised Fist": "Sverige",
   "Eyehategod": "USA",
-  "Goat": "Sverige"
+  "Goat": "Sverige",
+  "Kenneth & The Knutters": "Sverige",
+  "Melody Club": "Sverige"
  },
  "RA": {
   "Afsky": [
@@ -14648,6 +14707,14 @@
    "Wand",
    "Snapped Ankles",
    "Night Beats"
+  ],
+  "Melody Club": [
+   "The Ark",
+   "Sahara Hotnights",
+   "Johnossi",
+   "Broder Daniel",
+   "Jumper",
+   "Infinite Mass"
   ]
  },
  "RA_datum": {
@@ -14894,7 +14961,8 @@
   "Windhand": "2026-12-21",
   "Raised Fist": "2026-12-22",
   "Eyehategod": "2026-12-23",
-  "Goat": "2026-12-23"
+  "Goat": "2026-12-23",
+  "Melody Club": "2026-12-24"
  },
  "WP": {
   "Afsky": {
@@ -16998,6 +17066,15 @@
    "sv": true,
    "w": "https://sv.wikipedia.org/wiki/Goat",
    "t": "2026-12-23"
+  },
+  "Melody Club": {
+   "q": "Q1919655",
+   "d": "Svensk popgrupp",
+   "sv": true,
+   "y": 2000,
+   "o": "Sweden",
+   "w": "https://sv.wikipedia.org/wiki/Melody_Club",
+   "t": "2026-12-24"
   }
  },
  "SP": {
@@ -17061,8 +17138,8 @@
    "av": "almas_farsa",
    "latar": 101,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-16",
+   "kollad": "2026-12-24"
   },
   "Rock am Ring / Rock im Park": {
    "id": "7abBOHAPwGHQ3Vw1mj19tf",
@@ -17122,10 +17199,10 @@
    "id": "1dJ7mUlMCR1ebcNfLRC3Zd",
    "namn": "Copenhell 2027",
    "av": "Frank Hellerup Madsen",
-   "latar": 344,
+   "latar": 337,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-11",
+   "kollad": "2026-12-24"
   },
   "Tons of Rock": {
    "id": "6WVhteO8v1T1icnPu1PbdI",
@@ -17214,8 +17291,8 @@
    "av": "xabi-sides",
    "latar": 1165,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-11",
+   "kollad": "2026-12-24"
   },
   "Skogsröjet Festival": {
    "id": "0eDv3U5NerxWQKGMfUUfEn",

@@ -8042,7 +8042,12 @@
    "ts": "2026-12-22"
   },
   "genre_kalla": "deezer",
-  "genre": "Alternativ rock"
+  "genre": "Alternativ rock",
+  "mbid": "92440c11-ad81-49eb-8312-267d397d53e6",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-24",
+  "land_kalla": "musicbrainz"
  },
  "HENGE": {
   "deezer_fans": 2916,
@@ -11782,10 +11787,51 @@
   "land_datum": "2026-12-23",
   "land_kalla": "wikidata",
   "genre_data": {
-   "status": "natfel",
-   "felantal": 1,
-   "prova_igen": "2026-12-24"
-  }
+   "mb": [
+    [
+     "acid rock",
+     3
+    ],
+    [
+     "psychedelic rock",
+     3
+    ],
+    [
+     "afrobeat",
+     2
+    ],
+    [
+     "experimental rock",
+     2
+    ],
+    [
+     "hard rock",
+     2
+    ],
+    [
+     "jazz fusion",
+     2
+    ],
+    [
+     "worldbeat",
+     2
+    ],
+    [
+     "noise",
+     1
+    ],
+    [
+     "psychedelic",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-24"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Psykedelisk rock / Hårdrock"
  },
  "The Sonic Dawn": {
   "spotify": "0qCSLDFoRtGoaHHSxfuMay",
@@ -11814,5 +11860,100 @@
   "datum": "2026-12-23",
   "kalla": "spotapi",
   "hamtad": "2026-12-23"
+ },
+ "Stefan Sundström": {
+  "spotify": "0NsAbGr86qKQMaXTuWwVKj",
+  "lyssnare": 74079,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Nicolai Dunger": {
+  "spotify": "1XUJ4bS7sEaPb29R4LzY18",
+  "lyssnare": 5321,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Kristofer Åström": {
+  "spotify": "36bgHoykshtpmokPxiGfBA",
+  "lyssnare": 5943,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Melody Club": {
+  "spotify": "7ELjk8iRPbhLku2XB6t6kS",
+  "lyssnare": 178271,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24",
+  "mbid": "0671576e-244f-4b16-b168-6f860c967329",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-24",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "electropop",
+     1
+    ],
+    [
+     "indie pop",
+     1
+    ]
+   ],
+   "wd": [
+    "new wave"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-24"
+  },
+  "genre_kalla": "musicbrainz+wikidata",
+  "genre": "New wave"
+ },
+ "Johan Eklund": {
+  "spotify": "6EyMoBZOBkiEVZXGTgGbVf",
+  "lyssnare": 185,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Vågen": {
+  "spotify": "2fkCXAyjfT2qfqiWU7hMVj",
+  "lyssnare": 166,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Vile Creation": {
+  "spotify": "584eqGCclWY8BJSMZ7nLJh",
+  "lyssnare": 796,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Juneau": {
+  "spotify": "1w4fFeOG7RjCfberZWZKaA",
+  "lyssnare": 1534,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Execution": {
+  "spotify": "5UyA1yPoNiSz94yY5t6r5o",
+  "lyssnare": 18352,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
+ },
+ "Silverlake Murder": {
+  "spotify": "1pGowG7YAynEBuxCjJTkgr",
+  "lyssnare": 2624,
+  "datum": "2026-12-24",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-24"
  }
 }

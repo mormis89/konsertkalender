@@ -1,14 +1,15 @@
-# Konsertrapport 2026-12-23
+# Konsertrapport 2026-12-24
 
-Källor hämtade 2026-12-23T04:44. 2335 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 322 dubbletter mellan källor slogs ihop, 598 finns redan i kalendern, 270 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-24T13:44. 2358 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 334 dubbletter mellan källor slogs ihop, 599 finns redan i kalendern, 279 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
 
-## Nya konserter som klarar gränsen (3)
+## Nya konserter som klarar gränsen (4)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-04-12 | Eyehategod, Bl'ast! | Köpenhamn | Ideal Bar, VEGA | 139 228 | Till salu | vega.dk |
-| K2 | 2027-05-13 | Goat | Stockholm | Orionteatern | 151 302 | Till salu | spelning.se |
-| K3 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
+| K1 | 2027-01-23 | Melody Club, Diskopunk | Malmö | Slagthuset – Saluhallen | 178 271 | Till salu | spelning.se + Tickster API |
+| K2 | 2027-04-17 | Eclipse | Norrköping | Arbis | 245 416 | Till salu | spelning.se |
+| K3 | 2027-06-22 | Simple Plan | Göteborg | Stora Scenen | 10 347 007 | Till salu | spelning.se |
+| K4 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
@@ -29,6 +30,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Black & White Rock Party med Smoking Snakes & Bai Bang (2027-03-06, saknar Spotify-lyssnare)
 - Black Magic Fools (2027-02-05, saknar Spotify-lyssnare)
 - Bowhead - Khaion - Moondrifter (2027-01-15, saknar Spotify-lyssnare)
+- Breakpoint Down (2027-02-12, saknar Spotify-lyssnare)
 - Brit Floyd (2027-10-08, saknar Spotify-lyssnare, 2027-10-09, saknar Spotify-lyssnare, 2027-10-11, saknar Spotify-lyssnare, 2027-10-18, saknar Spotify-lyssnare, 2027-10-19, saknar Spotify-lyssnare)
 - Bruno Hansen (2027-02-27, saknar Spotify-lyssnare)
 - Chelsea (2027-05-09, saknar Spotify-lyssnare)
@@ -105,32 +107,32 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - When Copenhell Freezes Over (2027-01-30, saknar Spotify-lyssnare)
 - Wickermän (2027-03-20, saknar Spotify-lyssnare)
 - kentkören Göteborg (2027-04-10, saknar Spotify-lyssnare)
-- konsert med Max laggar på röda kvarn den 27 februari 2027 (2027-02-27, saknar Spotify-lyssnare)
 
 ## Källstatistik
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 229 | 71 | 0 |
+| Tickster API | 229 | 71 | 1 |
 | allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 49 | 32 | 0 |
+| billetto.se | 48 | 31 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 123 | 99 | 0 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 104 | 96 | 0 |
-| livenation.se | 124 | 38 | 0 |
-| metalgigs.se | 73 | 22 | 0 |
-| spelning.se | 1540 | 1273 | 2 |
-| vega.dk | 46 | 38 | 1 |
+| livenation.se | 124 | 35 | 0 |
+| metalgigs.se | 85 | 24 | 0 |
+| spelning.se | 1564 | 1291 | 4 |
+| vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 970; redan i kalendern 598; under 80 000 lyssnare på alla band 270; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 94; hoppad av Tim 44; tribute/cover 41
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 980; redan i kalendern 599; under 80 000 lyssnare på alla band 279; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av Tim 44; tribute/cover 42
 
 
-## Körning 2026-12-23T04:46
+## Körning 2026-12-24T13:46
 
-Inlagda automatiskt: 3. Festivalspelningar som hoppades över: 0.
-- 2027-04-12 Eyehategod, Köpenhamn (Ideal Bar, VEGA)
-- 2027-05-13 Goat, Stockholm (Orionteatern)
+Inlagda automatiskt: 4. Festivalspelningar som hoppades över: 0.
+- 2027-01-23 Melody Club, Malmö (Slagthuset – Saluhallen)
+- 2027-04-17 Eclipse, Norrköping (Arbis)
+- 2027-06-22 Simple Plan, Göteborg (Stora Scenen)
 - 2027-08-07 Smash Into Pieces, Linköping (Skylten)
-Nya festivaler: inga. Utökad line-up: Alive Festival (+1 band), Orsa Rockfest (+1 band), House of Metal (+2 band), Graspop Metal Meeting (+1 band).
+Nya festivaler: inga. Utökad line-up: Öland Rots (+1 band), Time to Rock (+1 band), Graspop Metal Meeting (+1 band), Brutal Assault (+1 band).
