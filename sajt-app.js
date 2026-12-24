@@ -656,11 +656,14 @@
       shut();
     }
   });
-  function openLink() {
-    let h = "";
+  const hashSlug = (h) => {
     try {
-      h = decodeURIComponent(location.hash.slice(1));
-    } catch (er) {}
+      return decodeURIComponent(String(h).slice(1));
+    } catch (er) {
+      return "";
+    }
+  };
+  function openLink(h) {
     if (!h) return;
     let x = F.find((y) => slug(y) == h),
       m = "f";
@@ -673,6 +676,11 @@
       return;
     }
     visaDatum(h);
+    /* Syns spelningen redan i listan behålls filtret */
+    if (S.mode == m && idx(x) > -1) {
+      showRow(idx(x));
+      return;
+    }
     S.mode = m;
     S.fav = false;
     S.q = "";
@@ -1796,7 +1804,6 @@
   const URLK = ["visa", "fav", "q", "land", "stad", "genre", "fran", "till", "ny", "ejslut"];
   function urlRead() {
     const p = new URLSearchParams(location.search);
-    if (!URLK.some((k) => p.has(k))) return;
     const dat = (v) => (/^\d{4}-\d\d-\d\d$/.test(v || "") ? v : "");
     S.mode = p.get("visa") == "festivaler" ? "f" : "c";
     S.fav = p.get("fav") == "1";
@@ -1810,7 +1817,9 @@
     S.ny = p.get("ny") == "1";
     S.free = p.get("ejslut") == "1";
   }
+  const filterNyckel = () => JSON.stringify([S.mode, S.fav, S.q.trim(), S.co, S.ci, S.ge, S.from, S.to, S.ny, S.free]);
   function urlWrite() {
+    if (ATER || BACKAR) return;
     const p = new URLSearchParams(location.search);
     URLK.forEach((k) => p.delete(k));
     if (S.mode == "f") p.set("visa", "festivaler");
@@ -1823,13 +1832,32 @@
     if (S.to) p.set("till", S.to);
     if (S.ny) p.set("ny", "1");
     if (S.free) p.set("ejslut", "1");
-    const s = p.toString();
+    const s = p.toString(),
+      h = oppen(),
+      u = location.pathname + (s ? "?" + s : "") + (h ? "#" + h : "");
+    const st = history.state && history.state.rk ? history.state : null,
+      nu = location.pathname + location.search + location.hash,
+      filtrerat = (q) => /[?&](q|land|stad|genre|fran|till|ny|ejslut)=/.test(q);
+    /* Första filtret eller början på en sökning blir ett steg, inte varje tecken eller val därefter */
+    const ny = st && (NYTT ? u != nu || st.m != mapOn : !ISTEG && !filtrerat(location.search) && filtrerat("?" + s));
+    if (st && !ny && !ISTEG && u != nu && u === st.fr) {
+      BACKAR = true;
+      history.back();
+      setTimeout(() => (BACKAR = false), 1000);
+      return;
+    }
+    const l = lage();
+    if (ny) l.fr = nu;
     try {
-      history.replaceState(history.state, "", location.pathname + (s ? "?" + s : location.hash));
+      history[ny ? "pushState" : "replaceState"](l, "", u);
+      if (ny) NYTT = false;
     } catch (er) {}
   }
   function draw() {
+    rita();
     urlWrite();
+  }
+  function rita() {
     cur = L();
     const tot = cur.reduce((n, x) => n + (x._t ? x._t.length : 1), 0);
     $("cnt").textContent =
@@ -1954,8 +1982,8 @@
       });
     }
   }
-  $("vl").onclick = () => setView(false);
-  $("vm").onclick = () => setView(true);
+  $("vl").onclick = () => steg(() => setView(false));
+  $("vm").onclick = () => steg(() => setView(true));
   function spots(x) {
     if (x.n && FC[x.n]) return FC[x.n].map((p) => [p[0], p[1], p[2] || K.city(x)]);
     const vp = x.v && typeof VP != "undefined" ? VP[x.v + "|" + x.c] : null;
@@ -2249,6 +2277,132 @@
       if (p) MAP.flyTo([p[0], p[1]], Math.max(MAP.getZoom(), 12), { duration: 0.6 });
     }
   }
+  /* Bakåtknappen: varje öppnad spelning, flik, filtrering och karta blir ett eget steg i webbläsarens historik.
+     Adressen bär filter (?…) och öppen spelning (#slug); history.state bär det som inte syns i adressen
+     (rullning, antal visade rader, karta, och fr = adressen före). steg() lägger till ett steg, allt annat
+     uppdaterar det nuvarande. Tas ett steg tillbaka för hand (kortet stängs, sökningen rensas) backar historiken
+     också, så att bakåtknappen inte får ett tomt steg. */
+  let NYTT = false, // nästa urlWrite blir ett nytt steg
+    ISTEG = false, // inne i steg() eller i sidans start
+    ATER = false, // ett sparat läge återställs
+    BACKAR = false, // väntar på history.back()
+    skT;
+  const datumI = (x) => ((x._t || [x]).some((y) => slug(y) == VALD) ? VALD : slug(x));
+  /* mobil: det senast öppnade kortet */
+  const oppet = () =>
+    [...document.querySelectorAll("#out .x:not([hidden])")].sort((p, q) => (+q.dataset.ot || 0) - (+p.dataset.ot || 0))[0];
+  function oppen() {
+    if (DESK()) return SELX ? datumI(SELX) : "";
+    const x = oppet();
+    return x && cur[+x.id.slice(1)] ? datumI(cur[+x.id.slice(1)]) : "";
+  }
+  const lage = () => ({
+    rk: 1,
+    fr: history.state && history.state.rk ? history.state.fr : null,
+    y: scrollY,
+    o: $("out").scrollTop,
+    d: $("dt").scrollTop,
+    n: shown,
+    m: mapOn,
+    b: !$("bk").hidden,
+  });
+  function sparaLage() {
+    clearTimeout(skT);
+    if (ATER || BACKAR || !history.state || !history.state.rk) return;
+    try {
+      history.replaceState(lage(), "");
+    } catch (er) {}
+  }
+  function steg(fn) {
+    if (ISTEG || ATER) return fn();
+    sparaLage();
+    ISTEG = NYTT = true;
+    try {
+      fn();
+      urlWrite();
+    } finally {
+      ISTEG = NYTT = false;
+    }
+  }
+  function utanSteg(fn) {
+    ISTEG = true;
+    try {
+      fn();
+    } finally {
+      ISTEG = false;
+    }
+    urlWrite();
+  }
+  function aterstall(start) {
+    const st = history.state,
+      h = hashSlug(location.hash);
+    clearTimeout(skT);
+    ATER = true;
+    try {
+      const fore = filterNyckel();
+      urlRead();
+      if (start || fore != filterNyckel()) {
+        SELX = null;
+        go();
+      }
+      if (shown != st.n) {
+        shown = st.n;
+        draw();
+      }
+      const x = h && (F.find((y) => slug(y) == h) || C.find((y) => slug(y) == h)),
+        k = x ? idx(x) : -1;
+      visaDatum(x ? h : "");
+      if (k < 0) stangAlla();
+      else if (DESK()) {
+        if (SELX !== cur[k]) choose(k);
+      } else {
+        const sist = oppet();
+        if (sist && sist.id != "x" + k) fold(sist);
+        if ($("x" + k) && $("x" + k).hidden) document.querySelector('.r[data-o="' + k + '"]').click();
+        if ($("x" + k)) $("x" + k).dataset.ot = ++OT;
+      }
+      if (st.m != mapOn) setView(st.m);
+      $("bk").hidden = !st.b;
+    } finally {
+      ATER = false;
+    }
+    const rulla = () => {
+      scrollTo({ top: st.y, behavior: "instant" });
+      $("out").scrollTop = st.o;
+      $("dt").scrollTop = st.d;
+    };
+    rulla();
+    requestAnimationFrame(() => {
+      rulla();
+      urlWrite();
+    });
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  addEventListener("popstate", () => {
+    const tyst = BACKAR;
+    BACKAR = false;
+    if (tyst) urlWrite();
+    else if (history.state && history.state.rk) aterstall();
+  });
+  /* En adress som skrivs in för hand med ny #slug saknar sparat läge */
+  addEventListener("hashchange", () => {
+    if (!history.state || !history.state.rk) utanSteg(() => openLink(hashSlug(location.hash)));
+  });
+  const sparaSnart = () => {
+    clearTimeout(skT);
+    skT = setTimeout(sparaLage, 350);
+  };
+  addEventListener("scroll", sparaSnart, { passive: true, capture: true });
+  addEventListener("pagehide", sparaLage);
+  /* Länkar till en annan spelning på sidan (liknande artister, festivaler, kartans rutor) */
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    const h = hashSlug(a.getAttribute("href"));
+    if (!h) return;
+    ev.preventDefault();
+    steg(() => openLink(h));
+  });
   $("dt").onclick = (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
@@ -2404,7 +2558,7 @@
   function sbyte() {
     ["out", "land", "dt"].forEach((i) => anim($(i)));
   }
-  $("mc").onclick = () => {
+  $("mc").onclick = () => steg(() => {
     SELX = null;
     S.mode = "c";
     S.fav = false;
@@ -2413,8 +2567,8 @@
     go();
     sbyte();
     top();
-  };
-  $("mf").onclick = () => {
+  });
+  $("mf").onclick = () => steg(() => {
     SELX = null;
     S.mode = "f";
     S.fav = false;
@@ -2423,15 +2577,15 @@
     go();
     sbyte();
     top();
-  };
-  $("mfav").onclick = () => {
+  });
+  $("mfav").onclick = () => steg(() => {
     SELX = null;
     S.mode = "c";
     S.fav = !S.fav;
     go();
     sbyte();
     top();
-  };
+  });
   $("q").oninput = (ev) => {
     S.q = ev.target.value;
     shown = 80;
@@ -3143,10 +3297,9 @@
     if (w) return wheelClick(w);
     const b = ev.target.closest(".nw [data-nq]");
     if (!b) return;
-    openItem(b.dataset.nq, b.dataset.q);
+    steg(() => openItem(b.dataset.nq, b.dataset.q));
   });
-  $("bk").onclick = () => {
-    $("bk").hidden = true;
+  function stangAlla() {
     SELX = null;
     document.querySelectorAll(".r.on").forEach((r) => {
       r.classList.remove("on");
@@ -3155,8 +3308,13 @@
     document.querySelectorAll(".x:not([hidden])").forEach((x) => fold(x));
     if (DESK()) $("dt").innerHTML = dtEmpty();
     tabs();
-    top();
-  };
+  }
+  $("bk").onclick = () =>
+    steg(() => {
+      $("bk").hidden = true;
+      stangAlla();
+      top();
+    });
   $("qx").onclick = () => {
     $("q").value = "";
     S.q = "";
@@ -3219,6 +3377,7 @@
         ![...ev.target.childNodes].some((n) => n.nodeType == 3 && n.textContent.trim())
       ) {
         fold(xx);
+        urlWrite();
         return;
       }
     }
@@ -3228,18 +3387,26 @@
       return;
     if (b.dataset.o != null) {
       if (DESK()) {
-        choose(+b.dataset.o);
+        steg(() => choose(+b.dataset.o));
         return;
       }
-      const x = $("x" + b.dataset.o);
-      x.hidden = !x.hidden;
-      b.classList.toggle("open", !x.hidden);
-      b.setAttribute("aria-expanded", String(!x.hidden));
+      const x = $("x" + b.dataset.o),
+        vaxla = () => {
+          x.hidden = !x.hidden;
+          b.classList.toggle("open", !x.hidden);
+          b.setAttribute("aria-expanded", String(!x.hidden));
+        };
       if (!x.hidden) {
+        vaxla();
+        urlWrite();
+        return;
+      }
+      steg(() => {
+        vaxla();
         limitOpen(x, b);
         omFill(x);
         anim(x);
-      }
+      });
     } else if (b.dataset.a != null) {
       const on = K.togFav(b.dataset.a);
       favStars(b.dataset.a, on);
@@ -3333,8 +3500,13 @@
       if (!left) window.open(a.href, "_blank", "noopener");
     }, 1500);
   });
-  urlRead();
-  go();
-  openLink();
-  addEventListener("hashchange", openLink);
+  const START = hashSlug(location.hash),
+    sparat = history.state && history.state.rk ? history.state : null;
+  if (sparat) aterstall(true);
+  else
+    utanSteg(() => {
+      urlRead();
+      go();
+      openLink(START);
+    });
 }
