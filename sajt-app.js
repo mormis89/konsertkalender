@@ -633,7 +633,20 @@
   {
     const tp = $("tp");
     tp.hidden = false;
-    addEventListener("scroll", () => tp.classList.toggle("on", scrollY > 800), { passive: true });
+    /* Mobil: pilen visas bara när man bläddrar uppåt, så att den inte ligger över listan */
+    let sy0 = 0;
+    addEventListener(
+      "scroll",
+      () => {
+        const y = scrollY,
+          mob = matchMedia("(max-width:699px)").matches;
+        if (!mob || y <= 800) tp.classList.toggle("on", y > 800);
+        else if (Math.abs(y - sy0) > 6) tp.classList.toggle("on", y < sy0);
+        else return;
+        sy0 = y;
+      },
+      { passive: true },
+    );
     $("out").addEventListener(
       "scroll",
       () => {
@@ -884,6 +897,8 @@
       })
       .join("");
   };
+  /* Mobil: datumfälten fälls ut med "Egna datum" (på dator syns de alltid) */
+  let DTV = false;
   function panel() {
     $("po").textContent = poTxt();
     $("pb").innerHTML =
@@ -903,12 +918,12 @@
       "</div>" +
       '<h4>Datum</h4><div class="ops">' +
       PRE.map((p, k) => '<button class="op" data-pre="' + k + '">' + p[0] + "</button>").join("") +
-      '</div><div class="dts"><div><label for="pdf">Från</label><input type="date" id="pdf" value="' +
+      '<button type="button" class="op dtv" id="pdv" aria-expanded="' + !!DTV + '">Egna datum</button></div><div class="dts' + (DTV || S.from || S.to ? " pa" : "") + '"><div><label for="pdf">Från</label><input type="date" id="pdf" value="' +
       S.from +
       '"></div><div><label for="pdt">Till</label><input type="date" id="pdt" value="' +
       S.to +
       '"></div></div>' +
-      '<h4 id="nsec">Nära mig</h4><div class="cbw gw"><input id="pno" class="cbi" type="search" autocomplete="off" placeholder="' +
+      '<div class="ns"><h4 id="nsec">Nära mig</h4><div class="cbw gw"><input id="pno" class="cbi" type="search" autocomplete="off" placeholder="' +
       (NR.o && NR.o.me ? "Din position" : "Din stad") +
       '" value="' +
       e(NR.o && !NR.o.me ? NR.o.n : "") +
@@ -941,7 +956,7 @@
           (NR.sort ? "" : " on") +
           '" data-ns="0">Datumordning</button></div>'
         : "") +
-      '<h4>Övrigt</h4><div class="ops"><button class="op' +
+      '</div><h4>Övrigt</h4><div class="ops"><button class="op' +
       (S.fav ? " on" : "") +
       '" id="pfv">Favoriter</button><button class="op' +
       (S.ny ? " on" : "") +
@@ -1059,6 +1074,12 @@
     }
     if (b.id == "pgps") {
       locate();
+      return;
+    }
+    if (b.id == "pdv") {
+      DTV = !DTV;
+      panel();
+      $("pdv").focus();
       return;
     }
     if (b.dataset.co != null) {
@@ -1497,7 +1518,10 @@
           e(y.c) +
           (K.isNew(y) ? ' <span class="ny">Ny</span>' : "") +
           "</b><small>" +
-          e([y.v, K.WDL[d.getDay()], km, fast(pr), so ? "" : st].filter(Boolean).join(" · ")) +
+          e(y.v) + ' · <span class="vdl">' + e(K.WDL[d.getDay()]) + '</span><span class="vdk">' + e(K.WD[d.getDay()]) + "</span>" +
+          (km ? " · " + e(km) : "") +
+          (pr ? '<span class="tpr"> · ' + e(fast(pr)) + "</span>" : "") +
+          (so || !st ? "" : " · " + e(st)) +
           '</small></span><a class="tdb" href="' +
           K.safe(y.u) +
           '" target="_blank" rel="noopener" aria-label="' +
@@ -1741,7 +1765,7 @@
       '">' +
       IC.share +
       "Dela</button>" +
-      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + "Lägg i kalender</button>") +
+      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + '<span><span class="kll">Lägg i </span>kalender</span></button>') +
       (f
         ? ""
         : '<button class="fv' +
@@ -1781,12 +1805,13 @@
       (f ? "" : '<span class="fst' + (K.fav(x.a) ? " on" : "") + '" data-fa="' + e(x.a) + '" title="Favorit">' + STAR + "</span>") +
       '</div><div class="pl">' +
       IC.pin +
+      (T ? '<span class="tn">' + T.length + " datum ·</span>" : "") +
       '<span style="overflow:hidden;text-overflow:ellipsis">' +
       e(T ? [...new Set(T.map(K.city))].join(", ") : K.place(x)) +
       "</span>" +
       (NR.o && x._km != null ? '<span class="km">· ' + kmTxt(x._km) + "</span>" : "") +
       "</div>" +
-      (line ? "<div>" + line + "</div>" : "") +
+      (line ? '<div class="rl' + (!T && st ? " vik" : "") + '">' + line + "</div>" : "") +
       '</div><span class="ch">›</span></div>' +
       '<div class="x" id="x' +
       k +
@@ -1891,7 +1916,7 @@
         !c +
         '"><span class="mt">' +
         IC.chev +
-        (g.k ? K.MOL[+g.k.slice(5) - 1] + " " + g.y : e(g.label)) +
+        (g.k ? stor(K.MOL[+g.k.slice(5) - 1]) + " " + g.y : e(g.label)) +
         "</span><span>" +
         g.L.length +
         ' st</span></h3><div class="mg' +
@@ -3432,7 +3457,6 @@
       ev.target.click();
     }
   };
-  if (matchMedia("(max-width:420px)").matches) $("q").placeholder = "Sök";
   const setDtt = () => {
     const m = document.querySelector(".ms");
     if (m)

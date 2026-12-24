@@ -74,7 +74,29 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
     kolla(await pg.locator("#qx:visible").count() === 1, `${namn}: sökrutan har ett X när den innehåller text`);
     await pg.click("#qx");
     kolla(await pg.inputValue("#q") === "" && await pg.locator("#qx:visible").count() === 0, `${namn}: X rensar sökrutan`);
-    kolla(await pg.locator("#q:visible, #fb:visible, #nb:visible, #vl:visible, #vm:visible").count() === 5, `${namn}: sök, Filter, Nära mig och Lista/Karta syns`);
+    if (namn === "dator") kolla(await pg.locator("#q:visible, #fb:visible, #nb:visible, #vl:visible, #vm:visible").count() === 5, `${namn}: sök, Filter, Nära mig och Lista/Karta syns`);
+    else {
+      // mobil: en knapp byter mellan lista och karta, Nära mig ligger först i filtret och datumfälten bakom "Egna datum"
+      const syns = async (q) => (await pg.locator(q + ":visible").count()) === 1;
+      kolla(await syns("#q") && await syns("#fb") && await syns("#vm") && !(await syns("#vl")), `${namn}: sök, Filter och kartknappen syns`);
+      // kartbiblioteket är blockerat i testet och då går sidan tillbaka till listan: läs av i samma steg som klicket
+      const byte = await pg.evaluate(() => {
+        const vis = (i) => getComputedStyle(document.getElementById(i)).display !== "none";
+        document.getElementById("vm").click();
+        const karta = vis("vl") && !vis("vm");
+        document.getElementById("vl").click();
+        return karta && vis("vm") && !vis("vl");
+      });
+      kolla(byte, `${namn}: kartknappen blir en listknapp när kartan visas, och tillbaka`);
+      await pg.click("#fb");
+      const y = async (q) => (await pg.locator(q).boundingBox()).y;
+      kolla(await syns("#pgps") && (await y("#pno")) < (await y("#pci")), `${namn}: Nära mig ligger först i filtret`);
+      const fore = await syns("#pdf");
+      await pg.click("#pdv");
+      kolla(!fore && await syns("#pdf") && await syns("#pdt"), `${namn}: Egna datum fäller ut datumfälten`);
+      await pg.click("#pdv");
+      await pg.click("#px");
+    }
     kolla(await pg.locator("#intro").innerText().then(t => /konserter och \d+ festivaler/.test(t)), `${namn}: inforaden visar antal`);
     if (namn === "dator") {
       // lista till vänster, detaljvy till höger, första spelningen vald direkt

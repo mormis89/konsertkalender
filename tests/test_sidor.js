@@ -11,7 +11,7 @@ const D = {
     k("Møl", "Köpenhamn", 25, { s: "Alfa, Okänd" }), k("Alfa", "Flera städer", 20), k("Slut", "Lund", 80),
   ],
   F: [{ n: "Testfesten 2030", i: dag(100), d: "snart", pl: "Parken, Göteborg", co: "Sverige", u: "https://example.com/f", b: ["Alfa", "Bara Festival"], p: "" }],
-  SID: {}, GN: { Alfa: "Metal" }, LS: {}, LB: {}, WP: {}, RA: { Alfa: ["Beta", "Finns Inte"] }, TT: {}, TS: { ["Slut|" + dag(80)]: "Slutsålt" }, CP: {}, CO: {}, IB: {}, W: {}, TK: {},
+  SID: { Alfa: "1234567890123456789012" }, GN: { Alfa: "Metal" }, LS: {}, LB: {}, WP: {}, RA: { Alfa: ["Beta", "Finns Inte"] }, TT: {}, TS: { ["Slut|" + dag(80)]: "Slutsålt" }, CP: {}, CO: {}, IB: {}, W: {}, TK: {},
 };
 const data = path.join(ut, "data.js");
 fs.writeFileSync(data, Object.entries(D).map(([n, v]) => `const ${n} = ${JSON.stringify(v)};`).join("\n"));
@@ -22,6 +22,7 @@ const finns = (p) => fs.existsSync(path.join(ut, p));
 const alfa = las("band/alfa");
 assert(alfa.includes("4 konserter") && alfa.includes("Till Møl") && !alfa.includes("Flera städer"), "turnénamn, delad spelning och förband samlas på bandets sida");
 assert(alfa.includes('href="../../stad/goteborg/"') && alfa.includes('href="../../festival/testfesten/"') && alfa.includes('href="../../band/beta/"'), "länkar till stad, festival och liknande band");
+assert(alfa.includes('href="https://open.spotify.com/artist/1234567890123456789012"') && las("band/beta").includes("https://open.spotify.com/search/Beta/artists"), "Spotify-knappen går till bandet, annars till en sökning");
 assert(!alfa.includes("Finns Inte"), "liknande band utan egen sida länkas inte");
 assert(alfa.includes('<link rel="canonical" href="https://exempel.se/x/band/alfa/">'));
 assert(finns("band/kalle-the-knutters") && !finns("band/kalle") && !finns("band/alfa-beta"), "& delas bara mellan kända band");
