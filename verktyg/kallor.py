@@ -533,7 +533,7 @@ def hamta_festivalsajter(regler, kal):
             return k["festival"], None, f"{k['festival']}: {e}"
 
     with ThreadPoolExecutor(max_workers=6) as ex:
-        svar = list(ex.map(en, regler.get("festivalsajter", [])))
+        svar = list(ex.map(en, [k for k in regler.get("festivalsajter", []) if not k.get("pausad")]))
     return ([{"festival": n, "band": b} for n, b, _ in svar if b], [fel for _, b, fel in svar if fel])
 
 
@@ -1051,7 +1051,7 @@ def cmd_hamta(_args):
         sajter, sajt_fel = fest_jobb.result()
     except Exception as e:  # noqa: BLE001
         sajter, sajt_fel = [], [f"Festivalsajterna: {e}"]
-    print(f"Festivalernas egna sajter: {len(sajter)} av {len(regler.get('festivalsajter', []))} lästes"
+    print(f"Festivalernas egna sajter: {len(sajter)} av {len([k for k in regler.get('festivalsajter', []) if not k.get('pausad')])} lästes"
           + "".join(f"\n  FEL {x}" for x in sajt_fel), file=sys.stderr if sajt_fel else sys.stdout)
     antal["Festivalsajter"] = len(sajter)
     skriv(KALLOR, {"hamtad": dt.datetime.now().isoformat(timespec="minutes"), "fel": fel, "evenemang": alla,
