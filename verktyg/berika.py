@@ -5,7 +5,7 @@ import re
 import sys
 import unicodedata
 from kvalitet import event_id
-from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, akt, huvudband, las, norm, skriv, svdatum, unika
+from grund import mat_steg, BAND, DATA, IDAG, KAL, KALLOR, MAN, MAPP, REGLER, hamta_json, akt, huvudband, las, lyssnare_tal, norm, skriv, svdatum, unika
 from kallor import festival_match, liknar, spelning_biljett, tickster_kod, tickster_status
 from rapport import KALLRANG, ar_sammanstallning, kanon, nyckel, sla_ihop
 from bandinfo import band_db, deezer_fans, deezer_via_musicbrainz, land_och_lyssnare, liknande_artister, spotapi, spotapi_band, spotify_artist, uppgradera_bilder
@@ -64,24 +64,36 @@ def topplatar_fran_spotapi(kal):
         print(f"Topplåtar från SpotAPI: {nya} band uppdaterade")
 
 
+def spotify_miniatyr(sid):
+    """Bild för ett Spotify-ID via Spotifys öppna oEmbed (ingen nyckel): artistbilden, eller senaste omslaget
+    när bandet inte har någon artistbild. Ger 640 px-adressen, annars None."""
+    try:
+        url = hamta_json(f"https://open.spotify.com/oembed?url=https://open.spotify.com/artist/{sid}").get("thumbnail_url") or ""
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.search(r"/image/(ab676161|ab67616d)\w{8}(\w{24})$", url)
+    return m and f"https://i.scdn.co/image/{m[1]}{'0000e5eb' if m[1] == 'ab676161' else '0000b273'}{m[2]}"
+
+
 def festivalbilder(kal, db, max_band=8):
     """Bild för festivaler där inget band i line-upen har någon. Berika hämtar annars bara bilder för konsertband,
-    så festivalband utan egen konsert fick aldrig bild. Tar första bandet (rubrikbandet först) som får en bild:
-    Spotifys (SpotAPI) om Spotify-ID finns, annars Deezer med exakt namnträff och minst 500 fans."""
+    så festivalband utan egen konsert fick aldrig bild. Tar bandet med flest lyssnare som får en bild:
+    Spotifys (SpotAPI, annars oEmbed) om Spotify-ID finns, sist Deezer med exakt namnträff och minst 500 fans."""
     def har_bild(b):
         return kal["IB"].get(b) or kal["IB"].get(huvudband(b))
+    def lyssnare(b):
+        return db.get(b, {}).get("lyssnare") or lyssnare_tal(kal.get("LS", {}).get(b) or "") or 0
     nya = 0
     for f in kal["F"]:
-        band = f.get("b") or []
+        band = sorted(f.get("b") or [], key=lyssnare, reverse=True)
         if not band or any(har_bild(b) for b in band):
             continue
         for b in band[:max_band]:
             hb = huvudband(b)
-            url = None
-            sp = spotapi_band(kal["SID"].get(b) or kal["SID"].get(hb))
-            if sp and sp.get("bild"):
-                url = sp["bild"]
-            else:
+            sid = kal["SID"].get(b) or kal["SID"].get(hb)
+            sp = spotapi_band(sid)
+            url = (sp and sp.get("bild")) or (sid and spotify_miniatyr(sid))
+            if not url:
                 fans = deezer_fans(db, hb)
                 did = db.get(hb, {}).get("deezer_id")
                 if did and (fans or 0) >= 500:
