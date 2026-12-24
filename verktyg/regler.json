@@ -419,6 +419,7 @@
   {
    "festival": "Wings of AOR",
    "url": "https://wingsofaor.com/line-up/",
+   "pausad": true,
    "val": {
     "tagg": "h3",
     "klass": "elementor-post__title"
