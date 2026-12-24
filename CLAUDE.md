@@ -40,6 +40,7 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - `auto.py` – avisering/mejl, `cmd_auto` (hela uppdateringen), `cmd_testmejl`
 - `konsert.py` – bara kommandotabell + star-import (spotapi_hamta.py använder `konsert as K`)
 - `spotapi_hamta.py` / `spotapi_ihop.py` – SpotAPI-hämtning (delas upp i delar av workflowen) och sammanslagning
+- `sidor.js` – egna sidor `band/`, `stad/`, `festival/`, `sitemap.xml` och `404.html` (utseende i `sidor.css`, byggs vid publicering, ligger inte i repot)
 - `delningssidor.js` – delningssidor `s/<slug>.html`; `lankkoll.py` – länkkoll; `bygg_artifact.py` – en-fils-version
 - Datafälten i `kalender.json`/`data.js` (C, F, SID, GN …) förklaras i [DATAFALT.md](DATAFALT.md)
 - Data: `regler.json` (källregler), `id_overrides.json`, `biljettlankar.json`, i roten `kalender.json` (källa till data.js), `band.json`, `hoppade.json`, `kallhalsa.json`, `spotapi_ogiltiga.json`, `streamclout_anrop.json`, `favoriter.txt`
@@ -63,6 +64,7 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
 - Statisk kontroll: `ruff check --select F821,F822,F823 --no-cache verktyg tests` (odefinierade namn, inga automatiska kodändringar). Ruff (testad version 0.17.6) är bara ett utvecklarverktyg; installera från [officiella släpp](https://github.com/astral-sh/ruff/releases). Tidigare alternativ: `python3 -m pyflakes verktyg/*.py`.
 - Bygg-regression: `python3 verktyg/konsert.py bygg` ska ge samma data.js (CO-raden kan ändras av geokodning). Återställ sedan: `git checkout data.js kalender.json`.
 - Enhetstest: `python3 tests/test_spotapi_delning.py` och `python3 tests/test_urval.py 2>&1 | tail -3` (urvalsregeln, namnmatchning, källfel i cmd_auto).
+- Egna sidor och bakåtknappen: `node tests/test_sidor.js` (utan webbläsare) och `NODE_PATH=$(npm root -g) node tests/bakat.js`.
 - Röktest av sajten: `NODE_PATH=$(npm root -g) node tests/smoke.js` (Playwright finns förinstallerat).
 
 ## Självständig drift och långsiktig hållbarhet
