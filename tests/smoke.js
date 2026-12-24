@@ -91,7 +91,7 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       kolla(await mg.isHidden() && await mh.getAttribute("aria-expanded") === "false" && await pg.locator(".r:visible").count() < n0, "dator: klick på månadsrubrik fäller ihop månaden");
       await mh.click();
       kolla(await mg.isVisible() && await pg.locator(".r:visible").count() === n0, "dator: andra klicket fäller ut månaden igen");
-      kolla(await pg.locator("#dt .xi").count() > 0 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
+      kolla(await pg.locator("#dt .rd").count() > 0 && await pg.locator("#dt .dh .fkn").count() === 1 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
       const dela = pg.locator("#dt button[data-s]");
       kolla(await dela.count() > 0, "dator: Dela-knapp finns i detaljvyn");
       if (await dela.count()) { await dela.click(); await pg.waitForTimeout(300); kolla(await pg.locator("#dsh:not([hidden])").count() === 1, "dator: delningsrutan öppnas"); await pg.keyboard.press("Escape"); }
