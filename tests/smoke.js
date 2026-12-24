@@ -153,6 +153,13 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
             await pg.keyboard.press("Escape");
       kolla(/biljettillgänglighet/i.test(await pg.evaluate(() => { const c = document.createElement("div"); return [...document.querySelectorAll("#out .x")].map(x => x.textContent).join(" "); })), "dator: biljettillgänglighet står under biljettinfon (eller 'Ingen info')");
       kolla(await pg.locator("h3").first().evaluate(h => getComputedStyle(h).color !== getComputedStyle(document.body).color), "dator: månadsrubrikerna har egen färg");
+      await pg.click("#vm");
+      if (await pg.waitForSelector("#map .mk", { timeout: 8000 }).catch(() => 0)) {
+        kolla(await pg.locator("#map .bn1").count() === 0, "dator: utzoomad karta visar bara antal");
+        for (let i = 0; i < 4; i++) { await pg.click(".leaflet-control-zoom-in"); await pg.waitForTimeout(500); }
+        kolla(await pg.evaluate(() => { const n = [...document.querySelectorAll("#map .bn1")]; return n.length > 0 && n.every(x => x.querySelector("span").textContent.trim()); }), "dator: inzoomad karta visar bild och bandnamn");
+      } else console.log("HOPPAR dator: kartbiblioteket gick inte att hämta");
+      await pg.click("#vl");
       await pg.fill("#q", "zzzzqq"); kolla(await pg.locator("#dt").innerText().then(t => t.trim() === ""), "dator: tom sökning tömmer detaljvyn");
       await pg.fill("#q", "");
     } else {
