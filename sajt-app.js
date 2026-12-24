@@ -2276,27 +2276,50 @@
       "</div></div>"
     );
   }
+  /* Inzoomad karta: en plats visas med bild och namn på det största bandet (festivalen med flest band).
+     Utzoomad, eller när flera platser ligger tätt, visas bara antalet. */
+  const FOTOZ = 7;
+  function bildnal(ks, fav, f) {
+    const B = ks
+        .map((q) => q[1])
+        .sort((p, q) => (f ? (q.b || []).length - (p.b || []).length : lsn(q.a) - lsn(p.a))),
+      x = B.find((y) => K.pic(y)) || B[0],
+      u = K.pic(x),
+      nm = K.name(x);
+    return (
+      '<div class="bn1' +
+      (fav ? " fv" : "") +
+      '"><i' +
+      bgs(u) +
+      ">" +
+      (u ? "" : e(K.ini(nm))) +
+      "</i>" +
+      (ks.length > 1 ? "<b>" + ks.length + "</b>" : "") +
+      '<span translate="no">' +
+      e(nm) +
+      "</span></div>"
+    );
+  }
   function paint() {
     if (!MAP) return;
     ML.clearLayers();
     const f = S.mode == "f",
       z = MAP.getZoom(),
-      CL = [],
-      NOW = Date.now();
-    const kl = $("kl");
+      CL = [];
+    const kl = $("kl"),
+      arFav = (x) => (x.n ? (x.b || []).some(K.fav) : K.fav(x.a));
     if (kl)
       kl.innerHTML =
-        '<span><i class="' +
-        (f ? "pf" : "pc") +
-        '"></i>' +
-        (f ? "Festival" : "Konsert") +
-        '</span><span><i class="pv"></i>Favorit</span><span><i class="ps"></i>Inom 7 dagar</span>' +
-        (GR.length ? '<span class="kn">' + GR.length + " platser</span>" : "");
+        "<span>Siffran är antalet " +
+        (f ? "festivaler" : "konserter") +
+        (z < FOTOZ ? ". Zooma in för att se " + (f ? "vilka" : "banden") : "") +
+        ".</span>" +
+        (GR.some((g) => g.L.some(([k, x]) => arFav(x))) ? '<span><i class="pv"></i>Favorit</span>' : "");
     GR.slice()
       .sort((a, b) => b.L.length - a.L.length)
       .forEach((g) => {
         const pt = MAP.project([g.p[0], g.p[1]], z),
-          c = CL.find((c) => c.pt.distanceTo(pt) < 38);
+          c = CL.find((c) => c.pt.distanceTo(pt) < (z < FOTOZ ? 50 : 64));
         if (c) c.G.push(g);
         else CL.push({ pt: pt, G: [g] });
       });
@@ -2304,30 +2327,20 @@
       const n = c.G.reduce((s, g) => s + g.L.length, 0),
         sz = Math.round(Math.min(28 + Math.sqrt(n) * 5, 54)),
         ks = [].concat(...c.G.map((g) => g.L)),
-        soon = ks.some(([k, x]) => {
-          const t = K.dt(x.i).getTime();
-          return t >= NOW - 864e5 && t <= NOW + 6048e5;
-        }),
-        hasFav = ks.some(([k, x]) => {
-          return x.n ? (x.b || []).some(K.fav) : K.fav(x.a);
-        }),
+        hasFav = ks.some(([k, x]) => arFav(x)),
         many = c.G.length > 1,
+        foto = !many && z >= FOTOZ,
         g0 = c.G[0];
       const m = LL.marker([g0.p[0], g0.p[1]], {
         title: many ? c.G.map((g) => g.p[2]).join(", ") : g0.p[2],
         icon: LL.divIcon({
           className: "",
-          html:
-            '<div class="mk' +
-            (f ? " f" : "") +
-            (hasFav ? " fv" : "") +
-            (soon ? " sn" : "") +
-            (many ? " cl" : "") +
-            '"><span>' +
-            n +
-            "</span></div>",
-          iconSize: [sz, sz],
-          iconAnchor: many ? [sz / 2, sz / 2] : [sz / 2, Math.round(sz * 1.2)],
+          html: foto
+            ? bildnal(ks, hasFav, f)
+            : '<div class="mk' + (hasFav ? " fv" : "") + (many ? " cl" : "") + '"><span>' + n + "</span></div>",
+          iconSize: foto ? [50, 50] : [sz, sz],
+          iconAnchor: foto ? [25, 58] : many ? [sz / 2, sz / 2] : [sz / 2, Math.round(sz * 1.2)],
+          popupAnchor: foto ? [0, -52] : [0, 0],
         }),
         riseOnHover: true,
       }).addTo(ML);
