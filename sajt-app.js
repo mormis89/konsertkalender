@@ -1236,22 +1236,18 @@
         );
       });
   }
-  function wpRow(n, f, gn, lb) {
+  function wpRow(n, f, gn, lb, ls) {
     const w = (typeof WP != "undefined" && pick(WP, n)) || {},
-      m = [],
-      h = [gn, lb, redund(w.d, gn, lb) ? "" : w.d].filter(Boolean).map(e);
+      m = [];
     if (w.y) m.push((f ? "Sedan " : "Bildat ") + w.y);
     if (w.o) m.push(e(w.o));
+    if (ls) m.push(ls);
     if (w.w && /^https:\/\/(sv|en)\.wikipedia\.org\//.test(w.w))
       m.push('<a href="' + K.safe(w.w) + '" target="_blank" rel="noopener">Wikipedia</a>');
-    return h.length || m.length
-      ? "<div>" +
-          IC.info +
-          "<span>" +
-          h.join(" · ") +
-          (m.length ? "<small>" + m.join(" · ") + "</small>" : "") +
-          "</span></div>"
-      : "";
+    return (
+      (w.d && !redund(w.d, gn, lb) ? '<p class="wd">' + e(stor(w.d)) + "</p>" : "") +
+      (m.length ? '<p class="mu">' + m.join(" · ") + "</p>" : "")
+    );
   }
   /* Längre text om bandet/festivalen: ingressen från Wikipedia, hämtas först när raden öppnas */
   function omRad(n, fest) {
@@ -1315,7 +1311,7 @@
       .filter((b) => lsn(b))
       .sort((p, q) => lsn(q) - lsn(p))
       .slice(0, 5);
-    return top.length > 2 ? "<div>" + IC.hp + "<span>Största namnen<small>" + top.map(e).join(" · ") + "</small></span></div>" : "";
+    return top.length > 2 ? "<p>" + top.map(e).join(" · ") + "</p>" : "";
   }
   function pick(D, a) {
     const b = a.replace(/\s*\(.*\)\s*$/, "");
@@ -1390,21 +1386,17 @@
     const R = (typeof RA != "undefined" && (RA[x.a] || RA[x.a.replace(/\s*\(.*\)\s*$/, "")])) || [];
     if (!R.length) return "";
     return (
-      "<div>" +
-      IC.users +
-      "<span>Liknande artister" +
-      (R.some((b) => !INC[b.toLowerCase()]) ? ' <small class="spn">(länkarna öppnar Spotify)</small>' : "") +
-      '<span class="sg" style="margin:.35rem 0 0">' +
+      '<div class="lnk">' +
       R.map((b) => {
         const c = INC[b.toLowerCase()];
         return c
           ? '<a href="#' +
               slug(c) +
               '" class="f" title="Har kommande spelning, visa den">' +
-              e(b) +
-              '<span class="on">' +
               IC.cal +
-              "Har kommande spelning</span></a>"
+              "<span>" +
+              e(b) +
+              ' <span class="on">har kommande spelning</span></span></a>'
           : '<a href="' +
               K.sp(b) +
               '" target="_blank" rel="noopener" class="spa" title="Öppna ' +
@@ -1414,7 +1406,7 @@
               e(b) +
               "</a>";
       }).join("") +
-      "</span></span></div>"
+      "</div>"
     );
   }
   /* Kommande festivaler där bandet är bokat, som rader i turnélistan (märkta Festival) */
@@ -1445,13 +1437,9 @@
       .map((y) => [y.i, tourTd(y)])
       .concat(FS.map((f) => [f.i, festTd(f)]))
       .sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0));
-    const fl = FS.length ? FS.length + (FS.length > 1 ? " festivaler" : " festival") : "";
-    return (
-      '<div class="tl"><div class="tlh">' +
-      (T && T.length > 1 ? "Turnén · " + T.length + " datum" : "Spelningen") + (fl ? " + " + fl : "") +
-      "</div>" +
-      rows.map((r) => r[1]).join("") +
-      "</div>"
+    return rad(
+      !T ? "Spelar även" : FS.length ? "Turné och " + (FS.length > 1 ? "festivaler" : "festival") : "Turnén",
+      '<div class="tl">' + rows.map((r) => r[1]).join("") + "</div>",
     );
   }
   function tourTd(y) {
@@ -1471,7 +1459,7 @@
           e(y.c) +
           (K.isNew(y) ? ' <span class="ny">Ny</span>' : "") +
           "</b><small>" +
-          e([y.v, K.WDL[d.getDay()], km, pr, st || NOAV].filter(Boolean).join(" · ")) +
+          e([y.v, K.WDL[d.getDay()], km, fast(pr), so ? "" : st].filter(Boolean).join(" · ")) +
           '</small></span><a class="tdb" href="' +
           K.safe(y.u) +
           '" target="_blank" rel="noopener">' +
@@ -1564,20 +1552,30 @@
     return { u: K.safe(W[x.n] || x.u), t: "Till festivalen" };
   }
   function tkRow(st, pr, x) {
-    const q = tkParse(x, pr),
-      av = '<small class="av' + (st ? "" : " no") + '">' + e(st || NOAV) + "</small>";
-    if (x && x.n)
-      return (
-        "<div>" +
-        IC.tk +
-        '<span><b class="tkp">' +
-        e(q.price || "Pris saknas") +
-        "</b>" +
-        (q.types ? '<small class="av">Biljettyper: ' + e(q.types) + "</small>" : "") +
-        av +
-        "</span></div>"
-      );
-    return "<div>" + IC.tk + "<span>" + e(pr || "Pris saknas") + av + "</span></div>";
+    const q = x && x.n ? tkParse(x, pr) : { price: pr, types: "" };
+    return (
+      '<div class="prs"><b class="tkp' + (q.price ? (q.price.length > 24 ? " l" : "") : " no") + '">' +
+      e(fast(q.price) || "Pris saknas") +
+      "</b>" +
+      (q.types ? '<small class="av">Biljettyper: ' + e(q.types) + "</small>" : "") +
+      '<small class="av' + (st ? "" : " no") + '">' + e(st || NOAV) + "</small></div>"
+    );
+  }
+  /* Detaljpanelens delar: fakta (genre, när, var, förband) och rader med rubrik. Tomma rader visas inte. */
+  /* belopp bryts inte mitt i: "3 998 kr" */
+  const fast = (t) => String(t || "").replace(/(\d) (?=\d{3}\b|kr\b|SEK|NOK|DKK|EUR|PLN|€|£)/g, "$1\u00a0");
+  const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  function fakta(genre, nar, var_, med) {
+    return (
+      '<div class="fk">' +
+      (genre ? '<div class="fkg">' + genre + "</div>" : "") +
+      '<div class="fkn">' + nar + '</div><div class="fkv">' + var_ + "</div>" +
+      (med ? '<div class="fkm">' + med + "</div>" : "") +
+      "</div>"
+    );
+  }
+  function rad(rubrik, inne) {
+    return inne ? '<div class="rd"><div class="rdt">' + rubrik + '</div><div class="rdi">' + inne + "</div></div>" : "";
   }
   function row(x, k) {
     const f = !!x.n,
@@ -1608,82 +1606,113 @@
           : st || pr
             ? '<span class="st g">' + e(st || pr) + "</span>" + lsS
             : lsS;
-    let info = "";
+    let info = "",
+      pris = "";
     if (f) {
+      pris = tkRow(st, pr, x);
       info =
-        fdesc(x) +
-        omRad(x.n, true) +
-        '<div class="xi"><div>' +
-        IC.cal +
-        "<span>" +
-        e(x.d) +
-        "</span></div><div>" +
-        IC.pin +
-        "<span>" +
-        e(x.pl) +
-        ", " +
-        e(x.co) +
-        "</span></div><div>" +
-        IC.users +
-        "<span>" +
-        (x.b.length ? x.b.length + " bokade band" : "Line-up ej släppt än") +
-        "</span></div>" +
-        wpRow(x.n, true) +
-        topRad(x) +
-        tkRow(st, pr, x) +
-        "</div>" +
-        (x.b.length
-          ? (f ? '<h3 class="bkd">Bokade band</h3>' : "") +
-            '<div class="sg" id="sg' +
-            k +
-            '">' +
-            bands(x, k, false) +
-            "</div>"
-          : "");
+        fakta("", e(x.d), e(x.pl + ", " + x.co), x.b.length ? x.b.length + " bokade band" : "Line-up ej släppt än") +
+        "@KNAPPAR@" +
+        rad("Om festivalen", fdesc(x) + omRad(x.n, true) + wpRow(x.n, true)) +
+        rad("Största namnen", topRad(x)) +
+        (x.b.length ? rad("Bokade band", '<div class="sg" id="sg' + k + '">' + bands(x, k, false) + "</div>") : "");
     } else {
       const t = pick(TT, x.a) || [],
         ls = K.listeners(x),
-        gn = pick(GN, x.a),
-        lb = K.land(x);
+        slut = T && K.dt(T[T.length - 1].i),
+        dag = (q) => q.getDate() + " " + K.MOL[q.getMonth()];
+      pris = T ? "" : tkRow(st, pr);
       info =
-        tourList(T || (bandFests(x.a).length ? [x] : null), x.a) +
-        '<div class="xi">' +
-        (T ? "" : "<div>" + IC.pin + "<span>" + e(x.v) + ", " + e(x.c) + " (" + e(x.co) + ")</span></div>") +
-        (x.s && !T ? "<div>" + IC.users + '<span class="inl">Med ' + supLinks(x.s) + "</span></div>" : "") +
-        (!T ? tkRow(st, pr) : "") +
-        wpRow(x.a, false, gn, lb) +
-        omRad(x.a) +
-        (ls
-          ? "<div>" +
-            IC.hp +
-            "<span>" +
-            e(ls) +
-            (K.fans(x) && !LS[x.a] ? "<small>Reservsiffra, Spotifys egen siffra saknas</small>" : "") +
-            "</span></div>"
-          : "") +
-        (t.length
-          ? "<div>" +
-            IC.note +
-            '<span>Mest spelade låtar <small class="spn">(länkarna öppnar Spotify)</small><span class="sg" style="margin:.35rem 0 0">' +
-            t
-              .slice(0, 3)
-              .map(
-                (n) =>
-                  '<a href="' +
-                  K.song(x.a, n) +
-                  '" target="_blank" rel="noopener" class="spa" title="Spela ' +
-                  e(n) +
-                  ' på Spotify">' +
-                  SPOT +
-                  e(n) +
-                  "</a>",
-              )
-              .join("") +
-            "</span></span></div>"
-          : "") +
-        similar(x) +
-        "</div>";
+        fakta(
+          [pick(GN, x.a), K.land(x)].filter(Boolean).map(e).join(" · "),
+          T
+            ? (d.getFullYear() != slut.getFullYear()
+                ? dag(d) + " " + d.getFullYear() + " – "
+                : d.getMonth() != slut.getMonth()
+                  ? dag(d) + " – "
+                  : d.getDate() != slut.getDate()
+                    ? d.getDate() + "–"
+                    : "") + dag(slut) + " " + slut.getFullYear()
+            : stor(K.WDL[d.getDay()]) + " " + dag(d) + " " + d.getFullYear(),
+          T
+            ? "Turné med " + T.length + " datum i " + [...new Set(T.map((y) => y.co))].map(e).join(", ").replace(/, ([^,]*)$/, " och $1")
+            : e(x.v + ", " + x.c + ", " + x.co),
+          x.s && !T ? "Med " + supLinks(x.s) : "",
+        ) +
+        "@KNAPPAR@" +
+        tourList(T, x.a) +
+        rad(
+          "Om bandet",
+          omRad(x.a) +
+            wpRow(
+              x.a,
+              false,
+              pick(GN, x.a),
+              K.land(x),
+              ls ? e(ls.replace(/^Cirka /, "")) + (K.fans(x) && !LS[x.a] ? " (reservsiffra, Spotifys egen siffra saknas)" : "") : "",
+            ),
+        ) +
+        rad(
+          "Mest spelade låtar",
+          t.length
+            ? '<div class="lnk">' +
+                t
+                  .slice(0, 3)
+                  .map(
+                    (n) =>
+                      '<a href="' +
+                      K.song(x.a, n) +
+                      '" target="_blank" rel="noopener" class="spa" title="Spela ' +
+                      e(n) +
+                      ' på Spotify">' +
+                      SPOT +
+                      e(n) +
+                      "</a>",
+                  )
+                  .join("") +
+                "</div>"
+            : "",
+        ) +
+        rad("Liknande artister", similar(x));
     }
+    const knappar =
+      '<div class="btns' + (T ? " t" : "") + '">' +
+      (T
+        ? ""
+        : '<a class="go" href="' +
+          K.safe(f ? tkBtn(x).u : x.u) +
+          '" target="_blank" rel="noopener">' +
+          IC.tk +
+          (f ? tkBtn(x).t : "Biljetter") +
+          "</a>") +
+      pris +
+      '<div class="akt">' +
+      (f ? "" : '<a class="spl" href="' + K.sp(x.a) + '" target="_blank" rel="noopener">' + SPOT + "Spotify</a>") +
+      (f && W[x.n] && K.safe(W[x.n]) != K.safe(tkBtn(x).u)
+        ? '<a href="' +
+          K.safe(W[x.n]) +
+          '" target="_blank" rel="noopener">' +
+          IC.globe +
+          "Besök festivalsidan</a>"
+        : "") +
+      (f ? splBtn(x, k) : "") +
+      '<button data-s="' +
+      k +
+      '">' +
+      IC.share +
+      "Dela</button>" +
+      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + "Lägg i kalender</button>") +
+      (f
+        ? ""
+        : '<button class="fv' +
+          (K.fav(x.a) ? " on" : "") +
+          '" data-a="' +
+          e(x.a) +
+          '">' +
+          STAR +
+          " Favorit" +
+          "</button>") +
+      "</div></div>";
     return (
       '<div class="r" role="button" tabindex="0" data-o="' +
       k +
@@ -1720,42 +1749,8 @@
       '<div class="x" id="x' +
       k +
       '" hidden>' +
-      info +
-      '<div class="btns">' +
-      (T
-        ? ""
-        : '<a class="go" href="' +
-          K.safe(f ? tkBtn(x).u : x.u) +
-          '" target="_blank" rel="noopener">' +
-          IC.tk +
-          (f ? tkBtn(x).t : "Biljetter") +
-          "</a>") +
-      (f ? "" : '<a class="spl" href="' + K.sp(x.a) + '" target="_blank" rel="noopener">' + SPOT + "Spotify</a>") +
-      (f && W[x.n] && K.safe(W[x.n]) != K.safe(tkBtn(x).u)
-        ? '<a href="' +
-          K.safe(W[x.n]) +
-          '" target="_blank" rel="noopener">' +
-          IC.globe +
-          "Besök festivalsidan</a>"
-        : "") +
-      (f ? splBtn(x, k) : "") +
-      '<button data-s="' +
-      k +
-      '">' +
-      IC.share +
-      "Dela</button>" +
-      (T ? "" : '<button data-kal="' + slug(x) + '">' + IC.cal + "Lägg i kalender</button>") +
-      (f
-        ? ""
-        : '<button class="fv' +
-          (K.fav(x.a) ? " on" : "") +
-          '" data-a="' +
-          e(x.a) +
-          '">' +
-          STAR +
-          " Favorit" +
-          "</button>") +
-      "</div></div>"
+      info.replace("@KNAPPAR@", () => knappar) +
+      "</div>"
     );
   }
   const COL = new Set();
@@ -2169,30 +2164,20 @@
   const DESK = () => matchMedia("(min-width:1000px)").matches;
   let SELX = null;
   function dhead(x) {
-    const f = !!x.n,
-      nm = K.name(x),
-      img = K.pic(x),
-      T = x._t,
-      d = K.dt(x.i);
-    const kick = f
-      ? x.d + (x.pl ? " · " + x.pl : "")
-      : T
-        ? "Turné · " + T.length + " datum"
-        : +x.i.slice(8) + " " + K.MOL[d.getMonth()] + " " + x.i.slice(0, 4) + " · " + x.v;
+    const nm = K.name(x),
+      img = K.pic(x);
     const bg =
       (K.isNew(x) ? '<span class="bg2 n">NY</span>' : "") +
-      (K.soldOut(x) ? '<span class="bg2 s">Slutsålt</span>' : "");
+      ((x._t ? x._t.every((y) => K.soldOut(y)) : K.soldOut(x)) ? '<span class="bg2 s">Slutsålt</span>' : "");
     return (
       '<div class="dh">' +
       (img
         ? '<img class="dimg" src="' + e(img) + '" alt="" width="132" height="132" decoding="async">'
         : '<div class="dimg ph0" data-i="' + e(K.ini(nm)) + '" style="--h:' + K.hue(nm) + '">' + e(K.ini(nm)) + "</div>") +
-      '<div><div class="kick">' +
-      e(kick) +
-      '</div><div class="ttl"><h2>' +
+      '<div><div class="ttl"><h2>' +
       e(nm) +
+      (bg ? ' <span class="bgs">' + bg + "</span>" : "") +
       "</h2>" +
-      (bg ? '<span class="bgs">' + bg + "</span>" : "") +
       '</div>' +
       "</div></div>"
     );
@@ -2212,10 +2197,12 @@
       r.setAttribute("aria-expanded", "true");
     }
     $("dt").innerHTML = dhead(x) + '<div class="db">' + src.innerHTML.replace(/ id="sg\d+"/g, "") + "</div>";
-    /* Knapparna (biljetter, Spotify, Dela, Favorit) under namnet i rubriken, i stället för tomt utrymme */
-    const hb = $("dt").querySelector(".db .btns"),
+    /* Genre, datum, plats och förband hör ihop med namnet: flyttas upp i rubriken */
+    const hb = $("dt").querySelector(".db .fk"),
       hd = $("dt").querySelector(".dh > div:last-child");
     if (hb && hd) hd.appendChild(hb);
+    const tb = $("dt").querySelector(".db .btns.t");
+    if (tb && hd) hd.appendChild(tb);
     $("dt").scrollTop = 0;
     omFill($("dt"));
     anim($("dt"));
