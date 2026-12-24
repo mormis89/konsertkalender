@@ -2861,7 +2861,20 @@
       : "band, låtar, biljetter och liknande artister") +
     ".</div></div>";
   const bgs = (u) => (u ? " style=\"background-image:url('" + e(u) + "')\"" : "");
+  /* Festivalkortens rader: datum + ort, och på dator de största banden (mobilen visar bara antalet) */
+  const festDat = (x) =>
+    String(x.d).replace(/\s*20\d\d/, "") + " · " + K.city(x) + (x.co == "Sverige" ? "" : ", " + x.co);
+  function festBand(x) {
+    const b = (x.b || []).slice().sort((p, q) => lsn(q) - lsn(p));
+    return b.length ? b.length + " band: " + b.slice(0, 3).join(", ") : "";
+  }
+  /* Långa namn får mindre text, så att de ryms på två rader */
+  const ldLen = (t) => {
+    const n = Math.max(t.length, 1.9 * Math.max(...t.split(/[\s/-]+/).map((w) => w.length)));
+    return n > 34 ? " l3" : n > 26 ? " l2" : "";
+  };
   function ldCard(q, mode, imgU, title, l1, l2, tag, txt) {
+    const d = String(l1 || "").split(" · ");
     return (
       '<button class="ld-cc" data-nq="' +
       mode +
@@ -2876,14 +2889,22 @@
       '"' +
       bgs(imgU) +
       ">" +
-      (imgU ? "" : e(title)) +
-      "</span><span><b>" +
+      (imgU
+        ? ""
+        : '<em class="ld-nm">' + e(title) + '</em><em class="ld-dt">' + e(d[0]).replace(/^([\d–-]+)\s*([^\d\s]+)$/, "<strong>$1</strong> $2") + "</em>") +
+      '</span><span><b class="ld-t' +
+      ldLen(title) +
+      '">' +
       e(title) +
       "</b><small>" +
-      e(l1 || "") +
-      "</small><small>" +
+      (imgU || d.length < 2 ? e(l1 || "") : '<span class="ld-dd">' + e(d[0]) + " · </span>" + e(d.slice(1).join(" · "))) +
+      "</small><small" +
+      (txt ? ' class="ld-n"' : "") +
+      ">" +
       e(l2 || "") +
-      "</small></span></button>"
+      "</small>" +
+      (txt ? '<small class="ld-bd">' + e(txt) + "</small>" : "") +
+      "</span></button>"
     );
   }
   function dShort(i) {
@@ -2941,10 +2962,10 @@
               "f",
               K.pic(x),
               nm,
-              x.d + " · " + x.co,
+              festDat(x),
               (x.b || []).length ? x.b.length + " band" : "Line-up ej släppt",
               tag,
-              (x.b || [])[0],
+              festBand(x),
             )
           : ldCard(
               nm,
@@ -3449,7 +3470,7 @@
       o +=
         '<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">' +
         rest
-          .map((f) => ldCard(f.n, "f", K.pic(f), f.n, f.d + " · " + f.co, f.b.length + " band", "", f.b[0]))
+          .map((f) => ldCard(f.n, "f", K.pic(f), f.n, festDat(f), f.b.length + " band", "", festBand(f)))
           .join("") +
         "</div>";
     return o + landNew("f") + ldHint("festival") + "</div>";

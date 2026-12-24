@@ -131,6 +131,9 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       kolla(gr === 0, "dator: inga jätteikoner eller jättebilder i detaljvyn");
       await pg.click("#mf"); const kop = await pg.evaluate(() => [...document.querySelectorAll("#out .x a.go")].filter(a => a.textContent.includes("Köp biljett") && /^https:/.test(a.href)).length);
       kolla(kop >= 5, `dator: festivaler har knappen Köp biljett med direktlänk (${kop})`); await pg.click("#mc");
+      const kd = await pg.locator("#dt .ld-cc").count(); await pg.click("#mf"); await pg.waitForTimeout(300);
+      const fkort = await pg.evaluate(() => [...document.querySelectorAll("#dt .ld-cc")].map(c => { const k = c.getBoundingClientRect(), t = c.lastElementChild.getBoundingClientRect(); return { ryms: t.top >= k.top, band: /^\d+ band: /.test((c.querySelector(".ld-bd") || {}).textContent || ""), utan: /Line-up ej släppt/.test(c.textContent) }; }));
+      kolla(kd > 0 && fkort.length > 0 && fkort.every(f => f.ryms && (f.band || f.utan)), `dator: ${fkort.length} festivalkort visar band eller "Line-up ej släppt" och texten ryms`);
       await pg.click("#mf"); const fk = await pg.evaluate(() => [...document.querySelectorAll("#out .x")].map(x => ({ go: x.querySelectorAll("a.go").length, pris: !!x.querySelector(".tkp"), tillg: /illgänglighet|Slutsålt|Biljetter|kvar/i.test(x.textContent), dub: /Se priser hos|Webbplats/.test(x.textContent) })));
       kolla(fk.length > 0 && fk.every(f => f.go === 1 && f.pris && f.tillg && !f.dub), `dator: alla ${fk.length} festivaler har samma biljettblock med en huvudknapp`); await pg.click("#mc");
       await pg.click("#fb"); const pop = await pg.locator("#sh.pop .pn").boundingBox(), fb = await pg.locator("#fb").boundingBox();
