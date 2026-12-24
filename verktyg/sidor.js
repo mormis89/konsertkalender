@@ -188,6 +188,13 @@ const mini = (u, n) =>
   u
     ? '<img class="sb-mini" src="' + e(/^https:/.test(u) ? liten(u) : "../../" + u) + '" alt="" width="54" height="54" loading="lazy" decoding="async">'
     : '<span class="sb-mini th ph0" data-i="' + e(K.ini(n)) + '" style="--h:' + K.hue(n) + '" aria-hidden="true">' + e(K.ini(n)) + "</span>";
+/* Radens uppgifter: kort veckodag på mobil, och slutsålda datum visar inget pris där (sidor.css) */
+const uppg = (x, fore, efterDag) => {
+  const d = K.dt(x.i).getDay(), so = K.soldOut(x), pris = fastBelopp(K.price(x));
+  return fore.filter(Boolean).map((t) => e(t) + " · ").join("") +
+    '<span class="vdl">' + stor(K.WDL[d]) + '</span><span class="vdk">' + K.WD[d] + "</span>" + e(efterDag || "") +
+    (pris ? '<span class="tpr"> · ' + e(pris) + "</span>" : "") + (so || !K.status(x) ? "" : " · " + e(K.status(x)));
+};
 const dag = (i) => '<span class="tdd"><b>' + +i.slice(8) + "</b><i>" + K.MO[+i.slice(5, 7) - 1] + "</i></span>";
 const huvud = (bild, namn, fakta, knappar) =>
   '<div class="dh">' + bildHuvud(bild, namn) + '<div class="sb-namn"><h1 translate="no">' + e(namn) + '</h1><div class="fk">' + fakta + '</div></div><div class="sb-knappar">' + knappar + "</div></div>";
@@ -210,7 +217,7 @@ function konsertRad(x, som, medAr) {
   return (
     '<div class="td' + (so ? " so" : "") + '">' + dag(x.i) + '<span class="tdt"><b>' + lankTill("stad", hittaStad(x.c), x.c) +
     (som ? ' <span class="fe-b">Förband</span>' : "") + "</b><small>" +
-    [x.v, som ? "Till " + x.a : "", stor(K.WDL[K.dt(x.i).getDay()]) + (medAr ? " " + datumLang(x.i) : ""), fastBelopp(K.price(x)), so ? "" : K.status(x)].filter(Boolean).map(e).join(" · ") +
+    uppg(x, [x.v, som ? "Till " + x.a : ""], medAr ? " " + datumLang(x.i) : "") +
     "</small></span>" + kopKnapp(x, x.c) + "</div>"
   );
 }
@@ -321,13 +328,13 @@ for (const s of STAD.values()) {
     ld: { "@context": "https://schema.org", "@graph": kons.map(konsertLd) },
     inne:
       '<div class="sb-hv"><h1>Konserter i ' + e(s.namn) + '</h1><p class="sb-in">' + stor(antal(kons.length, "rock- och metalkonsert", "rock- och metalkonserter")) +
-      (fest.length ? " och " + antal(fest.length, "festival", "festivaler") : "") + ". Närmast: " + bandLankar(nasta.a) + " på " + e(nasta.v) + " " + datumLang(nasta.i) + '.</p><div class="sb-knappar"><a class="sb-knapp" href="../../?stad=' + encodeURIComponent(nasta.c) + '">Öppna i kalendern</a></div></div>' +
+      (fest.length ? " och " + antal(fest.length, "festival", "festivaler") : "") + "." + '<span class="sb-nast"> Närmast: ' + bandLankar(nasta.a) + " på " + e(nasta.v) + " " + datumLang(nasta.i) + '.</span></p><div class="sb-knappar"><a class="sb-knapp" href="../../?stad=' + encodeURIComponent(nasta.c) + '">Öppna i kalendern</a></div></div>' +
       manader(s.L, (x) =>
         x.n
           ? festListRad("../../")(x)
           : '<div class="td bi' + (K.soldOut(x) ? " so" : "") + '">' + dag(x.i) + mini(K.img(x.a), x.a) + '<span class="tdt"><b translate="no">' + bandLankar(x.a) + "</b><small>" +
-            [x.v, stor(K.WDL[K.dt(x.i).getDay()]), fastBelopp(K.price(x)), K.soldOut(x) ? "" : K.status(x)].filter(Boolean).map(e).join(" · ") +
-            (x.s ? "<br>Med " + forband(x).map((n) => lankTill("band", hittaBand(n), n)).join(", ") : "") + "</small></span>" + kopKnapp(x, x.a) + "</div>"),
+            uppg(x, [x.v]) +
+            (x.s ? '<span class="sb-med">Med ' + forband(x).map((n) => lankTill("band", hittaBand(n), n)).join(", ") + "</span>" : "") + "</small></span>" + kopKnapp(x, x.a) + "</div>"),
   });
 }
 
