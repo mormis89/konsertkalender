@@ -55,6 +55,16 @@ _d = lambda n: (_i - _dt.timedelta(days=n)).isoformat()
 _kal = {"F": [{"n": "Ny"}, {"n": "Farsk"}, {"n": "Gammal"}, {"n": "Aldst"}],
         "SP": {"Farsk": {"kollad": _d(1)}, "Gammal": {"kollad": _d(10)}, "Aldst": {"kollad": _d(20)}}}
 assert [f["n"] for f in S2.att_soka_spellistor(_kal)] == ["Ny", "Aldst", "Gammal"]
+# Fler än som ryms: de turas om, så att festivaler utan träff inte tar platserna varje dag.
+_kal = {"F": [{"n": f"F{i:02}"} for i in range(43)], "SP": {}}
+_sokta = set()
+for _n in range(3):
+    S2.K.IDAG = _i + _dt.timedelta(days=_n)
+    _dagens = S2.att_soka_spellistor(_kal)
+    assert len(_dagens) == S2.MAX_SPELLISTOR and _dagens == S2.att_soka_spellistor(_kal)
+    _sokta |= {f["n"] for f in _dagens}
+S2.K.IDAG = _i
+assert len(_sokta) == 43
 print("OK spellistor")
 
 # band som SpotAPI inte kan läsa ("invalid artist"): noteras, hoppas över i 60 dagar och sparas av konsert.py

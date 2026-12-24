@@ -204,6 +204,41 @@ resultat = json.load(open(rapport.KAND, encoding="utf-8"))
 kolla({c["arena"] for c in resultat} == {"Scen 2", "Scen 3"},
       "befintlig konsert och support ska matchas medan andra arenor och städer behålls")
 
+# ---------- gästnamn i huvudbandet ----------
+_slash = {"band": ["SLASH featuring Myles Kennedy and The Conspirators", "SLASH", "Myles Kennedy", "The Conspirators", "Förband"]}
+kolla(rapport.dela_gaster(_slash, set())["band"] == ["SLASH", "Myles Kennedy and The Conspirators", "Förband"],
+      "gästerna ska bli support till huvudakten")
+kolla(rapport.dela_gaster({"band": ["Slash ft. Myles Kennedy"]}, {"slash"})["band"] == ["Slash", "Myles Kennedy"],
+      "gäster delas av när huvudakten finns i kalendern")
+kolla(rapport.dela_gaster({"band": ["Okänd feat. Gäst"]}, {"slash"})["band"] == ["Okänd feat. Gäst"],
+      "okänd huvudakt behåller hela namnet")
+
+# ---------- samma biljettlänk men annan stavning av lokalen är ingen ny konsert ----------
+_lank = "https://secure.tickster.com/h7bda12j1tf5rp8"
+rapport.KAL = sk("kal-redan.json", {
+    "C": [{"a": "Stor Support", "i": "2027-03-10", "c": "Linköping", "v": "Skyltenlkpg", "u": _lank}],
+    "F": [], "SID": {}, "LS": {}, "GN": {}, "TT": {}, "IB": {}, "CO": {}, "TS": {}, "CP": {}, "TK": {},
+})
+_bas = {"kalla": "spelning.se", "band": ["Stor Support"], "spotify": {}, "land": "Sverige", "stad": "Linköping",
+        "arena": "Skylten", "status": "Till salu", "lyssnare": 200000, "biljett": None}
+rapport.KAND = sk("kand-redan.json", [{**_bas, "id": "K1", "datum": "2027-03-10", "lank": "https://exempel.se/1"},
+                                      {**_bas, "id": "K2", "datum": "2027-03-11", "lank": "https://exempel.se/2"}])
+with patch.object(rapport, "spelning_biljett", return_value=_lank):
+    kolla(rapport.cmd_lagg_till(["K1", "K2"]) == ["K1"], "konserten som redan finns ska rapporteras som redan inlagd")
+kolla([c["i"] for c in json.load(open(rapport.KAL, encoding="utf-8"))["C"]] == ["2027-03-10", "2027-03-11"],
+      "bara den nya konserten ska läggas in")
+
+# ---------- festivalens eget namn räknas inte som utökad line-up ----------
+_fk = {"C": [], "F": [{"n": "Graspop Metal Meeting", "b": ["Ghost"], "i": "2027-06-17"}], "W": {}}
+_fe = {"namn": "Graspop Metal Meeting 2027", "datum": "2027-06-17", "genrer": ["metal"], "band": ["Graspop Metal Meeting", "Ghost"]}
+_fs = {"festival": "Graspop Metal Meeting", "band": ["Graspop Metal Meeting", "Mastodon"]}
+_fr = {"fran": "2027-01-01", "till": "2028-12-31"}
+with patch.object(berika, "las", side_effect=[_fk, {"festivaler": [_fe], "festivalsajter": []}, _fr]), patch.object(berika, "skriv"):
+    kolla(berika.cmd_festivaler([]) == ([], []), "festivalens eget namn är inget nytt band")
+with patch.object(berika, "las", side_effect=[_fk, {"festivaler": [], "festivalsajter": [_fs]}, _fr]), patch.object(berika, "skriv"):
+    berika.cmd_festivaler([])
+    kolla(_fk["F"][0]["b"] == ["Ghost", "Mastodon"], "nya band från festivalsajten ska fortfarande läggas till")
+
 # ---------- cmd_auto: fungerande källor fortsätter när två fallerar ----------
 anrop = []
 for namn in ("cmd_status", "cmd_rapport", "cmd_festivaler", "cmd_berika", "cmd_bygg", "cmd_lagg_till", "cmd_hoppa"):
@@ -226,6 +261,18 @@ anrop.clear()
 auto.KALLOR = sk("kallor-tom.json", {"hamtad": "x", "fel": ["A: nere"], "fest_fel": [], "evenemang": []})
 auto.cmd_auto([])
 kolla("cmd_rapport" not in anrop and "cmd_bygg" in anrop, f"utan några evenemang ska inget läggas till men bygget köras: {anrop}")
+# En konsert som redan fanns ska varken stå i körningens rapport eller i mejlet.
+_mejl = []
+auto.KALLOR = sk("kallor-redan.json", {"hamtad": "x", "fel": [], "fest_fel": [], "evenemang": [{"kalla": "C"}]})
+auto.KAND = sk("kand-auto-redan.json", [{"id": f"K{n}", "namn": b, "arena": "Scen", "band": [b], "datum": "2027-03-10", "stad": "X"}
+                                        for n, b in ((1, "Fanns Redan"), (2, "Helt Ny"))])
+auto.cmd_lagg_till = lambda med: ["K1"]
+auto.skriv_avisering = lambda kand, med, nya_f: _mejl.append(med)
+auto.ta_bort_icke_rock = lambda band: _mejl.append(band) or []
+auto.kanon = lambda kal, b: b
+auto.cmd_auto([])
+kolla(_mejl == [["K2"], ["Helt Ny"]], f"bara nya konserter ska mejlas: {_mejl}")
+kolla("Fanns Redan" not in open(auto.RAPPORT, encoding="utf-8").read(), "redan inlagd konsert ska inte stå som inlagd")
 
 # ---------- status: samma Tickster-länk hämtas en gång ----------
 lank = "https://secure.tickster.com/abcdef123456"
