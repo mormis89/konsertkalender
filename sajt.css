@@ -1874,8 +1874,9 @@ h1{letter-spacing:.14em}
 }
 /* ===== Putsning: startsidans yta, Lista/Karta i linje, hoppa-upp-pil, slogan ===== */
 @media(min-width:1000px){
-  :root{--cw:4rem}
-  .ms>.cntw{padding:.9rem .4rem 0 calc(var(--gx) + 8px)!important;align-items:flex-end}
+  :root{--cw:4.7rem}
+  /* luft under knapparna, så att de inte ligger dikt mot den fasta månadsraden */
+  .ms>.cntw{padding:.9rem .4rem .7rem calc(var(--gx) + 8px)!important;align-items:flex-end}
   .tp{left:.9rem}
   .tp.bk{left:4.3rem}
   #dt .ld-ci{height:clamp(84px,11vh,180px)}
@@ -2062,6 +2063,7 @@ h1 b{display:inline}
 .d b{font-size:1.4rem}
 @media(min-width:1000px){
   #out h3.mh{position:sticky;top:0;z-index:4;margin-top:.6rem;box-shadow:0 6px 8px -6px rgba(0,0,0,.6);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+  #out>h3.mh:first-child{margin-top:0}
 }
 /* Fokusbild: bättre beskärning (ansikten högre upp) och kortare text */
 .ld-im{background-position:center 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
