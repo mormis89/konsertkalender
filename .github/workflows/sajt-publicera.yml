@@ -8,6 +8,7 @@ on:
     paths:
       - "index.html"
       - "sajt.css"
+      - "sidor.css"
       - "sajt-logik.js"
       - "sajt-app.js"
       - "data.js"
@@ -16,6 +17,7 @@ on:
       - "bilder/**"
       - "design/**"
       - "verktyg/delningssidor.js"
+      - "verktyg/sidor.js"
       - ".github/workflows/sajt-publicera.yml"
       - ".github/workflows/test.yml"
   workflow_call:
@@ -57,7 +59,7 @@ jobs:
       - name: Samla sajtens filer
         run: |
           mkdir _site
-          cp index.html data.js sajt.css sajt-logik.js sajt-app.js favicon.svg delningsbild.png _site/
+          cp index.html data.js sajt.css sidor.css sajt-logik.js sajt-app.js favicon.svg delningsbild.png _site/
           if [ -d bilder ]; then cp -R bilder _site/; fi
       - name: Samla designstudion (oberoende av produktionssajten)
         continue-on-error: true
@@ -72,6 +74,12 @@ jobs:
         # Går det fel publiceras sajten ändå, bara utan förhandsvisningarna.
         continue-on-error: true
         run: node verktyg/delningssidor.js data.js _site "${{ steps.pages.outputs.base_url }}"
+      - name: Bygg egna sidor för band, städer och festivaler (och sitemap.xml)
+        # Byggs i en egen mapp och kopieras bara om allt gick bra. Går det fel publiceras sajten ändå, utan sidorna.
+        continue-on-error: true
+        run: |
+          node verktyg/sidor.js data.js _sidor "${{ steps.pages.outputs.base_url }}"
+          cp -R _sidor/. _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

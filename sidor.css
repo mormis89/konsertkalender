@@ -1,0 +1,98 @@
+/* Utseende för de egna sidorna (band/, stad/, festival/) som verktyg/sidor.js bygger.
+   Läses efter sajt.css och återanvänder dess färger och detaljpanelens klasser (.dh, .rd, .td, .lnk). */
+body.sida{padding:0 0 env(safe-area-inset-bottom)}
+:where(.sida a){color:inherit}
+.sida main{max-width:62rem;margin:0 auto;padding:0 1rem 2rem}
+
+/* Toppen: mörk på mobil, sandfärgat flytande kort på dator, som på startsidan */
+.sb-topp{background:var(--hd);padding:calc(.7rem + env(safe-area-inset-top)) 1rem .2rem}
+.sb-topp a{text-decoration:none}
+.sb-logo{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font:600 1.75rem/.85 Teko,"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ecebe6}
+.sb-logo b{font-weight:inherit;color:var(--ac)}
+.sb-logo span{padding-top:.2rem}
+.sb-logo svg{width:2.1rem;height:2.1rem;flex:none}
+.sb-logo svg rect:not(:last-child){fill:#ecebe6}
+.sb-meny{display:flex;gap:1.3rem}
+.sb-meny a{display:flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:700;color:var(--mu);border-bottom:2px solid transparent}
+.sb-meny a[aria-current]{color:var(--ink);border-color:var(--ac)}
+.sb-meny a:hover{color:var(--ink)}
+
+.sb-stig{margin:1rem 0 1.2rem;font-size:.85rem;color:var(--mu)}
+.sb-stig i{font-style:normal;margin:0 .15rem}
+.sb-stig a{display:inline-block;padding:.35rem 0}
+.sb-stig a:not(:hover){text-decoration-color:#6b7683}
+
+/* Rubriker: sajt.css h1 är loggans stil, därför nollställs den här */
+.sida h1{font:800 2.1rem/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;text-transform:none;color:var(--ink);margin:0;text-wrap:balance;overflow-wrap:break-word}
+.sida .dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.1rem;margin:0 0 1.1rem}
+.sida .dh .sb-knappar{grid-column:1/-1}
+.sida .dimg{flex:none;width:7.5rem;height:7.5rem;border-radius:.9rem;object-fit:cover}
+.sida .fk{margin-top:.5rem}
+.sb-in{margin:.6rem 0 0;color:var(--mu);line-height:1.5;max-width:60ch;text-wrap:pretty}
+.sb-in a{color:var(--ink);text-decoration-color:#6b7683;text-underline-offset:.22em}
+.sb-knappar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.sb-knapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border:1px solid var(--bd);border-radius:.7rem;background:var(--sf);font-weight:700;font-size:.95rem;text-decoration:none}
+.sb-knapp:hover{border-color:var(--ink)}
+.sb-knapp.fylld{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+
+/* Rader */
+.sida .rd{border-top:1px solid var(--bd);border-bottom:0;padding:1.1rem 0}
+.sida .rdt{font:700 1rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);margin:0 0 .5rem}
+.sida .tl{margin:0;border:0;border-radius:0;background:none;overflow:visible}
+.sida .td,.sida .td.fe{grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.2rem .8rem;padding:.7rem 0}
+.sida .td.bi{grid-template-columns:2.4rem 3.2rem minmax(0,1fr) auto}
+.sida .td:hover{background:none}
+.sida .tdd,.sida .tdt{grid-row:auto;grid-column:auto}
+.sida .tdt b{display:block;font-size:1.02rem;line-height:1.3}
+.sida .tdt b a,.sida .tdt small a{text-decoration-color:#6b7683;text-underline-offset:.22em;text-decoration-thickness:1px}
+.sida .tdt b a:hover{text-decoration-color:var(--ac)}
+.sida .tdt small{font-size:.87rem;line-height:1.45;margin-top:.1rem}
+.sida .tdt .fe-b{display:inline-block;vertical-align:.1em}
+.sida .td>.tdb,.sida .td.fe .tdb{grid-row:auto;grid-column:auto;justify-self:end;display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 .95rem;border-radius:.7rem;font-size:.9rem;font-weight:700;text-decoration:none}
+.sida .td:not(.so):not(.fe)>.tdb{color:var(--onac)}
+.sida .td.fe .tdb{background:none;border:1px solid var(--bd);color:var(--ink)}
+.sida .td.so b,.sida .td.so i,.sida .td.so small{color:#8d97a3}
+.sb-mini{display:block;width:3.2rem;height:3.2rem;border-radius:.65rem;object-fit:cover}
+.sida .lnk a,.sida .lnk span{display:inline-flex;align-items:center;min-height:36px;padding:.25rem 0}
+.sida .lnk a{text-decoration:underline;text-decoration-color:#6b7683;text-underline-offset:.22em;text-decoration-thickness:1px}
+.sida .lnk span{color:var(--mu)}
+
+/* Städer och översikter */
+.sb-hv{margin:0 0 1.4rem}
+.sb-man{margin:0 0 1.4rem}
+.sb-man h2{margin:0 0 .3rem;padding:.35rem .8rem;border-left:3px solid var(--ac);border-radius:0 .5rem .5rem 0;background:color-mix(in srgb,var(--ac) 12%,var(--bg));font:700 .8rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.sb-rut{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));column-gap:1.6rem}
+.sb-rut a{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:44px;padding:.3rem 0;border-bottom:1px solid var(--bd);text-decoration:none}
+.sb-rut a:hover span{text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:.22em}
+.sb-rut small{flex:none;color:var(--mu);font-size:.84rem}
+.sb-fot{border-top:1px solid var(--bd);max-width:62rem;margin:0 auto;padding:1rem;color:var(--mu);font-size:.85rem}
+.sb-fot p{margin:0}
+
+@media(max-width:560px){
+  .sida .dh{column-gap:.9rem}
+  .sida .dimg{width:6rem;height:6rem}
+  .sida h1{font-size:1.7rem}
+  .sida .td.fe:not(.bi){grid-template-columns:2.4rem minmax(0,1fr)}
+  .sida .td.fe:not(.bi) .tdb{display:none} /* festivalens namn är redan en länk */
+}
+@media(min-width:700px){
+  .sida .rd{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.5rem;padding:1.3rem 0}
+  .sida .rdt{margin:0}
+  .sida .rd .td:first-child{padding-top:0}
+  .sida h1{font-size:3rem;line-height:1}
+  .sida .dh{grid-template-rows:1fr auto;column-gap:1.75rem;margin-bottom:1.6rem}
+  .sida .dimg{grid-row:1/3}
+  .sb-namn{align-self:end}
+  .sida .dh .sb-knappar{grid-column:2;align-self:start}
+  .sida .dimg{width:12rem;height:12rem}
+}
+@media(min-width:1200px){
+  .sb-topp{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin:.5rem .8rem 0;padding:.75rem 2rem;background:#f1e8d6;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+  .sb-logo{font-size:2.3rem;color:#3a2a1c}
+  .sb-logo svg rect:not(:last-child){fill:#3a2a1c}
+  .sb-meny{gap:.4rem}
+  .sb-meny a{padding:0 1rem;border:0;border-radius:.7rem;color:#3a2a1c}
+  .sb-meny a:hover{color:#3a2a1c;background:color-mix(in srgb,var(--ac) 14%,#f1e8d6)}
+  .sb-meny a[aria-current]{background:#3a2a1c;color:#f1e8d6}
+  .sb-stig{margin-top:1.6rem}
+}
