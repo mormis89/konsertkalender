@@ -26,6 +26,7 @@ TESTER = {
     "genre": (PYTHON, "tests/test_genre.py"),
     "fokusbild": (PYTHON, "tests/test_fokusbild.py"),
     "festivalband": (PYTHON, "tests/test_festivalband.py"),
+    "festivalbilder": (PYTHON, "tests/test_festivalbilder.py"),
     "genretax": (PYTHON, "verktyg/genre_filter.py", "--check"),
     "genre-filter": ("node", "tests/test_genre_filter.js"),
     "syntax-app": ("node", "--check", "sajt-app.js"),
@@ -36,7 +37,7 @@ TESTER = {
     "roktest": ("node", "tests/smoke.js"),
     "bakat": ("node", "tests/bakat.js"),
 }
-PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild", "festivalband"}
+PYTESTER = {"kallsvar", "nat", "urval", "kvalitet", "datavalidering", "spotapi", "genre", "fokusbild", "festivalband", "festivalbilder"}
 
 
 def valj(filer):
@@ -73,7 +74,7 @@ def valj(filer):
         elif fil in {"verktyg/kvalitet.py", "verktyg/kvalitetsfixar.json", "verktyg/validera_data.py"}:
             valda.update({"kvalitet", "urval", "datavalidering"})
         elif fil in {"verktyg/rapport.py", "verktyg/auto.py", "verktyg/berika.py"}:
-            valda.update({"urval", "genre", "spotapi"})
+            valda.update({"urval", "genre", "spotapi", "festivalbilder"})
         elif fil in {"verktyg/bygg.py", "verktyg/bygg_artifact.py", "verktyg/konsert.py"}:
             valda.update(PYTESTER | {"genretax", "genre-filter", "roktest"})
         elif fil.startswith("tests/fixtures/"):
