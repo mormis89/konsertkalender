@@ -28,7 +28,7 @@ def nyckel(band, datum):
 def bandnyckel(namn):
     """Striktare än norm för jämförelse mellan källor: '&' och 'and' räknas som samma sak."""
     namn = str(namn)
-    m = re.search(r"\s*\((.*)\)\s*$", namn)
+    m = re.search(r"\s+\((.*)\)\s*$", namn)
     if m and not TRIBUTE_ORD.search(m.group(1)):  # '(Tribute)' behålls: tributeband är inte originalbandet
         namn = namn[:m.start()]
     return norm(re.sub(r"\s*&\s*|\s+and\s+|\s+och\s+", " ", namn, flags=re.I))

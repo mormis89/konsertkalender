@@ -303,9 +303,10 @@ TRIBUTE_ORD = re.compile(r"tribut|\bcover|hyllning|experience|\bshow\b|revival|\
 
 def huvudband(a):
     """'Judas Priest & In Flames (Göteborg Brinner)' -> 'Judas Priest'.
+    En parentes utan mellanslag före hör till namnet: "Queen(ares)" är inte Queen.
     En avslutande parentes med tribute/cover-ord behålls, så att 'Dead by April (Tribute)' inte blir samma band som Dead by April."""
     a = str(a)
-    m = re.search(r"\s*\((.*)\)\s*$", a)
+    m = re.search(r"\s+\((.*)\)\s*$", a)
     if m and not TRIBUTE_ORD.search(m.group(1)):
         a = a[:m.start()]
     return re.split(r" & | – |: | \+ ", a)[0].strip()
@@ -316,7 +317,7 @@ def akt(a, sid):
     behåller hela namnet: "Sofie Svensson & Dom Där" är inte soloartisten Sofie Svensson, och "Adolphson & Falk"
     är inte "Adolphson". sid är kalenderns SID (namn -> Spotify-ID)."""
     hb = huvudband(a)
-    hel = re.sub(r"\s*\((.*)\)\s*$", "", str(a)).strip()
+    hel = re.sub(r"\s+\((.*)\)\s*$", "", str(a)).strip()
     if hel != hb and " & " in hel and not re.search(r" – |: | \+ ", hel):
         egen = sid.get(hel)
         if egen and egen != sid.get(hb):
