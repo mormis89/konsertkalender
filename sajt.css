@@ -121,7 +121,7 @@ h3.mh{cursor:pointer;user-select:none}
 h3.mh .mt{font:600 2.4rem/.95 Teko,"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
 h3.mh .mt i{font-style:normal;color:var(--ac)}
 h3.mh .mr{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mu)}
-h3.mh .ic{width:1.1em;height:1.1em;transition:transform .15s}
+h3.mh .ic{width:1.1em;height:1.1em;transition:transform .28s}
 h3.mh[aria-expanded=false] .ic{transform:rotate(-90deg)}
 .mg.c{display:none}
 .dem{

@@ -3748,7 +3748,30 @@
       c = !COL.has(k);
     c ? COL.add(k) : COL.delete(k);
     h.setAttribute("aria-expanded", String(!c));
-    h.nextElementSibling.classList.toggle("c", c);
+    const mg = h.nextElementSibling,
+      fran = mg.getBoundingClientRect().height;
+    mg.getAnimations?.().forEach((a) => a.cancel());
+    if (!mg.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      mg.classList.toggle("c", c);
+      return;
+    }
+    /* Rubriken sitter fast överst: börja från månadens början, annars hoppar listan när raderna försvinner */
+    const dold = mg.getBoundingClientRect().top - h.getBoundingClientRect().bottom;
+    if (c && dold < -1) $("out").scrollBy({ top: dold, behavior: "instant" });
+    mg.classList.remove("c");
+    /* bara det som ryms på skärmen animeras, så att långa månader rör sig lika lugnt som korta */
+    const till = c ? 0 : Math.min(mg.scrollHeight, innerHeight),
+      a = mg.animate(
+        [
+          { height: Math.min(fran, innerHeight) + "px", opacity: c ? 1 : 0, overflow: "hidden" },
+          { height: till + "px", opacity: c ? 0 : 1, overflow: "hidden" },
+        ],
+        { duration: 280, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
+      );
+    a.onfinish = () => {
+      mg.classList.toggle("c", c);
+      a.cancel();
+    };
   }
   $("out").onclick = (ev) => {
     const mh = ev.target.closest(".mh");
