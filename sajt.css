@@ -118,7 +118,9 @@ h3{
   align-items:baseline;
 }
 h3.mh{cursor:pointer;user-select:none}
-h3.mh .mt{display:inline-flex;align-items:center;gap:.4rem}
+h3.mh .mt{font:600 2.4rem/.95 Teko,"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+h3.mh .mt i{font-style:normal;color:var(--ac)}
+h3.mh .mr{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;font:500 .85rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mu)}
 h3.mh .ic{width:1.1em;height:1.1em;transition:transform .15s}
 h3.mh[aria-expanded=false] .ic{transform:rotate(-90deg)}
 .mg.c{display:none}
@@ -1243,12 +1245,14 @@ small.av.no{font-style:italic}
   .srch #fb.on,.srch #nb.on{border-color:var(--ac)}
 }
 h3.mh{
-  background:color-mix(in srgb,var(--ac) 11%,var(--bg));
-  border-radius:0 .5rem .5rem 0;
-  padding-block:.4rem;
+  align-items:flex-end;
+  gap:.8rem;
   margin-top:1rem;
+  padding:.8rem .2rem .35rem;
+  border:0;
+  border-bottom:2px solid var(--ac);
 }
-h3.mh:hover{background:color-mix(in srgb,var(--ac) 16%,var(--bg))}
+h3.mh:hover .mr{color:var(--ink)}
 .sg1[role=checkbox]{display:flex;align-items:center;gap:.7rem;line-height:1.2}
 .sg1 .ck{
   flex:none;
@@ -2036,7 +2040,7 @@ h1 b{display:inline}
 .mg .r .d .dm{display:none}
 .d b{font-size:1.4rem}
 @media(min-width:1000px){
-  #out h3.mh{position:sticky;top:0;z-index:4;margin-top:.6rem;box-shadow:0 6px 8px -6px rgba(0,0,0,.6);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
+  #out h3.mh{position:sticky;top:0;z-index:4;margin-top:.6rem;background:var(--bg)}
   #out>h3.mh:first-child{margin-top:0}
 }
 /* Fokusbild: bättre beskärning (ansikten högre upp) och kortare text */
@@ -2511,10 +2515,8 @@ label.kfl{margin-top:1rem}
   #land .ld-cc small+small{display:none}
 
   /* Listan: två rader per spelning */
-  #out h3.mh{margin:0;padding:1.6rem var(--gx) .4rem;border:0;background:none;box-shadow:none;border-radius:0}
-  #out h3.mh .mt{flex-direction:row-reverse;gap:.5rem;font-size:1.05rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
-  #out h3.mh .ic{color:var(--mu)}
-  #out h3.mh>span+span{display:none}
+  #out h3.mh{margin:0 var(--gx);padding:1.3rem 0 .35rem}
+  #out h3.mh .mt{font-size:2rem}
   .r{margin:0;padding:.7rem var(--gx);gap:.8rem;grid-template-columns:2.7rem 3rem minmax(0,1fr);border:0;border-radius:0}
   .r::after,.r .nm::before,.r .ch,.r .pl .ic,.r .rl:not(.vik),.r .lis{display:none}
   .th{width:3rem;height:3rem}
