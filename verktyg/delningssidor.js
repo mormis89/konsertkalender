@@ -20,12 +20,17 @@ const BAS = String(basArg || process.env.SAJT_URL || "https://mormis89.github.io
 
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(dataFil, "utf8").replace(/^(const|let) /gm, "var "), ctx);
+vm.runInContext(
+  fs.readFileSync(dataFil, "utf8").replace(/^(const|let) /gm, "var ") + "\n" +
+    fs.readFileSync(path.join(__dirname, "..", "sajt-logik.js"), "utf8"),
+  ctx,
+);
 const C = ctx.C || [], F = ctx.F || [], IB = ctx.IB || {};
+const { K } = ctx;
 
 const MOL = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const base = a => String(a).replace(/\s*\(.*\)\s*$/, "").split(/ & | – |: /)[0];
+const base = a => String(a).replace(/\s+\(.*\)\s*$/, "").split(/ & | – |: /)[0];
 const img = a => { const u = IB[a] || IB[base(a)] || ""; return /^(bilder\/|https:\/\/)/.test(u) ? u : ""; };
 const namn = x => x.n || x.a;
 // Måste vara samma som slug() i sajt-logik.js/sajt-app.js
@@ -34,7 +39,7 @@ const datum = x => { const [y, m, d] = x.i.split("-"); return (+d) + " " + MOL[+
 
 function info(x) {
   if (x.n) {
-    const bild = (x.b || []).map(img).find(Boolean) || "";
+    const bild = K.pic(x); // samma bild som på sajten: festivalens största band
     return { titel: x.n, plats: x.pl + (x.co ? ", " + x.co : ""), nar: x.d || datum(x), bild };
   }
   return { titel: x.a, plats: x.v + ", " + x.c, nar: datum(x), bild: img(x.a) };

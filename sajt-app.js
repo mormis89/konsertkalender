@@ -1558,7 +1558,7 @@
     return top.length > 2 ? "<p>" + top.map(e).join(" · ") + "</p>" : "";
   }
   function pick(D, a) {
-    const b = a.replace(/\s*\(.*\)\s*$/, "");
+    const b = a.replace(/\s+\(.*\)\s*$/, "");
     return D[a] != null ? D[a] : D[b] != null ? D[b] : D[b.split(/ & | – |: | \+ /)[0].trim()];
   }
   function fdesc(x) {
@@ -1609,7 +1609,7 @@
       const m = String(t).match(/(\d[\d ,]*)\s*(miljoner)?/);
       if (m) return m[1].trim() + (m[2] ? " milj." : "") + " lyssnare";
     }
-    const n = typeof DF != "undefined" && (DF[x.a] || DF[x.a.replace(/\s*\(.*\)\s*$/, "")]);
+    const n = typeof DF != "undefined" && (DF[x.a] || DF[x.a.replace(/\s+\(.*\)\s*$/, "")]);
     return n
       ? (n >= 1e6 ? String(Math.round(n / 1e5) / 10).replace(".", ",") + " milj." : K.nf(n)) +
           " fans på Deezer"
@@ -1638,7 +1638,7 @@
     if (!INC[n]) INC[n] = y;
   });
   function similar(x) {
-    const R = (typeof RA != "undefined" && (RA[x.a] || RA[x.a.replace(/\s*\(.*\)\s*$/, "")])) || [];
+    const R = (typeof RA != "undefined" && (RA[x.a] || RA[x.a.replace(/\s+\(.*\)\s*$/, "")])) || [];
     if (!R.length) return "";
     return (
       '<div class="lnk" translate="no">' +
@@ -1666,7 +1666,7 @@
   }
   /* Kommande festivaler där bandet är bokat, som rader i turnélistan (märkta Festival) */
   function bandFests(a) {
-    const n = a.replace(/\s*\(.*\)\s*$/, "").toLowerCase();
+    const n = a.replace(/\s+\(.*\)\s*$/, "").toLowerCase();
     return F.filter((f) => K.daysTo(f.i) >= 0 && f.b.some((b) => b.toLowerCase() === n));
   }
   function festTd(f) {
@@ -2864,7 +2864,7 @@
     SOFT = /pop|rhythm|dance|soul|hip/i;
   function lsn(a) {
     const t = String(
-      (typeof LS != "undefined" && (LS[a] || LS[a.replace(/\s*\(.*\)\s*$/, "")])) || "",
+      (typeof LS != "undefined" && (LS[a] || LS[a.replace(/\s+\(.*\)\s*$/, "")])) || "",
     ).toLowerCase();
     let m = t.match(/([\d,.]+)\s*miljon/);
     if (m) return parseFloat(m[1].replace(",", ".")) * 1e6;
@@ -2960,16 +2960,18 @@
         ? ""
         : aff
           ? affisch(title)
-          : '<em class="ld-nm">' + e(title) + '</em><em class="ld-dt">' + e(d[0]).replace(/^([\d–-]+)\s*([^\d\s]+)$/, "<strong>$1</strong> $2") + "</em>") +
+          : '<em class="ld-nm">' + e(title) + "</em>") +
       '</span><span><b class="ld-t' +
       ldLen(title) +
       '">' +
       e(title) +
       "</b><small>" +
-      (imgU || aff || d.length < 2 ? e(l1 || "") : '<span class="ld-dd">' + e(d[0]) + " · </span>" + e(d.slice(1).join(" · "))) +
-      "</small><small" +
-      (txt ? ' class="ld-n"' : aff ? ' class="ld-ej"' : "") +
-      ">" +
+      e(d[0]) +
+      '</small><small class="ld-o">' +
+      e(d.slice(1).join(" · ")) +
+      '</small><small class="' +
+      (txt ? "ld-n" : aff ? "ld-ej" : "ld-l") +
+      '">' +
       e(l2 || "") +
       "</small>" +
       (txt ? '<small class="ld-bd">' + e(txt) + "</small>" : "") +
@@ -3467,7 +3469,8 @@
   }
   function heroF(h, lab, n, tot) {
     const sp = typeof SP != "undefined" && SP[h.n] && SP[h.n].id,
-      hb = (h.b || []).find((b) => K.img(b)),
+      hb = K.topBand(h),
+      B = h.b.slice().sort((p, q) => lsn(q) - lsn(p)),
       img = (hb && hiImg(hb)) || K.pic(h);
     let dots = "";
     if (tot > 1) {
@@ -3493,10 +3496,10 @@
         "</p><p>" +
         e(h.b.length + " band") +
         " · <b>" +
-        e(h.b[0]) +
+        e(B[0]) +
         "</b>" +
         e(
-          h.b
+          B
             .slice(1, 4)
             .map((x) => " · " + x)
             .join(""),

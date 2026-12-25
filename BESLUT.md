@@ -38,6 +38,9 @@ Vad som är bestämt och varför. Uppdatera eller ta bort en punkt när beslutet
 - 2026-12-25 (Tim): festivalens bandlista (`bands`, `.rd .sg`) ligger i raka kolumner med 36 band (mobil 20) innan "+N till". Nya i line-upen (`K.newBand`) ligger överst under egen rubrik med märket Ny, alltid synliga.
 - 2026-12-25 (Tim): festivaler med bokade band ska ha bild på sitt största band. `festivalbilder` (berika.py) tar bandet med flest lyssnare först och hämtar bilden via Spotifys öppna oEmbed (`spotify_miniatyr`, ingen nyckel) när SpotAPI saknar den; band utan artistbild får senaste omslaget.
 - 2026-12-25 (Tim, "så länge"): festivalkort utan line-up visar en tejpad affisch med tomma bandrader (`affisch`, `.aff`). Initialerna (`.ph0`) finns kvar i listan, på kartan och för poster med band men utan bild.
+- 2026-12-25 (Tim): festivalens bild är alltid bandet med flest lyssnare som har bild (`K.topBand`), och den dagliga körningen hämtar bild till det största bandet (`festivalbilder`). Fokusbildens text räknar upp banden i samma ordning.
+- 2026-12-25: parentes utan mellanslag före hör till namnet. "Queen(ares)" är ett franskt band och hade fått Queens siffror.
+- 2026-12-25 (Tim): på startsidornas kort har namn, datum, ort och band egna rader som bryts och aldrig kapas med "…". Kortet växer i stället.
 
 ## Driftoptimeringar (aktiva beslut)
 - [#190](https://github.com/mormis89/konsertkalender/pull/190): MetalGigs cachar detaljresultat med listpostens hash (ny/ändrad eller minst 7 dagar gammal läses om); fallback vid ofullständig lista. Tickster-status dedupliceras per länk; gemensam hosttakt och Retry-After. SpotAPI-kandidater beräknas en gång; fyra parallella jobb och säker fallback kvar. Live Nation UK behåller festivalurval och full sidindelning; ETag-provet gav ingen tydlig tidsvinst. Byt inte HTTP-transport utan test av TLS, proxy, cookies, redirect och nycklar.
