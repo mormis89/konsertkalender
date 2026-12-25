@@ -98,10 +98,26 @@
     "Montezumas",
     "Perkele",
     "Ramona's Tea Party",
-    "Pyttan"
+    "Pyttan",
+    "Avantgardet",
+    "Pärlor och Svinn",
+    "Spøgelse",
+    "Björnarna",
+    "Occrasy",
+    "Dökött",
+    "Troublemakers"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-16"
+   "ad": "2026-12-16",
+   "bad": {
+    "Avantgardet": "2026-12-25",
+    "Pärlor och Svinn": "2026-12-25",
+    "Spøgelse": "2026-12-25",
+    "Björnarna": "2026-12-25",
+    "Occrasy": "2026-12-25",
+    "Dökött": "2026-12-25",
+    "Troublemakers": "2026-12-25"
+   }
   },
   {
    "n": "Time To Rock Under Roof",
@@ -1761,10 +1777,14 @@
     "91 Suite",
     "Seventh Wonder",
     "Captain Blackbeard",
-    "Robin Red"
+    "Robin Red",
+    "Care of Night"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-16"
+   "ad": "2026-12-16",
+   "bad": {
+    "Care of Night": "2026-12-25"
+   }
   },
   {
    "n": "Wacken Open Air",
@@ -2655,6 +2675,25 @@
    "bad": {
     "Hellzephyrs": "2026-12-23"
    }
+  },
+  {
+   "n": "Punkfest Söderhamn",
+   "co": "Sverige",
+   "pl": "Söderhamn",
+   "d": "3 sep 2027",
+   "i": "2027-09-03",
+   "p": "Se festivalens sida.",
+   "u": "https://www.spelning.se/konsert/punkfest-soderhamn-2027",
+   "b": [
+    "Booze & Glory",
+    "Hyrda Knektar",
+    "Troublemakers",
+    "Lastkaj 14",
+    "STRIKT",
+    "Moment 22"
+   ],
+   "nt": "Hämtad automatiskt från spelning.se.",
+   "ad": "2026-12-25"
   },
   {
    "n": "Copenhagen Metal Fest",
@@ -4893,6 +4932,16 @@
    "u": "https://secure.tickster.com/p000zrz948bn5hw"
   },
   {
+   "ad": "2026-12-25",
+   "a": "Andy and the Rockets",
+   "co": "Sverige",
+   "c": "Kalmar",
+   "v": "Söderport",
+   "d": "13 mars 2027",
+   "i": "2027-03-13",
+   "u": "https://nortic.se/ticket/event/89702"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Smash Into Pieces",
    "co": "Sverige",
@@ -5207,6 +5256,16 @@
    "d": "26 mars 2027",
    "i": "2027-03-26",
    "u": "https://www.ticketmaster.se/event/eivr-biljetter/193235712"
+  },
+  {
+   "ad": "2026-12-25",
+   "a": "Andy and the Rockets",
+   "co": "Sverige",
+   "c": "Gävle",
+   "v": "Scenen Uppe",
+   "d": "26 mars 2027",
+   "i": "2027-03-26",
+   "u": "https://secure.tickster.com/bn7rwe9hbpe09n3"
   },
   {
    "a": "Megadeth",
@@ -6053,6 +6112,16 @@
    "d": "24 apr 2027",
    "i": "2027-04-24",
    "u": "https://www.tiketti.fi/tapahtuma/122238"
+  },
+  {
+   "ad": "2026-12-25",
+   "a": "Andy and the Rockets",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Lilla Scen",
+   "d": "24 apr 2027",
+   "i": "2027-04-24",
+   "u": "https://nortic.se/ticket/event/85321"
   },
   {
    "ad": "2026-12-16",
@@ -6957,6 +7026,17 @@
    "u": "https://biljetter.cirkus.se/sv/buyingflow/tickets/34591/140522/"
   },
   {
+   "ad": "2026-12-25",
+   "a": "Slash",
+   "co": "Tyskland",
+   "c": "München",
+   "v": "Zenith München",
+   "d": "7 juni 2027",
+   "i": "2027-06-07",
+   "u": "https://www.ticketmaster.de/artist/1003557?venueId=19843&subchannel_id=11911&brand=de_livenation",
+   "s": "Myles Kennedy and The Conspirators"
+  },
+  {
    "ad": "2026-12-18",
    "a": "Killswitch Engage & Arch Enemy",
    "co": "Danmark",
@@ -7451,6 +7531,17 @@
    "u": "https://www.ticketmaster.fi/artist/royal-blood-lippuja/709593?venueId=12175"
   },
   {
+   "ad": "2026-12-25",
+   "a": "Slash",
+   "co": "Tyskland",
+   "c": "Düsseldorf",
+   "v": "Mitsubishi Electric Halle",
+   "d": "28 juni 2027",
+   "i": "2027-06-28",
+   "u": "https://www.ticketmaster.de/artist/1003557?venueId=38149&subchannel_id=11911&brand=de_livenation",
+   "s": "Myles Kennedy and The Conspirators"
+  },
+  {
    "a": "ZZ Top",
    "co": "Sverige",
    "c": "Uppsala",
@@ -7843,6 +7934,16 @@
    "u": "https://secure.tickster.com/dgz5r876eaeh5um"
   },
   {
+   "ad": "2026-12-25",
+   "a": "Valter Nilsson",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "28 juli 2027",
+   "i": "2027-07-28",
+   "u": "https://secure.tickster.com/bzhlxwjpmnj4gll"
+  },
+  {
    "ad": "2026-12-16",
    "a": "The Hives",
    "co": "Sverige",
@@ -8017,6 +8118,17 @@
    "u": "https://secure.tickster.com/nk5c6lx83pfh8v7"
   },
   {
+   "ad": "2026-12-25",
+   "a": "Skraeckoedlan",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Plan B",
+   "d": "13 aug 2027",
+   "i": "2027-08-13",
+   "u": "https://superlordtickets.bigcartel.com/product/doomopolis-malm%C3%B6-blind-bird-ticket",
+   "s": "The Crypt, I Am Low, Dread Witch, Acid Mammoth, Dopelord"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Bryan Adams",
    "co": "Tyskland",
@@ -8046,6 +8158,17 @@
    "d": "14 aug 2027",
    "i": "2027-08-14",
    "u": "https://secure.tickster.com/8vvwm3phcul6xy2"
+  },
+  {
+   "ad": "2026-12-25",
+   "a": "Kråkslott",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Slaktkyrkan",
+   "d": "14 aug 2027",
+   "i": "2027-08-14",
+   "u": "https://superlordtickets.bigcartel.com/product/doomopolis-sthlm-early-bird-ticket",
+   "s": "I Am Low, Dark Ocean Circle, Stoned Jesus, Dread Witch, Acid Mammoth, Dopelord"
   },
   {
    "ad": "2026-12-16",
@@ -8122,6 +8245,17 @@
    "i": "2027-08-27",
    "u": "https://biljett.unitedtickets.se/event/lars-winnerback-sommar-2027/zinkensdamm-ip/3756522",
    "s": "Sahara Hotnights"
+  },
+  {
+   "ad": "2026-12-25",
+   "a": "Dizzy Mizz Lizzy",
+   "co": "Danmark",
+   "c": "Odense C",
+   "v": "Kongens Have",
+   "d": "27 aug 2027",
+   "i": "2027-08-27",
+   "u": "https://www.ticketmaster.dk/event/299282560?brand=dk_livenation",
+   "s": "Magtens Korridorer, Kellermensch, Psyched Up Janis, The Sandmen"
   },
   {
    "ad": "2026-12-17",
@@ -10130,7 +10264,22 @@
   "Svdden Death": "2u01kCKA5wDvvztuH8lyT0",
   "Bäddsoffan Brinner": "4Z6iSLUrnTJVIXqG7ZBsPk",
   "Kanine": "1u1DkbYSAOpAWeBir7TEUV",
-  "Civ": "5jZtD2WYPO5pBJiUixL39j"
+  "Civ": "5jZtD2WYPO5pBJiUixL39j",
+  "Myles Kennedy": "2YZOQlBE1v44RxPEAVSdVR",
+  "Valter Nilsson": "2MFXMIAlMW2pAyybxRNMln",
+  "Acid Mammoth": "6VM0lR9Yr3VeXe4ZYB5f7T",
+  "Dopelord": "1B1b2jSXksHwmmorhmQ8AF",
+  "Kråkslott": "5mCeHnSovB1jIoxSJgbABo",
+  "Dark Ocean Circle": "4GO8JteEwieLiPkU4wGS3y",
+  "Stoned Jesus": "23lyMLxYNPS15hpVvFNptR",
+  "Dizzy Mizz Lizzy": "71fY009eJ8QSpSNGDSkSuK",
+  "Magtens Korridorer": "4UuWBD7VIbkAGTdRlMEjCH",
+  "Kellermensch": "0kQfuEQhZ0BxRSM5TyKolM",
+  "Avantgardet": "7eX1F6FIRszrebMLdM1BpQ",
+  "Pärlor och Svinn": "1KW5TutCtQqL3hZFXCMviC",
+  "Spøgelse": "02iIH1FDYPbqVL0zjrlSxU",
+  "Occrasy": "2aXHsRS2aWr0PhWJI2HYSD",
+  "Dökött": "7kF7cFiQyaWyN2i9KDL1RC"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -11275,7 +11424,11 @@
   "Servant": "Black metal",
   "The Sandmen": "Rock",
   "Kanine": "Deathcore",
-  "Civ": "Melodisk hardcore / Poppunk"
+  "Civ": "Melodisk hardcore / Poppunk",
+  "Kråkslott": "Stonermetal",
+  "Skraeckoedlan": "Stonermetal / Alternativ rock / Stonerrock",
+  "Occrasy": "Pop",
+  "Dökött": "Punkrock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -12451,6 +12604,21 @@
    "Electric",
    "Baby (Stand Up)",
    "Destiny Calling"
+  ],
+  "Dizzy Mizz Lizzy": [
+   "Silverflame - 2010 Digital Remaster",
+   "Love Is a Loser's Game - 2010",
+   "11:07 PM - 2010 Digital Remaster"
+  ],
+  "Skraeckoedlan": [
+   "Cactus",
+   "El Monstro",
+   "Pärlor"
+  ],
+  "Valter Nilsson": [
+   "Lukas, Dennis och Farsan",
+   "Göteborg",
+   "JERRY"
   ]
  },
  "CO": {
@@ -12933,6 +13101,10 @@
   "Nyköping": [
    58.75,
    17.02
+  ],
+  "Kalmar": [
+   56.66,
+   16.35
   ]
  },
  "FC": {
@@ -14380,7 +14552,18 @@
   "Svdden Death": "cirka 431 000",
   "Bäddsoffan Brinner": "cirka 1 000",
   "Kanine": "cirka 37 000",
-  "Civ": "cirka 18 000"
+  "Civ": "cirka 18 000",
+  "Valter Nilsson": "cirka 267 000",
+  "Skraeckoedlan": "cirka 19 000",
+  "Dizzy Mizz Lizzy": "cirka 130 000",
+  "Kråkslott": "cirka 0",
+  "Avantgardet": "cirka 37 000",
+  "Pärlor och Svinn": "cirka 1 000",
+  "Spøgelse": "cirka 9 000",
+  "Occrasy": "cirka 5 000",
+  "Dökött": "cirka 32 000",
+  "Magtens Korridorer": "cirka 93 000",
+  "Kellermensch": "cirka 41 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -14718,7 +14901,10 @@
   "PeelingFlesh": "https://i.scdn.co/image/ab6761610000e5ebadcd65b85dc38164f76fb83d",
   "Electric Callboy": "https://i.scdn.co/image/ab6761610000e5eb01818649f565b5aa765ba752",
   "Halestorm": "https://i.scdn.co/image/ab6761610000e5ebae3a9674a21b3bcf6d8a06d1",
-  "Psyched Up Janis": "https://i.scdn.co/image/ab67616d0000b27348a069b091eadd43b9524cb5"
+  "Psyched Up Janis": "https://i.scdn.co/image/ab67616d0000b27348a069b091eadd43b9524cb5",
+  "Skraeckoedlan": "https://i.scdn.co/image/ab6761610000e5eb93d0838bfefcaf1eaf5d5cc8",
+  "Valter Nilsson": "https://i.scdn.co/image/ab6761610000e5ebdcd83c0b76ba0f39ce90c5e2",
+  "Lastkaj 14": "https://i.scdn.co/image/ab6761610000e5eba46bddad30005881809deb13"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -15105,7 +15291,9 @@
   "Eyehategod|2027-04-12": "260 DKK",
   "Dragged Into Sunlight|2027-05-13": "395 SEK",
   "Goat|2027-05-13": "495 SEK",
-  "Scorpions|2027-06-23": "1190 SEK"
+  "Scorpions|2027-06-23": "1190 SEK",
+  "Melody Club|2027-01-23": "395 SEK",
+  "Eclipse|2027-04-17": "395 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -15340,7 +15528,11 @@
   "Eyehategod": "USA",
   "Goat": "Sverige",
   "Kenneth & The Knutters": "Sverige",
-  "Melody Club": "Sverige"
+  "Melody Club": "Sverige",
+  "Dizzy Mizz Lizzy": "Danmark",
+  "Kråkslott": "Sverige",
+  "Skraeckoedlan": "Sverige",
+  "Valter Nilsson": "Sverige"
  },
  "RA": {
   "Afsky": [
@@ -17211,6 +17403,39 @@
    "Broder Daniel",
    "Jumper",
    "Infinite Mass"
+  ],
+  "Andy and the Rockets": [
+   "Kissin' Dynamite",
+   "Eclipse",
+   "Crowne",
+   "Symphony Of Sweden",
+   "Takida",
+   "Metalite"
+  ],
+  "Dizzy Mizz Lizzy": [
+   "Magtens Korridorer",
+   "Carpark North",
+   "Nephew",
+   "Sort Sol",
+   "De Eneste To",
+   "D-A-D"
+  ],
+  "Kråkslott": [],
+  "Skraeckoedlan": [
+   "Bombus",
+   "Witchcraft",
+   "We Hunt Buffalo",
+   "Spidergawd",
+   "Horisont",
+   "LÅNGFINGER"
+  ],
+  "Valter Nilsson": [
+   "Jonas Lundqvist",
+   "Genom Natten",
+   "Joakim Berg",
+   "Terra ",
+   "Arvid Nero",
+   "Kasino"
   ]
  },
  "RA_datum": {
@@ -17458,7 +17683,12 @@
   "Raised Fist": "2026-12-22",
   "Eyehategod": "2026-12-23",
   "Goat": "2026-12-23",
-  "Melody Club": "2026-12-24"
+  "Melody Club": "2026-12-24",
+  "Andy and the Rockets": "2026-12-25",
+  "Dizzy Mizz Lizzy": "2026-12-25",
+  "Kråkslott": "2026-12-25",
+  "Skraeckoedlan": "2026-12-25",
+  "Valter Nilsson": "2026-12-25"
  },
  "WP": {
   "Afsky": {
@@ -19632,6 +19862,38 @@
    "q": "Q7256200",
    "t": "2026-12-24",
    "n": "2026-12-24"
+  },
+  "Andy and the Rockets": {
+   "t": "2026-12-25"
+  },
+  "Dizzy Mizz Lizzy": {
+   "q": "Q2051253",
+   "d": "Band that plays alternative rock",
+   "y": 1988,
+   "o": "Copenhagen",
+   "w": "https://en.wikipedia.org/wiki/Dizzy_Mizz_Lizzy",
+   "t": "2026-12-25"
+  },
+  "Kråkslott": {
+   "t": "2026-12-25"
+  },
+  "Skraeckoedlan": {
+   "q": "Q10670536",
+   "d": "Rockband från Norrköping",
+   "sv": true,
+   "o": "Norrköping",
+   "w": "https://sv.wikipedia.org/wiki/Skraeckoedlan",
+   "t": "2026-12-25"
+  },
+  "Valter Nilsson": {
+   "q": "Q138822635",
+   "d": "Svensk sångare, låtskrivare och musiker",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/Valter_Nilsson",
+   "t": "2026-12-25"
+  },
+  "Punkfest Söderhamn": {
+   "t": "2026-12-25"
   }
  },
  "SP": {
@@ -19641,8 +19903,8 @@
    "av": "Anders Olsson",
    "latar": 65,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-05-21",
+   "kollad": "2026-12-25"
   },
   "The Abyss Festival": {
    "id": "6qcfwWxkpnTDk4btEmQEgq",
@@ -19650,8 +19912,8 @@
    "av": "Sören Ironbeard Hasselberg",
    "latar": 486,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-11",
+   "kollad": "2026-12-25"
   },
   "Mimfest": {
    "id": "4MVZvjFi4Kaj5ZW2VHRvRO",
@@ -19677,8 +19939,8 @@
    "av": "Rocknytt",
    "latar": 173,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-07",
+   "kollad": "2026-12-25"
   },
   "Extremely Rotten Death Fest": {
    "id": "0n3tTVv1QIOLhYFLErZ2SH",
@@ -19704,8 +19966,8 @@
    "av": "Rock am Ring",
    "latar": 225,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-13",
+   "kollad": "2026-12-25"
   },
   "Sweden Rock Festival": {
    "id": "7xxxIu2HMgoRYiwdJ4Y1L0",
@@ -19713,8 +19975,8 @@
    "av": "Viktor van Ekwall",
    "latar": 433,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-27",
+   "kollad": "2026-12-25"
   },
   "Download Festival": {
    "id": "0rDu4Xuz8iT9jWN6JYX9tC",
@@ -19731,8 +19993,8 @@
    "av": "Mystic Festival",
    "latar": 176,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-06",
+   "kollad": "2026-12-25"
   },
   "Hellfest": {
    "id": "4tPKcxxeLnUo3TPkwWivPb",
@@ -19767,8 +20029,8 @@
    "av": "Tons of Rock",
    "latar": 52,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-15",
+   "kollad": "2026-12-25"
   },
   "Impericon Festival": {
    "id": "1cvDpI3txGdRt3W7B4RuyE",
@@ -19785,17 +20047,17 @@
    "av": "Tuska",
    "latar": 116,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-10-30",
+   "kollad": "2026-12-25"
   },
   "Rockharz": {
-   "id": "1JdMz5uPdbs8u07prb2eP1",
-   "namn": "Rockharz 2027 Lineup 🤘🏻",
-   "av": "Patrick Bennwig",
-   "latar": 350,
+   "id": "7bZTP0AJSmZevOYZOeotXd",
+   "namn": "Rockharz 2027",
+   "av": "Dirk Dreschel",
+   "latar": 7478,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-24",
+   "kollad": "2026-12-25"
   },
   "Masters of Rock": {
    "id": "18TfuNKCPuf1upjRLkikbb",
@@ -19821,8 +20083,8 @@
    "av": "Rocknytt",
    "latar": 244,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-21",
+   "kollad": "2026-12-25"
   },
   "Malmö Melodic": {
    "id": "51XWVbEFOdcaLPRNGDfuAP",
@@ -19837,10 +20099,10 @@
    "id": "4EiBG9ArXknjFOavYB1JB3",
    "namn": "Wacken Open Air 2027",
    "av": "Wacken Open Air",
-   "latar": 174,
+   "latar": 184,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-17",
+   "kollad": "2026-12-25"
   },
   "Brutal Assault": {
    "id": "22b9jrVtEZXPJOr3eaSPlt",
@@ -19857,8 +20119,8 @@
    "av": "Rocknytt",
    "latar": 85,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-26",
+   "kollad": "2026-12-25"
   },
   "Bloodstock Open Air": {
    "id": "55Wmxfq1un5LJ31rcjogfq",
@@ -19884,17 +20146,17 @@
    "av": "Reload Festival",
    "latar": 163,
    "officiell": true,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-02",
+   "kollad": "2026-12-25"
   },
   "Summer Breeze": {
-   "id": "4CfjDyNsHTExxtM2UNKZdp",
-   "namn": "Summer Breeze 2027",
-   "av": "lili🦋",
-   "latar": 301,
-   "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "id": "5b46aMVSamWdZyryiapc2J",
+   "namn": "SUMMER BREEZE Open Air 2027 playlist - official",
+   "av": "SUMMER BREEZE",
+   "latar": 178,
+   "officiell": true,
+   "senast": "2026-12-09",
+   "kollad": "2026-12-25"
   },
   "Motocultor": {
    "id": "6qrcD5CveNhdyHpIlInqet",
@@ -19930,7 +20192,7 @@
    "latar": 61,
    "officiell": true,
    "senast": "2026-12-17",
-   "kollad": "2026-12-17"
+   "kollad": "2026-12-25"
   },
   "Into The Grave": {
    "id": "4pSM2JAYhkRv4LTNT9gHRl",
@@ -20908,6 +21170,18 @@
   "Orionteatern|Stockholm": [
    59.3083,
    18.0902
+  ],
+  "Kongens Have|Odense C": [
+   55.3998,
+   10.3854
+  ],
+  "Scenen Uppe|Gävle": [
+   60.6468,
+   17.3731
+  ],
+  "Söderport|Kalmar": [
+   56.6594,
+   16.3526
   ]
  }
 }
