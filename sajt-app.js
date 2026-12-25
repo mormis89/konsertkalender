@@ -1565,20 +1565,57 @@
     const t = x.ds || clean(x.nt);
     return t ? '<p class="desc">' + e(t) + "</p>" : "";
   }
-  /* Bandlistans kolumner följer det längsta namnet, så att alla namn får en rad och kolumnerna blir raka utan luckor.
-     Minst två kolumner (en i en mycket smal panel): ett ännu längre namn får bryta i sin ruta. Mäts när listan syns */
+  /* Datorn har tre raka kolumner i bandlistan (Tim 2026-12-25). Ett långt namn läggs sist i sin rad och kolumnen blir så bred
+     som namnet, även förbi sektionens linje, så länge panelen har plats. Mobilens två kolumner sätts i CSS. Mäts när listan syns */
   function passaBand() {
     document.querySelectorAll(".rd .sg").forEach((g) => {
-      const A = [...g.querySelectorAll("a.fa")];
-      if (!A.length || !g.offsetWidth) return;
+      if (!g.querySelector("a.fa") || !g.offsetWidth) return;
+      const rd = g.closest(".rd");
       g.style.gridTemplateColumns = "";
-      g.classList.add("mat");
-      const max = Math.max(152, ...A.map((a) => a.getBoundingClientRect().width)),
-        gap = parseFloat(getComputedStyle(g).columnGap) || 0;
-      g.classList.remove("mat");
-      const n = Math.max(g.clientWidth > 300 ? 2 : 1, Math.floor((g.clientWidth + gap) / (Math.ceil(max) + gap)));
-      g.style.gridTemplateColumns = "repeat(" + n + ",minmax(0,1fr))";
+      rd.classList.remove("uppe");
+      const p = g.closest("#dt");
+      if (!DESK() || !p || radaBand(g, p)) return;
+      /* Ryms inte namnen bredvid rubriken läggs rubriken ovanför, så att listan får hela bredden */
+      rd.classList.add("uppe");
+      radaBand(g, p);
     });
+  }
+  /* Sätter kolumnerna och svarar om alla namn fick plats på en rad */
+  function radaBand(g, p) {
+    const plats = p.getBoundingClientRect().right - parseFloat(getComputedStyle(p).paddingRight) - g.getBoundingClientRect().left,
+      gap = parseFloat(getComputedStyle(g).columnGap) || 0,
+      n = plats >= 450 ? 3 : plats >= 300 ? 2 : 1,
+      bas = Math.floor((g.clientWidth - gap * (n - 1)) / n);
+    g.classList.add("mat");
+    const A = [...g.querySelectorAll("a.fa")],
+      w = new Map(A.map((a) => [a, Math.ceil(a.getBoundingClientRect().width)]));
+    g.classList.remove("mat");
+    const slut = g.querySelector(".sm");
+    for (let i = 0; i + n <= A.length; i += n) {
+      const rad = A.slice(i, i + n);
+      /* Nya band ska ligga kvar före övriga */
+      if (new Set(rad.map((a) => !!a.querySelector(".ny"))).size > 1) continue;
+      A.splice(i, n, ...rad.sort((a, b) => Math.max(w.get(a), bas) - Math.max(w.get(b), bas)));
+    }
+    A.forEach((a) => g.insertBefore(a, slut));
+    const behov = [];
+    for (let c = 0; c < n; c++) behov[c] = Math.max(0, ...A.filter((a, i) => i % n == c).map((a) => w.get(a)));
+    const kol = behov.map((b) => Math.max(bas, b));
+    let over = kol.reduce((s, k) => s + k, gap * (n - 1)) - plats;
+    /* Först tas luften i de andra kolumnerna; räcker inte det bryts namnet i sin ruta */
+    for (; over > 0; over--) {
+      const luft = kol.map((k, c) => k - behov[c]),
+        mest = Math.max(...luft);
+      kol[mest > 0 ? luft.indexOf(mest) : kol.indexOf(Math.max(...kol))]--;
+    }
+    const ryms = n == 3 && kol.every((k, c) => k >= behov[c]);
+    g.style.gridTemplateColumns = kol.map((k) => k + "px").join(" ");
+    return ryms;
+  }
+  /* Listan visar ett kortare namn än datan för långa namn ("John Garcia (Kyuss, …)"); hela namnet finns vid hover */
+  function kortNamn(q) {
+    if (q.length <= 24) return q;
+    return q.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+(featuring|feat\.?|ft\.)\s.*$/i, "") || q;
   }
   /* Bokade band i raka kolumner, nya i line-upen först med märket Ny. Anropa passaBand() när listan syns */
   function bands(x, k, all) {
@@ -1600,7 +1637,7 @@
           '" title="Öppna ' +
           e(q) +
           ' på Spotify"><span>' +
-          e(q) +
+          e(kortNamn(q)) +
           "</span>" +
           (ny ? '<b class="ny" translate="yes">Ny</b>' : "") +
           "</a>"
