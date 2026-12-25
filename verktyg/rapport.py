@@ -331,6 +331,11 @@ def cmd_rapport(args):
             t = tal_for([b])
             if t is not None and (n is None or t > n):
                 n, kval_band = t, b
+        # Källans ordning är inte alltid huvudaktens ordning (ett festivalbill listas ibland med en mindre akt först).
+        # Om huvudbandet är under gränsen och en annan akt kvalificerar, blir den akten kortets huvudband.
+        if kval_band and kval_band != e["band"][0] and n_hb is not None and n_hb < lag and kval_band in e["band"]:
+            e = {**e, "band": [kval_band] + [b for b in e["band"] if b != kval_band]}
+            n_hb = n
         eget = {"lyssnare": n_hb, "kval_lyssnare": n, "kval_band": kval_band}
         if arena_ok or (n is not None and n >= lag):
             kand.append({**e, **eget, "under_grans": (n_hb is not None and n_hb < hog),
