@@ -1,3 +1,7 @@
 {
- "_hjälp": "Rätta fel träffar för ett band här. Fält: spotify (22 tecken), mbid (MusicBrainz-id), deezer (tal, eller null om bandet saknas på Deezer), land (på svenska). Exempel: \"Chelsea\": {\"spotify\": \"...\", \"deezer\": 12345}. Raderna börjar med _ hoppas över."
+  "_hjälp": "Rätta fel träffar för ett band här. Fält: spotify (22 tecken), mbid (MusicBrainz-id), deezer (tal, eller null om bandet saknas på Deezer), land (på svenska). Exempel: \"Chelsea\": {\"spotify\": \"...\", \"deezer\": 12345}. Raderna börjar med _ hoppas över.",
+  "Occrasy": {
+    "genre": null,
+    "_skal": "Deezer säger Pop, men det går inte att bekräfta att det är rätt band eller genre (2026-12-25). Tas bort när en källa bekräftar."
+  }
 }

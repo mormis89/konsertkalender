@@ -1,5 +1,6 @@
 """Wikidata/Wikipedia-fakta och genre."""
 import datetime as dt
+import os
 import html
 import json
 import re
@@ -278,6 +279,16 @@ def synka_genre(kal, db, band):
         db.setdefault(b, {})["genre"] = g
 
 
+IDOVERRIDES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "id_overrides.json")
+
+
+def genre_spar():
+    """Band med en handskriven genre i id_overrides.json: {"Namn": {"genre": "Rock"}}. "genre": null tar bort
+    genren helt. Gäller varje körning, så att källan inte lägger tillbaka en genre som inte är bekräftad."""
+    return {b: o["genre"] for b, o in (las(IDOVERRIDES, {}) or {}).items()
+            if not b.startswith("_") and "genre" in o}
+
+
 def genre_och_reserv(kal, db, band):
     """Fyller och rättar GN (genre) för konsertbanden, och fakta (WP) för band som saknar det.
     Källor: 1. MusicBrainz (genrer + taggar med röstantal, räknade en gång), 2. Wikidata via Spotify-/MusicBrainz-ID
@@ -288,6 +299,16 @@ def genre_och_reserv(kal, db, band):
     t0 = time.time()
     idag = IDAG.isoformat()
     gn, wp = kal.setdefault("GN", {}), kal.setdefault("WP", {})
+    spar = genre_spar()
+    for b, g in spar.items():  # handskrivna genrer går före källorna, och spärrade band slås inte upp igen
+        if g:
+            gn[b] = g
+            db.setdefault(b, {})["genre"] = g
+        else:
+            gn.pop(b, None)
+            db.setdefault(b, {}).pop("genre", None)
+        db.setdefault(b, {})["genre_kalla"] = "manuell"
+    band = [b for b in band if b not in spar]
     anrop = {"musicbrainz": 0, "wikidata": 0, "deezer": 0, "metal-archives": 0}
     mb_fore, wd_fore = MB_ANROP[0], WD_ANROP[0]
     fore = genre_statistik(kal, db, band)
