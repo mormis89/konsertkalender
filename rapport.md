@@ -1,15 +1,21 @@
-# Konsertrapport 2026-12-24
+# Konsertrapport 2026-12-25
 
-Källor hämtade 2026-12-24T13:44. 2358 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 334 dubbletter mellan källor slogs ihop, 599 finns redan i kalendern, 279 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-25T11:43. 2367 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 336 dubbletter mellan källor slogs ihop, 601 finns redan i kalendern, 286 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
 
-## Nya konserter som klarar gränsen (4)
+## Nya konserter som klarar gränsen (10)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-01-23 | Melody Club, Diskopunk | Malmö | Slagthuset – Saluhallen | 178 271 | Till salu | spelning.se + Tickster API |
-| K2 | 2027-04-17 | Eclipse | Norrköping | Arbis | 245 416 | Till salu | spelning.se |
-| K3 | 2027-06-22 | Simple Plan | Göteborg | Stora Scenen | 10 347 007 | Till salu | spelning.se |
-| K4 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
+| K1 | 2027-03-13 | Andy and the Rockets | Kalmar | Söderport | 247 400 | Till salu | spelning.se |
+| K2 | 2027-03-26 | Andy and the Rockets | Gävle | Scenen Uppe | 247 400 | Till salu | spelning.se |
+| K3 | 2027-04-24 | Andy and the Rockets | Stockholm | Lilla Scen | 247 400 | Till salu | spelning.se |
+| K4 | 2027-06-07 | SLASH, Myles Kennedy and The Conspirators | München | Zenith München | 1 524 834 | Till salu | livenation.de |
+| K5 | 2027-06-28 | SLASH, Myles Kennedy and The Conspirators | Düsseldorf | Mitsubishi Electric Halle | 1 524 834 | Till salu | livenation.de |
+| K6 | 2027-07-28 | Valter Nilsson | Uppsala | Parksnäckan | 266 567 | Okänd | spelning.se |
+| K7 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
+| K8 | 2027-08-13 | Skraeckoedlan, The Crypt, I Am Low | Malmö | Plan B | 18 703 * (kval: Dopelord 126 403) | Okänd | spelning.se |
+| K9 | 2027-08-14 | Kråkslott, I Am Low, Dark Ocean Circle | Stockholm | Slaktkyrkan | okänd (kval: Dopelord 126 403) | Okänd | spelning.se |
+| K10 | 2027-08-27 | Dizzy Mizz Lizzy, Magtens Korridorer, Kellermensch | Odense C | Kongens Have | 129 667 | Till salu | livenation.dk |
 
 \* under 120 000: skriv ut siffran på kortet.
 
@@ -36,6 +42,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Chelsea (2027-05-09, saknar Spotify-lyssnare)
 - Chelsea (UK) + Dead Pollys (2027-05-09, saknar Spotify-lyssnare)
 - City Of Ashes 2027 (2027-04-03, saknar Spotify-lyssnare)
+- Clas Yngstrom (2027-03-12, saknar Spotify-lyssnare)
 - Country, lite rock & Elvis (2027-05-12, saknar Spotify-lyssnare)
 - Danny Seraphine's Chicago Legacy (2027-09-04, saknar Spotify-lyssnare)
 - David Carbe (2027-04-25, saknar Spotify-lyssnare)
@@ -68,7 +75,6 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Malum (2027-10-29, saknar Spotify-lyssnare)
 - Mighty Queen (2027-03-20, saknar Spotify-lyssnare)
 - Nationalteaterns Rockorkester (2027-01-15, saknar Spotify-lyssnare, 2027-01-16, saknar Spotify-lyssnare)
-- Neverland Express (2027-07-11, saknar Spotify-lyssnare)
 - No Tears + Fat Brain (2027-03-13, saknar Spotify-lyssnare)
 - PS-Musikalen "We Will Rock You" (2027-01-15, saknar Spotify-lyssnare, 2027-01-16, saknar Spotify-lyssnare, 2027-01-17, saknar Spotify-lyssnare, 2027-01-20, saknar Spotify-lyssnare, 2027-01-21, saknar Spotify-lyssnare, 2027-01-22, saknar Spotify-lyssnare, 2027-01-23, saknar Spotify-lyssnare, 2027-01-24, saknar Spotify-lyssnare, 2027-01-28, saknar Spotify-lyssnare, 2027-01-29, saknar Spotify-lyssnare, 2027-01-30, saknar Spotify-lyssnare, 2027-01-31, saknar Spotify-lyssnare)
 - Per Persson & Sigge Hill (2027-07-03, saknar Spotify-lyssnare)
@@ -112,27 +118,32 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 229 | 71 | 1 |
+| Tickster API | 229 | 70 | 0 |
 | allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 48 | 31 | 0 |
+| billetto.se | 49 | 31 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
-| livenation.de | 181 | 165 | 0 |
-| livenation.dk | 123 | 99 | 0 |
+| livenation.de | 181 | 165 | 2 |
+| livenation.dk | 123 | 99 | 1 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 104 | 96 | 0 |
 | livenation.se | 124 | 35 | 0 |
 | metalgigs.se | 85 | 24 | 0 |
-| spelning.se | 1564 | 1291 | 4 |
+| spelning.se | 1575 | 1299 | 7 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 980; redan i kalendern 599; under 80 000 lyssnare på alla band 279; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av Tim 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 974; redan i kalendern 601; under 80 000 lyssnare på alla band 286; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av Tim 44; tribute/cover 42
 
 
-## Körning 2026-12-24T13:46
+## Körning 2026-12-25T11:47
 
-Inlagda automatiskt: 4. Festivalspelningar som hoppades över: 0.
-- 2027-01-23 Melody Club, Malmö (Slagthuset – Saluhallen)
-- 2027-04-17 Eclipse, Norrköping (Arbis)
-- 2027-06-22 Simple Plan, Göteborg (Stora Scenen)
-- 2027-08-07 Smash Into Pieces, Linköping (Skylten)
-Nya festivaler: inga. Utökad line-up: Öland Rots (+1 band), Time to Rock (+1 band), Graspop Metal Meeting (+1 band), Brutal Assault (+1 band).
+Inlagda automatiskt: 9. Festivalspelningar som hoppades över: 0.
+- 2027-03-13 Andy and the Rockets, Kalmar (Söderport)
+- 2027-03-26 Andy and the Rockets, Gävle (Scenen Uppe)
+- 2027-04-24 Andy and the Rockets, Stockholm (Lilla Scen)
+- 2027-06-07 SLASH, München (Zenith München)
+- 2027-06-28 SLASH, Düsseldorf (Mitsubishi Electric Halle)
+- 2027-07-28 Valter Nilsson, Uppsala (Parksnäckan)
+- 2027-08-13 Skraeckoedlan, Malmö (Plan B)
+- 2027-08-14 Kråkslott, Stockholm (Slaktkyrkan)
+- 2027-08-27 Dizzy Mizz Lizzy, Odense C (Kongens Have)
+Nya festivaler: Punkfest Söderhamn 2027-09-03 (6 band). Utökad line-up: Malmö Melodic (+1 band), Mimfest (+7 band).

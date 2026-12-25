@@ -5392,7 +5392,9 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz",
-  "genre": "New wave / Hårdrock"
+  "genre": "New wave / Hårdrock",
+  "mb_omrade": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+  "mb_deezer": 2111
  },
  "Billy Talent": {
   "spotify": "08yf5A2nS4XEeNvabDXqyg",
@@ -11142,10 +11144,28 @@
   "deezer_id": 280142561,
   "deezer_datum": "2026-12-16",
   "spotify": "2aXHsRS2aWr0PhWJI2HYSD",
-  "lyssnare": 4665,
-  "datum": "2026-12-16",
-  "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "lyssnare": 4600,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "mbid": "e6220a56-ce09-4bf3-9cc3-05660babd6b2",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-25"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Pop"
  },
  "Eclipse": {
   "deezer_fans": 484,
@@ -12015,10 +12035,19 @@
   "deezer_id": 9905442,
   "deezer_datum": "2026-12-16",
   "spotify": "7eX1F6FIRszrebMLdM1BpQ",
-  "lyssnare": 32252,
-  "datum": "2026-12-16",
-  "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "lyssnare": 37300,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "genre_data": {
+   "status": "natfel",
+   "felantal": 1,
+   "prova_igen": "2026-12-26"
+  }
  },
  "Luke Elliot": {
   "deezer_fans": 374,
@@ -12222,7 +12251,12 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "deezer",
-  "genre": "Rock"
+  "genre": "Rock",
+  "mb_land_kod": null,
+  "mb_omrade": null,
+  "mb_deezer": null,
+  "land": null,
+  "land_datum": "2026-12-25"
  },
  "Adorena Thörn": {
   "deezer_fans": 37,
@@ -16915,7 +16949,12 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz+wikidata",
-  "genre": "Alternativ rock"
+  "genre": "Alternativ rock",
+  "spotify": "71fY009eJ8QSpSNGDSkSuK",
+  "lyssnare": 129667,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
  },
  "Saturnus": {
   "deezer_fans": 9175,
@@ -20669,7 +20708,11 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz+wikidata",
-  "genre": "Rock"
+  "genre": "Rock",
+  "lyssnare": 92599,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
  },
  "Demon": {
   "fest": {
@@ -41166,7 +41209,9 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz+wikidata",
-  "genre": "Alternativ rock / Nu metal / Post-grunge"
+  "genre": "Alternativ rock / Nu metal / Post-grunge",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 9315
  },
  "Freedom Call": {
   "fest": {
@@ -42313,7 +42358,16 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "wikidata",
-  "genre": "Rock"
+  "genre": "Rock",
+  "spotify": "2MFXMIAlMW2pAyybxRNMln",
+  "lyssnare": 266567,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25",
+  "wikidata": "Q138822635",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "wikidata"
  },
  "Marko Hietala": {
   "fest": {
@@ -43672,7 +43726,9 @@
   "genre": "Nu metal",
   "deezer_fans": 2175351,
   "deezer_id": 93,
-  "deezer_datum": "2026-12-25"
+  "deezer_datum": "2026-12-25",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 93
  },
  "Halestorm": {
   "fest": {
@@ -44160,7 +44216,9 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz",
-  "genre": "Metalcore / Hardcore punk"
+  "genre": "Metalcore / Hardcore punk",
+  "mb_omrade": "489ce91b-6658-3307-9877-795b68554c98",
+  "mb_deezer": 5811353
  },
  "Imperial Age": {
   "fest": {
@@ -53254,7 +53312,11 @@
    "ma": [],
    "status": "ingen",
    "ts": "2026-12-24"
-  }
+  },
+  "lyssnare": 40829,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
  },
  "The Sandmen": {
   "mbid": "7c37a1f0-9ec4-47e3-a308-ba5a993e13bd",
@@ -54083,5 +54145,257 @@
    "status": "ingen",
    "ts": "2026-12-25"
   }
+ },
+ "Randells": {
+  "spotify": "6YyA5ux5SvDHlCS5b7kAg4",
+  "lyssnare": 5244,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "The Virtues": {
+  "spotify": "6KabWEVxiAJpnzZmYwZbpo",
+  "lyssnare": 500,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Åtta Bier Ti Min Far": {
+  "spotify": "7hJC5XypNRbFCLN2OvMsum",
+  "lyssnare": 1343,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Skraeckoedlan": {
+  "spotify": "5ujmjNmUSBQleVXLTmPqkb",
+  "lyssnare": 18703,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25",
+  "mbid": "28e556c7-76c0-48da-bc67-4fe2e9791a84",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "alternative rock",
+     1
+    ],
+    [
+     "metal",
+     1
+    ],
+    [
+     "stoner metal",
+     1
+    ],
+    [
+     "stoner rock",
+     1
+    ],
+    [
+     "doom",
+     1
+    ],
+    [
+     "fuzz",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-25"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Stonermetal / Alternativ rock / Stonerrock"
+ },
+ "The Crypt": {
+  "spotify": "21hdghvIzrFl4XsvhXTJKP",
+  "lyssnare": 762,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "I Am Low": {
+  "spotify": "0VLxzSdK1g4pL3U0aaiFMu",
+  "lyssnare": 1226,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Acid Mammoth": {
+  "spotify": "6VM0lR9Yr3VeXe4ZYB5f7T",
+  "lyssnare": 50332,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Dopelord": {
+  "spotify": "1B1b2jSXksHwmmorhmQ8AF",
+  "lyssnare": 126403,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Vanhelgd": {
+  "spotify": "4fxuUbihcN5yO1tGxazDlA",
+  "lyssnare": 700,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Gast": {
+  "spotify": "3U2vPaHOGy92sv5siOLPuO",
+  "lyssnare": 69,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Svart Vinter": {
+  "spotify": "6gXFTZcUv1Dx8QWeZA3vXX",
+  "lyssnare": 125,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Seid": {
+  "spotify": "0Xux6nP0BINBwh1Dzt0PU3",
+  "lyssnare": 1920,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Nordjevel": {
+  "spotify": "3Pfim1uupYVYG87GDtdw8r",
+  "lyssnare": 60417,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Carach Angren": {
+  "spotify": "7sJC2WkTzn7gqUhVfP9sOm",
+  "lyssnare": 36877,
+  "datum": "2026-12-25",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-25"
+ },
+ "Kråkslott": {
+  "mbid": "6f199cc1-ef7e-41b2-a5b1-b26b90d1b3c5",
+  "mb_land_kod": "SE",
+  "mb_omrade": "1127ddc2-eab3-4662-8718-6adbdeea3b10",
+  "mb_deezer": null,
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "lyssnare": 102,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "genre_data": {
+   "mb": [
+    [
+     "doom metal",
+     1
+    ],
+    [
+     "stoner metal",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-25"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Stonermetal",
+  "deezer_fans": 12,
+  "deezer_id": 82193192,
+  "deezer_datum": "2026-12-25"
+ },
+ "Pärlor och Svinn": {
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "mbid": "18be7274-a246-4b14-8475-cb724cddc401",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "spotify": "1KW5TutCtQqL3hZFXCMviC",
+  "lyssnare": 958,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-25"
+  }
+ },
+ "Spøgelse": {
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "mbid": "c8d5344d-544c-4a60-9661-d70c3924848c",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "spotify": "02iIH1FDYPbqVL0zjrlSxU",
+  "lyssnare": 8800,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-25"
+  }
+ },
+ "Björnarna": {},
+ "Dökött": {
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "mbid": "60965b60-20db-48f8-9b13-05387bffebbd",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "spotify": "7kF7cFiQyaWyN2i9KDL1RC",
+  "lyssnare": 31900,
+  "datum": "2026-12-25",
+  "kalla": "spotify",
+  "hamtad": "2026-12-25",
+  "genre_data": {
+   "mb": [
+    [
+     "punk",
+     1
+    ],
+    [
+     "rock",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-25"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Punkrock"
  }
 }
