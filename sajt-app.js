@@ -2187,18 +2187,28 @@
       k = 0;
     (NR.o && NR.sort ? groupKm(cur.slice(0, shown)) : K.groupMonth(cur.slice(0, shown))).forEach((g) => {
       const gk = g.k || g.label,
-        c = COL.has(gk);
+        c = COL.has(gk),
+        /* hela månadens antal, även det som ligger bakom "Visa fler" */
+        antal = g.k ? cur.filter((x) => x.i.slice(0, 7) == g.k).length : g.L.length;
       h +=
         '<h3 class="mh" role="button" tabindex="0" data-mk="' +
         e(gk) +
         '" aria-expanded="' +
         !c +
         '"><span class="mt">' +
+        (g.k ? stor(K.MOL[+g.k.slice(5) - 1]) + " <i>" + g.y + "</i>" : e(g.label)) +
+        '</span><span class="mr">' +
+        antal +
+        " " +
+        (S.mode == "f"
+          ? antal == 1
+            ? "festival"
+            : "festivaler"
+          : antal == 1
+            ? "spelning"
+            : "spelningar") +
         IC.chev +
-        (g.k ? stor(K.MOL[+g.k.slice(5) - 1]) + " " + g.y : e(g.label)) +
-        "</span><span>" +
-        g.L.length +
-        ' st</span></h3><div class="mg' +
+        '</span></h3><div class="mg' +
         (c ? " c" : "") +
         '">';
       g.L.forEach((x) => {
