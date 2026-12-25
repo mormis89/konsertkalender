@@ -29,6 +29,7 @@ TESTER = {
     "festivalbilder": (PYTHON, "tests/test_festivalbilder.py"),
     "genretax": (PYTHON, "verktyg/genre_filter.py", "--check"),
     "genre-filter": ("node", "tests/test_genre_filter.js"),
+    "biljettext": ("node", "tests/test_biljettext.js"),
     "syntax-app": ("node", "--check", "sajt-app.js"),
     "syntax-logik": ("node", "--check", "sajt-logik.js"),
     "snabbtest": (PYTHON, "tests/test_snabbtest.py"),
@@ -54,7 +55,7 @@ def valj(filer):
         elif fil in {"index.html", "sajt.css", "data.js", "delningssidor.js"} or fil.startswith("bilder/"):
             valda.add("roktest")
         elif fil in {"sajt-app.js", "sajt-logik.js"}:
-            valda.update({"syntax-app", "syntax-logik", "genre-filter", "genretax", "sidor", "roktest", "bakat"})
+            valda.update({"syntax-app", "syntax-logik", "genre-filter", "genretax", "biljettext", "sidor", "roktest", "bakat"})
         elif fil in {"verktyg/genre.py", "verktyg/genretax.py", "verktyg/genre_filter.py"}:
             valda.update({"genre", "genretax", "genre-filter", "urval", "festivalband"})
         elif fil in {"verktyg/kallor.py", "verktyg/regler.json"}:

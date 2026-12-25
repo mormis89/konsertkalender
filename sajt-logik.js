@@ -109,10 +109,138 @@ var K = (function () {
     return TS[name(x) + "|" + x.i] || "";
   }
   function soldOut(x) {
-    return /slutsål|utsåld/i.test(status(x));
+    /* "4-dagarspass slutsålt" gäller bara en biljettyp, inte hela festivalen */
+    return /^(slutsål|utsål)/i.test(status(x));
   }
   function price(x) {
     return x.n ? x.p : CP[x.a + "|" + x.i] || "";
+  }
+  /* Festivalens pristext (F.p) delad i korta rader: {n: biljettyp, p: pris, s: status}. Texten i datan ändras aldrig.
+     Avgifter och meningar utan biljettyp hamnar i ovr. Hittas inga rader är rader tom och ovr har hela texten.
+     stangt: inget av det som har pris går att köpa direkt (slutsålt, lottning eller inte släppt). */
+  var BELOPP = /(\d{1,3}(?: \d{3})+|\d+)(?:,\d+)?(?:–(?:\d{1,3}(?: \d{3})+|\d+)(?:,\d+)?)? ?(?:kr|SEK|NOK|DKK|EUR|PLN|CZK|€|£)(?![a-zåäö])/i;
+  var STANGT = /slutsål|utsål|lottning|släpps/i;
+  function stor1(t) {
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function biljettdel(del) {
+    var r = { n: "", p: "", s: "", avg: "" },
+      s = [],
+      m = del.match(BELOPP);
+    if (!m) {
+      m = del.match(/^(.+?)\s+((?:är )?(?:slutsål|utsål)\S*|släpps\s.+|finns)$/i);
+      if (!m) return null;
+      r.n = stor1(m[1]);
+      r.s = stor1(m[2].replace(/^är /i, ""));
+      return r;
+    }
+    var fore = del.slice(0, m.index).trim(),
+      efter = del.slice(m.index + m[0].length).trim(),
+      pre = fore.match(/(?:^|\s)(från|cirka)$/i);
+    if (pre) fore = fore.slice(0, pre.index).trim();
+    r.p = (pre ? pre[1].toLowerCase() + " " : "") + m[0];
+    efter = efter
+      .replace(/\(([^)]*)\)/g, function (_, t) {
+        s.push(t);
+        return " ";
+      })
+      .replace(new RegExp("\\+\\s*(" + BELOPP.source + ")?\\s*(avgift)?", "i"), function (h, b, _x, a) {
+        if (!b && !a) return h;
+        r.avg = b || "ja";
+        return " ";
+      })
+      .replace(/\bvia lottning\b/i, function () {
+        s.push("lottning");
+        return " ";
+      })
+      .replace(/\s+/g, " ")
+      .trim();
+    if (efter && !fore) fore = efter;
+    else if (efter) s.unshift(efter);
+    r.n = stor1(fore);
+    r.s = stor1(s.join(", "));
+    return r;
+  }
+  function biljetter(text, st) {
+    var o = { rader: [], ovr: [], st: st || "", stangt: false },
+      avg = [];
+    String(text || "")
+      .split(/\.\s+(?=[A-ZÅÄÖ0-9”"])/)
+      .forEach(function (men) {
+        men = men.replace(/\.$/, "").trim();
+        if (!men) return;
+        /* komma inom parentes delar inte */
+        var delar = men.split(/,\s+(?![^(]*\))/),
+          R = delar.map(biljettdel);
+        if (!R.some(Boolean)) return o.ovr.push(men);
+        R.forEach(function (r, i) {
+          if (!r) return o.ovr.push(stor1(delar[i]));
+          /* "VIP 1 dag från 249 €, 3 dagar från 389 €": VIP gäller hela meningen */
+          if (i && /^VIP\b/.test(men) && /^\d/.test(r.n)) r.n = "VIP " + r.n;
+          if (r.avg) avg.push(r);
+          o.rader.push(r);
+        });
+      });
+    o.ovr = o.ovr.map(function (t) {
+      return /^\d+ år$/.test(t) ? "Åldersgräns " + t : t;
+    });
+    if (o.rader.length > 1)
+      o.rader.forEach(function (r) {
+        if (!r.n) r.n = "Biljett";
+      });
+    if (avg.length)
+      o.ovr.unshift(
+        "Avgift tillkommer" +
+          (avg.some(function (r) { return r.avg != "ja"; })
+            ? ": " +
+              avg
+                .map(function (r) {
+                  return (o.rader.length > 1 ? r.n + " " : "") + r.avg;
+                })
+                .join(", ")
+            : avg.length < o.rader.length
+              ? " för " + avg.map(function (r) { return r.n; }).join(", ")
+              : ""),
+      );
+    /* Statusen (TS) visas bara en gång: gäller den en av raderna hamnar den där */
+    var m = o.st.match(/^(.+?)\s+(slutsål\S*)$/i);
+    o.rader.forEach(function (r) {
+      if (m && r.n.toLowerCase() == m[1].toLowerCase()) {
+        if (!/slutsål/i.test(r.s)) r.s = stor1(m[2]) + (r.s ? ", " + r.s : "");
+        o.st = "";
+      }
+    });
+    var allt = /^slutsål|^utsål/i.test(o.st);
+    if (allt)
+      o.rader.forEach(function (r) {
+        if (/^slutsål\S*$/i.test(r.s)) r.s = "";
+      });
+    o.stangt =
+      allt ||
+      (o.rader.some(function (r) { return r.p; }) &&
+        o.rader.every(function (r) { return STANGT.test(r.s); }));
+    return o;
+  }
+  /* Raderna som HTML, samma på sajten och på festivalens egen sida */
+  function biljettrader(o) {
+    var fast = function (t) {
+      return esc(t.replace(/(\d) (?=\d{3}\b|kr\b|[A-Z]{3}\b|€|£)/g, "$1\u00a0"));
+    };
+    return (
+      '<ul class="bjt">' +
+      o.rader
+        .map(function (r) {
+          return (
+            "<li><b>" + fast(r.n) + "</b> " +
+            '<span>' + (r.p ? '<span class="bjp">' + fast(r.p) + "</span>" : "") +
+            (r.s ? (r.p ? " · " : "") + '<span class="bjs">' + fast(r.s) + "</span>" : "") +
+            "</span></li>"
+          );
+        })
+        .join("") +
+      "</ul>" +
+      (o.ovr.length ? '<small class="av">' + fast(o.ovr.join(". ")) + "</small>" : "")
+    );
   }
   function dayTxt(x) {
     if (x.n) {
@@ -543,6 +671,8 @@ var K = (function () {
     status: status,
     soldOut: soldOut,
     price: price,
+    biljetter: biljetter,
+    biljettrader: biljettrader,
     dayTxt: dayTxt,
     km: km,
     when: when,
