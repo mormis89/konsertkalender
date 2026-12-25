@@ -11156,16 +11156,7 @@
   "mb_land_kod": "SE",
   "land": "Sverige",
   "land_datum": "2026-12-25",
-  "land_kalla": "musicbrainz",
-  "genre_data": {
-   "mb": [],
-   "wd": [],
-   "ma": [],
-   "status": "osaker",
-   "ts": "2026-12-25"
-  },
-  "genre_kalla": "deezer",
-  "genre": "Pop"
+  "land_kalla": "musicbrainz"
  },
  "Eclipse": {
   "deezer_fans": 484,

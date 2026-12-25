@@ -105,6 +105,19 @@ def samma_arena(a, b, ort, lank_a=None, lank_b=None):
     return norm(a) in delar(b) or norm(b) in delar(a)
 
 
+def huvud_forst(band, n_hb, n, kval_band, lag):
+    """Bandlistan med den akt som kvalificerar först, om huvudbandet själv är under gränsen (källans ordning
+    är inte alltid huvudaktens ordning, t.ex. Doomopolis). Annars oförändrad."""
+    if kval_band and kval_band != band[0] and n_hb is not None and n_hb < lag and kval_band in band:
+        return [kval_band] + [b for b in band if b != kval_band]
+    return list(band)
+
+
+def samma_akt_i_rad(c, huvud):
+    """Finns akten redan på kalenderraden c, som huvudband eller som support? Källans ordning spelar ingen roll."""
+    return any(samma_band(b, huvud) for b in [c["a"]] + re.split(r"\s*,\s*", c.get("s", "")) if b)
+
+
 def sla_ihop(evenemang):
     """Slår ihop samma konsert från flera källor (samma dag, samma stad, samma huvudband).
     Posten från den bästa källan behålls (Live Nation, VEGA, Kafé de luxe, spelning.se),
@@ -259,7 +272,7 @@ def cmd_rapport(args):
             (not c.get("co") or norm(c.get("co")) == norm(e.get("land")))
             and ortnyckel(c["c"], c.get("v")) == ortnyckel(e["stad"], e.get("arena"))
             and samma_arena(c.get("v"), e.get("arena"), e.get("stad"), c.get("u"), e.get("biljett") or e.get("lank"))
-            and any(samma_band(b, e["band"][0]) for b in [c["a"]] + re.split(r"\s*,\s*", c.get("s", "")) if b)
+            and samma_akt_i_rad(c, e["band"][0])
             or samma_event(c.get("u"), e.get("biljett") or e.get("lank")) and samma_band(c["a"], e["band"][0])  # samma biljett, annan ort
             for c in kal_per_dag.get(e["datum"], [])
         ):
@@ -333,8 +346,8 @@ def cmd_rapport(args):
                 n, kval_band = t, b
         # Källans ordning är inte alltid huvudaktens ordning (ett festivalbill listas ibland med en mindre akt först).
         # Om huvudbandet är under gränsen och en annan akt kvalificerar, blir den akten kortets huvudband.
-        if kval_band and kval_band != e["band"][0] and n_hb is not None and n_hb < lag and kval_band in e["band"]:
-            e = {**e, "band": [kval_band] + [b for b in e["band"] if b != kval_band]}
+        if huvud_forst(e["band"], n_hb, n, kval_band, lag) != e["band"]:
+            e = {**e, "band": huvud_forst(e["band"], n_hb, n, kval_band, lag)}
             n_hb = n
         eget = {"lyssnare": n_hb, "kval_lyssnare": n, "kval_band": kval_band}
         if arena_ok or (n is not None and n >= lag):
