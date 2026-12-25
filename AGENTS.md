@@ -4,7 +4,7 @@ Läs [CLAUDE.md](CLAUDE.md) först. Den är den gemensamma källan för filkarta
 testkommandon och projektregler. Läs bara berörda kodavsnitt.
 
 ChatGPT/Codex: skapa en egen branch och PR, testa och rapportera även ej körda
-tester. Tim ger stående godkännande att merga små och medelstora ändringar
+tester. Ägaren ger stående godkännande att merga små och medelstora ändringar
 med låg risk automatiskt. Stora, riskfyllda eller driftkritiska ändringar kräver separat
 godkännande. Stanna vid testfel eller väsentlig osäkerhet.
 Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
@@ -26,7 +26,7 @@ Låt den schemalagda datainsamlingen vara oförändrad vid utvecklarverktyg.
 
 ## Säkerhet för verktyg och paket
 
-Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver Tims godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
+Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver ägarens godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
 
 ## Självständig drift
 
@@ -39,7 +39,7 @@ Följ avsnittet [Självständig drift och långsiktig hållbarhet](CLAUDE.md#sj�
 - Välj lägsta tillräckliga resonemangsnivå. Använd sidoagenter när det
   sparar arbete. Vid tillgängligt modellval föredras Instant för dialog,
   Luna för enkla ändringar, Terra för kod och tester och Sol för svår
-  felsökning. Astra kan samordna arbetet när Tim godkänt modellen.
+  felsökning. Astra kan samordna arbetet när ägaren godkänt modellen.
   Rapportera bara modellbyten som faktiskt genomförts.
-- Extra krediter, betalda API:er eller andra nya kostnader kräver Tims
+- Extra krediter, betalda API:er eller andra nya kostnader kräver ägarens
   uttryckliga godkännande.

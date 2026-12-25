@@ -1565,7 +1565,7 @@
     const t = x.ds || clean(x.nt);
     return t ? '<p class="desc">' + e(t) + "</p>" : "";
   }
-  /* Datorn har tre raka kolumner i bandlistan (Tim 2026-12-25). Ett långt namn läggs sist i sin rad och kolumnen blir så bred
+  /* Datorn har tre raka kolumner i bandlistan (ägaren 2026-12-25). Ett långt namn läggs sist i sin rad och kolumnen blir så bred
      som namnet, även förbi sektionens linje, så länge panelen har plats. Mobilens två kolumner sätts i CSS. Mäts när listan syns */
   function passaBand() {
     document.querySelectorAll(".rd .sg").forEach((g) => {
@@ -2799,7 +2799,7 @@
       d.querySelector("summary").focus();
     }
   });
-  /* Kontaktrutan skickar till Tims Google-formulär. Fältens namn (entry.…) och svarsalternativen i index.html
+  /* Kontaktrutan skickar till ägarens Google-formulär. Fältens namn (entry.…) och svarsalternativen i index.html
      måste stämma med formuläret; ändras frågorna där behöver de bytas här också. */
   const KFU =
     "https://docs.google.com/forms/d/e/1FAIpQLSckDdpse3OiWjgZNqsMxGn-OA5wSX-QOYoNtJPcGVpgy89JDA/formResponse";

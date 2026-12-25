@@ -8,7 +8,7 @@ GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/
 - Uppdatera BESLUT.md kort i samma PR vid väsentliga beslut. Duplicera ingen historik som redan finns i GitHub, och gör inga separata statuscommits för ordinarie datakörningar. Ingen del av driften beror på denna fil eller på AI.
 
 ## Designstudio
-- Gemensamt designminne: [design/DESIGN.md](design/DESIGN.md) och [design/FEEDBACK.md](design/FEEDBACK.md). Designvarianter i design/varianter.js. Designförslag visas som små bilder direkt i tråden; /design/ används när Tim vill klicka och prova. Artifacts används inte för designförslag. Förhandsvisning via /design/ efter Pages-publicering; produktionen ändras först efter Tims godkännande. Kör node tests/designstudio.js vid designändringar.
+- Gemensamt designminne: [design/DESIGN.md](design/DESIGN.md) och [design/FEEDBACK.md](design/FEEDBACK.md). Designvarianter i design/varianter.js. Designförslag visas som små bilder direkt i tråden; /design/ används när ägaren vill klicka och prova. Artifacts används inte för designförslag. Förhandsvisning via /design/ efter Pages-publicering; produktionen ändras först efter ägarens godkännande. Kör node tests/designstudio.js vid designändringar.
 
 - Lärdomar från detaljpanelen (2026-12-24, gäller nya ytor i sajten):
   - Mobil: tryckytor minst 44 px höga, köpknappen 48 px.
@@ -25,8 +25,8 @@ GitHub är facit för aktivt arbete: [öppna PR:er](https://github.com/mormis89/
 - Läs ALDRIG hela stora filer. Använd `grep -n` och `sed -n 'A,Bp'` mot kartan nedan.
 - Rör/läs inte `kalender.json` (360 kB), `data.js` (300 kB), `band.json`, `kallor.json` – de är genererade/data. Titta med `python3 -c` eller `jq` på en liten del.
 - Testkommandon med kort utdata: `python3 -m pyflakes verktyg/*.py | grep -i undefined` och `python3 tests/test_spotapi_delning.py 2>&1 | tail -3`.
-- Ingen liveversion (artifact) publiceras om om inte Tim ber om det: `python3 verktyg/bygg_artifact.py ut.html`.
-- Samla Tims småändringar i en tråd. Starta aldrig en uppdatering mot main medan en annan körning pågår.
+- Ingen liveversion (artifact) publiceras om om inte ägaren ber om det: `python3 verktyg/bygg_artifact.py ut.html`.
+- Samla ägarens småändringar i en tråd. Starta aldrig en uppdatering mot main medan en annan körning pågår.
 
 ## Filkarta
 Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`-docstringen) är delad i moduler. Beroenden går bara nedåt i listan:
@@ -84,11 +84,11 @@ Både `sajt.css` och `sajt-app.js` är formaterade med en regel/sats per rad (CS
   och larm, utan att fungerande data går förlorade.
 - Prioritera enkla, robusta och underhållsvänliga lösningar. Kontrollera
   före varje ändring att den ordinarie driften inte kräver AI eller
-  manuella steg. Inga nya kostnader utan Tims uttryckliga godkännande.
+  manuella steg. Inga nya kostnader utan ägarens uttryckliga godkännande.
 
 ## Regler
-- Tim ger både Claude och ChatGPT/Codex stående tillåtelse att merga små och medelstora ändringar med låg risk automatiskt efter relevanta kontroller. Stora, riskabla eller driftkritiska ändringar samlas i en enda PR som lämnas till Tim för separat godkännande; stanna vid testfel eller väsentlig osäkerhet. Urval styrs av skripten och kräver bara tester. Ändringar av schema (datafält) och kostnader kräver fortsatt uttryckligt godkännande.
+- Ägaren ger både Claude och ChatGPT/Codex stående tillåtelse att merga små och medelstora ändringar med låg risk automatiskt efter relevanta kontroller. Stora, riskabla eller driftkritiska ändringar samlas i en enda PR som lämnas till ägaren för separat godkännande; stanna vid testfel eller väsentlig osäkerhet. Urval styrs av skripten och kräver bara tester. Ändringar av schema (datafält) och kostnader kräver fortsatt uttryckligt godkännande.
 - Rör inte datafältens schema (F, C, SID, GN … i data.js) utan att sajten ändras samtidigt.
-- Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic). Tickster är gratis (Tim bekräftade 2026-12-23).
-- Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver Tims godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
+- Liknande artister bara för konsertband. Inga betalda API:er (Last.fm, Ticketmaster, Chosic). Tickster är gratis (ägaren bekräftade 2026-12-23).
+- Skills.sh och surge.sh är helt förbjudna: installera, kör eller hämta aldrig något därifrån, oavsett godkännande. Nya skills, plugins, MCP-servrar och tredjepartspaket kräver ägarens godkännande i förväg. Granska källan först och lås nya beroenden till en bestämd version. Paket som repot redan använder får installeras som vanligt. Spärren i `.claude/settings.json` är ett extra skydd, inte ett fullständigt skydd.
 - PR-text: börja med attributionsraderna som projektet kräver.
