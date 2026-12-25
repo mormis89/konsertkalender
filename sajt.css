@@ -2692,3 +2692,24 @@ label.kfl{margin-top:1rem}
   .rd .sg a.fa{font-size:.94rem}
   .rd .sg h4:first-child{margin-top:.6rem}
 }
+
+/* Tejpad affisch på festivalkort utan line-up (Tim 2026-12-25) */
+.ld-ci.aff{position:relative;overflow:hidden;background:#1c2026 repeating-linear-gradient(#262c33 0 2px,transparent 2px 2.7rem)}
+.aff-s{position:absolute;inset:0;width:100%;height:100%}
+.aff-s .sk{opacity:.35}
+.aff-s .pa{fill:#efe4d1}
+.aff-s text{fill:#b8481b;font:500 30px Teko,"Bricolage Grotesque",sans-serif;text-anchor:middle;text-transform:uppercase}
+.aff-s .ra{fill:none;stroke:#5b5247;stroke-width:1.6;stroke-dasharray:5 4}
+.aff-s .tj{fill:var(--ac);opacity:.85}
+@media(min-width:1000px){
+  #dt .ld-ci.aff{position:absolute}
+  #dt .ld-cc:has(.aff)::after{inset:42% 0 0;background:linear-gradient(transparent,rgba(10,12,16,.86) 42%,rgba(10,12,16,.96))}
+  /* Affischen säger redan att line-upen inte är släppt: raden finns kvar för skärmläsare */
+  #dt .ld-cc small.ld-ej{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* Prickarna på Å, Ä och Ö ska inte kapas */
+  #dt .ld-cc b.ld-t{padding-top:.14em;margin-top:-.14em}
+}
+@media(min-width:1000px) and (max-height:850px),(min-width:1000px) and (min-height:1061px) and (max-height:1210px){
+  /* Låga kort: mörkare tidigare, så att namn på två rader syns mot pappret */
+  #dt .ld-cc:has(.aff)::after{inset:22% 0 0;background:linear-gradient(transparent,rgba(10,12,16,.88) 32%,rgba(10,12,16,.96))}
+}
