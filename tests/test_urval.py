@@ -49,6 +49,9 @@ kolla(unika(["Ghost", "Ghost Bath"]) == ["Ghost", "Ghost Bath"], "unika: Ghost o
 kolla(unika(["AC/DC", "ACDC", "Kiss"]) == ["AC/DC", "Kiss"], "unika: stavningsdubbletter ska bort")
 kolla(not rapport.samma_band("Ghost", "Ghost Bath"), "samma_band: Ghost = Ghost Bath")
 
+kolla([grund.lyssnare_text(n) for n in (23, 102, 463, 18703, 1524834)]
+      == ["cirka 23", "cirka 100", "cirka 500", "cirka 19 000", "cirka 1,5 miljoner"], "lyssnare_text: små tal blir inte noll")
+
 # ---------- urval i cmd_rapport ----------
 tmp = tempfile.mkdtemp()
 
