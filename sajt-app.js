@@ -1837,7 +1837,7 @@
   }
   function tkBtn(x) {
     const fb = fbuy(x);
-    if (fb) return { u: fb, t: "Köp biljett" };
+    if (fb) return { u: fb, t: K.biljetter(K.price(x), K.status(x)).stangt ? "Till biljettsidan" : "Köp biljett" };
     const q = tkParse(x, K.price(x));
     if (q.tm) {
       const tld = { Danmark: "dk", Norge: "no", Sverige: "se", Finland: "fi", Tyskland: "de" }[x.co] || "com";
@@ -1850,6 +1850,17 @@
   }
   function tkRow(st, pr, x) {
     const q = x && x.n ? tkParse(x, pr) : { price: pr, types: "" };
+    /* Festivaler med namngivna biljettyper: en kort rad per typ. Ett ensamt pris ("från 450 SEK") visas stort som förut. */
+    const o = x && x.n ? K.biljetter(q.price, st) : null;
+    if (o && o.rader.length && (o.rader[1] || o.rader[0].n)) {
+      const ingen = !o.st && !o.rader.some((r) => /slutsål|lottning|släpps|finns/i.test(r.s));
+      return (
+        '<div class="prs lst">' +
+        K.biljettrader(o) +
+        (o.st || ingen ? '<small class="av' + (ingen ? " no" : "") + '">' + e(o.st || NOAV) + "</small>" : "") +
+        "</div>"
+      );
+    }
     return (
       '<div class="prs"><b class="tkp' + (q.price ? (q.price.length > 24 ? " l" : "") : " no") + '">' +
       e(fast(q.price) || "Pris saknas") +

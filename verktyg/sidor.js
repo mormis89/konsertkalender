@@ -348,7 +348,7 @@ for (const s of STAD.values()) {
 /* Festivalsidor */
 for (const { slug: s, f } of FEST.values()) {
   const B = f.b || [], bild = forstaBild(f), kop = K.safe(TK[f.n]) !== "#" ? TK[f.n] : "", webb = K.safe(W[f.n] || f.u);
-  const wp = sokUpp(WP, f.n) || {}, stad = hittaStad(K.city(f)), pris = String(f.p || "").replace(/^Pris syns hos.*$/i, "");
+  const wp = sokUpp(WP, f.n) || {}, stad = hittaStad(K.city(f)), pris = String(f.p || "").replace(/^Pris syns hos.*$/i, ""), bilj = K.biljetter(pris, K.status(f));
   skriv("festival/" + s + "/", {
     rot: "../../",
     flik: "festival",
@@ -365,11 +365,11 @@ for (const { slug: s, f } of FEST.values()) {
     inne:
       huvud(bild, f.n,
         '<div class="fkn">' + e(f.d) + '</div><div class="fkv">' + e(f.pl + ", " + f.co) + '</div><div class="fkm">' + (B.length ? antal(B.length, "bokat band", "bokade band") : "Line-up ej släppt än") + "</div>",
-          (kop ? '<a class="sb-knapp fylld" href="' + e(kop) + '" target="_blank" rel="noopener">Köp biljett</a>' : "") +
+          (kop ? '<a class="sb-knapp fylld" href="' + e(kop) + '" target="_blank" rel="noopener">' + (bilj.stangt ? "Till biljettsidan" : "Köp biljett") + "</a>" : "") +
           (webb !== "#" && webb !== kop ? '<a class="sb-knapp' + (kop ? "" : " fylld") + '" href="' + e(webb) + '" target="_blank" rel="noopener">Till festivalen</a>' : "") +
           '<a class="sb-knapp" href="../../#' + slugApp(f) + '">Öppna i kalendern</a>') +
       rad("Om festivalen", (f.ds ? "<p>" + e(f.ds) + "</p>" : wp.d ? "<p>" + e(stor(wp.d)) + "</p>" : "") + (/^https:\/\/(sv|en)\.wikipedia\.org\//.test(wp.w || "") ? '<p class="mu"><a href="' + e(wp.w) + '" target="_blank" rel="noopener">Wikipedia</a></p>' : "")) +
-      rad("Biljetter", pris ? "<p>" + e(fastBelopp(pris)) + "</p>" : "") +
+      rad("Biljetter", bilj.rader.length && (bilj.rader[1] || bilj.rader[0].n) ? K.biljettrader(bilj) : pris ? "<p>" + e(fastBelopp(pris)) + "</p>" : "") +
       rad("Bokade band", B.length ? '<div class="lnk" translate="no">' + B.map((n) => (hittaBand(n) ? lankTill("band", hittaBand(n), n) : "<span>" + e(n) + "</span>")).join("") + "</div>" : "") +
       rad("Mer i " + e(stad ? stad.namn : ""), stad ? '<div class="lnk">' + lankTill("stad", stad, "Konserter i " + stad.namn) + "</div>" : ""),
   });
