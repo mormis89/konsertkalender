@@ -1565,21 +1565,19 @@
     const t = x.ds || clean(x.nt);
     return t ? '<p class="desc">' + e(t) + "</p>" : "";
   }
-  /* Namn som inte ryms i en kolumn i bandlistan får två (eller hela raden), så att alla rader blir lika höga.
-     Mäts när listan syns; tätt packat (dense) fylls luckorna av nästa band */
+  /* Bandlistans kolumner följer det längsta namnet, så att alla namn får en rad och kolumnerna blir raka utan luckor.
+     Minst två kolumner (en i en mycket smal panel): ett ännu längre namn får bryta i sin ruta. Mäts när listan syns */
   function passaBand() {
     document.querySelectorAll(".rd .sg").forEach((g) => {
       const A = [...g.querySelectorAll("a.fa")];
       if (!A.length || !g.offsetWidth) return;
-      A.forEach((a) => a.classList.remove("lng", "lng3"));
-      const kol = getComputedStyle(g).gridTemplateColumns.split(" ").map(parseFloat);
-      if (kol.length < 2) return;
+      g.style.gridTemplateColumns = "";
       g.classList.add("mat");
-      const w = A.map((a) => a.getBoundingClientRect().width);
+      const max = Math.max(152, ...A.map((a) => a.getBoundingClientRect().width)),
+        gap = parseFloat(getComputedStyle(g).columnGap) || 0;
       g.classList.remove("mat");
-      A.forEach((a, i) => {
-        if (w[i] > kol[0] - 2) a.classList.add(kol.length > 2 && w[i] > 2 * kol[0] ? "lng3" : "lng");
-      });
+      const n = Math.max(g.clientWidth > 300 ? 2 : 1, Math.floor((g.clientWidth + gap) / (Math.ceil(max) + gap)));
+      g.style.gridTemplateColumns = "repeat(" + n + ",minmax(0,1fr))";
     });
   }
   /* Bokade band i raka kolumner, nya i line-upen först med märket Ny. Anropa passaBand() när listan syns */
