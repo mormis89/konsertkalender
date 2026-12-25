@@ -121,7 +121,7 @@ const server = createServer((req,res) => {
         if(i>=14&&i<18){
           const hero=frame.locator(mobile?"#land .ld-hero":"#dt .ld-hero");
           assert.equal(await hero.locator('.ld-im').evaluate(el=>getComputedStyle(el).backgroundSize),'contain');
-          const noClipping=await hero.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('h2,.ld-lab,.ld-btn')].every(item=>{const rect=item.getBoundingClientRect();return rect.top>=box.top-1&&rect.bottom<=box.bottom+1&&rect.left>=box.left-1&&rect.right<=box.right+1;});});
+          const noClipping=await hero.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('h2,.ld-lab,.ld-btn')].filter(item=>item.getClientRects().length).every(item=>{const rect=item.getBoundingClientRect();return rect.top>=box.top-1&&rect.bottom<=box.bottom+1&&rect.left>=box.left-1&&rect.right<=box.right+1;});});
           assert.ok(noClipping,"Text eller knapp utanför fokusytan, variant "+i+" mobil "+mobile);
         }
 
