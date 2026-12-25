@@ -1565,33 +1565,49 @@
     const t = x.ds || clean(x.nt);
     return t ? '<p class="desc">' + e(t) + "</p>" : "";
   }
-  /* Bokade band i raka kolumner. Nya i line-upen ligger överst under egen rubrik och är märkta Ny */
+  /* Namn som inte ryms i en kolumn i bandlistan får två (eller hela raden), så att alla rader blir lika höga.
+     Mäts när listan syns; tätt packat (dense) fylls luckorna av nästa band */
+  function passaBand() {
+    document.querySelectorAll(".rd .sg").forEach((g) => {
+      const A = [...g.querySelectorAll("a.fa")];
+      if (!A.length || !g.offsetWidth) return;
+      A.forEach((a) => a.classList.remove("lng", "lng3"));
+      const kol = getComputedStyle(g).gridTemplateColumns.split(" ").map(parseFloat);
+      if (kol.length < 2) return;
+      g.classList.add("mat");
+      const w = A.map((a) => a.getBoundingClientRect().width);
+      g.classList.remove("mat");
+      A.forEach((a, i) => {
+        if (w[i] > kol[0] - 2) a.classList.add(kol.length > 2 && w[i] > 2 * kol[0] ? "lng3" : "lng");
+      });
+    });
+  }
+  /* Bokade band i raka kolumner, nya i line-upen först med märket Ny. Anropa passaBand() när listan syns */
   function bands(x, k, all) {
     const nya = x.b.filter((q) => K.newBand(x, q)),
-      grupp = nya.length > 0 && nya.length < x.b.length,
-      B = grupp ? nya.concat(x.b.filter((q) => nya.indexOf(q) < 0)) : x.b,
-      bas = Math.max(DESK() ? 36 : 20, grupp ? nya.length : 0),
+      marks = nya.length < x.b.length,
+      B = nya.length ? nya.concat(x.b.filter((q) => nya.indexOf(q) < 0)) : x.b,
+      bas = Math.max(DESK() ? 36 : 20, marks ? nya.length : 0),
       /* Göm inte bara några få bakom knappen */
       kort = B.length > bas + 4,
       L = all || !kort ? B : B.slice(0, bas);
-    const lank = (q) =>
-      '<a href="' +
-      K.sp(q) +
-      '" target="_blank" rel="noopener" class="fa' +
-      (K.fav(q) ? " f" : "") +
-      (grupp && nya.indexOf(q) > -1 && q.length > 22 ? " lng" : "") +
-      '" title="Öppna ' +
-      e(q) +
-      ' på Spotify"><span>' +
-      e(q) +
-      "</span>" +
-      (grupp && nya.indexOf(q) > -1 ? '<b class="ny" translate="yes">Ny</b>' : "") +
-      "</a>";
     return (
-      (grupp ? '<h4 translate="yes">Nya i line-upen</h4>' : "") +
-      L.slice(0, grupp ? nya.length : 0).map(lank).join("") +
-      (grupp && L.length > nya.length ? '<h4 translate="yes">Övriga band</h4>' : "") +
-      L.slice(grupp ? nya.length : 0).map(lank).join("") +
+      L.map((q) => {
+        const ny = marks && nya.indexOf(q) > -1;
+        return (
+          '<a href="' +
+          K.sp(q) +
+          '" target="_blank" rel="noopener" class="fa' +
+          (K.fav(q) ? " f" : "") +
+          '" title="Öppna ' +
+          e(q) +
+          ' på Spotify"><span>' +
+          e(q) +
+          "</span>" +
+          (ny ? '<b class="ny" translate="yes">Ny</b>' : "") +
+          "</a>"
+        );
+      }).join("") +
       (kort
         ? '<button class="sm" data-all="' +
           k +
@@ -2487,7 +2503,7 @@
     const nm = K.name(x),
       img = K.pic(x);
     const bg =
-      (K.isNew(x) ? '<span class="bg2 n">NY</span>' : "") +
+      (K.isNew(x) ? '<span class="ny">Ny</span>' : "") +
       ((x._t ? x._t.every((y) => K.soldOut(y)) : K.soldOut(x)) ? '<span class="bg2 s">Slutsålt</span>' : "");
     return (
       '<div class="dh">' +
@@ -2517,6 +2533,7 @@
       r.setAttribute("aria-expanded", "true");
     }
     $("dt").innerHTML = dhead(x) + '<div class="db">' + src.innerHTML.replace(/ id="sg\d+"/g, "") + "</div>";
+    passaBand();
     /* Genre, datum, plats och förband hör ihop med namnet: flyttas upp i rubriken */
     const hb = $("dt").querySelector(".db .fk"),
       hd = $("dt").querySelector(".dh > div:last-child");
@@ -2675,6 +2692,7 @@
     else if (b.dataset.all != null) {
       const k = cur.indexOf(x);
       b.parentNode.innerHTML = bands(x, k, b.dataset.open != "1");
+      passaBand();
     }
   };
   matchMedia("(min-width:1000px)").addEventListener("change", () => draw());
@@ -3718,6 +3736,7 @@
         vaxla();
         limitOpen(x, b);
         omFill(x);
+        passaBand();
         anim(x);
       });
     } else if (b.dataset.a != null) {
@@ -3732,6 +3751,7 @@
     else if (b.dataset.all != null) {
       const k = +b.dataset.all;
       b.parentNode.innerHTML = bands(cur[k], k, b.dataset.open != "1");
+      passaBand();
     }
   };
   $("out").onkeydown = (ev) => {
@@ -3763,6 +3783,7 @@
   addEventListener("resize", () => {
     setDtt();
     setSh();
+    passaBand();
   });
   if (document.fonts)
     document.fonts.ready.then(() => {
