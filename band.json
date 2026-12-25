@@ -34461,112 +34461,6 @@
   "genre_kalla": "musicbrainz",
   "genre": "Post-hardcore"
  },
- "Queen(ares)": {
-  "fest": {
-   "ts": "2026-12-24",
-   "status": "ok"
-  },
-  "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
-  "mb_land_kod": "GB",
-  "land": "Storbritannien",
-  "land_datum": "2026-12-24",
-  "land_kalla": "musicbrainz",
-  "spotify": "1dfeR4HaWDbWqFHLkxsg1d",
-  "lyssnare": 62000000,
-  "datum": "2026-12-24",
-  "kalla": "spotify",
-  "hamtad": "2026-12-24",
-  "genre_data": {
-   "mb": [
-    [
-     "rock",
-     45
-    ],
-    [
-     "glam rock",
-     26
-    ],
-    [
-     "hard rock",
-     23
-    ],
-    [
-     "art rock",
-     16
-    ],
-    [
-     "british",
-     15
-    ],
-    [
-     "pop rock",
-     12
-    ],
-    [
-     "classic rock",
-     8
-    ],
-    [
-     "progressive rock",
-     7
-    ],
-    [
-     "symphonic rock",
-     6
-    ],
-    [
-     "uk",
-     5
-    ],
-    [
-     "glorious",
-     3
-    ],
-    [
-     "pop",
-     2
-    ],
-    [
-     "70's",
-     2
-    ],
-    [
-     "beholder",
-     2
-    ],
-    [
-     "afro house",
-     1
-    ],
-    [
-     "baroque pop",
-     1
-    ],
-    [
-     "dance-rock",
-     1
-    ],
-    [
-     "deep tech",
-     1
-    ],
-    [
-     "disco",
-     1
-    ],
-    [
-     "heavy metal",
-     1
-    ]
-   ],
-   "wd": [],
-   "ma": [],
-   "status": "ok",
-   "ts": "2026-12-24"
-  },
-  "genre_kalla": "musicbrainz",
-  "genre": "Glamrock / Hårdrock"
- },
  "Insomnium": {
   "fest": {
    "ts": "2026-12-24",
@@ -43775,7 +43669,10 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz",
-  "genre": "Nu metal"
+  "genre": "Nu metal",
+  "deezer_fans": 2175351,
+  "deezer_id": 93,
+  "deezer_datum": "2026-12-25"
  },
  "Halestorm": {
   "fest": {
@@ -54167,6 +54064,24 @@
   "fest": {
    "ts": "2026-12-24",
    "status": "tvetydig"
+  }
+ },
+ "Queen(ares)": {
+  "fest": {
+   "ts": "2026-12-25",
+   "status": "ok"
+  },
+  "mbid": "6c44622d-9ff5-4b6f-b122-f013a51c5a1a",
+  "mb_land_kod": "FR",
+  "land": "Frankrike",
+  "land_datum": "2026-12-25",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-25"
   }
  }
 }

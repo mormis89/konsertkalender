@@ -34,7 +34,7 @@ DAG_SIFFROR = 45  # siffror som förnyas per dag: alla hinner förnyas ungefär 
 
 def soknamn(band):
     """Namnet att söka på: utan parentes och utan gäster ("Slash ft. Myles Kennedy" -> "Slash")."""
-    s = re.sub(r"\s*\([^)]*\)\s*$", "", band)
+    s = re.sub(r"\s+\([^)]*\)\s*$", "", band)
     return re.split(r"\s+(?:ft\.?|feat\.?|featuring)\s+", s, flags=re.I)[0].strip() or band
 
 

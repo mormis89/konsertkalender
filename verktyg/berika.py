@@ -76,19 +76,20 @@ def spotify_miniatyr(sid):
 
 
 def festivalbilder(kal, db, max_band=8):
-    """Bild för festivaler där inget band i line-upen har någon. Berika hämtar annars bara bilder för konsertband,
-    så festivalband utan egen konsert fick aldrig bild. Tar bandet med flest lyssnare som får en bild:
-    Spotifys (SpotAPI, annars oEmbed) om Spotify-ID finns, sist Deezer med exakt namnträff och minst 500 fans."""
+    """Bild på varje festivals största band. Berika hämtar annars bara bilder för konsertband, så ett festivalband
+    utan egen konsert fick aldrig bild. Går från bandet med flest lyssnare och nedåt tills ett har bild:
+    Spotifys (SpotAPI, annars oEmbed) om Spotify-ID finns, sist Deezer med exakt namnträff och minst 500 fans.
+    Sajten visar bandet med flest lyssnare som har bild (K.topBand), så bilden följer med när line-upen ändras."""
     def har_bild(b):
         return kal["IB"].get(b) or kal["IB"].get(huvudband(b))
+
     def lyssnare(b):
         return db.get(b, {}).get("lyssnare") or lyssnare_tal(kal.get("LS", {}).get(b) or "") or 0
     nya = 0
     for f in kal["F"]:
-        band = sorted(f.get("b") or [], key=lyssnare, reverse=True)
-        if not band or any(har_bild(b) for b in band):
-            continue
-        for b in band[:max_band]:
+        for b in sorted(f.get("b") or [], key=lyssnare, reverse=True)[:max_band]:
+            if har_bild(b):
+                break
             hb = huvudband(b)
             sid = kal["SID"].get(b) or kal["SID"].get(hb)
             sp = spotapi_band(sid)
@@ -106,12 +107,12 @@ def festivalbilder(kal, db, max_band=8):
                 nya += 1
                 break
     if nya:
-        print(f"Festivalbilder: {nya} festivaler fick bild")
+        print(f"Festivalbilder: {nya} festivaler fick bild på sitt största band")
     return nya
 
 
 def cmd_festivalbilder(_args):
-    """Bild till festivaler där inget band har någon (Spotify, annars Deezer)."""
+    """Bild till varje festivals största band (Spotify, annars Deezer)."""
     kal, db = las(KAL), band_db()
     festivalbilder(kal, db)
     skriv(KAL, kal)

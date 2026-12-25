@@ -37,7 +37,7 @@ const SID = tabell("SID"), GN = tabell("GN"), LS = tabell("LS"), LB = tabell("LB
 const e = K.esc;
 /* Uppslag på artistnamn, även utan parentes och turnénamn (samma ordning som i sajten) */
 const sokUpp = (D, a) => {
-  const b = String(a).replace(/\s*\(.*\)\s*$/, "");
+  const b = String(a).replace(/\s+\(.*\)\s*$/, "");
   return D[a] != null ? D[a] : D[b] != null ? D[b] : D[b.split(/ & | – |: | \+ /)[0].trim()];
 };
 const liten = (u) => u.replace("/image/ab6761610000e5eb", "/image/ab6761610000f178"); // Spotifys mindre bild
@@ -72,7 +72,7 @@ const fastBelopp = (t) => String(t || "").replace(/(\d) (?=\d{3}\b|kr\b|SEK|NOK|
 /* ---------- Band ----------
    "Sabaton – Turnénamn" och "Rush: Turnénamn" hör till bandet. "A & B" delas bara när båda delarna är
    kända band ("In Flames & Trivium"); annars är det bandets namn ("Kenneth & The Knutters"). */
-const grundnamn = (a) => String(a).replace(/\s*\(.*\)\s*$/, "").split(/ – |: /)[0].trim();
+const grundnamn = (a) => String(a).replace(/\s+\(.*\)\s*$/, "").split(/ – |: /)[0].trim();
 const kanda = new Set(
   Object.keys(SID).concat(Object.keys(GN), C.map((x) => x.a), ...F.map((f) => f.b || [])).filter((n) => !/ & /.test(n)).map(slugText),
 );
@@ -316,7 +316,7 @@ function manader(L, radFn) {
   });
   return h + (m ? "</div></section>" : "");
 }
-const forstaBild = (f) => (f.b || []).map((n) => K.img(n)).find(Boolean) || "";
+const forstaBild = (f) => K.pic(f);
 const festListRad = (rot) => (f) =>
   '<div class="td bi fe">' + dag(f.i) + mini(forstaBild(f), f.n).replace('src="../../', 'src="' + rot) + '<span class="tdt"><b><a href="' + rot + "festival/" + festSlug.get(f) + '/">' + e(f.n) +
   "</a>" + (rot === "../../" ? ' <span class="fe-b">Festival</span>' : "") + "</b><small>" + [f.d, f.pl, f.co, (f.b || []).length ? antal(f.b.length, "band", "band") : "Line-up ej släppt"].filter(Boolean).map(e).join(" · ") + "</small></span></div>";

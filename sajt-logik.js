@@ -39,19 +39,27 @@ var K = (function () {
   }
   function base(a) {
     return String(a)
-      .replace(/\s*\(.*\)\s*$/, "")
+      .replace(/\s+\(.*\)\s*$/, "")
       .split(/ & | – |: /)[0];
   }
   function img(a) {
     var u = IB[a] || IB[base(a)] || "";
     return /^(bilder\/|https:\/\/)/.test(u) ? u : "";
   }
+  /* Festivalens största band (flest lyssnare) som har en bild; utan siffror gäller ordningen i line-upen */
+  function topBand(x) {
+    var bast = "", mest = -1;
+    (x.b || []).forEach(function (b) {
+      if (!img(b)) return;
+      var n = listenerNumber(LS[b] || LS[b.replace(/\s+\(.*\)\s*$/, "")]);
+      if (n > mest) { bast = b; mest = n; }
+    });
+    return bast;
+  }
+  var FBILD = new Map();
   function fimg(x) {
-    for (var i = 0; i < (x.b || []).length; i++) {
-      var u = img(x.b[i]);
-      if (u) return u;
-    }
-    return "";
+    if (!FBILD.has(x)) FBILD.set(x, img(topBand(x)));
+    return FBILD.get(x);
   }
   function tmb(u) {
     return u.replace(/^bilder\//, "bilder/t/").replace("/image/ab6761610000e5eb", "/image/ab6761610000f178");
@@ -195,7 +203,7 @@ var K = (function () {
     ["Rock", /\brock\b|rock$|new wave/],
   ];
   function pk(D, a) {
-    var b = a.replace(/\s*\(.*\)\s*$/, "");
+    var b = a.replace(/\s+\(.*\)\s*$/, "");
     return D[a] != null ? D[a] : D[b] != null ? D[b] : D[b.split(/ & | – |: | \+ /)[0].trim()];
   }
   /* GENRETAXONOMI START (genererad av verktyg/genre_filter.py) */
@@ -524,6 +532,7 @@ var K = (function () {
     daysTo: daysTo,
     img: img,
     pic: pic,
+    topBand: topBand,
     sp: sp,
     song: song,
     isNew: isNew,

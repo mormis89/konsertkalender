@@ -52,7 +52,7 @@ def kandidater(kal, db):
     fest = sorted((f for f in kal["F"] if f.get("b")), key=lambda f: -len(f["b"]))
     sv = next((f for f in fest if f["co"] == "Sverige"), None)  # sidan väljer störst svensk först
     for f in ([sv] if sv else []) + fest[:ANTAL_FESTIVALER]:
-        huvud = next((b for b in f["b"] if kal["IB"].get(b)), None)
+        huvud = max((b for b in f["b"] if kal["IB"].get(b)), key=lambda b: lyssnare(kal, db, b), default=None)
         if huvud and huvud not in topp:
             topp.append(huvud)
     return topp
