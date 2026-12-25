@@ -345,6 +345,8 @@ def lyssnare_tal(txt):
 def lyssnare_text(n):
     if n >= 1_000_000:
         return "cirka " + f"{n / 1_000_000:.1f}".replace(".", ",").replace(",0", "") + " miljoner"
+    if n < 1000:  # "cirka 0" vore fel för ett band som har lyssnare
+        return f"cirka {round(n, -2) if n >= 100 else n}"
     return "cirka " + f"{round(n, -3):,}".replace(",", " ")
 
 
