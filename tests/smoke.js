@@ -110,8 +110,10 @@ const kolla = (ok, msg) => { if (!ok) fel.push(msg); console.log((ok ? "OK    " 
       kolla(await pg.locator(".x:visible").count() === 0, "dator: inga uppfällda kort i listan");
       const mh = pg.locator("h3.mh").first(), mg = pg.locator(".mg").first(), n0 = await pg.locator(".r:visible").count();
       await mh.click();
+      await mg.waitFor({ state: "hidden" });
       kolla(await mg.isHidden() && await mh.getAttribute("aria-expanded") === "false" && await pg.locator(".r:visible").count() < n0, "dator: klick på månadsrubrik fäller ihop månaden");
       await mh.click();
+      await pg.waitForTimeout(400);
       kolla(await mg.isVisible() && await pg.locator(".r:visible").count() === n0, "dator: andra klicket fäller ut månaden igen");
       kolla(await pg.locator("#dt .rd").count() > 0 && await pg.locator("#dt .dh .fkn").count() === 1 && await pg.locator("#dt .btns a.go, #dt .btns button").count() >= 2, "dator: detaljvyn har info och knappar");
       // Turnéer med fler än 7 datum: resten ligger bakom "Visa fler datum" (hoppas över om ingen sådan turné finns)
