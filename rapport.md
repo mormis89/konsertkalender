@@ -131,7 +131,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | spelning.se | 1575 | 1299 | 7 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 974; redan i kalendern 601; under 80 000 lyssnare på alla band 286; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av Tim 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 974; redan i kalendern 601; under 80 000 lyssnare på alla band 286; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av ägaren 44; tribute/cover 42
 
 
 ## Körning 2026-12-25T11:47

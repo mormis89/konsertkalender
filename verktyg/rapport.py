@@ -295,7 +295,7 @@ def cmd_rapport(args):
             bort("redan i kalendern", e)
             continue
         if nyckel(e["band"][0], e["datum"]) in hoppade:
-            bort("hoppad av Tim", e)
+            bort("hoppad av ägaren", e)
             continue
         hb = e["band"][0]
         namn_hb = unika([hb] + list(e.get("namnvarianter") or []))

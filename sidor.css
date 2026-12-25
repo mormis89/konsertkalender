@@ -100,7 +100,7 @@ body.sida{padding:0 0 env(safe-area-inset-bottom)}
 }
 .sb-med{display:block}
 
-/* Mobil, luftigare (Tim 2026-12-24): samma lugna rader som i kalendern, inget som upprepas i raderna under */
+/* Mobil, luftigare (ägaren 2026-12-24): samma lugna rader som i kalendern, inget som upprepas i raderna under */
 @media(max-width:699px){
   .sb-stig,.sb-nast,.sb-med,.sida .td.so .tpr{display:none}
   .sida main{padding-top:1.4rem}

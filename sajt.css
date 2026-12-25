@@ -811,7 +811,7 @@ a.spa svg{width:.95em;height:.95em;flex:none;color:var(--spotify);margin:0 .35re
     border-color:var(--ink);
   }
   .btns a.go:hover{filter:brightness(1.1);border-color:var(--red)}
-  /* Knapparna med ikon och text: bara en lugn bakgrund, inget lyft och ingen skugga (Tim 2026-12-25) */
+  /* Knapparna med ikon och text: bara en lugn bakgrund, inget lyft och ingen skugga (ägaren 2026-12-25) */
   .btns .akt>*:hover{transform:none;box-shadow:none;background:var(--soft)}
   .vw button:hover:not(.on){color:var(--ink)}
   .tdb:hover{filter:brightness(1.1);transform:translateY(-1px)}
@@ -1067,7 +1067,7 @@ nav button.on{color:var(--ac)}
   .db>.desc{margin:0}
 }
 
-/* Justeringar efter Tims synpunkter */
+/* Justeringar efter ägarens synpunkter */
 h3{color:var(--ac);font-weight:800;font-size:.78rem}
 h3 span{color:var(--mu)}
 h3{border-left:3px solid var(--ac);margin:.9rem 0 .2rem .5rem;padding:.1rem .75rem .1rem .6rem}
@@ -2062,7 +2062,7 @@ h1 b{display:inline}
 .ld-hero>div{max-width:78%}
 .ld-cc b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95em;line-height:1.2}
 
-/* Fokusbild: Spotify-header med scrim (Tim valde Fokus 11, 2026-12-21). Gäller konserter och festivaler, bara dator */
+/* Fokusbild: Spotify-header med scrim (ägaren valde Fokus 11, 2026-12-21). Gäller konserter och festivaler, bara dator */
 @media(min-width:1000px){
 html:not(.ds) #dt .ld-hero .ld-bg{display:none}
 html:not(.ds) #dt .ld-hero{background:#12141a}
@@ -2348,7 +2348,7 @@ label.kfl{margin-top:1rem}
   .info .src summary{font-size:.66rem;padding:0 .4rem;gap:.2rem}
 }
 
-/* Detaljpanelen (Tim 2026-12-24): inga rutor, avstånd och tunna linjer delar upp. Fakta först, köpknapp med pris direkt under, sedan rader med rubrik */
+/* Detaljpanelen (ägaren 2026-12-24): inga rutor, avstånd och tunna linjer delar upp. Fakta först, köpknapp med pris direkt under, sedan rader med rubrik */
 .fkg,.fkm,.rd .mu,.rd .om{color:var(--mu)}
 .fkg{margin-bottom:.6rem}
 .fkn{font-size:1.2rem;font-weight:700;line-height:1.25}
@@ -2476,7 +2476,7 @@ label.kfl{margin-top:1rem}
 /* Listans "4 datum · " framför städerna, korta veckodagar och "Egna datum" finns bara på mobil */
 .tn,.vdk,.dtv{display:none}
 
-/* Mobil, luftigare (Tim 2026-12-24): mindre information i taget, inga ramar kring det som redan hör ihop. Detaljerna finns kvar i den öppnade spelningen och i filtret */
+/* Mobil, luftigare (ägaren 2026-12-24): mindre information i taget, inga ramar kring det som redan hör ihop. Detaljerna finns kvar i den öppnade spelningen och i filtret */
 @media(max-width:699px){
   /* Toppen: logga, sök, filter och en knapp som byter mellan lista och karta. Nära mig ligger först i filtret */
   header{padding-block:.6rem .5rem}
@@ -2642,7 +2642,7 @@ label.kfl{margin-top:1rem}
   #dt .ld-cc{min-height:clamp(112px,calc(100dvh - var(--dtt,14rem) - 548px),430px)}
 }
 
-/* Kartan (Tim 2026-12-25): bara antal utzoomad, bild och bandnamn inzoomad. Orange för både konserter och festivaler, gul kant för favorit */
+/* Kartan (ägaren 2026-12-25): bara antal utzoomad, bild och bandnamn inzoomad. Orange för både konserter och festivaler, gul kant för favorit */
 .mk.cl{border:0;font-size:1.05rem;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 30%,transparent),0 3px 10px rgba(0,0,0,.35)}
 .mk.fv{border-color:var(--stjarna)}
 .mk.cl.fv{box-shadow:0 0 0 3px var(--stjarna),0 3px 10px rgba(0,0,0,.35)}
@@ -2684,7 +2684,7 @@ label.kfl{margin-top:1rem}
 }
 #map .leaflet-marker-icon:hover .bn1{transform:scale(1.08)}
 
-/* Festivalens band i raka kolumner, nya i line-upen först (Tim 2026-12-25). Datorns tre kolumner sätts i passaBand(). Alla rutor är minst lika höga som två textrader nästan är, så att raderna
+/* Festivalens band i raka kolumner, nya i line-upen först (ägaren 2026-12-25). Datorns tre kolumner sätts i passaBand(). Alla rutor är minst lika höga som två textrader nästan är, så att raderna
    ligger jämnt även när ett mycket långt namn måste brytas (mobilens rutor är 44 px) */
 .rd .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:0 1.2rem;align-items:center}
 .rd .sg a.fa{display:flex;align-items:center;gap:.5rem;min-height:2.25rem;padding:0}
@@ -2698,12 +2698,12 @@ label.kfl{margin-top:1rem}
   .rd .sg a.fa{font-size:.94rem;min-height:2.75rem}
 }
 
-/* Alla NY-märken på sajten har samma röda färg (Tim 2026-12-25) */
+/* Alla NY-märken på sajten har samma röda färg (ägaren 2026-12-25) */
 .ny,.nm .ny,.tdt .ny,.ld-tag,#dt .ld-tag{border:0;border-radius:.3rem;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;padding:.08rem .32rem}
 .ld-tag,#dt .ld-tag{font-size:.7rem;padding:.12rem .42rem}
 .rd .sg .ny{flex:none;margin:0 0 0 -.1rem}
 
-/* Tejpad affisch på festivalkort utan line-up (Tim 2026-12-25) */
+/* Tejpad affisch på festivalkort utan line-up (ägaren 2026-12-25) */
 .ld-ci.aff{position:relative;overflow:hidden;background:#1c2026 repeating-linear-gradient(#262c33 0 2px,transparent 2px 2.7rem)}
 .aff-s{position:absolute;inset:0;width:100%;height:100%}
 .aff-s .sk{opacity:.35}
