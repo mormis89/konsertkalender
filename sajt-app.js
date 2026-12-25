@@ -2897,8 +2897,40 @@
     const n = Math.max(t.length, 1.9 * Math.max(...t.split(/[\s/-]+/).map((w) => w.length)));
     return n > 34 ? " l3" : n > 26 ? " l2" : "";
   };
+  /* Festival utan line-up: tejpad affisch med tomma bandrader. Lutning och bredder följer namnet, så att korten skiljer sig lite */
+  function affisch(namn) {
+    let s = 7;
+    for (const c of namn) s = (s * 31 + c.charCodeAt(0)) % 2147483647;
+    const slump = (a, b) => {
+        s = (s * 16807) % 2147483647;
+        return Math.round(a + (s / 2147483647) * (b - a));
+      },
+      lutning = slump(-35, 35) / 10,
+      rad = (y, h, antal, a, b) => {
+        const w = Array.from({ length: antal }, () => slump(a, b));
+        let x = 150 - (w.reduce((p, q) => p + q, 0) + (antal - 1) * 8) / 2;
+        return w
+          .map((q) => {
+            const ut = '<rect x="' + x + '" y="' + y + '" width="' + q + '" height="' + h + '" rx="4"/>';
+            x += q + 8;
+            return ut;
+          })
+          .join("");
+      };
+    return (
+      '<svg class="aff-s" viewBox="0 0 300 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="rotate(' +
+      lutning +
+      ' 150 120)"><path class="sk" d="M50 21h206v290H50z"/><path class="pa" d="M46 16h208v290H46z"/><text x="150" y="54">Line-up kommer</text><g class="ra">' +
+      rad(66, 34, 1, 146, 176) +
+      rad(109, 24, 2, 72, 92) +
+      rad(142, 17, 3, 46, 60) +
+      rad(168, 13, 4, 33, 44) +
+      '</g><path class="tj" d="M30 8h48v15H30z" transform="rotate(-38 54 16)"/><path class="tj" d="M222 8h48v15h-48z" transform="rotate(38 246 16)"/></g></svg>'
+    );
+  }
   function ldCard(q, mode, imgU, title, l1, l2, tag, txt) {
-    const d = String(l1 || "").split(" · ");
+    const d = String(l1 || "").split(" · "),
+      aff = !imgU && mode == "f" && !txt;
     return (
       '<button class="ld-cc" data-nq="' +
       mode +
@@ -2907,7 +2939,7 @@
       '">' +
       (tag ? '<span class="ld-tag">' + tag + "</span>" : "") +
       '<span class="ld-ci' +
-      (imgU ? "" : " ph0") +
+      (imgU ? "" : aff ? " aff" : " ph0") +
       '" data-i="' +
       e(K.ini(title)) +
       '"' +
@@ -2915,15 +2947,17 @@
       ">" +
       (imgU
         ? ""
-        : '<em class="ld-nm">' + e(title) + '</em><em class="ld-dt">' + e(d[0]).replace(/^([\d–-]+)\s*([^\d\s]+)$/, "<strong>$1</strong> $2") + "</em>") +
+        : aff
+          ? affisch(title)
+          : '<em class="ld-nm">' + e(title) + '</em><em class="ld-dt">' + e(d[0]).replace(/^([\d–-]+)\s*([^\d\s]+)$/, "<strong>$1</strong> $2") + "</em>") +
       '</span><span><b class="ld-t' +
       ldLen(title) +
       '">' +
       e(title) +
       "</b><small>" +
-      (imgU || d.length < 2 ? e(l1 || "") : '<span class="ld-dd">' + e(d[0]) + " · </span>" + e(d.slice(1).join(" · "))) +
+      (imgU || aff || d.length < 2 ? e(l1 || "") : '<span class="ld-dd">' + e(d[0]) + " · </span>" + e(d.slice(1).join(" · "))) +
       "</small><small" +
-      (txt ? ' class="ld-n"' : "") +
+      (txt ? ' class="ld-n"' : aff ? ' class="ld-ej"' : "") +
       ">" +
       e(l2 || "") +
       "</small>" +
@@ -3494,7 +3528,7 @@
       o +=
         '<div class="ld-sec m1">Fler stora festivaler</div><div class="ld-cards m1">' +
         rest
-          .map((f) => ldCard(f.n, "f", K.pic(f), f.n, festDat(f), f.b.length + " band", "", festBand(f)))
+          .map((f) => ldCard(f.n, "f", K.pic(f), f.n, festDat(f), f.b.length ? f.b.length + " band" : "Line-up ej släppt", "", festBand(f)))
           .join("") +
         "</div>";
     return o + landNew("f") + ldHint("festival") + "</div>";
