@@ -743,7 +743,7 @@
         K.MOL[lm.getMonth()] +
         " " +
         lm.getFullYear() +
-        '<span class="dk">Nya poster märks Ny i en vecka</span>';
+        '<span class="dk">Nya spelningar och festivalband märks Ny i fem dagar</span>';
   }
   $("intro").innerHTML =
     C.length +
