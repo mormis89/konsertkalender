@@ -164,17 +164,17 @@ rapport.cmd_rapport([])
 kolla(grund.ar_rock("Post-grunge / Hårdrock", grund.las(grund.REGLER)) and not grund.ar_rock("Synthpop", grund.las(grund.REGLER)),
       "ar_rock: egen genre")
 kand = {c["band"][0]: c for c in json.load(open(rapport.KAND, encoding="utf-8"))}
-kolla("Okänd Head" in kand, "stödband på 200k ska kvalificera evenemanget")
+kolla("Stor Support" in kand and "Okänd Head" not in kand, "stödband på 200k ska kvalificera evenemanget och bli kortets huvudband")
 kolla("Popstjärna" not in kand and kand.get("Känt Rockband", {}).get("stad") == "Kalmar", "egen rockgenre går före källans pop-tagg")
-c = kand.get("Okänd Head") or {}
-kolla(c.get("lyssnare") is None and c.get("kval_lyssnare") == 200000 and c.get("kval_band") == "Stor Support",
-      f"huvudbandets eget tal får inte ersättas av stödbandets: {c.get('lyssnare')}, {c.get('kval_lyssnare')}")
+c = kand.get("Stor Support") or {}
+kolla(c.get("lyssnare") == 200000 and c.get("kval_lyssnare") == 200000 and c.get("kval_band") == "Stor Support",
+      f"kortets siffra ska vara den kvalificerande aktens egen: {c.get('lyssnare')}, {c.get('kval_lyssnare')}")
 kolla("Okänt Metalband" not in kand, "metal-tagg ger inget undantag från 80k-gränsen")
 kolla(not any(c.get("metal_tagg") for c in kand.values()), "inga kandidater ska komma in via tagg")
 kolla("Rumours of Fleetwood Mac" not in kand, "tribute ska bort")
 kolla("Liten Rockare" not in kand, "känd siffra under 80k ska bort, även med metal-tagg")
 kolla("Popstjärna" not in kand, "pop ska bort")
-kolla("B1" in kand and kand["B1"].get("kval_band") == "Sjunde Bandet", "band långt ner i raden ska kunna kvalificera")
+kolla("Sjunde Bandet" in kand and kand["Sjunde Bandet"].get("kval_band") == "Sjunde Bandet" and "B1" not in kand, "band långt ner i raden ska kunna kvalificera och bli huvudband")
 kolla("Svartlistat Stöd" not in kand, "svartlistat supportband får inte kvalificera spelning")
 kolla("Krogband" not in kand, "krogshow ska filtreras bort")
 kolla("Fel Namne" not in kand and "Okänt Head 2" not in kand, "fel Spotify-ID får inte kvalificera huvud- eller supportband")
@@ -188,7 +188,7 @@ with patch.object(rapport, "spelning_biljett", return_value=None):
     rapport.cmd_lagg_till([c["id"]] if c else [])
 kal = json.load(open(rapport.KAL, encoding="utf-8"))
 kolla("Okänd Head" not in kal["LS"], "stödbandets tal ska inte sparas som huvudbandets lyssnare (LS)")
-kolla(any(x["a"] == "Okänd Head" and x["s"] == "Stor Support" for x in kal["C"]), "evenemanget ska läggas in med sitt stödband")
+kolla(any(x["a"] == "Stor Support" and "Okänd Head" in x["s"] for x in kal["C"]), "evenemanget ska läggas in med det kvalificerande bandet först")
 
 # Samma band och datum på annan ort eller arena ska finnas kvar.
 rapport.KAL = sk("kal-identitet.json", {
