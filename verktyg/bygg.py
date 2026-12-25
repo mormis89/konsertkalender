@@ -5,7 +5,7 @@ import os
 import re
 import subprocess
 import sys
-from grund import DATA, DATAJS, IDAG, KAL, MAN, akt, las, norm, skriv
+from grund import DATA, DATAJS, IDAG, KAL, MAN, REGLER, akt, las, norm, skriv
 from kallor import cmd_hamta, geokoda_arenor, geokoda_stader, tillampa_rattningar
 from rapport import cmd_rapport
 from kvalitet import rensa_kalender
@@ -45,9 +45,10 @@ def rensa_festivalnamn(kal):
     """Källorna listar ibland festivalens eget namn som ett band i line-upen ("Download Festival" på Download).
     Bara exakt samma namn tas bort, så att band som bara liknar festivalen står kvar."""
     bort = 0
+    uteslutna = {norm(b) for b in las(REGLER).get("uteslut_band", [])}  # band som spärrats i filtret
     for f in kal["F"]:
         eget = norm(f["n"])
-        kvar = [b for b in f.get("b") or [] if norm(b) != eget]
+        kvar = [b for b in f.get("b") or [] if norm(b) != eget and norm(b) not in uteslutna]
         bort += len(f.get("b") or []) - len(kvar)
         if "b" in f:
             f["b"] = kvar

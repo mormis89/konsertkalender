@@ -1544,7 +1544,6 @@
     "Bruce Dickinson",
     "Håndgemeng",
     "Igel vs. Shark",
-    "Jayler",
     "Katerfahrt",
     "Nestor",
     "Our Promise",
@@ -1649,8 +1648,7 @@
     "aNtik",
     "Huggorm",
     "AM STAR",
-    "Petra Marklund",
-    "Valter Nilsson"
+    "Petra Marklund"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
    "ad": "2026-12-16",
@@ -6418,14 +6416,14 @@
   },
   {
    "ad": "2026-12-18",
-   "a": "Dead By April & Memphis May Fire",
+   "a": "Dead By April",
    "co": "Norge",
    "c": "Oslo",
    "v": "Rockefeller",
    "d": "2 maj 2027",
    "i": "2027-05-02",
    "u": "https://www.ticketmaster.no/event/346418831?brand=no_livenation",
-   "s": "Dead By April, Memphis May Fire, Seven Blood"
+   "s": "Memphis May Fire, Seven Blood"
   },
   {
    "ad": "2026-12-15",
@@ -7934,16 +7932,6 @@
    "u": "https://secure.tickster.com/dgz5r876eaeh5um"
   },
   {
-   "ad": "2026-12-25",
-   "a": "Valter Nilsson",
-   "co": "Sverige",
-   "c": "Uppsala",
-   "v": "Parksnäckan",
-   "d": "28 juli 2027",
-   "i": "2027-07-28",
-   "u": "https://secure.tickster.com/bzhlxwjpmnj4gll"
-  },
-  {
    "ad": "2026-12-16",
    "a": "The Hives",
    "co": "Sverige",
@@ -8119,14 +8107,14 @@
   },
   {
    "ad": "2026-12-25",
-   "a": "Skraeckoedlan",
+   "a": "Dopelord",
    "co": "Sverige",
    "c": "Malmö",
    "v": "Plan B",
    "d": "13 aug 2027",
    "i": "2027-08-13",
    "u": "https://superlordtickets.bigcartel.com/product/doomopolis-malm%C3%B6-blind-bird-ticket",
-   "s": "The Crypt, I Am Low, Dread Witch, Acid Mammoth, Dopelord"
+   "s": "Skraeckoedlan, The Crypt, I Am Low, Dread Witch, Acid Mammoth"
   },
   {
    "ad": "2026-12-16",
@@ -8161,14 +8149,14 @@
   },
   {
    "ad": "2026-12-25",
-   "a": "Kråkslott",
+   "a": "Dopelord",
    "co": "Sverige",
    "c": "Stockholm",
    "v": "Slaktkyrkan",
    "d": "14 aug 2027",
    "i": "2027-08-14",
    "u": "https://superlordtickets.bigcartel.com/product/doomopolis-sthlm-early-bird-ticket",
-   "s": "I Am Low, Dark Ocean Circle, Stoned Jesus, Dread Witch, Acid Mammoth, Dopelord"
+   "s": "Kråkslott, I Am Low, Dark Ocean Circle, Stoned Jesus, Dread Witch, Acid Mammoth"
   },
   {
    "ad": "2026-12-16",

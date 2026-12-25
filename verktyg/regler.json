@@ -71,7 +71,11 @@
   "Viktor Norén",
   "Noice",
   "PIPEX",
-  "Millas Mirakel", "Sofie Svensson & Dom Där", "Sofie Svensson", "Adolphson & Falk"
+  "Millas Mirakel",
+  "Sofie Svensson & Dom Där",
+  "Sofie Svensson",
+  "Adolphson & Falk",
+  "Valter Nilsson"
  ],
  "spelning_genrer": [
   "metal",
@@ -317,8 +321,14 @@
    "festival": "Summer Breeze",
    "url": "https://www.summer-breeze.de/en/bands/",
    "val": [
-    {"tagg": "span", "klass": "teaser__title"},
-    {"tagg": "h3", "klass": "teaser__title"}
+    {
+     "tagg": "span",
+     "klass": "teaser__title"
+    },
+    {
+     "tagg": "h3",
+     "klass": "teaser__title"
+    }
    ]
   },
   {
