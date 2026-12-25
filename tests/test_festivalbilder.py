@@ -33,8 +33,14 @@ kolla(B.spotify_miniatyr("stor") == "https://i.scdn.co/image/ab67616d0000b273" +
 kolla(B.spotify_miniatyr("foto") == "https://i.scdn.co/image/ab6761610000e5eb" + "b" * 24, "artistbild i 640 px")
 kolla(B.spotify_miniatyr("konstig") is None, "okänd bildadress används inte")
 kal = {"IB": {"Har": "https://x/y"}, "SID": {"Liten": "foto", "Stor": "stor"}, "LS": {"Stor": "cirka 2 000"},
-       "F": [{"n": "A", "b": ["Liten", "Stor"]}, {"n": "B", "b": ["Har", "Liten"]}, {"n": "C", "b": []}, {"n": "D", "b": ["Okänt"]}]}
+       "F": [{"n": "A", "b": ["Liten", "Stor"]}, {"n": "B", "b": ["Har", "Liten2"]}, {"n": "C", "b": []}, {"n": "D", "b": ["Okänt"]}]}
 kolla(B.festivalbilder(kal, {"Liten": {"lyssnare": 10}}) == 1, "bara festivalen utan bild fylls på")
+kal["LS"]["Nytt stort"], kal["SID"]["Nytt stort"] = "cirka 5 miljoner", "foto"
+kal["F"][0]["b"].append("Nytt stort")
+kolla(B.festivalbilder(kal, {}) == 1 and "Nytt stort" in kal["IB"], "ett större band i line-upen tar över bilden")
+kolla(B.festivalbilder(kal, {}) == 0, "inget hämtas igen när största bandet har bild")
+kolla(B.huvudband("Queen(ares)") == "Queen(ares)" and B.huvudband("Ghost (Tribute)") != "Ghost"
+      and B.huvudband("Judas Priest (Göteborg)") == "Judas Priest", "parentes utan mellanslag hör till namnet")
 kolla("Stor" in kal["IB"] and "Liten" not in kal["IB"], "bilden kommer från bandet med flest lyssnare")
 print("FEL" if fel else "OK: festivalbilder")
 sys.exit(bool(fel))
