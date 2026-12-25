@@ -2356,8 +2356,17 @@ label.kfl{margin-top:1rem}
 .btns .tkp.l{font-size:.95rem;font-weight:500;line-height:1.4}
 .btns .tkp.no{font-size:1rem;font-weight:500;color:var(--mu)}
 .btns .tkp.no~.av.no{display:none}
+/* Festivalens biljettyper (K.biljettrader): en rad per typ på egen bredd under knapparna, namn till vänster och pris med status till höger */
+.bjt{display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:.35rem 1.4rem;margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.4}
+.bjt li{display:contents}
+.bjt b{font-weight:700}
+.bjp{white-space:nowrap}
+.bjs{color:var(--mu)}
+.bjt+.av{margin-top:.5rem}
 .btns small.av{display:block;font-size:.8rem;font-style:normal}
 .btns{align-items:center;gap:.8rem 1.1rem;margin:1rem 0 0;padding-bottom:1.1rem;border-bottom:1px solid var(--bd)}
+.btns .prs.lst{flex:1 1 100%;order:1}
+.btns:has(.lst){flex-wrap:wrap}
 .akt{display:flex;flex-wrap:wrap;gap:.2rem}
 .btns .akt>*{flex-direction:column;justify-content:center;gap:.3rem;min-height:3.4rem;min-width:4rem;padding:.35rem .45rem;border:0;background:none;font-size:.82rem;font-weight:500;line-height:1.2}
 .btns .akt svg{width:1.3rem;height:1.3rem;margin:0}
@@ -2424,6 +2433,7 @@ label.kfl{margin-top:1rem}
   .db .btns{order:0;padding-bottom:1.4rem;flex-wrap:nowrap}
   .btns a.go{min-height:3.1rem;padding:0 1.4rem;font-size:1.05rem;flex:none}
   .akt{flex-wrap:nowrap;flex:none}
+  .db .btns:has(.lst){flex-wrap:wrap}
   .dh .btns{margin:.7rem 0 0;padding:0;border:0}
   .btns.t .akt{margin-left:-.45rem}
   .btns.t .akt>*{flex-direction:row;min-width:0;min-height:2.2rem;gap:.45rem;font-size:.92rem;margin-right:.6rem}
@@ -2443,6 +2453,8 @@ label.kfl{margin-top:1rem}
   .rd .lnk,.rd .sg{margin:-.4rem 0;gap:0 1.4rem}
   .rd .lnk a,.rd .sg a.fa{min-height:44px}
   .rd .sg .sm{min-height:36px;padding-inline:.9rem;margin:4px 0}
+  .btns .prs.lst{order:0}
+  .bjt{grid-template-columns:fit-content(56%) minmax(0,1fr);column-gap:1rem}
   .btns .akt{flex:1 1 100%;display:grid;grid-auto-flow:column;grid-auto-columns:auto}
   .btns .akt>*{min-width:0;padding-inline:.1rem;justify-content:flex-start;text-align:center}
   .rd .td.fe .tdb{min-height:44px;margin:-.6rem 0;padding:0;border:0;font-weight:500;text-decoration:underline;text-decoration-color:#6b7683;text-underline-offset:.22em}
