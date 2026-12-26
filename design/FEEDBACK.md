@@ -45,3 +45,5 @@
 - 2026-12-21 (ägaren): älskar namnlyftet. Ville ha Spotifyikoner, kort artistruta (ej liknande), mjukare rörelse, nedtoning bara bakom texten, samma för festivaler; bort med Fredag/lördag. Infört i förslag 8.
 - 2026-12-21 (ägaren): förslag 8 godkänt och infört på riktiga sajten.
 - 2026-12-22 (ägaren): slumphjulet passar inte för festivaler (få). Valde förslag 12 (nedräkning, prickrad, nya line-uper); favoritbaserade idéer avvisade. Infört på sajten.
+
+- 2026-12-26: ägaren bad om en helt ny uppbyggnad av sajten och gillade första skissen. Andra vändan (utan typiska AI-drag: inga kort med skugga, inga piller, ett stort band per månad) ligger klickbar i design/ny/ (/design/ny/). Kalendern är startsidan. Produktionen oförändrad.
