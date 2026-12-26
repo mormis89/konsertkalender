@@ -3,7 +3,7 @@
  "poster": {
   "aktiv-dodshjelp-monument-2027-02-19": {
    "finger": "8d66c4f5a8c668393d3d9e58faeaa6dcd54e7a129f47c5c7ed9c75aa583cdc5b",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "aktiv-dodshjelp-monument-2027-02-19",
@@ -31,7 +31,7 @@
   },
   "allt-nojesfabriken-2027-04-02": {
    "finger": "fe9ffce75b50f6094bfed2604eee8fcc36f358ce9077292e7c3962711dca56f9",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "allt-nojesfabriken-2027-04-02",
@@ -60,7 +60,7 @@
   },
   "angry-by-nature-at-orebro-rockbar-rock-bar-orebro-2027-04-03": {
    "finger": "8b51e789c5ffd691df8aad7bf6f64c02a9569601db1187df07ed065d524a49e8",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "angry-by-nature-at-orebro-rockbar-rock-bar-orebro-2027-04-03",
@@ -88,7 +88,7 @@
   },
   "angus-nojesfabriken-2027-01-08": {
    "finger": "2242cb14667d7d4cb98e1723130f2f1308c228b6c2fdd16e6653f58bd5709c7d",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "angus-nojesfabriken-2027-01-08",
@@ -118,7 +118,7 @@
   },
   "atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30": {
    "finger": "c008dfa6cb87b6373ec3b8fbbbaebf3a2315977845a7c96f78e4297888313262",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "atomic-spitfire-orebro-rockbar-rock-bar-orebro-2027-01-30",
@@ -146,7 +146,7 @@
   },
   "bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20": {
    "finger": "a72ec84b9296c61de28496772977de65600cae773da61bfcfd399834112063fa",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bernth-charles-berthoud-mike-dawes-ola-englund-pustervik-2027-02-20",
@@ -177,7 +177,7 @@
   },
   "bloodstain-backstage-rockbar-2027-03-20": {
    "finger": "0337c3396062c1e1954010251356db91d30109364568a6f6cad5d92af8825e57",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-backstage-rockbar-2027-03-20",
@@ -205,7 +205,7 @@
   },
   "bloodstain-biljardkompaniet-2027-02-20": {
    "finger": "f06061f81c19f0d4826d42220d8aea4bc7eba2aee07e0ec83e4aeaed68b88884",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-biljardkompaniet-2027-02-20",
@@ -233,7 +233,7 @@
   },
   "bloodstain-bomber-bar-2027-02-27": {
    "finger": "29d544813d6349115427dc87a419b1ca6d757eab798fe41c48382762aed854b9",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-bomber-bar-2027-02-27",
@@ -289,7 +289,7 @@
   },
   "bloodstain-highland-vetlanda-2027-03-05": {
    "finger": "d0e979cbd6416a18d49759cbc4a5c902e1014dfce9b642eb473f06a628d0fe91",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-highland-vetlanda-2027-03-05",
@@ -317,7 +317,7 @@
   },
   "bloodstain-kafe-de-luxe-2027-02-26": {
    "finger": "487fe62b881acd42519e52ed924fe83a81809f0279b27bcd0293f59d87d12409",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-kafe-de-luxe-2027-02-26",
@@ -345,7 +345,7 @@
   },
   "bloodstain-lokstallet-2027-03-19": {
    "finger": "190a16ba504bd836984e861ffd57acfa204fa43f124146ae22c1c453cf45d456",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-lokstallet-2027-03-19",
@@ -401,7 +401,7 @@
   },
   "bloodstain-plan-b-2027-02-19": {
    "finger": "2f608b1c91e37f0a1107e28a29d9c3a19604f174ec4da15b6a2c6f1252de7498",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "bloodstain-plan-b-2027-02-19",
@@ -457,7 +457,7 @@
   },
   "chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30": {
    "finger": "c272f18d1279f20c02ff599559dd62610b688036de615ff218c2defb03c28133",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "chaos-fest-iv-tyrann-century-mutation-kollektivet-livet-2027-01-30",
@@ -487,7 +487,7 @@
   },
   "darvaza-nekrokraft-riket-club-destroyer-2027-04-10": {
    "finger": "f83cd34a00b73c86f90ba155c48ccbc660fa0a297e82034d4f0da5c884d53527",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "darvaza-nekrokraft-riket-club-destroyer-2027-04-10",
@@ -517,7 +517,7 @@
   },
   "darvaza-nekrokraft-riket-kollektivet-livet-2027-04-08": {
    "finger": "8ae1b95143d358369d7c8aa1b2de2b0a947ea8e46ef998db0d9d5538400e88c9",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "darvaza-nekrokraft-riket-kollektivet-livet-2027-04-08",
@@ -547,7 +547,7 @@
   },
   "darvaza-nekrokraft-riket-sofiehof-underjord-2027-04-09": {
    "finger": "67df842c2c1232dd33e143b5d86c647e732fbc91e29d28470186a932af64aed4",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "darvaza-nekrokraft-riket-sofiehof-underjord-2027-04-09",
@@ -577,7 +577,7 @@
   },
   "dead-by-april-memphis-may-fire-seven-blood-debaser-strand-2027-04-30": {
    "finger": "903c185a2fcdac8ee445e106b606eca3073321f50842543af4932ae04243c085",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "dead-by-april-memphis-may-fire-seven-blood-debaser-strand-2027-04-30",
@@ -607,7 +607,7 @@
   },
   "dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01": {
    "finger": "9b86e09fbb72268f3e30939dc41d71fbc1862f6b6be3b9dd9fee7a3736fe302e",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "dead-by-april-memphis-may-fire-seven-blood-filmstudion-2027-05-01",
@@ -665,7 +665,7 @@
   },
   "dead-poet-society-debaser-strand-2027-03-03": {
    "finger": "39509386f84bd3a7fcc2012902aca9e2d8484d3937217c7a783af8d3edbf2a23",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "dead-poet-society-debaser-strand-2027-03-03",
@@ -689,6 +689,36 @@
     "pris": "320 SEK",
     "biljett": "https://www.tickster.com/se/sv/events/47h8cwly5njrj5p/2027-03-03/3-3-dead-poet-society-debaser-strand",
     "lank": "https://metalgigs.se/gig/dead-poet-society-debaser-strand-2027-03-03"
+   }
+  },
+  "doom-new-year-v-gamla-enskede-bryggerie-2026-12-30": {
+   "finger": "f48c2443696efa1b80390e875a800b3f3fe5059a59b6db991e011b826d5265a5",
+   "datum": "2026-12-26",
+   "event": {
+    "kalla": "metalgigs.se",
+    "kalla_id": "doom-new-year-v-gamla-enskede-bryggerie-2026-12-30",
+    "datum": "2026-12-30",
+    "namn": "Doom New Year V",
+    "band": [
+     "Suffer Yourself",
+     "bloodofjupiter",
+     "TERRA BLACK"
+    ],
+    "spotify": {},
+    "land": "Sverige",
+    "stad": "Stockholm",
+    "arena": "Gamla Enskede Bryggerie",
+    "lat": null,
+    "lon": null,
+    "genrer": [
+     "metal",
+     "rock",
+     "punk"
+    ],
+    "status": "Till salu",
+    "pris": "222 SEK",
+    "biljett": "https://billetto.se/e/doom-new-year-v-biljetter-2048152",
+    "lank": "https://metalgigs.se/gig/doom-new-year-v-gamla-enskede-bryggerie-2026-12-30"
    }
   },
   "dragged-into-sunlight-mizmor-this-gift-is-a-curse-monument-2027-05-13": {
@@ -753,7 +783,7 @@
   },
   "elder-temple-fang-kollektivet-livet-2027-02-11": {
    "finger": "6d6681eb33edf171cb1736cdf591aead4df873fd87020fbb58da074613ca76db",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "elder-temple-fang-kollektivet-livet-2027-02-11",
@@ -782,7 +812,7 @@
   },
   "elder-temple-fang-monument-2027-02-08": {
    "finger": "4f2368a69dc1c5f0f91d1833ac6457f2b18430e6122a6ee08d589b324e063683",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "elder-temple-fang-monument-2027-02-08",
@@ -811,7 +841,7 @@
   },
   "eternal-evil-atonement-kollektivet-livet-2027-01-29": {
    "finger": "2c585f185c78e529d15a74638c3475f939835c1f6120bb4f15a83d42c9825082",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "eternal-evil-atonement-kollektivet-livet-2027-01-29",
@@ -840,7 +870,7 @@
   },
   "floor-jansen-pustervik-2027-02-04": {
    "finger": "894d6fc24b33795d4753919bc263638401f41c9fad0ea83c6d2bd470798dc757",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "floor-jansen-pustervik-2027-02-04",
@@ -896,7 +926,7 @@
   },
   "frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25": {
    "finger": "8cd44a29bc82132a10d0359b950e33d3257c4baa155600d85eb15b1bc29032e4",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "frozen-soul-darkest-hour-denial-of-life-dethroned-kollektivet-livet-2027-02-25",
@@ -927,7 +957,7 @@
   },
   "funeral-the-crypt-debaser-nova-2027-01-22": {
    "finger": "636e7bab57ec7a0cb3d8b9c79729b1abb79e8617b787ee8858dc8aa248d16fc3",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "funeral-the-crypt-debaser-nova-2027-01-22",
@@ -956,7 +986,7 @@
   },
   "geoff-tate-katalin-and-all-that-jazz-2027-02-02": {
    "finger": "d674b8d33a8d8b51f6f63b61bccc102a7b64485f319720128f9438e7f9e58062",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "geoff-tate-katalin-and-all-that-jazz-2027-02-02",
@@ -984,7 +1014,7 @@
   },
   "horndal-katalin-and-all-that-jazz-2027-04-23": {
    "finger": "313d3c3ba733b645b42d46326ffd051aaf444ff5c1e8168a99f19db00bb3cc81",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "horndal-katalin-and-all-that-jazz-2027-04-23",
@@ -1012,7 +1042,7 @@
   },
   "imminence-august-burns-red-house-of-protection-fallan-2027-02-05": {
    "finger": "70833d6996c78ece35fe2f16af5dd8aefbd58603b1e18355244026f8f13323d5",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "imminence-august-burns-red-house-of-protection-fallan-2027-02-05",
@@ -1042,7 +1072,7 @@
   },
   "imminence-august-burns-red-house-of-protection-filmstudion-2027-01-08": {
    "finger": "4b372b2afff9820a1bf7ab1fec550d83a1a1d23d0110dca676fcdcb34c7f909d",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "imminence-august-burns-red-house-of-protection-filmstudion-2027-01-08",
@@ -1072,7 +1102,7 @@
   },
   "imminence-august-burns-red-house-of-protection-slagthuset-saluhallen-2027-02-06": {
    "finger": "7834285ac80dbcaf0ec313d33a1b6aebe25942399a8d5ee48785e52dc812476e",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "imminence-august-burns-red-house-of-protection-slagthuset-saluhallen-2027-02-06",
@@ -1102,7 +1132,7 @@
   },
   "jayler-mejeriet-2027-03-12": {
    "finger": "fda20c0b7f2892134fa6d21f6e55085a6e9359f74916ab9b56bedf435d653012",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "jayler-mejeriet-2027-03-12",
@@ -1159,7 +1189,7 @@
   },
   "kamelot-filmstudion-2027-03-12": {
    "finger": "a73bdefcf0f97c54eca8da6657f7d20edafff2e4ae024fb74ee288187914f243",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "kamelot-filmstudion-2027-03-12",
@@ -1187,7 +1217,7 @@
   },
   "kamelot-slagthuset-saluhallen-2027-03-11": {
    "finger": "28eb4d72ca78e3d839da897f72af8ccac36a55e61f086fe0d759a76ad334df0e",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "kamelot-slagthuset-saluhallen-2027-03-11",
@@ -1215,7 +1245,7 @@
   },
   "korslagda-katalin-and-all-that-jazz-2027-04-02": {
    "finger": "276fff7fdb18b65da3a60b1b482bfd26cacbe51c76aa527dfd159adea5e4c0d3",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "korslagda-katalin-and-all-that-jazz-2027-04-02",
@@ -1243,7 +1273,7 @@
   },
   "korslagda-mejeriet-2027-04-10": {
    "finger": "71ff60e3277eabf281626a43ebce8fd3403785c4d047b388784076be86cee41b",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "korslagda-mejeriet-2027-04-10",
@@ -1300,7 +1330,7 @@
   },
   "lastkaj-14-debaser-strand-2027-01-23": {
    "finger": "57a2208438a3d4fabcf99316719ac25f0635b35b795823c3e91c68daceea9908",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "lastkaj-14-debaser-strand-2027-01-23",
@@ -1328,7 +1358,7 @@
   },
   "malmo-metal-madness-2027-plan-b-2027-02-13": {
    "finger": "d1c675825fc77587d017292b42b4ce01570369119c259491cd07cdfec59b2581",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "malmo-metal-madness-2027-plan-b-2027-02-13",
@@ -1360,7 +1390,7 @@
   },
   "mefisto-blood-of-jupiter-encore-music-club-2027-02-06": {
    "finger": "7aaa28889cc250c15b52d0ebae641071b1b6d8caeb002f5d2c3d4d901dc3c24a",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "mefisto-blood-of-jupiter-encore-music-club-2027-02-06",
@@ -1389,7 +1419,7 @@
   },
   "mikkey-dee-mejeriet-2027-05-29": {
    "finger": "4699d29b88ffff174301f59ceba89d0adca1a6a9fded3bad8b5b3e270d1c6930",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "mikkey-dee-mejeriet-2027-05-29",
@@ -1417,7 +1447,7 @@
   },
   "mol-this-gift-is-a-curse-jord-sofiehof-underjord-2027-02-20": {
    "finger": "feb71a1a9f0488d1c0d3ff18e72f5edd86368109a67db0ab3d3cb7e1cec5048d",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "mol-this-gift-is-a-curse-jord-sofiehof-underjord-2027-02-20",
@@ -1447,7 +1477,7 @@
   },
   "moonspell-filmstudion-2027-04-15": {
    "finger": "589ccf0c4f512d24f205f24651cb777ea798986d53922ed1494022c276757cdd",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "moonspell-filmstudion-2027-04-15",
@@ -1477,7 +1507,7 @@
   },
   "new-wave-of-death-metal-nordic-death-mass-debaser-nova-2027-01-09": {
    "finger": "8da427d9106fcabfbf17191f6463fb12cf89f25f63ca42624c1dbdb9dfe0162f",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "new-wave-of-death-metal-nordic-death-mass-debaser-nova-2027-01-09",
@@ -1510,7 +1540,7 @@
   },
   "powerwolf-apocalyptica-majestica-hovet-2027-12-18": {
    "finger": "1cb703d74df07bfe8f26f5b4fca861f23ff49e683481d028965d288e0ef88708",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "powerwolf-apocalyptica-majestica-hovet-2027-12-18",
@@ -1540,7 +1570,7 @@
   },
   "powerwolf-apocalyptica-majestica-scandinavium-2027-12-12": {
    "finger": "2a5553395d275e510b8ddd62ba3bfc84c45119cb9f3ea3ad30fa809d68b60f23",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "powerwolf-apocalyptica-majestica-scandinavium-2027-12-12",
@@ -1601,7 +1631,7 @@
   },
   "shonen-knife-debaser-strand-2027-04-29": {
    "finger": "e2d9d636914108b3aebfb5413853872624ea1cf2c3b12c6171d278c0e5287714",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "shonen-knife-debaser-strand-2027-04-29",
@@ -1629,7 +1659,7 @@
   },
   "shonen-knife-kulturkvarteret-lilla-salen-2027-04-28": {
    "finger": "740749410c65f5bc1a0c2fccb2412ed8b6a4c2e295f9818394169d6eb83a34ad",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "shonen-knife-kulturkvarteret-lilla-salen-2027-04-28",
@@ -1657,7 +1687,7 @@
   },
   "shonen-knife-monument-2027-05-01": {
    "finger": "7e36cc62c2345c8ff80c4d575e44601f487984fcf8228401c156289816aaa1ac",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "shonen-knife-monument-2027-05-01",
@@ -1685,7 +1715,7 @@
   },
   "shonen-knife-plan-b-2027-04-27": {
    "finger": "dc39868c0f083bdcf5456c23ebe5b998058bef174f5d816f8618cefefdde5903",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "shonen-knife-plan-b-2027-04-27",
@@ -1713,7 +1743,7 @@
   },
   "shonen-knife-rio-2027-04-30": {
    "finger": "426fd3638e7f0159d247fefc42d16e488a6988eeeb29c900b421c25603e345de",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "shonen-knife-rio-2027-04-30",
@@ -1741,7 +1771,7 @@
   },
   "siamese-monument-2027-04-19": {
    "finger": "6aa67c797ec9d38eb7e31e24b64c653d10043523dbec1107a87a71e2711242a7",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "siamese-monument-2027-04-19",
@@ -1769,7 +1799,7 @@
   },
   "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-filmstudion-2027-02-08": {
    "finger": "44dab12f6becf3fae8ac3f4ea1d30780834f9b6ca3f6d82107573633c9392f59",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-filmstudion-2027-02-08",
@@ -1800,7 +1830,7 @@
   },
   "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-kollektivet-livet-2027-02-10": {
    "finger": "8644dea408f53174b15cc2cc61f9629bc3958a2067adc3487ffb16d79d04a7fe",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "signs-of-the-swarm-ten56-oceans-ate-alaska-face-yourself-kollektivet-livet-2027-02-10",
@@ -1831,7 +1861,7 @@
   },
   "spirit-possession-monument-2027-04-13": {
    "finger": "7d0decc3775d8e0abc9ff63dbfbf2146d979564033930454a49004e8291842ff",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "spirit-possession-monument-2027-04-13",
@@ -1860,7 +1890,7 @@
   },
   "stockholm-extreme-sound-2027-slaktkyrkan-2027-03-06": {
    "finger": "ab0a90a4c930f7067b018f6507045107acd5b20cd1923dc7fbfa662bfddcd552",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "stockholm-extreme-sound-2027-slaktkyrkan-2027-03-06",
@@ -1916,7 +1946,7 @@
   },
   "svart-katt-mejeriet-2027-01-22": {
    "finger": "fccebc7b965a89ae65247ea84518c9e75387321b05bbe794497e55e20e375b73",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "svart-katt-mejeriet-2027-01-22",
@@ -1945,7 +1975,7 @@
   },
   "taake-svartkonst-kollektivet-livet-2027-02-05": {
    "finger": "68c39816ea64f77f6d8b78caf89699816962a754142c1d96464e26553cac4f0a",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "taake-svartkonst-kollektivet-livet-2027-02-05",
@@ -1974,7 +2004,7 @@
   },
   "taake-svartkonst-monument-2027-02-04": {
    "finger": "1e3c213b396aaa1727f7fe39b0bf4883d23259067186b30a544b0007a4d04f38",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "taake-svartkonst-monument-2027-02-04",
@@ -2003,7 +2033,7 @@
   },
   "tarja-turunen-nojesfabriken-2027-02-20": {
    "finger": "a55b3b26f372da585c199579624d007128442a15b0e9a09aafc2763a60d2b571",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "tarja-turunen-nojesfabriken-2027-02-20",
@@ -2031,7 +2061,7 @@
   },
   "the-abyss-festival-pre-party-metalucifer-crank-templar-monument-2027-02-18": {
    "finger": "1237114db99456ded9b3574b3d5abe37947e1a61982e799955b7d6660561714a",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-abyss-festival-pre-party-metalucifer-crank-templar-monument-2027-02-18",
@@ -2061,7 +2091,7 @@
   },
   "the-black-dahlia-murder-fuming-mouth-debaser-strand-2027-01-21": {
    "finger": "e9ccb24a731cd4663a68e34dca3dd14932c26532d84f7ee427591368bae19ae3",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-black-dahlia-murder-fuming-mouth-debaser-strand-2027-01-21",
@@ -2090,7 +2120,7 @@
   },
   "the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23": {
    "finger": "a5b07e1bf5a372e4c5b56abf44b127bbe94e30be9953867f421a24e1577a388f",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-black-dahlia-murder-fuming-mouth-filmstudion-2027-01-23",
@@ -2119,7 +2149,7 @@
   },
   "the-flower-kings-katalin-2027-02-17": {
    "finger": "787f93d261cd3584977f03092e88385e9e2820638ff09c897ec27a2849ddbc2e",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-flower-kings-katalin-2027-02-17",
@@ -2147,7 +2177,7 @@
   },
   "the-halo-effect-lacuna-coil-omnium-gatherum-filmstudion-2027-03-20": {
    "finger": "e1755f7db98a971a94ab5ae058b7e3f67b9edaf07d36ea26573b2fde2df0e6b8",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-filmstudion-2027-03-20",
@@ -2177,7 +2207,7 @@
   },
   "the-halo-effect-lacuna-coil-omnium-gatherum-nya-cirkus-2027-03-21": {
    "finger": "6adbf32404e84be80f1e4188241d3e48f08bd79876300042c9cbac3cb5b01595",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-nya-cirkus-2027-03-21",
@@ -2207,7 +2237,7 @@
   },
   "the-halo-effect-lacuna-coil-omnium-gatherum-slagthuset-2027-02-18": {
    "finger": "54cfc43fde689c2533aba48cd0d7c261bca20e2b8a8d87af7efe411290724ed1",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-halo-effect-lacuna-coil-omnium-gatherum-slagthuset-2027-02-18",
@@ -2237,7 +2267,7 @@
   },
   "the-pineapple-thief-pustervik-2027-05-28": {
    "finger": "91c8f9c377fec8806394d3ccd83da3ff9b3c7cdd27c46b4d4dd1e64453953608",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "the-pineapple-thief-pustervik-2027-05-28",
@@ -2265,7 +2295,7 @@
   },
   "tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03": {
    "finger": "d9dcba440da44eb9af4194cb5a995f6f445941f1c098f52f43b8bbefe2f39bb8",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "tim-ripper-owens-katalin-and-all-that-jazz-2027-03-03",
@@ -2293,7 +2323,7 @@
   },
   "u-d-o-striker-pustervik-2027-02-17": {
    "finger": "f51e084f13af082447a3097f8838178f94d45dc5e39eba81af2b564bee823fae",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "u-d-o-striker-pustervik-2027-02-17",
@@ -2322,7 +2352,7 @@
   },
   "uncle-acid-and-the-deadbeats-conan-earth-tongue-pustervik-2027-02-18": {
    "finger": "2506bd3f15153846744747f77037ab50c404884dcf083fa69630e3ef97369bf2",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "uncle-acid-and-the-deadbeats-conan-earth-tongue-pustervik-2027-02-18",
@@ -2352,7 +2382,7 @@
   },
   "vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-2027-05-01": {
    "finger": "c076cfff16ec98cdea71a9413de3390f643b183fd12eb561c63d4c65178a0687",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "vintersorg-crimson-moonlight-myhrding-sofiehof-underjord-2027-05-01",
@@ -2382,7 +2412,7 @@
   },
   "whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24": {
    "finger": "8c851fa6a552eff106d764ed996d0fbef5e116c006137d32ec49c0c9d7636bb2",
-   "datum": "2026-12-19",
+   "datum": "2026-12-26",
    "event": {
     "kalla": "metalgigs.se",
     "kalla_id": "whitechapel-200-stab-wounds-sylosis-tribal-gaze-fallan-2027-02-24",

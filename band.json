@@ -11156,7 +11156,8 @@
   "mb_land_kod": "SE",
   "land": "Sverige",
   "land_datum": "2026-12-25",
-  "land_kalla": "musicbrainz"
+  "land_kalla": "musicbrainz",
+  "genre_kalla": "manuell"
  },
  "Eclipse": {
   "deezer_fans": 484,
@@ -12230,10 +12231,10 @@
   },
   "mbid": "836f14e0-8f5f-493e-b610-c1f33f08f810",
   "spotify": "6B1g25y7etRaKrODzS312a",
-  "lyssnare": 247400,
-  "datum": "2026-12-24",
-  "kalla": "spotify",
-  "hamtad": "2026-12-24",
+  "lyssnare": 244697,
+  "datum": "2026-12-26",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-26",
   "genre_data": {
    "mb": [],
    "wd": [],
@@ -54230,7 +54231,60 @@
   "lyssnare": 126403,
   "datum": "2026-12-25",
   "kalla": "spotapi",
-  "hamtad": "2026-12-25"
+  "hamtad": "2026-12-25",
+  "mbid": "b7a57ca8-0ebc-4c4a-bc2f-eb6aa47f1039",
+  "mb_land_kod": "PL",
+  "mb_omrade": "93c6bcf5-5336-48b5-a16b-39454458eb66",
+  "mb_deezer": 9552578,
+  "land": "Polen",
+  "land_datum": "2026-12-26",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "doom metal",
+     2
+    ],
+    [
+     "stoner doom",
+     2
+    ],
+    [
+     "metal",
+     1
+    ],
+    [
+     "rock",
+     1
+    ],
+    [
+     "stoner metal",
+     1
+    ],
+    [
+     "doom",
+     1
+    ],
+    [
+     "heavy",
+     1
+    ],
+    [
+     "stoner",
+     1
+    ],
+    [
+     "vintage",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-26"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Stonermetal / Stonerrock"
  },
  "Vanhelgd": {
   "spotify": "4fxuUbihcN5yO1tGxazDlA",
@@ -54354,7 +54408,29 @@
    "ts": "2026-12-25"
   }
  },
- "Björnarna": {},
+ "Björnarna": {
+  "fest": {
+   "ts": "2026-12-26",
+   "status": "ok"
+  },
+  "mbid": "7f0c8875-651e-4751-8be0-e62a1586ec67",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-26",
+  "land_kalla": "musicbrainz",
+  "spotify": "06ZDy2XhBL6QUegO9n2Y4Y",
+  "lyssnare": 16700,
+  "datum": "2026-12-26",
+  "kalla": "spotify",
+  "hamtad": "2026-12-26",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-26"
+  }
+ },
  "Dökött": {
   "fest": {
    "ts": "2026-12-25",
@@ -54388,5 +54464,21 @@
   },
   "genre_kalla": "musicbrainz",
   "genre": "Punkrock"
- }
+ },
+ "Ultra Silvam": {
+  "spotify": "56kwC2yXOxv1AuLMJcAiIZ",
+  "lyssnare": 686,
+  "datum": "2026-12-26",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-26"
+ },
+ "Wolfcross": {
+  "spotify": "3xHKTCBnzM7Xn0F5H4Pijv",
+  "lyssnare": 769,
+  "datum": "2026-12-26",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-26"
+ },
+ "Troublemakers": {},
+ "Booze & Glory": {}
 }

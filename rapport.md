@@ -1,21 +1,12 @@
-# Konsertrapport 2026-12-25
+# Konsertrapport 2026-12-26
 
-Källor hämtade 2026-12-25T11:43. 2367 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 336 dubbletter mellan källor slogs ihop, 601 finns redan i kalendern, 286 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-26T12:33. 2378 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 334 dubbletter mellan källor slogs ihop, 610 finns redan i kalendern, 290 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
 
-## Nya konserter som klarar gränsen (10)
+## Nya konserter som klarar gränsen (1)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-03-13 | Andy and the Rockets | Kalmar | Söderport | 247 400 | Till salu | spelning.se |
-| K2 | 2027-03-26 | Andy and the Rockets | Gävle | Scenen Uppe | 247 400 | Till salu | spelning.se |
-| K3 | 2027-04-24 | Andy and the Rockets | Stockholm | Lilla Scen | 247 400 | Till salu | spelning.se |
-| K4 | 2027-06-07 | SLASH, Myles Kennedy and The Conspirators | München | Zenith München | 1 524 834 | Till salu | livenation.de |
-| K5 | 2027-06-28 | SLASH, Myles Kennedy and The Conspirators | Düsseldorf | Mitsubishi Electric Halle | 1 524 834 | Till salu | livenation.de |
-| K6 | 2027-07-28 | Valter Nilsson | Uppsala | Parksnäckan | 266 567 | Okänd | spelning.se |
-| K7 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
-| K8 | 2027-08-13 | Skraeckoedlan, The Crypt, I Am Low | Malmö | Plan B | 18 703 * (kval: Dopelord 126 403) | Okänd | spelning.se |
-| K9 | 2027-08-14 | Kråkslott, I Am Low, Dark Ocean Circle | Stockholm | Slaktkyrkan | okänd (kval: Dopelord 126 403) | Okänd | spelning.se |
-| K10 | 2027-08-27 | Dizzy Mizz Lizzy, Magtens Korridorer, Kellermensch | Odense C | Kongens Have | 129 667 | Till salu | livenation.dk |
+| K1 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
@@ -118,32 +109,23 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 229 | 70 | 0 |
+| Tickster API | 230 | 72 | 0 |
 | allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 49 | 31 | 0 |
+| billetto.se | 48 | 31 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
-| livenation.de | 181 | 165 | 2 |
-| livenation.dk | 123 | 99 | 1 |
+| livenation.de | 181 | 165 | 0 |
+| livenation.dk | 123 | 99 | 0 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 104 | 96 | 0 |
 | livenation.se | 124 | 35 | 0 |
 | metalgigs.se | 85 | 24 | 0 |
-| spelning.se | 1575 | 1299 | 7 |
+| spelning.se | 1584 | 1310 | 1 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 974; redan i kalendern 601; under 80 000 lyssnare på alla band 286; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 95; hoppad av ägaren 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 980; redan i kalendern 610; under 80 000 lyssnare på alla band 290; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
 
 
-## Körning 2026-12-25T11:47
+## Körning 2026-12-26T12:36
 
-Inlagda automatiskt: 9. Festivalspelningar som hoppades över: 0.
-- 2027-03-13 Andy and the Rockets, Kalmar (Söderport)
-- 2027-03-26 Andy and the Rockets, Gävle (Scenen Uppe)
-- 2027-04-24 Andy and the Rockets, Stockholm (Lilla Scen)
-- 2027-06-07 SLASH, München (Zenith München)
-- 2027-06-28 SLASH, Düsseldorf (Mitsubishi Electric Halle)
-- 2027-07-28 Valter Nilsson, Uppsala (Parksnäckan)
-- 2027-08-13 Skraeckoedlan, Malmö (Plan B)
-- 2027-08-14 Kråkslott, Stockholm (Slaktkyrkan)
-- 2027-08-27 Dizzy Mizz Lizzy, Odense C (Kongens Have)
-Nya festivaler: Punkfest Söderhamn 2027-09-03 (6 band). Utökad line-up: Malmö Melodic (+1 band), Mimfest (+7 band).
+Inlagda automatiskt: 0. Festivalspelningar som hoppades över: 0.
+Nya festivaler: inga. Utökad line-up: ingen.

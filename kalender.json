@@ -10269,7 +10269,8 @@
   "Pärlor och Svinn": "1KW5TutCtQqL3hZFXCMviC",
   "Spøgelse": "02iIH1FDYPbqVL0zjrlSxU",
   "Occrasy": "2aXHsRS2aWr0PhWJI2HYSD",
-  "Dökött": "7kF7cFiQyaWyN2i9KDL1RC"
+  "Dökött": "7kF7cFiQyaWyN2i9KDL1RC",
+  "Björnarna": "06ZDy2XhBL6QUegO9n2Y4Y"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -11417,7 +11418,8 @@
   "Civ": "Melodisk hardcore / Poppunk",
   "Kråkslott": "Stonermetal",
   "Skraeckoedlan": "Stonermetal / Alternativ rock / Stonerrock",
-  "Dökött": "Punkrock"
+  "Dökött": "Punkrock",
+  "Dopelord": "Stonermetal / Stonerrock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -12608,6 +12610,16 @@
    "Lukas, Dennis och Farsan",
    "Göteborg",
    "JERRY"
+  ],
+  "Andy and the Rockets": [
+   "Ghost in this Town",
+   "Photograph",
+   "The Day Our Music Died"
+  ],
+  "Dopelord": [
+   "Just This Once",
+   "One Billion Skulls",
+   "Navigator"
   ]
  },
  "CO": {
@@ -14504,7 +14516,7 @@
   "Dirkschneider": "cirka 20 000",
   "Kuselofte": "cirka 400 000",
   "Joddla med Siv": "cirka 182 000",
-  "Andy and the Rockets": "cirka 247 000",
+  "Andy and the Rockets": "cirka 245 000",
   "Warrior Soul": "cirka 7 000",
   "Helix": "cirka 156 000",
   "Andrew Polec": "cirka 12 000",
@@ -14552,7 +14564,9 @@
   "Occrasy": "cirka 5 000",
   "Dökött": "cirka 32 000",
   "Magtens Korridorer": "cirka 93 000",
-  "Kellermensch": "cirka 41 000"
+  "Kellermensch": "cirka 41 000",
+  "Dopelord": "cirka 126 000",
+  "Björnarna": "cirka 17 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -14893,7 +14907,9 @@
   "Psyched Up Janis": "https://i.scdn.co/image/ab67616d0000b27348a069b091eadd43b9524cb5",
   "Skraeckoedlan": "https://i.scdn.co/image/ab6761610000e5eb93d0838bfefcaf1eaf5d5cc8",
   "Valter Nilsson": "https://i.scdn.co/image/ab6761610000e5ebdcd83c0b76ba0f39ce90c5e2",
-  "Lastkaj 14": "https://i.scdn.co/image/ab6761610000e5eba46bddad30005881809deb13"
+  "Lastkaj 14": "https://i.scdn.co/image/ab6761610000e5eba46bddad30005881809deb13",
+  "Andy and the Rockets": "https://i.scdn.co/image/ab6761610000e5eb84e806a4c092374675be7336",
+  "Dopelord": "https://cdn-images.dzcdn.net/images/artist/5d09116e0dbb7db16e310176ca3272c4/500x500-000000-80-0-0.jpg"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -14976,7 +14992,9 @@
   "Kjell Höglund|2027-02-27": "Få biljetter kvar",
   "Mgła|2027-03-29": "Få biljetter kvar",
   "Scorpions|2027-06-23": "Slutsålt",
-  "Korslagda|2027-07-16": "Få biljetter kvar"
+  "Korslagda|2027-07-16": "Få biljetter kvar",
+  "Floor Jansen|2027-02-04": "Få biljetter kvar",
+  "Uncle Acid & the Deadbeats|2027-02-18": "Få biljetter kvar"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -15282,7 +15300,10 @@
   "Goat|2027-05-13": "495 SEK",
   "Scorpions|2027-06-23": "1190 SEK",
   "Melody Club|2027-01-23": "395 SEK",
-  "Eclipse|2027-04-17": "395 SEK"
+  "Eclipse|2027-04-17": "395 SEK",
+  "Andy and the Rockets|2027-03-13": "295 SEK",
+  "Andy and the Rockets|2027-03-26": "295 SEK",
+  "Andy and the Rockets|2027-04-24": "250 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -15521,7 +15542,8 @@
   "Dizzy Mizz Lizzy": "Danmark",
   "Kråkslott": "Sverige",
   "Skraeckoedlan": "Sverige",
-  "Valter Nilsson": "Sverige"
+  "Valter Nilsson": "Sverige",
+  "Dopelord": "Polen"
  },
  "RA": {
   "Afsky": [
@@ -17394,12 +17416,12 @@
    "Infinite Mass"
   ],
   "Andy and the Rockets": [
-   "Kissin' Dynamite",
-   "Eclipse",
-   "Crowne",
+   "Relatedy",
    "Symphony Of Sweden",
    "Takida",
-   "Metalite"
+   "Robert Pettersson",
+   "Nomy",
+   "Dom Första"
   ],
   "Dizzy Mizz Lizzy": [
    "Magtens Korridorer",
@@ -17425,6 +17447,14 @@
    "Terra ",
    "Arvid Nero",
    "Kasino"
+  ],
+  "Dopelord": [
+   "Windhand",
+   "Monolord",
+   "Acid Mammoth",
+   "Belzebong",
+   "Ufomammut",
+   "Sleep"
   ]
  },
  "RA_datum": {
@@ -17673,11 +17703,12 @@
   "Eyehategod": "2026-12-23",
   "Goat": "2026-12-23",
   "Melody Club": "2026-12-24",
-  "Andy and the Rockets": "2026-12-25",
+  "Andy and the Rockets": "2026-12-26",
   "Dizzy Mizz Lizzy": "2026-12-25",
   "Kråkslott": "2026-12-25",
   "Skraeckoedlan": "2026-12-25",
-  "Valter Nilsson": "2026-12-25"
+  "Valter Nilsson": "2026-12-25",
+  "Dopelord": "2026-12-26"
  },
  "WP": {
   "Afsky": {
@@ -19883,6 +19914,9 @@
   },
   "Punkfest Söderhamn": {
    "t": "2026-12-25"
+  },
+  "Dopelord": {
+   "t": "2026-12-26"
   }
  },
  "SP": {
@@ -19908,10 +19942,10 @@
    "id": "4MVZvjFi4Kaj5ZW2VHRvRO",
    "namn": "MIMFEST 2027",
    "av": "Ida Nicolina",
-   "latar": 91,
+   "latar": 142,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-25",
+   "kollad": "2026-12-26"
   },
   "Inferno Metal Festival": {
    "id": "2IEzue6gpWqyAGCC3IJARt",
@@ -19919,8 +19953,8 @@
    "av": "kåtagun",
    "latar": 91,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-09-14",
+   "kollad": "2026-12-26"
   },
   "Wings of AOR": {
    "id": "7zqjCAodFXCztFw7k9KNBB",
@@ -20027,8 +20061,8 @@
    "av": "Macknso",
    "latar": 283,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-26",
+   "kollad": "2026-12-26"
   },
   "Tuska": {
    "id": "2pNu8Zwih6xBL2Rm8agZ88",
@@ -20052,10 +20086,10 @@
    "id": "18TfuNKCPuf1upjRLkikbb",
    "namn": "Masters of Rock 2027",
    "av": "Music Around Festival",
-   "latar": 170,
+   "latar": 191,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-23",
+   "kollad": "2026-12-26"
   },
   "Alive Festival": {
    "id": "4EestUjWGbtKQSxuS1oyfy",
@@ -20076,13 +20110,13 @@
    "kollad": "2026-12-25"
   },
   "Malmö Melodic": {
-   "id": "51XWVbEFOdcaLPRNGDfuAP",
-   "namn": "Malmo Melodic 2027",
-   "av": "Carl Morgan",
-   "latar": 98,
+   "id": "5tsk9aFi5Dk2rEqxENxDlq",
+   "namn": "Malmö Melodic 2027🎸",
+   "av": "Stephan Seidel",
+   "latar": 129,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-23",
+   "kollad": "2026-12-26"
   },
   "Wacken Open Air": {
    "id": "4EiBG9ArXknjFOavYB1JB3",
@@ -20151,10 +20185,10 @@
    "id": "6qrcD5CveNhdyHpIlInqet",
    "namn": "Motocultor 2027",
    "av": "Jim l'EdC",
-   "latar": 263,
+   "latar": 247,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-10",
+   "kollad": "2026-12-26"
   },
   "Næstved Metalfest": {
    "id": "31oFwJCSQL6mozb8jVBXEP",
@@ -20169,10 +20203,10 @@
    "id": "1z0uc00vVP8fhkQrzYxWqr",
    "namn": "Muskelrock 2027",
    "av": "Simon Samuelsson",
-   "latar": 81,
+   "latar": 117,
    "officiell": false,
-   "senast": "2026-12-16",
-   "kollad": "2026-12-17"
+   "senast": "2026-12-25",
+   "kollad": "2026-12-26"
   },
   "Göteborg Brinner": {
    "id": "7hdjik0fY7hh54rTDuTaDc",
@@ -20190,25 +20224,25 @@
    "latar": 165,
    "officiell": false,
    "senast": "2026-12-12",
-   "kollad": "2026-12-18"
+   "kollad": "2026-12-26"
   },
   "Stonehenge Festival": {
-   "id": "7uJdfTInFaoS0WkWu0wILQ",
-   "namn": "Stonehenge Metal Festival 2027",
-   "av": "Robbert Flink",
-   "latar": 76,
+   "id": "4iUZjk2MKIsVnwtUNxPWB5",
+   "namn": "Stonehenge 2027",
+   "av": "Marc Ouwendijk",
+   "latar": 60,
    "officiell": false,
-   "senast": "2026-09-04",
-   "kollad": "2026-12-18"
+   "senast": "2026-07-31",
+   "kollad": "2026-12-26"
   },
   "dunk!festival": {
    "id": "1f9AJV59cF8o74FsPGWVaZ",
    "namn": "DUNK! FESTIVAL 2027",
    "av": "Janne Komsi",
-   "latar": 39,
+   "latar": 42,
    "officiell": false,
-   "senast": "2026-12-14",
-   "kollad": "2026-12-18"
+   "senast": "2026-12-19",
+   "kollad": "2026-12-26"
   }
  },
  "VP": {
