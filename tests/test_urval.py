@@ -312,6 +312,21 @@ _f = {"F": [{"n": "Download Festival", "b": ["Download Festival", "Download", "G
 kolla(bygg.rensa_festivalnamn(_f) == 1 and _f["F"][0]["b"] == ["Download", "Ghost"] and _f["F"][0]["bad"] == {},
       "bara exakt festivalnamn ska bort ur line-upen")
 
+# ---------- nyhetsbrevet: favorit på festival och som förband, och aldrig så stort att Gmail klipper det ----------
+import nyhetsbrev
+_tomkal = {"SID": {}, "LS": {}, "TT": {}, "IB": {}}
+_post = lambda i, band: {"datum": "2027-03-10", "alla": [band, "Favoritbandet"], "stad": "Umeå", "arena": f"Scen {i}",
+                         "land": "Sverige", "status": "Till salu", "pris": "300 SEK", "lank": "https://exempel.se"}
+_fest = lambda n: {"namn": f"Festival {n}", "datum": "1 juni 2027", "plats": "Borås", "land": "Sverige",
+                   "lank": "https://exempel.se", "band": ["Favoritbandet"] + [f"Band {x}" for x in range(200)], "totalt": 201}
+_html = nyhetsbrev.bygg_html({"fav": [_post(0, "Huvudakt")], "sv": [_post(0, "Huvudakt")], "fest": [], "uppd": [_fest(1)]},
+                             _tomkal, {"favoritbandet"}, dt.date(2026, 12, 26))
+kolla("1 ny spelning" in _html and "Nya spelningar" not in _html, "favoritens spelning ska bara stå en gång")
+kolla("&#9733; Favoritbandet" in _html and "Spelar på Festival 1" in _html, "favoriten ska markeras, även på festival")
+_stor = {"fav": [], "sv": [_post(n, f"Akt {n % 300}") for n in range(900)], "fest": [_fest(n) for n in range(100)], "uppd": []}
+_html = nyhetsbrev.bygg_html(_stor, _tomkal, set(), dt.date(2026, 12, 26))
+kolla(len(_html.encode()) <= nyhetsbrev.MAX_BYTE and "band till på sajten" in _html, f"stora mejl ska kortas: {len(_html)}")
+
 kolla(innehall() == FORE, "testet ändrade repots datafiler")
 
 print("OK urval" if not fel else f"{len(fel)} FEL")

@@ -39,6 +39,7 @@ Uppdateringen (`python3 verktyg/konsert.py <kommando>`, kommandon i `konsert.py`
 - `festivalband.py` – rätt artist, genre och lyssnare för festivalbanden (`valj_artist`, `daglig`, `cmd_festivalband`)
 - `bygg.py` – `cmd_bygg` (skriver data.js), rensa passerade
 - `auto.py` – avisering/mejl, `cmd_auto` (hela uppdateringen), `cmd_testmejl`
+- `nyhetsbrev.py` – nyhetsbrevets utseende (`bygg_html`)
 - `konsert.py` – bara kommandotabell + star-import (spotapi_hamta.py använder `konsert as K`)
 - `spotapi_hamta.py` / `spotapi_ihop.py` – SpotAPI-hämtning (delas upp i delar av workflowen) och sammanslagning
 - `sidor.js` – egna sidor `band/`, `stad/`, `festival/`, `sitemap.xml` och `404.html` (utseende i `sidor.css`, byggs vid publicering, ligger inte i repot)
