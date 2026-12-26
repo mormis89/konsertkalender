@@ -5,6 +5,7 @@ Vad som är bestämt och varför. Uppdatera eller ta bort en punkt när beslutet
 ## Drift och publicering
 - 2026-12-22: Alla tester körs på varje PR och före publicering av ändrade sajtfiler (`test.yml`). Bara `sajt-publicera.yml` publicerar; den dagliga körningen anropar den utan testerna, eftersom dagens data redan är validerad.
 - 2026-12-22: Nyhetsbrevet skickas efter att datan sparats, så att en misslyckad sparning inte ger samma mejl två gånger. Mejlfel larmas men stoppar inte publiceringen.
+- 2026-12-26 (ägaren): nyhetsbrevet handlar om information: favoritbanden överst (även förband och festivaler), nya spelningar, nya festivaler och nya band i lineups. Ljus lista med små bandbilder, inga knappar eller Spotify-länkar (en ren textversion var för svårläst). Ett mejl går också när bara en lineup har utökats. Mallen kortar sig själv till under 100 kB.
 - 2026-12-22: Slumpad starttid behålls. Dagliga körningen flyttad från 05–06 till 13–14 svensk tid (ägaren 2026-12-23), eftersom nya spelningar oftast släpps på förmiddagen. Schemat ligger 50 minuter tidigare (ägaren 2026-12-25), eftersom GitHub startar ungefär så sent. Reservstarten 12.45 UTC kör bara om ingen uppdatering sparats på main sedan kl. 12.10 svensk tid.
 
 ## Datakällor, urval och sajt
