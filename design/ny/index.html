@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Riffkalendern – skiss på ny uppbyggnad</title>
+<link rel="icon" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Teko:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Fristående skiss. Läser samma data.js och sajt-logik.js som sajten, men ändrar inget i den. */
+:root{--bg:#fbfbfa;--ink:#141416;--mu:#5c5d63;--ln:#e2e2df;--ac:#e0652f;--act:#a8420f;--red:#b92f20}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.35 'Bricolage Grotesque',system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+a{color:inherit}
+.tillbaka{display:block;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:0 20px;min-height:36px;line-height:36px}
+header{display:flex;align-items:flex-end;gap:44px;padding:20px 48px 0;border-bottom:3px solid var(--ink)}
+.logo{font:600 46px/.8 Teko,sans-serif;letter-spacing:.14em;padding-bottom:14px;text-decoration:none}.logo b{color:var(--ac)}
+nav{display:flex;gap:30px}
+nav button{font:600 30px/1 Teko,sans-serif;text-transform:uppercase;color:var(--mu);padding:8px 0 9px;border-bottom:6px solid transparent}
+nav button[aria-pressed=true]{color:var(--ink);border-color:var(--ac)}
+.sok{margin-left:auto;width:min(520px,40vw);border-bottom:2px solid var(--ink);margin-bottom:10px}
+.sok input{width:100%;padding:8px 0;font-size:19px;outline-offset:0}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding:0 48px;max-width:2300px;margin:0 auto}
+aside{padding:30px 0;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;scrollbar-width:none}
+aside h4{font-size:13px;font-weight:800;color:var(--mu);margin:0 0 4px}
+.val{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:24px}
+.val button{padding:4px 0;text-align:left;border-bottom:3px solid transparent;line-height:1.25}
+.val button[aria-pressed=true]{font-weight:800;border-color:var(--ac)}
+.val select{width:100%;border-bottom:1px solid var(--ink);padding:6px 0;margin-top:6px}
+.man button{display:flex;justify-content:space-between;width:100%}.man i{font-style:normal;color:var(--mu);font-size:14px}
+main{padding:0 0 90px;min-height:70vh}
+section{padding-top:28px;scroll-margin-top:0}
+h2{font:600 clamp(54px,5vw,96px)/.85 Teko,sans-serif;text-transform:uppercase;display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+h2 span{color:var(--mu)}
+h2 small{font:500 17px 'Bricolage Grotesque',sans-serif;color:var(--mu);text-transform:none;margin-left:auto;white-space:nowrap}
+/* Affischen: månadens största band stort, tre till bredvid */
+.affisch{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:20px;margin-bottom:28px;align-items:start}
+.kort{display:block;text-align:left;width:100%}
+.kort .bild{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;background:#ececea}
+.kort.stor .bild{aspect-ratio:auto;height:100%}
+.affisch .stor{position:relative;align-self:stretch;min-height:300px;color:#fff;overflow:hidden}
+.affisch .stor .bild{position:absolute;inset:0}
+.stor .text{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,#000d 70%)}
+.stor h3{font-size:clamp(40px,3.6vw,72px)}.stor .dag{font-size:clamp(56px,5vw,92px)}.stor .plats,.stor .dag small{color:#fff}
+.text{display:flex;gap:14px;align-items:flex-start;padding-top:10px}
+.dag{flex:none;font:600 50px/.78 Teko,sans-serif;text-align:center;min-width:42px;padding-top:4px;display:block}
+.dag small{display:block;font:700 13px/1.2 'Bricolage Grotesque',sans-serif;color:var(--mu);margin-top:4px}
+h3{font:600 32px/.92 Teko,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.plats{display:block;color:var(--mu);font-size:16px;margin-top:4px}
+.stor .rubr{align-self:flex-end}.stor .text{align-items:flex-end}
+.rader{columns:4 300px;column-gap:20px}
+.rad{break-inside:avoid;display:grid;grid-template-columns:42px 60px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--ln);width:100%;text-align:left}
+.rad .dag{font-size:36px;min-width:0}.rad .dag small{font-size:12px}
+.ingen-stor{display:grid;place-items:center;font:600 90px Teko,sans-serif;color:var(--mu)}
+.rad .bild,.ingen{width:60px;height:60px;object-fit:cover;object-position:50% 22%;background:#ececea;display:grid;place-items:center;font:600 26px Teko,sans-serif;color:var(--mu)}
+.rad b{display:block;font-weight:800;font-size:18px;line-height:1.2}
+.rad .plats{font-size:15px;margin-top:2px}
+button.kort:hover h3,button.rad:hover b{color:var(--act)}
+.ny{display:inline-block;font:800 11px/1 'Bricolage Grotesque',sans-serif;background:var(--red);color:#fff;padding:3px 5px;margin-left:6px;vertical-align:middle;letter-spacing:.03em}
+.slut{color:var(--red);font-weight:700}
+.tomt{padding:60px 0;font-size:20px}.tomt button{display:block;margin-top:12px;font-weight:800;border-bottom:3px solid var(--ac)}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(640px,100%);max-width:100%;border:0;border-left:3px solid var(--ink);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#14141699}
+dialog .hero{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%}
+.stang{position:sticky;top:0;float:right;margin-bottom:-48px;background:var(--ink);color:#fff;min-width:48px;min-height:48px;padding:0 16px;font-weight:800;z-index:1}
+.in{padding:24px 34px 60px}.stang+.in{padding-top:64px}
+.in h3{font-size:clamp(48px,6vw,72px)}
+.in>.plats{margin-bottom:20px}
+.kop{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ac);text-decoration:none;font-weight:800;font-size:19px;min-height:56px;padding:10px 20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 30px}
+.two>*{border:2px solid var(--ink);min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}
+.two [aria-pressed=true]{background:var(--ink);color:#fff}
+.in h4{font:600 28px/1.1 Teko,sans-serif;text-transform:uppercase;border-bottom:3px solid var(--ink);padding-bottom:4px}
+.d{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--ln)}
+.d b{font-weight:800}.d a{color:var(--act);font-weight:800;min-height:44px;display:flex;align-items:center}
+.band{columns:2;column-gap:24px;padding-top:10px}.band li{list-style:none;padding:4px 0;break-inside:avoid}
+.flikar{display:none}
+.affisch.jamn{grid-template-columns:repeat(4,1fr)}.jamn .bild,.jamn .ingen-stor{aspect-ratio:4/3}
+.ingen-stor{aspect-ratio:1/1;width:100%}
+.kort .bild.ingen-stor{display:grid;place-items:center}
+@media(max-width:1200px){.affisch.jamn{grid-template-columns:repeat(2,1fr)}.affisch{grid-template-columns:repeat(3,1fr)}.affisch .stor{grid-column:1/-1;min-height:0;aspect-ratio:16/9}}
+@media(max-width:699px){
+header{display:block;padding:12px 16px 0;border-bottom:3px solid var(--ink)}
+.logo{display:block;font-size:32px;padding:0}nav{display:none}.sok{width:auto;margin:6px 0 10px}.sok input{font-size:17px;min-height:44px}
+.wrap{display:block;padding:0 16px}
+aside{position:static;max-height:none;padding:8px 0 0;overflow:visible}
+aside h4,.man-ruta{display:none}
+.val{flex-direction:row;gap:20px;overflow-x:auto;margin:0;scrollbar-width:none;white-space:nowrap}
+.val button{min-height:44px;flex:none}.val select{order:-1;max-width:9.5em;width:auto;flex:none;border:0;margin:0;min-height:44px}
+main{padding-bottom:100px}
+section{padding-top:20px}h2{font-size:46px;gap:10px;margin-bottom:12px}h2 small{font-size:14px}
+.affisch{display:block;margin-bottom:14px}
+.affisch .stor{aspect-ratio:4/5;min-height:0}
+.stor h3{font-size:44px}.stor .dag{font-size:64px}
+.rader{columns:1}
+.flikar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#c8c8cc;padding-bottom:env(safe-area-inset-bottom)}
+.flikar button{min-height:60px;font-weight:800;border-top:4px solid transparent}.flikar button[aria-pressed=true]{color:#fff;border-color:var(--ac)}
+dialog{border:0;width:100%}.in{padding:18px 16px 50px}.band{columns:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="tillbaka" href="../">&lt; Alla förslag</a>
+<header>
+  <a class="logo" href="./">RIFF<b>KALENDERN</b></a>
+  <nav></nav>
+  <div class="sok"><input id="q" type="search" placeholder="Sök band, stad eller scen" aria-label="Sök band, stad eller scen" autocomplete="off"></div>
+</header>
+<div class="wrap"><aside></aside><main></main></div>
+<div class="flikar"></div>
+<dialog aria-label="Spelning"></dialog>
+<script src="../../data.js"></script>
+<script src="../../sajt-logik.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, e = K.esc;
+  var st = { typ: "c", land: "", stad: "", q: "", visa: "" };
+  var fav = {};
+  try { fav = JSON.parse(localStorage.getItem("riffny-fav") || localStorage.getItem("fav") || "{}"); } catch (err) {}
+  var idag = (function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+  var smal = matchMedia("(max-width:699px)");
+  var nyckel = function (x) { return x.n || x.a; };
+  var lyssn = function (b) { var t = String(LS[b] || "").toLowerCase().replace(/\u00a0/g, " "); if ((t.match(/cirka/g) || []).length > 1) return 0; var m = t.match(/([\d,.]+)\s*miljon/); if (m) return Number(m[1].replace(",", ".")) * 1e6; m = t.match(/(\d[\d ]*)/); return m ? Number(m[1].replace(/ /g, "")) : 0; };
+  var storlek = function (x) { return x.n ? Math.max.apply(null, [0].concat((x.b || []).map(lyssn))) : lyssn(x.a); };
+  var bild = function (x, stor) {
+    if (x.n) return x.img && /^https:\/\//.test(x.img) ? x.img : K.pic(x);
+    return (stor && typeof HI != "undefined" && HI[x.a]) || K.img(x.a);
+  };
+  var src = function () { return (st.typ == "f" ? F : C).filter(function (x) { return x.i >= idag; }).sort(function (a, b) { return a.i < b.i ? -1 : a.i > b.i ? 1 : 0; }); };
+  var stadAv = function (x) { return K.city(x); };
+  var datum = function (i) { var d = K.dt(i); return d.getDate() + " " + K.MO[d.getMonth()]; };
+  var dag = function (i) { var d = K.dt(i); return '<span class="dag">' + d.getDate() + "<small>" + K.WD[d.getDay()] + "</small></span>"; };
+  var ny = function (x) { return K.isNew(x) ? '<span class="ny">NY</span>' : ""; };
+  var alla = {}; /* alla datum per artist, oberoende av filter */
+
+  /* En post per artist: första datumet som matchar valen */
+  function urval(utanVisa) {
+    var q = K.fold(st.q.trim()), sedd = new Set();
+    alla = {};
+    src().forEach(function (x) { var k = nyckel(x); (alla[k] = alla[k] || []).push(x); });
+    return src().filter(function (x) {
+      if (st.land && x.co != st.land) return false;
+      if (st.stad && stadAv(x) != st.stad) return false;
+      if (!utanVisa && st.visa == "ny" && !K.isNew(x)) return false;
+      if (!utanVisa && st.visa == "fav" && !(fav[nyckel(x)] || (x.b || []).some(function (b) { return fav[b]; }))) return false;
+      if (q && !K.fold([nyckel(x), x.c, x.v, x.pl, x.s].concat(x.b || []).join(" ")).includes(q)) return false;
+      if (sedd.has(nyckel(x))) return false;
+      sedd.add(nyckel(x));
+      return true;
+    });
+  }
+  function plats(x) {
+    if (x.n) return e(String(x.pl)) + " · " + (x.b && x.b.length ? x.b.length + " band" : "band ej släppta");
+    var fler = alla[x.a].length - 1;
+    var t = st.stad ? x.v : x.c + (fler ? " + " + fler + " datum" : "");
+    var p = String(K.price(x) || "").replace("SEK", "kr");
+    return e(t) + (K.soldOut(x) ? ' · <span class="slut">Slutsålt</span>' : p && !smal.matches ? " · " + e(p) : "");
+  }
+  function img(u, cls, namn) {
+    return u ? '<img class="' + cls + '" src="' + e(u) + '" alt="" loading="lazy" data-ini="' + e(K.ini(namn)) + '">' : '<span class="' + (cls == "bild liten" ? "ingen" : "bild ingen-stor") + '" aria-hidden="true">' + e(K.ini(namn)) + "</span>";
+  }
+  function kort(x, stor) {
+    return '<button class="kort' + (stor ? " stor" : "") + '" data-k="' + e(nyckel(x)) + '">' + img(bild(x, true), "bild", nyckel(x)) +
+      '<span class="text">' + dag(x.i) + '<span class="rubr"><h3 translate="no">' + e(nyckel(x)) + ny(x) + '</h3><span class="plats">' + plats(x) + "</span></span></span></button>";
+  }
+  function rad(x) {
+    var u = bild(x);
+    return '<button class="rad" data-k="' + e(nyckel(x)) + '">' + dag(x.i) + (u ? img(u.replace("/image/ab6761610000e5eb", "/image/ab6761610000f178"), "bild liten", nyckel(x)) : img("", "bild liten", nyckel(x))) +
+      '<span><b translate="no">' + e(nyckel(x)) + ny(x) + '</b><span class="plats">' + plats(x) + "</span></span></button>";
+  }
+  function manad(m, L) {
+    var stora = L.filter(function (x) { return bild(x); }).sort(function (a, b) { return storlek(b) - storlek(a); }).slice(0, 4);
+    var fa = L.length <= 4;
+    /* Få poster: alla som lika stora bilder. Annars största bandet stort och tre bredvid. Mobilen: bara det största. */
+    if (fa) stora = smal.matches ? [] : L;
+    else if (smal.matches) stora = stora.slice(0, 1);
+    var head = fa ? null : stora[0];
+    var tre = stora.filter(function (x) { return x !== head; }).sort(function (a, b) { return a.i < b.i ? -1 : 1; });
+    var rest = L.filter(function (x) { return !stora.includes(x); });
+    var d = K.dt(m + "-01"), namn = K.MOL[d.getMonth()];
+    return '<section id="m' + m + '"><h2>' + namn + " <span>" + d.getFullYear() + "</span><small>" + L.length + (st.typ == "f" ? (L.length == 1 ? " festival" : " festivaler") : " band") + "</small></h2>" +
+      (stora.length ? '<div class="affisch' + (head ? "" : " jamn") + '">' + (head ? kort(head, true) : "") + tre.map(function (x) { return kort(x); }).join("") + "</div>" : "") +
+      '<div class="rader">' + rest.map(rad).join("") + "</div></section>";
+  }
+  function knapp(grupp, varde, text, extra) {
+    return '<button data-g="' + grupp + '" data-v="' + e(varde) + '" aria-pressed="' + (st[grupp] == varde) + '">' + e(text) + (extra || "") + "</button>";
+  }
+  function rita() {
+    var L = urval(), man = {};
+    L.forEach(function (x) { var m = x.i.slice(0, 7); (man[m] = man[m] || []).push(x); });
+    var lander = Array.from(new Set(src().map(function (x) { return x.co; }))).sort(function (a, b) { return a.localeCompare(b, "sv"); });
+    var stader = Array.from(new Set(src().filter(function (x) { return !st.land || x.co == st.land; }).map(stadAv))).sort(function (a, b) { return a.localeCompare(b, "sv"); });
+    var typer = knapp("typ", "c", "Konserter") + knapp("typ", "f", "Festivaler");
+    $("nav").innerHTML = typer;
+    $(".flikar").innerHTML = typer;
+    $("aside").innerHTML = '<h4>Land</h4><div class="val">' + knapp("land", "", "Alla länder") + lander.map(function (c) { return knapp("land", c, c); }).join("") +
+      '<select aria-label="Stad"><option value="">Alla städer</option>' + stader.map(function (c) { return "<option" + (c == st.stad ? " selected" : "") + ">" + e(c) + "</option>"; }).join("") + "</select></div>" +
+      '<h4>Visa</h4><div class="val">' + knapp("visa", "", "Allt") + knapp("visa", "ny", "Nytillagt") + knapp("visa", "fav", "Favoriter") + "</div>" +
+      '<div class="man-ruta"><h4>Hoppa till</h4><div class="val man">' + Object.keys(man).map(function (m) { var d = K.dt(m + "-01"), n = K.MOL[d.getMonth()]; return '<button data-hopp="m' + m + '">' + n.charAt(0).toUpperCase() + n.slice(1) + (d.getFullYear() == new Date().getFullYear() ? " " + d.getFullYear() : "") + " <i>" + man[m].length + "</i></button>"; }).join("") + "</div></div>";
+    $("main").innerHTML = Object.keys(man).map(function (m) { return manad(m, man[m]); }).join("") || '<div class="tomt">Inga träffar med de här valen.<button data-rensa>Rensa valen</button></div>';
+  }
+  var dlg = $("dialog"), oppen = "";
+  function visa(k) {
+    urval(true);
+    var t = alla[k];
+    if (!t) return;
+    var x = t.find(function (y) { return (!st.land || y.co == st.land) && (!st.stad || stadAv(y) == st.stad); }) || t[0];
+    var u = bild(x, true), p = String(K.price(x) || "").replace("SEK", "kr");
+    var info = x.n ? e(x.pl) + " · " + e(x.d) : [String(GN[k] || "").split(" / ")[0], LS[k] ? LS[k] + " lyssnare" : ""].filter(Boolean).map(e).join(" · ");
+    var lank = function (y, text, cls) { return K.safe(y.u) == "#" ? "<span></span>" : '<a class="' + (cls || "") + '" href="' + e(K.safe(y.u)) + '" target="_blank" rel="noopener"' + (cls ? "" : ' aria-label="Biljetter, ' + e((y.c || y.n) + " " + datum(y.i)) + '"') + ">" + text + "</a>"; };
+    dlg.innerHTML = '<button class="stang" data-stang>Stäng</button>' + (u ? '<img class="hero" src="' + e(u) + '" alt="">' : "") + '<div class="in"><h3 translate="no">' + e(k) + '</h3><span class="plats">' + info + "</span>" +
+      lank(x, "<span>Biljetter, " + e(x.n ? datum(x.i) : x.c + " " + datum(x.i)) + "</span><span>" + (K.soldOut(x) ? "Slutsålt" : e(p && !x.n ? p : "")) + "</span>", "kop") +
+      '<div class="two">' + (x.n ? (x.p ? "<span>" + e(x.p) + "</span>" : "<span>Pris saknas</span>") : '<a href="' + e(K.sp(k)) + '" target="_blank" rel="noopener">Spotify</a>') +
+      '<button data-fav="' + e(k) + '" aria-pressed="' + !!fav[k] + '">' + (fav[k] ? "Sparad" : "Spara som favorit") + "</button></div>" +
+      (x.n ? "<h4>" + (x.b || []).length + ' band</h4><ul class="band">' + (x.b || []).map(function (b) { return '<li translate="no">' + e(b) + (K.newBand(x, b) ? '<span class="ny">NY</span>' : "") + "</li>"; }).join("") + "</ul>"
+        : "<h4>" + t.length + " datum</h4>" + t.map(function (y) { return '<div class="d"><b>' + e(datum(y.i)) + "</b><span>" + e(y.c + ", " + y.v) + "</span>" + lank(y, K.soldOut(y) ? "Slutsålt" : "Biljetter") + "</div>"; }).join("")) + "</div>";
+    oppen = k;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  function stang() { if (history.state && history.state.spelning) history.back(); else dlg.close(); }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (ev.target == dlg) return stang();
+    if (!b) return;
+    var d = b.dataset;
+    if (d.g) {
+      st[d.g] = d.v;
+      if (d.g == "typ") st.land = st.stad = "";
+      if (d.g == "land") st.stad = "";
+      rita();
+      if (d.g == "typ") scrollTo({ top: 0 });
+    } else if (d.hopp) document.getElementById(d.hopp).scrollIntoView();
+    else if (d.k) { history.pushState({ spelning: d.k }, ""); visa(d.k); }
+    else if ("stang" in d) stang();
+    else if ("fav" in d) {
+      if (fav[d.fav]) delete fav[d.fav]; else fav[d.fav] = 1;
+      try { localStorage.setItem("riffny-fav", JSON.stringify(fav)); } catch (err) {}
+      var topp = dlg.scrollTop; visa(oppen); dlg.scrollTop = topp; rita();
+    } else if ("rensa" in d) { st.land = st.stad = st.q = st.visa = ""; $("#q").value = ""; rita(); }
+  });
+  document.addEventListener("change", function (ev) { if (ev.target.tagName == "SELECT") { st.stad = ev.target.value; rita(); } });
+  $("#q").addEventListener("input", function (ev) { st.q = ev.target.value; rita(); });
+  dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); stang(); });
+  addEventListener("popstate", function (ev) { if (ev.state && ev.state.spelning) visa(ev.state.spelning); else if (dlg.open) dlg.close(); });
+  /* Bild som inte går att hämta byts mot bandets initialer */
+  document.addEventListener("error", function (ev) {
+    var i = ev.target;
+    if (i.tagName != "IMG" || !i.dataset.ini) return;
+    var s = document.createElement("span");
+    s.className = i.classList.contains("liten") ? "ingen" : "bild ingen-stor";
+    s.textContent = i.dataset.ini;
+    i.replaceWith(s);
+  }, true);
+  smal.addEventListener("change", rita);
+  history.replaceState(null, "");
+  rita();
+})();
+</script>
+</body>
+</html>
