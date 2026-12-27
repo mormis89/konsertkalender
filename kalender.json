@@ -1720,7 +1720,8 @@
     "Bat 50 Celebrating Meat Loaf",
     "Neverland Express",
     "Andrew Polec",
-    "Syd Ekman Band"
+    "Syd Ekman Band",
+    "Syd & Ekman"
    ],
    "nt": "NY i kalendern, delvis lista (hela artistsidan gick inte att läsa).",
    "ds": "Hårdrocksfestival i Knislinge i nordöstra Skåne.",
@@ -1728,7 +1729,8 @@
     "Bat 50 Celebrating Meat Loaf": "2026-12-18",
     "Neverland Express": "2026-12-22",
     "Andrew Polec": "2026-12-22",
-    "Syd Ekman Band": "2026-12-24"
+    "Syd Ekman Band": "2026-12-24",
+    "Syd & Ekman": "2026-12-27"
    }
   },
   {
@@ -14994,7 +14996,8 @@
   "Scorpions|2027-06-23": "Slutsålt",
   "Korslagda|2027-07-16": "Få biljetter kvar",
   "Floor Jansen|2027-02-04": "Få biljetter kvar",
-  "Uncle Acid & the Deadbeats|2027-02-18": "Få biljetter kvar"
+  "Uncle Acid & the Deadbeats|2027-02-18": "Få biljetter kvar",
+  "Editors|2027-02-12": "Slutsålt"
  },
  "CP": {
   "Riddarna|2027-02-19": "150 kr",
@@ -19966,13 +19969,13 @@
    "kollad": "2026-12-25"
   },
   "Extremely Rotten Death Fest": {
-   "id": "0n3tTVv1QIOLhYFLErZ2SH",
-   "namn": "Extremely Rotten Death Fest 2027",
-   "av": "Extremelyrottenprod",
-   "latar": 104,
+   "id": "1p6IVxuJ0Y8LvcNFYYXjn1",
+   "namn": "Extremely Rotten Deathfest 2027",
+   "av": "Andreas Schaafsma",
+   "latar": 350,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-11",
+   "kollad": "2026-12-27"
   },
   "Close-Up Båten": {
    "id": "0duEfH2BwsQLR902OQOhUa",
@@ -20007,8 +20010,8 @@
    "av": "Joel Ward",
    "latar": 1013,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-14",
+   "kollad": "2026-12-27"
   },
   "Mystic Festival": {
    "id": "5yZfD3glrxipLUiWdB3O9u",
@@ -20020,22 +20023,22 @@
    "kollad": "2026-12-25"
   },
   "Hellfest": {
-   "id": "4tPKcxxeLnUo3TPkwWivPb",
-   "namn": "Hellfest 2027 ",
-   "av": "Florian Carvalhal",
-   "latar": 915,
+   "id": "6Z5PDWmXXYxPepz01KU327",
+   "namn": "HellFest 2027",
+   "av": "Music Around Festival",
+   "latar": 805,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-11-27",
+   "kollad": "2026-12-27"
   },
   "Graspop Metal Meeting": {
-   "id": "7DaG1i0DF5hTnyowBrkyvS",
+   "id": "4RAqMk1BWqBOBaQ6Pd0vy4",
    "namn": "Graspop Metal Meeting 2027",
-   "av": "Axana Vandooren",
-   "latar": 2234,
+   "av": "Music Around Festival",
+   "latar": 636,
    "officiell": false,
-   "senast": "",
-   "kollad": "2026-12-16"
+   "senast": "2026-12-04",
+   "kollad": "2026-12-27"
   },
   "Copenhell": {
    "id": "1dJ7mUlMCR1ebcNfLRC3Zd",
