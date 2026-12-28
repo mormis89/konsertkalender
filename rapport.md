@@ -1,6 +1,6 @@
-# Konsertrapport 2026-12-27
+# Konsertrapport 2026-12-28
 
-Källor hämtade 2026-12-27T12:06. 2380 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 336 dubbletter mellan källor slogs ihop, 610 finns redan i kalendern, 290 har under 80 000 lyssnare på alla band och 90 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-28T12:27. 2385 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 335 dubbletter mellan källor slogs ihop, 610 finns redan i kalendern, 291 har under 80 000 lyssnare på alla band och 91 band saknar verifierade lyssnardata.
 
 ## Nya konserter som klarar gränsen (1)
 
@@ -10,7 +10,7 @@ Källor hämtade 2026-12-27T12:06. 2380 rock/metal-evenemang i Sverige, Danmark,
 
 \* under 120 000: skriv ut siffran på kortet.
 
-## Band som saknar lyssnarsiffra (90)
+## Band som saknar lyssnarsiffra (91)
 
 Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.
 
@@ -104,14 +104,15 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - When Copenhell Freezes Over (2027-01-30, saknar Spotify-lyssnare)
 - Wickermän (2027-03-20, saknar Spotify-lyssnare)
 - kentkören Göteborg (2027-04-10, saknar Spotify-lyssnare)
+- konsert med Max laggar på röda kvarn den 27 februari 2027 (2027-02-27, saknar Spotify-lyssnare)
 
 ## Källstatistik
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 230 | 70 | 0 |
-| allthingslive.se | 232 | 189 | 0 |
-| billetto.se | 48 | 31 | 0 |
+| Tickster API | 230 | 71 | 0 |
+| allthingslive.se | 235 | 192 | 0 |
+| billetto.se | 49 | 32 | 0 |
 | kafedeluxe.se | 2 | 2 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 123 | 99 | 0 |
@@ -119,13 +120,13 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | livenation.no | 104 | 96 | 0 |
 | livenation.se | 124 | 35 | 0 |
 | metalgigs.se | 85 | 24 | 0 |
-| spelning.se | 1588 | 1312 | 1 |
+| spelning.se | 1588 | 1313 | 1 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 982; redan i kalendern 610; under 80 000 lyssnare på alla band 290; ingen rock/metal-genre i källan 188; saknar lyssnardata (prövas igen) 127; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 982; redan i kalendern 610; under 80 000 lyssnare på alla band 291; ingen rock/metal-genre i källan 191; saknar lyssnardata (prövas igen) 128; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
 
 
-## Körning 2026-12-27T12:09
+## Körning 2026-12-28T12:30
 
 Inlagda automatiskt: 0. Festivalspelningar som hoppades över: 0.
-Nya festivaler: inga. Utökad line-up: Time to Rock (+1 band).
+Nya festivaler: inga. Utökad line-up: ingen.

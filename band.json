@@ -18388,7 +18388,12 @@
  "Midnatt": {
   "deezer_fans": 38,
   "deezer_id": 213853417,
-  "deezer_datum": "2026-12-19"
+  "deezer_datum": "2026-12-19",
+  "spotify": "52MPhaJvIzkkY3sIqooYrL",
+  "lyssnare": 1008,
+  "datum": "2026-12-28",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-28"
  },
  "Edgeland": {
   "spotify": "3pMXucbV4HRCo6VPr9B42E",
@@ -54481,5 +54486,18 @@
  },
  "Troublemakers": {},
  "Booze & Glory": {},
- "Syd & Ekman": {}
+ "Syd & Ekman": {
+  "fest": {
+   "ts": "2026-12-28",
+   "status": "ok"
+  },
+  "mbid": "f2dc1f9d-f488-46e4-8c02-376d6d7e8f4d",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2026-12-28"
+  }
+ }
 }
