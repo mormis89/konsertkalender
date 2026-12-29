@@ -6749,6 +6749,16 @@
    "s": "Larkin Poe"
   },
   {
+   "ad": "2026-12-29",
+   "a": "Korslagda",
+   "co": "Sverige",
+   "c": "Skövde",
+   "v": "Skövde Kulturhus",
+   "d": "15 maj 2027",
+   "i": "2027-05-15",
+   "u": "https://tix.se/sv/skovde/buyingflow/tickets/34664/141243"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Greta Van Fleet",
    "co": "Tyskland",
@@ -11421,7 +11431,8 @@
   "Kråkslott": "Stonermetal",
   "Skraeckoedlan": "Stonermetal / Alternativ rock / Stonerrock",
   "Dökött": "Punkrock",
-  "Dopelord": "Stonermetal / Stonerrock"
+  "Dopelord": "Stonermetal / Stonerrock",
+  "Hyrda Knektar": "Punkrock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -14568,7 +14579,8 @@
   "Magtens Korridorer": "cirka 93 000",
   "Kellermensch": "cirka 41 000",
   "Dopelord": "cirka 126 000",
-  "Björnarna": "cirka 17 000"
+  "Björnarna": "cirka 17 000",
+  "Hyrda Knektar": "cirka 9 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -15306,7 +15318,8 @@
   "Eclipse|2027-04-17": "395 SEK",
   "Andy and the Rockets|2027-03-13": "295 SEK",
   "Andy and the Rockets|2027-03-26": "295 SEK",
-  "Andy and the Rockets|2027-04-24": "250 SEK"
+  "Andy and the Rockets|2027-04-24": "250 SEK",
+  "Saga|2027-04-28": "595 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -21208,6 +21221,10 @@
   "Söderport|Kalmar": [
    56.6594,
    16.3526
+  ],
+  "Skövde Kulturhus|Skövde": [
+   58.3899,
+   13.8511
   ]
  }
 }

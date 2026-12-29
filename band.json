@@ -17900,10 +17900,33 @@
  },
  "Hyrda Knektar": {
   "spotify": "78igRnLbMMVkUWQBd5nT8x",
-  "lyssnare": 8137,
-  "datum": "2026-12-18",
-  "kalla": "spotapi",
-  "hamtad": "2026-12-18"
+  "lyssnare": 8600,
+  "datum": "2026-12-29",
+  "kalla": "spotify",
+  "hamtad": "2026-12-29",
+  "fest": {
+   "ts": "2026-12-29",
+   "status": "ok"
+  },
+  "mbid": "063bdc35-8359-4e63-bbc4-8d89629b72d2",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2026-12-29",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [
+    [
+     "punk",
+     1
+    ]
+   ],
+   "wd": [],
+   "ma": [],
+   "status": "ok",
+   "ts": "2026-12-29"
+  },
+  "genre_kalla": "musicbrainz",
+  "genre": "Punkrock"
  },
  "No Tears + Fat Brain": {
   "deezer_fans": 0,
@@ -54499,5 +54522,26 @@
    "status": "ingen",
    "ts": "2026-12-28"
   }
+ },
+ "Dödsbabs": {
+  "spotify": "0d1YMrriELmWjPA7cbzf0l",
+  "lyssnare": 314,
+  "datum": "2026-12-29",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-29"
+ },
+ "Dimhall": {
+  "spotify": "2MMUpUxVhReavkH1eLySRS",
+  "lyssnare": 16970,
+  "datum": "2026-12-29",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-29"
+ },
+ "Petter Elfsberg": {
+  "spotify": "0uvVSH8mf5ESwUewiSkIb2",
+  "lyssnare": 81,
+  "datum": "2026-12-29",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-29"
  }
 }
