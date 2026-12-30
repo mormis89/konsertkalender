@@ -12179,10 +12179,23 @@
   "deezer_id": 420386792,
   "deezer_datum": "2026-12-16",
   "spotify": "3qjsf5a83716il9IvkHodB",
-  "lyssnare": 312,
-  "datum": "2026-12-16",
-  "kalla": "spotapi",
-  "hamtad": "2026-12-16"
+  "lyssnare": 251,
+  "datum": "2026-12-30",
+  "kalla": "spotify",
+  "hamtad": "2026-12-30",
+  "fest": {
+   "ts": "2026-12-30",
+   "status": "ok"
+  },
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-30"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Året Var": {
   "deezer_fans": 21,
@@ -43040,7 +43053,9 @@
    "ts": "2026-12-24"
   },
   "genre_kalla": "musicbrainz",
-  "genre": "Hårdrock"
+  "genre": "Hårdrock",
+  "mb_omrade": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+  "mb_deezer": 158703
  },
  "Cyhra": {
   "fest": {
@@ -54535,7 +54550,10 @@
   "lyssnare": 16970,
   "datum": "2026-12-29",
   "kalla": "spotapi",
-  "hamtad": "2026-12-29"
+  "hamtad": "2026-12-29",
+  "deezer_fans": 72,
+  "deezer_id": 12755371,
+  "deezer_datum": "2026-12-30"
  },
  "Petter Elfsberg": {
   "spotify": "0uvVSH8mf5ESwUewiSkIb2",
@@ -54543,5 +54561,27 @@
   "datum": "2026-12-29",
   "kalla": "spotapi",
   "hamtad": "2026-12-29"
- }
+ },
+ "Satan Takes A Holiday": {
+  "spotify": "3BZBnC18MJDRtneF9r7Qx7",
+  "lyssnare": 5394,
+  "datum": "2026-12-30",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-30"
+ },
+ "Birdflesh": {
+  "spotify": "2VArxovS803z0hzeg2gkbZ",
+  "lyssnare": 2442,
+  "datum": "2026-12-30",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-30"
+ },
+ "Hexjakt": {
+  "spotify": "2HgMgKzgLwCZjdMA7iyfyU",
+  "lyssnare": 1047,
+  "datum": "2026-12-30",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-30"
+ },
+ "Country Efter Jobbet": {}
 }

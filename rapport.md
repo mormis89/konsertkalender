@@ -1,17 +1,17 @@
-# Konsertrapport 2026-12-29
+# Konsertrapport 2026-12-30
 
-Källor hämtade 2026-12-29T12:15. 2389 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 337 dubbletter mellan källor slogs ihop, 610 finns redan i kalendern, 293 har under 80 000 lyssnare på alla band och 93 band saknar verifierade lyssnardata.
+Källor hämtade 2026-12-30T12:12. 2409 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 336 dubbletter mellan källor slogs ihop, 610 finns redan i kalendern, 301 har under 80 000 lyssnare på alla band och 99 band saknar verifierade lyssnardata.
 
 ## Nya konserter som klarar gränsen (2)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-05-15 | Korslagda | Skövde | Skövde Kulturhus | 328 351 | Okänd | spelning.se |
+| K1 | 2027-07-10 | Helix, Girlschool, Dalton | Uppsala | Parksnäckan | 155 700 | Okänd | spelning.se |
 | K2 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
-## Band som saknar lyssnarsiffra (93)
+## Band som saknar lyssnarsiffra (99)
 
 Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.
 
@@ -27,6 +27,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Belsepub: The Cult Night! (2027-02-26, saknar Spotify-lyssnare)
 - Black & White Rock Party med Smoking Snakes & Bai Bang (2027-03-06, saknar Spotify-lyssnare)
 - Black Magic Fools (2027-02-05, saknar Spotify-lyssnare)
+- Blandbandet (2027-01-05, saknar Spotify-lyssnare, 2027-01-08, saknar Spotify-lyssnare, 2027-01-09, saknar Spotify-lyssnare)
 - Bowhead - Khaion - Moondrifter (2027-01-15, saknar Spotify-lyssnare)
 - Breakpoint Down (2027-02-12, saknar Spotify-lyssnare)
 - Brit Floyd (2027-10-08, saknar Spotify-lyssnare, 2027-10-09, saknar Spotify-lyssnare, 2027-10-11, saknar Spotify-lyssnare, 2027-10-18, saknar Spotify-lyssnare, 2027-10-19, saknar Spotify-lyssnare)
@@ -48,6 +49,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Gården Rock the Night (2027-07-03, saknar Spotify-lyssnare)
 - HFMC (2027-04-16, saknar Spotify-lyssnare)
 - HXC KIDS (2027-10-24, saknar Spotify-lyssnare)
+- Hard Society 8,5 (2027-01-15, saknar Spotify-lyssnare)
 - Headons (2027-03-27, saknar Spotify-lyssnare)
 - Hjelle (2027-01-22, saknar Spotify-lyssnare, 2027-02-12, saknar Spotify-lyssnare)
 - Hot Wings (2027-02-18, saknar Spotify-lyssnare)
@@ -56,10 +58,12 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Inåt Bakåt & Klubb Död: Linear Movement + VAR + Kinder Aus Asbest (2027-03-04, saknar Spotify-lyssnare)
 - JORD (2027-02-26, saknar Spotify-lyssnare)
 - Jamie Perrett & Band (UK) (2027-03-11, saknar Spotify-lyssnare)
+- Joakim Starrin (2027-05-27, saknar Spotify-lyssnare)
 - KOALA BAR + ODESSA K (2027-02-19, saknar Spotify-lyssnare)
 - Katakomba-Disarray-Mutated Infection (2027-01-23, saknar Spotify-lyssnare)
 - Kent Wennman (2027-01-17, saknar Spotify-lyssnare, 2027-04-05, saknar Spotify-lyssnare, 2027-10-30, saknar Spotify-lyssnare)
 - Knock-Out Greg & The Blue Flames (2027-03-24, saknar Spotify-lyssnare)
+- Kylesa (US) + Hexjakt (2027-05-19, saknar Spotify-lyssnare)
 - Lechery (2027-01-30, saknar Spotify-lyssnare)
 - Los Bitchos & Friends (2027-02-15, saknar Spotify-lyssnare)
 - Love with Johnny Echols (2027-06-03, saknar Spotify-lyssnare)
@@ -87,6 +91,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Sportlov (2027-11-20, saknar Spotify-lyssnare)
 - Stargazer Alliance (2027-05-26, saknar Spotify-lyssnare)
 - Steppeulvene 60års hyldestkoncert (2027-06-01, saknar Spotify-lyssnare)
+- Steven 'n' Seagulls (2027-07-23, saknar Spotify-lyssnare)
 - Stockholm Extreme Sounds (2027-03-05, saknar Spotify-lyssnare)
 - Stonerrock meets Hårdrock med Alpaca Haze, SinCruz & The Mammuths (2027-01-29, saknar Spotify-lyssnare)
 - Strauss (2027-01-20, saknar Spotify-lyssnare)
@@ -95,6 +100,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Svenska Rocklegender (2027-01-24, saknar Spotify-lyssnare)
 - Swell Maps (UK) (2027-06-16, saknar Spotify-lyssnare)
 - TMS Bowie (2027-01-15, saknar Spotify-lyssnare, 2027-02-06, saknar Spotify-lyssnare, 2027-02-13, saknar Spotify-lyssnare, 2027-03-15, saknar Spotify-lyssnare)
+- Tallion (2027-01-16, saknar Spotify-lyssnare)
 - Temptation (2027-02-06, saknar Spotify-lyssnare)
 - The Cruisers (2027-01-30, saknar Spotify-lyssnare)
 - The Cruisers Rock 'n' Roll Winter Party (2027-01-30, saknar Spotify-lyssnare)
@@ -113,9 +119,9 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 230 | 70 | 0 |
-| allthingslive.se | 235 | 192 | 0 |
-| billetto.se | 49 | 32 | 0 |
+| Tickster API | 230 | 71 | 0 |
+| allthingslive.se | 236 | 193 | 0 |
+| billetto.se | 50 | 33 | 0 |
 | kafedeluxe.se | 2 | 1 | 0 |
 | livenation.de | 181 | 165 | 0 |
 | livenation.dk | 123 | 99 | 0 |
@@ -123,14 +129,14 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | livenation.no | 104 | 96 | 0 |
 | livenation.se | 124 | 35 | 0 |
 | metalgigs.se | 85 | 24 | 0 |
-| spelning.se | 1594 | 1317 | 2 |
+| spelning.se | 1612 | 1335 | 2 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 981; redan i kalendern 610; under 80 000 lyssnare på alla band 293; ingen rock/metal-genre i källan 191; saknar lyssnardata (prövas igen) 130; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 984; redan i kalendern 610; under 80 000 lyssnare på alla band 301; ingen rock/metal-genre i källan 192; saknar lyssnardata (prövas igen) 138; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
 
 
-## Körning 2026-12-29T12:18
+## Körning 2026-12-30T12:15
 
 Inlagda automatiskt: 1. Festivalspelningar som hoppades över: 0.
-- 2027-05-15 Korslagda, Skövde (Skövde Kulturhus)
-Nya festivaler: inga. Utökad line-up: ingen.
+- 2027-07-10 Helix, Uppsala (Parksnäckan)
+Nya festivaler: Borås Live 2027-02-09 (12 band). Utökad line-up: ingen.

@@ -49,6 +49,31 @@
    "ad": "2026-12-16"
   },
   {
+   "n": "Borås Live",
+   "co": "Sverige",
+   "pl": "Borås",
+   "d": "9–13 feb 2027",
+   "i": "2027-02-09",
+   "p": "Se festivalens sida.",
+   "u": "https://www.spelning.se/konsert/boras-live-2027",
+   "b": [
+    "Velveteen Queen",
+    "Ebba & The Flat Tire Band",
+    "Hot Wings",
+    "Country Efter Jobbet",
+    "Los Malditos de la Cumbia",
+    "Zimmer Grandioso",
+    "Himlen Bror",
+    "Coach'y",
+    "Vånna",
+    "Fruktansvärld",
+    "The Sweet Peach Band",
+    "Dimhall"
+   ],
+   "nt": "Hämtad automatiskt från spelning.se.",
+   "ad": "2026-12-30"
+  },
+  {
    "n": "The Abyss Festival",
    "co": "Sverige",
    "pl": "Gothenburg Film Studios, Göteborg",
@@ -7782,6 +7807,17 @@
    "u": "https://alivefestival.se/biljetter"
   },
   {
+   "ad": "2026-12-30",
+   "a": "Helix",
+   "co": "Sverige",
+   "c": "Uppsala",
+   "v": "Parksnäckan",
+   "d": "10 juli 2027",
+   "i": "2027-07-10",
+   "u": "https://secure.tickster.com/amm4l8aycpnzfr6",
+   "s": "Girlschool, Dalton, 220 Volt"
+  },
+  {
    "a": "Nickelback",
    "co": "Sverige",
    "c": "Göteborg",
@@ -10282,7 +10318,8 @@
   "Spøgelse": "02iIH1FDYPbqVL0zjrlSxU",
   "Occrasy": "2aXHsRS2aWr0PhWJI2HYSD",
   "Dökött": "7kF7cFiQyaWyN2i9KDL1RC",
-  "Björnarna": "06ZDy2XhBL6QUegO9n2Y4Y"
+  "Björnarna": "06ZDy2XhBL6QUegO9n2Y4Y",
+  "Ebba & The Flat Tire Band": "3qjsf5a83716il9IvkHodB"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -11432,7 +11469,8 @@
   "Skraeckoedlan": "Stonermetal / Alternativ rock / Stonerrock",
   "Dökött": "Punkrock",
   "Dopelord": "Stonermetal / Stonerrock",
-  "Hyrda Knektar": "Punkrock"
+  "Hyrda Knektar": "Punkrock",
+  "Ebba & The Flat Tire Band": "Rock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -12633,6 +12671,11 @@
    "Just This Once",
    "One Billion Skulls",
    "Navigator"
+  ],
+  "Helix": [
+   "neverending",
+   "Out of This World",
+   "Exodus"
   ]
  },
  "CO": {
@@ -14580,7 +14623,8 @@
   "Kellermensch": "cirka 41 000",
   "Dopelord": "cirka 126 000",
   "Björnarna": "cirka 17 000",
-  "Hyrda Knektar": "cirka 9 000"
+  "Hyrda Knektar": "cirka 9 000",
+  "Ebba & The Flat Tire Band": "cirka 300"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -14923,7 +14967,9 @@
   "Valter Nilsson": "https://i.scdn.co/image/ab6761610000e5ebdcd83c0b76ba0f39ce90c5e2",
   "Lastkaj 14": "https://i.scdn.co/image/ab6761610000e5eba46bddad30005881809deb13",
   "Andy and the Rockets": "https://i.scdn.co/image/ab6761610000e5eb84e806a4c092374675be7336",
-  "Dopelord": "https://cdn-images.dzcdn.net/images/artist/5d09116e0dbb7db16e310176ca3272c4/500x500-000000-80-0-0.jpg"
+  "Dopelord": "https://cdn-images.dzcdn.net/images/artist/5d09116e0dbb7db16e310176ca3272c4/500x500-000000-80-0-0.jpg",
+  "Helix": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/500x500-000000-80-0-0.jpg",
+  "Velveteen Queen": "https://i.scdn.co/image/ab6761610000e5eb7fd38cdc82beffe03c9bb800"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -15559,7 +15605,8 @@
   "Kråkslott": "Sverige",
   "Skraeckoedlan": "Sverige",
   "Valter Nilsson": "Sverige",
-  "Dopelord": "Polen"
+  "Dopelord": "Polen",
+  "Helix": "Kanada"
  },
  "RA": {
   "Afsky": [
@@ -17471,6 +17518,14 @@
    "Belzebong",
    "Ufomammut",
    "Sleep"
+  ],
+  "Helix": [
+   "Twisted Sister",
+   "L.A. Guns",
+   "Firehouse",
+   "Winger",
+   "Faster Pussycat",
+   "Dokken"
   ]
  },
  "RA_datum": {
@@ -17724,7 +17779,8 @@
   "Kråkslott": "2026-12-25",
   "Skraeckoedlan": "2026-12-25",
   "Valter Nilsson": "2026-12-25",
-  "Dopelord": "2026-12-26"
+  "Dopelord": "2026-12-26",
+  "Helix": "2026-12-30"
  },
  "WP": {
   "Afsky": {
@@ -19933,6 +19989,18 @@
   },
   "Dopelord": {
    "t": "2026-12-26"
+  },
+  "Helix": {
+   "q": "Q2714620",
+   "d": "Kanadensisk musikgrupp",
+   "sv": true,
+   "y": 1974,
+   "o": "Kitchener",
+   "w": "https://sv.wikipedia.org/wiki/Helix_(musikgrupp)",
+   "t": "2026-12-30"
+  },
+  "Borås Live": {
+   "t": "2026-12-30"
   }
  },
  "SP": {
@@ -20177,7 +20245,7 @@
    "latar": 1537,
    "officiell": false,
    "senast": "2026-12-19",
-   "kollad": "2026-12-23"
+   "kollad": "2026-12-30"
   },
   "Reload Festival": {
    "id": "1ioujJFjNMEcNMDhwE6V2n",
