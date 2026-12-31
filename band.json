@@ -11046,7 +11046,25 @@
  "Hot Wings": {
   "deezer_fans": 23,
   "deezer_id": 9332012,
-  "deezer_datum": "2026-12-16"
+  "deezer_datum": "2026-12-16",
+  "fest": {
+   "ts": "2026-12-31",
+   "status": "ok"
+  },
+  "mbid": "f2cc5fbc-ae65-4029-b179-2ce36284bff2",
+  "mb_land_kod": "AU",
+  "land": "Australien",
+  "land_datum": "2026-12-31",
+  "land_kalla": "musicbrainz",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2026-12-31"
+  },
+  "genre_kalla": "deezer",
+  "genre": "Rock"
  },
  "Uncle Acid and The Deadbeats": {
   "deezer_fans": 1103,
@@ -18390,7 +18408,10 @@
    "ma": [],
    "status": "ingen",
    "ts": "2026-12-24"
-  }
+  },
+  "deezer_fans": 19606,
+  "deezer_id": 3197,
+  "deezer_datum": "2026-12-31"
  },
  "Prince Daddy & The Hyena + Soccer Moms": {
   "deezer_fans": 0,
@@ -43032,10 +43053,10 @@
   "land_datum": "2026-12-24",
   "land_kalla": "musicbrainz",
   "spotify": "7JF6mRd5N8LzsKugg4rcSG",
-  "lyssnare": 155700,
-  "datum": "2026-12-24",
-  "kalla": "spotify",
-  "hamtad": "2026-12-24",
+  "lyssnare": 173635,
+  "datum": "2026-12-31",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-31",
   "genre_data": {
    "mb": [
     [
@@ -54583,5 +54604,20 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-30"
  },
- "Country Efter Jobbet": {}
+ "Country Efter Jobbet": {},
+ "Yellow Blend": {
+  "spotify": "2RzsptGjI5kWF2bS3fDNcu",
+  "lyssnare": 178,
+  "datum": "2026-12-31",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-31"
+ },
+ "Confess": {
+  "spotify": "03ysR3qEbO8vik71NHDwGw",
+  "lyssnare": 42631,
+  "datum": "2026-12-31",
+  "kalla": "spotapi",
+  "hamtad": "2026-12-31"
+ },
+ "Los Malditos de la Cumbia": {}
 }

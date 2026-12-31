@@ -68,10 +68,26 @@
     "Vånna",
     "Fruktansvärld",
     "The Sweet Peach Band",
-    "Dimhall"
+    "Dimhall",
+    "Kilimanjaro",
+    "MikhMakh",
+    "Brookx",
+    "J. T. & The Soggy Bees",
+    "Bluesverket",
+    "Karl Älg",
+    "Ö.S.K"
    ],
    "nt": "Hämtad automatiskt från spelning.se.",
-   "ad": "2026-12-30"
+   "ad": "2026-12-30",
+   "bad": {
+    "Kilimanjaro": "2026-12-31",
+    "MikhMakh": "2026-12-31",
+    "Brookx": "2026-12-31",
+    "J. T. & The Soggy Bees": "2026-12-31",
+    "Bluesverket": "2026-12-31",
+    "Karl Älg": "2026-12-31",
+    "Ö.S.K": "2026-12-31"
+   }
   },
   {
    "n": "The Abyss Festival",
@@ -7920,6 +7936,17 @@
    "s": "Sahara Hotnights"
   },
   {
+   "ad": "2026-12-31",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Övertorneå",
+   "v": "Boozepack Cruisers",
+   "d": "23 juli 2027",
+   "i": "2027-07-23",
+   "u": "https://nortic.se/ticket/event/88443",
+   "s": "Steven 'n' Seagulls, Sofie svensson & Dom där, Drängarna, Andy and the Rockets"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Rod Stewart",
    "co": "Tyskland",
@@ -10319,7 +10346,9 @@
   "Occrasy": "2aXHsRS2aWr0PhWJI2HYSD",
   "Dökött": "7kF7cFiQyaWyN2i9KDL1RC",
   "Björnarna": "06ZDy2XhBL6QUegO9n2Y4Y",
-  "Ebba & The Flat Tire Band": "3qjsf5a83716il9IvkHodB"
+  "Ebba & The Flat Tire Band": "3qjsf5a83716il9IvkHodB",
+  "Steven 'n' Seagulls": "77A9XsX4SDJlhB23yyUwQt",
+  "Drängarna": "2HwptwPQ4lvpYimzOJcYoY"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -11470,7 +11499,8 @@
   "Dökött": "Punkrock",
   "Dopelord": "Stonermetal / Stonerrock",
   "Hyrda Knektar": "Punkrock",
-  "Ebba & The Flat Tire Band": "Rock"
+  "Ebba & The Flat Tire Band": "Rock",
+  "Hot Wings": "Rock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -12673,9 +12703,9 @@
    "Navigator"
   ],
   "Helix": [
-   "neverending",
-   "Out of This World",
-   "Exodus"
+   "Rockin' Around the Christmas Tree",
+   "Rock You",
+   "Rudolph the Red Nosed Reindeer"
   ]
  },
  "CO": {
@@ -13162,6 +13192,10 @@
   "Kalmar": [
    56.66,
    16.35
+  ],
+  "Övertorneå": [
+   66.38,
+   23.66
   ]
  },
  "FC": {
@@ -14574,7 +14608,7 @@
   "Joddla med Siv": "cirka 182 000",
   "Andy and the Rockets": "cirka 245 000",
   "Warrior Soul": "cirka 7 000",
-  "Helix": "cirka 156 000",
+  "Helix": "cirka 174 000",
   "Andrew Polec": "cirka 12 000",
   "Hartmann": "cirka 52 000",
   "WET": "cirka 19 000",
@@ -15365,7 +15399,8 @@
   "Andy and the Rockets|2027-03-13": "295 SEK",
   "Andy and the Rockets|2027-03-26": "295 SEK",
   "Andy and the Rockets|2027-04-24": "250 SEK",
-  "Saga|2027-04-28": "595 SEK"
+  "Saga|2027-04-28": "595 SEK",
+  "Helix|2027-07-10": "595 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -15606,7 +15641,8 @@
   "Skraeckoedlan": "Sverige",
   "Valter Nilsson": "Sverige",
   "Dopelord": "Polen",
-  "Helix": "Kanada"
+  "Helix": "Kanada",
+  "E-Type": "Sverige"
  },
  "RA": {
   "Afsky": [
@@ -17123,7 +17159,14 @@
    "RUÏM",
    "Taubra"
   ],
-  "Portrait": [],
+  "Portrait": [
+   "Verb",
+   "Nico Saint",
+   "Frances go",
+   "butter",
+   "Start Stop",
+   "Overtones"
+  ],
   "Quicksand": [
    "Handsome",
    "Jawbox",
@@ -17520,12 +17563,20 @@
    "Sleep"
   ],
   "Helix": [
-   "Twisted Sister",
-   "L.A. Guns",
-   "Firehouse",
-   "Winger",
-   "Faster Pussycat",
-   "Dokken"
+   "Stephen Pearcy",
+   "Tracii Guns",
+   "Halford",
+   "Paul Di'Anno",
+   "Billy Sheehan",
+   "Rob Halford"
+  ],
+  "E-Type": [
+   "E-Rotic",
+   "Basic Element",
+   "Solid Base",
+   "Dr. Alban",
+   "Masterboy",
+   "Pandora"
   ]
  },
  "RA_datum": {
@@ -17720,9 +17771,9 @@
   "Adolphson": "2026-12-16",
   "Kee Marcello": "2026-12-16",
   "Mork": "2026-12-17",
-  "Portrait": "2026-12-16",
+  "Portrait": "2026-12-31",
   "Quicksand": "2026-12-17",
-  "Riddarna": "2026-12-16",
+  "Riddarna": "2026-12-31",
   "Siamese": "2026-12-17",
   "Sivert Høyem": "2026-12-17",
   "Sparzanza": "2026-12-17",
@@ -17780,7 +17831,8 @@
   "Skraeckoedlan": "2026-12-25",
   "Valter Nilsson": "2026-12-25",
   "Dopelord": "2026-12-26",
-  "Helix": "2026-12-30"
+  "Helix": "2026-12-31",
+  "E-Type": "2026-12-31"
  },
  "WP": {
   "Afsky": {
@@ -20001,6 +20053,13 @@
   },
   "Borås Live": {
    "t": "2026-12-30"
+  },
+  "E-Type": {
+   "q": "Q346439",
+   "d": "Svensk musiker, låtskrivare och musikproducent",
+   "sv": true,
+   "w": "https://sv.wikipedia.org/wiki/E-type",
+   "t": "2026-12-31"
   }
  },
  "SP": {
@@ -20182,7 +20241,7 @@
    "latar": 110,
    "officiell": true,
    "senast": "2026-12-11",
-   "kollad": "2026-12-23"
+   "kollad": "2026-12-31"
   },
   "Time to Rock": {
    "id": "5W9umXXIHdrXHi5PYp6QIn",
@@ -21293,6 +21352,7 @@
   "Skövde Kulturhus|Skövde": [
    58.3899,
    13.8511
-  ]
+  ],
+  "Boozepack Cruisers|Övertorneå": null
  }
 }
