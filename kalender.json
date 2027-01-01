@@ -426,9 +426,60 @@
    "p": "Se Tickster.",
    "u": "https://www.tickster.com/se/sv/events/czzu6t362wchlna/2027-06-03/muskelrock-2027",
    "nt": "Line-up ej släppt, första banden annonseras i december. Heavy metal-festival varje år sedan 2009. NY i kalendern.",
-   "b": [],
+   "b": [
+    "Grand Magus",
+    "Hypnos",
+    "Living Fast",
+    "Eternal Evil",
+    "Demon Spell",
+    "Year of the Goat",
+    "The Universe",
+    "Praying Mantis",
+    "Serpent Rider",
+    "Toxikull",
+    "Gravekvlt",
+    "ATC",
+    "Fili Bibiano's Fortress",
+    "Electric Citizen",
+    "Obnoxious Youth",
+    "Powermonger",
+    "Speedslut",
+    "Turbo",
+    "Ultima Batalla",
+    "Bronze",
+    "Night",
+    "Kissa",
+    "Armory",
+    "Thor"
+   ],
    "ds": "Heavy metal-festival i Smålands skogar på Tyrolen.",
-   "ad": "2026-12-17"
+   "ad": "2026-12-17",
+   "bad": {
+    "Grand Magus": "2027-01-01",
+    "Hypnos": "2027-01-01",
+    "Living Fast": "2027-01-01",
+    "Eternal Evil": "2027-01-01",
+    "Demon Spell": "2027-01-01",
+    "Year of the Goat": "2027-01-01",
+    "The Universe": "2027-01-01",
+    "Praying Mantis": "2027-01-01",
+    "Serpent Rider": "2027-01-01",
+    "Toxikull": "2027-01-01",
+    "Gravekvlt": "2027-01-01",
+    "ATC": "2027-01-01",
+    "Fili Bibiano's Fortress": "2027-01-01",
+    "Electric Citizen": "2027-01-01",
+    "Obnoxious Youth": "2027-01-01",
+    "Powermonger": "2027-01-01",
+    "Speedslut": "2027-01-01",
+    "Turbo": "2027-01-01",
+    "Ultima Batalla": "2027-01-01",
+    "Bronze": "2027-01-01",
+    "Night": "2027-01-01",
+    "Kissa": "2027-01-01",
+    "Armory": "2027-01-01",
+    "Thor": "2027-01-01"
+   }
   },
   {
    "n": "Rock am Ring / Rock im Park",
@@ -1484,6 +1535,38 @@
    "ad": "2026-12-17"
   },
   {
+   "n": "Subkultfestivalen",
+   "co": "Sverige",
+   "pl": "Folkets Park, Trollhättan",
+   "d": "1–3 juli 2027",
+   "i": "2027-07-01",
+   "p": "från 1595 SEK",
+   "u": "https://www.spelning.se/konsert/subkultfestivalen-2027",
+   "b": [
+    "Laibach",
+    "Perkele",
+    "Solar Fake",
+    "Funker Vogt",
+    "Pouppée Fabrikk",
+    "No Fun At All",
+    "Then Comes Silence",
+    "Dina Summer",
+    "Tobias Bernstrup",
+    "Big Fish",
+    "Golvad Grävling",
+    "Scheitan",
+    "My Killing Game",
+    "Bast",
+    "Ärkepucko",
+    "Nocean",
+    "Gallows' Eve",
+    "Folkhemmet",
+    "Tumult"
+   ],
+   "nt": "Hämtad automatiskt från spelning.se.",
+   "ad": "2027-01-01"
+  },
+  {
    "n": "Tuska",
    "img": "https://www.sttinfo.fi/data/images/public/69817543/72445533/be0a139b-5a86-45de-94f9-a93499dcdedd-w_960.jpg",
    "co": "Finland",
@@ -1773,6 +1856,25 @@
     "Syd Ekman Band": "2026-12-24",
     "Syd & Ekman": "2026-12-27"
    }
+  },
+  {
+   "n": "Sundsvall Block Party",
+   "co": "Sverige",
+   "pl": "Pipeline Sundsvalls Musikforum, Sundsvall",
+   "d": "9–10 juli 2027",
+   "i": "2027-07-09",
+   "p": "Se festivalens sida.",
+   "u": "https://www.spelning.se/konsert/sundsvall-block-party-2027",
+   "b": [
+    "Baskery",
+    "Ella Hoff",
+    "Sofia Härdig",
+    "The Guilt",
+    "Elvira Bira",
+    "mar git mar"
+   ],
+   "nt": "Hämtad automatiskt från spelning.se.",
+   "ad": "2027-01-01"
   },
   {
    "n": "Rock The Night Festival",
@@ -4864,6 +4966,16 @@
    "u": "https://www.ticketmaster.se/event/lars-winnerback-biljetter/1662640227"
   },
   {
+   "ad": "2027-01-01",
+   "a": "Mad Caddies",
+   "co": "Sverige",
+   "c": "Lund",
+   "v": "Mejeriet",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://secure.tickster.com/dfm8dcatma16a11"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -5268,6 +5380,16 @@
    "d": "25 mars 2027",
    "i": "2027-03-25",
    "u": "https://www.ticketmaster.de/artist/1236?venueId=38149&subchannel_id=11911&brand=de_livenation"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "250kg Kärlek",
+   "co": "Sverige",
+   "c": "Alingsås",
+   "v": "Ringströms Restaurang",
+   "d": "25 mars 2027",
+   "i": "2027-03-25",
+   "u": "https://billetto.se/e/250-kg-karlek-i-alingsas-ringstroms-biljetter-2032287"
   },
   {
    "ad": "2026-12-16",
@@ -5716,6 +5838,16 @@
    "d": "10 apr 2027",
    "i": "2027-04-10",
    "u": "https://www.ticketmaster.fi/event/1810746933"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Karlstad",
+   "v": "Nöjesfabriken",
+   "d": "10 apr 2027",
+   "i": "2027-04-10",
+   "u": "https://biljetter.nojesfabriken.se/cv9v3h4xda121x7"
   },
   {
    "ad": "2026-12-15",
@@ -6643,6 +6775,16 @@
    "s": "Errorr"
   },
   {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Norrköping",
+   "v": "Arbis",
+   "d": "8 maj 2027",
+   "i": "2027-05-08",
+   "u": "https://secure.tickster.com/3x4p6m1pawfbxy5"
+  },
+  {
    "ad": "2026-12-16",
    "a": "Chelsea",
    "co": "Sverige",
@@ -6965,6 +7107,16 @@
    "i": "2027-05-29",
    "u": "https://www.ticketmaster.no/event/1943426318?brand=no_livenation",
    "s": "Taking Back Sunday, Beach Bunny"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Norge",
+   "c": "Bergen",
+   "v": "BERGEN",
+   "d": "29 maj 2027",
+   "i": "2027-05-29",
+   "u": "https://secure.tickster.com/g48jdwkbxlxprkf"
   },
   {
    "a": "Weezer",
@@ -7410,6 +7562,16 @@
    "u": "https://www.ticketmaster.de/artist/22932?venueId=19611&subchannel_id=11911&brand=de_livenation"
   },
   {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Nyköping",
+   "v": "Hamnplan",
+   "d": "18 juni 2027",
+   "i": "2027-06-18",
+   "u": "https://secure.tickster.com/dwabggx4dh3ct0a"
+  },
+  {
    "ad": "2026-12-21",
    "a": "Nickelback",
    "co": "Tyskland",
@@ -7740,6 +7902,16 @@
    "s": "Louise Andersson Bodin, 100% Uggla"
   },
   {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Stockholm",
+   "v": "Gärdet",
+   "d": "2 juli 2027",
+   "i": "2027-07-02",
+   "u": "https://shop.vialskar.se/rr9ejh07c3yp3p8"
+  },
+  {
    "ad": "2026-12-15",
    "a": "ZZ Top",
    "co": "Danmark",
@@ -7832,6 +8004,16 @@
    "i": "2027-07-10",
    "u": "https://secure.tickster.com/amm4l8aycpnzfr6",
    "s": "Girlschool, Dalton, 220 Volt"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Huskvarna",
+   "v": "Utescenen, Huskvarna Folkets Park",
+   "d": "10 juli 2027",
+   "i": "2027-07-10",
+   "u": "https://secure.tickster.com/p730tpve0km3j7y"
   },
   {
    "a": "Nickelback",
@@ -8078,6 +8260,16 @@
    "d": "2 aug 2027",
    "i": "2027-08-02",
    "u": "https://secure.tickster.com/hfmteppmhhvhudk"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "E-Type",
+   "co": "Sverige",
+   "c": "Sandviken",
+   "v": "Best Western Hotell Hedåsen Restaurang & Bar",
+   "d": "5 aug 2027",
+   "i": "2027-08-05",
+   "u": "https://secure.tickster.com/ju3zmdpy5z5te75"
   },
   {
    "ad": "2026-12-21",
@@ -8588,6 +8780,16 @@
    "d": "8 okt 2027",
    "i": "2027-10-08",
    "u": "https://tickets.nortic.se/ticket/event/90016"
+  },
+  {
+   "ad": "2027-01-01",
+   "a": "Smokie",
+   "co": "Sverige",
+   "c": "Jönköping",
+   "v": "Hammarskjöldsalen",
+   "d": "8 okt 2027",
+   "i": "2027-10-08",
+   "u": "https://nortic.se/ticket/show/370378"
   },
   {
    "ad": "2026-12-16",
@@ -10348,7 +10550,8 @@
   "Björnarna": "06ZDy2XhBL6QUegO9n2Y4Y",
   "Ebba & The Flat Tire Band": "3qjsf5a83716il9IvkHodB",
   "Steven 'n' Seagulls": "77A9XsX4SDJlhB23yyUwQt",
-  "Drängarna": "2HwptwPQ4lvpYimzOJcYoY"
+  "Drängarna": "2HwptwPQ4lvpYimzOJcYoY",
+  "Mad Caddies": "0cmBbO2sr4w0rRGt3rKvs6"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -11500,7 +11703,8 @@
   "Dopelord": "Stonermetal / Stonerrock",
   "Hyrda Knektar": "Punkrock",
   "Ebba & The Flat Tire Band": "Rock",
-  "Hot Wings": "Rock"
+  "Hot Wings": "Rock",
+  "Mad Caddies": "Punkrock"
  },
  "TT": {
   "The Black Dahlia Murder": [
@@ -12706,6 +12910,16 @@
    "Rockin' Around the Christmas Tree",
    "Rock You",
    "Rudolph the Red Nosed Reindeer"
+  ],
+  "E-Type": [
+   "Life",
+   "Angels Crying",
+   "This Is The Way"
+  ],
+  "Mad Caddies": [
+   "Road Rash",
+   "I'm Going Surfing for Xmas",
+   "She"
   ]
  },
  "CO": {
@@ -13461,6 +13675,18 @@
    [
     52.79,
     6.12
+   ]
+  ],
+  "Subkultfestivalen": [
+   [
+    58.29,
+    12.3
+   ]
+  ],
+  "Sundsvall Block Party": [
+   [
+    62.39,
+    17.31
    ]
   ]
  },
@@ -14260,7 +14486,7 @@
   "Kim Wilde": "cirka 2,7 miljoner",
   "The Hooters": "cirka 738 000",
   "Norlie & KKV": "cirka 440 000",
-  "E-Type": "cirka 643 000",
+  "E-Type": "cirka 637 000",
   "Dolly Style": "cirka 302 000",
   "Petra Marklund": "cirka 520 000",
   "Marko Hietala": "cirka 167 000",
@@ -14658,7 +14884,8 @@
   "Dopelord": "cirka 126 000",
   "Björnarna": "cirka 17 000",
   "Hyrda Knektar": "cirka 9 000",
-  "Ebba & The Flat Tire Band": "cirka 300"
+  "Ebba & The Flat Tire Band": "cirka 300",
+  "Mad Caddies": "cirka 203 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -15003,7 +15230,11 @@
   "Andy and the Rockets": "https://i.scdn.co/image/ab6761610000e5eb84e806a4c092374675be7336",
   "Dopelord": "https://cdn-images.dzcdn.net/images/artist/5d09116e0dbb7db16e310176ca3272c4/500x500-000000-80-0-0.jpg",
   "Helix": "https://cdn-images.dzcdn.net/images/artist/d41d8cd98f00b204e9800998ecf8427e/500x500-000000-80-0-0.jpg",
-  "Velveteen Queen": "https://i.scdn.co/image/ab6761610000e5eb7fd38cdc82beffe03c9bb800"
+  "Velveteen Queen": "https://i.scdn.co/image/ab6761610000e5eb7fd38cdc82beffe03c9bb800",
+  "E-Type": "https://i.scdn.co/image/ab6761610000e5eb2987f8c435d49a4bf4249289",
+  "Mad Caddies": "https://i.scdn.co/image/ab6761610000e5eb7f49558c62c3645c0d33bef1",
+  "Obnoxious Youth": "https://i.scdn.co/image/ab67616d0000b273b652f77d3013626041f25950",
+  "Baskery": "https://cdn-images.dzcdn.net/images/artist/b1155c721a9636febac6143899a6359e/500x500-000000-80-0-0.jpg"
  },
  "W": {
   "Rock am Ring / Rock im Park": "https://www.rock-am-ring.com",
@@ -15400,7 +15631,8 @@
   "Andy and the Rockets|2027-03-26": "295 SEK",
   "Andy and the Rockets|2027-04-24": "250 SEK",
   "Saga|2027-04-28": "595 SEK",
-  "Helix|2027-07-10": "595 SEK"
+  "Helix|2027-07-10": "595 SEK",
+  "Smokie|2027-10-08": "795 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -17571,12 +17803,20 @@
    "Rob Halford"
   ],
   "E-Type": [
-   "E-Rotic",
    "Basic Element",
+   "Da Buzz",
+   "La Cream",
    "Solid Base",
-   "Dr. Alban",
-   "Masterboy",
-   "Pandora"
+   "Look Twice",
+   "Drömhus"
+  ],
+  "Mad Caddies": [
+   "Mustard Plug",
+   "Big D and the Kids Table",
+   "Common Rider",
+   "Tim Armstrong",
+   "The Pietasters",
+   "Buck-O-Nine"
   ]
  },
  "RA_datum": {
@@ -17832,7 +18072,8 @@
   "Valter Nilsson": "2026-12-25",
   "Dopelord": "2026-12-26",
   "Helix": "2026-12-31",
-  "E-Type": "2026-12-31"
+  "E-Type": "2027-01-01",
+  "Mad Caddies": "2027-01-01"
  },
  "WP": {
   "Afsky": {
@@ -20060,6 +20301,19 @@
    "sv": true,
    "w": "https://sv.wikipedia.org/wiki/E-type",
    "t": "2026-12-31"
+  },
+  "Mad Caddies": {
+   "q": "Q1735689",
+   "d": "American band",
+   "o": "California",
+   "w": "https://en.wikipedia.org/wiki/Mad_Caddies",
+   "t": "2027-01-01"
+  },
+  "Subkultfestivalen": {
+   "t": "2027-01-01"
+  },
+  "Sundsvall Block Party": {
+   "t": "2027-01-01"
   }
  },
  "SP": {
@@ -20070,7 +20324,7 @@
    "latar": 65,
    "officiell": false,
    "senast": "2026-05-21",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "The Abyss Festival": {
    "id": "6qcfwWxkpnTDk4btEmQEgq",
@@ -20079,7 +20333,7 @@
    "latar": 486,
    "officiell": false,
    "senast": "2026-11-11",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Mimfest": {
    "id": "4MVZvjFi4Kaj5ZW2VHRvRO",
@@ -20124,7 +20378,7 @@
    "latar": 101,
    "officiell": false,
    "senast": "2026-11-16",
-   "kollad": "2026-12-24"
+   "kollad": "2027-01-01"
   },
   "Rock am Ring / Rock im Park": {
    "id": "7abBOHAPwGHQ3Vw1mj19tf",
@@ -20133,7 +20387,7 @@
    "latar": 225,
    "officiell": true,
    "senast": "2026-11-13",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Sweden Rock Festival": {
    "id": "7xxxIu2HMgoRYiwdJ4Y1L0",
@@ -20142,7 +20396,7 @@
    "latar": 433,
    "officiell": false,
    "senast": "2026-11-27",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Download Festival": {
    "id": "0rDu4Xuz8iT9jWN6JYX9tC",
@@ -20160,7 +20414,7 @@
    "latar": 176,
    "officiell": true,
    "senast": "2026-12-06",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Hellfest": {
    "id": "6Z5PDWmXXYxPepz01KU327",
@@ -20187,7 +20441,7 @@
    "latar": 337,
    "officiell": false,
    "senast": "2026-11-11",
-   "kollad": "2026-12-24"
+   "kollad": "2027-01-01"
   },
   "Tons of Rock": {
    "id": "6WVhteO8v1T1icnPu1PbdI",
@@ -20196,7 +20450,7 @@
    "latar": 52,
    "officiell": true,
    "senast": "2026-12-15",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Impericon Festival": {
    "id": "1cvDpI3txGdRt3W7B4RuyE",
@@ -20214,7 +20468,7 @@
    "latar": 116,
    "officiell": true,
    "senast": "2026-10-30",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Rockharz": {
    "id": "7bZTP0AJSmZevOYZOeotXd",
@@ -20223,7 +20477,7 @@
    "latar": 7478,
    "officiell": false,
    "senast": "2026-11-24",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Masters of Rock": {
    "id": "18TfuNKCPuf1upjRLkikbb",
@@ -20250,7 +20504,7 @@
    "latar": 244,
    "officiell": false,
    "senast": "2026-11-21",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Malmö Melodic": {
    "id": "5tsk9aFi5Dk2rEqxENxDlq",
@@ -20277,7 +20531,7 @@
    "latar": 1165,
    "officiell": false,
    "senast": "2026-12-11",
-   "kollad": "2026-12-24"
+   "kollad": "2027-01-01"
   },
   "Skogsröjet Festival": {
    "id": "0eDv3U5NerxWQKGMfUUfEn",
@@ -20286,7 +20540,7 @@
    "latar": 85,
    "officiell": false,
    "senast": "2026-11-26",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Bloodstock Open Air": {
    "id": "55Wmxfq1un5LJ31rcjogfq",
@@ -20313,7 +20567,7 @@
    "latar": 163,
    "officiell": true,
    "senast": "2026-12-02",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Summer Breeze": {
    "id": "5b46aMVSamWdZyryiapc2J",
@@ -20322,7 +20576,7 @@
    "latar": 178,
    "officiell": true,
    "senast": "2026-12-09",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Motocultor": {
    "id": "6qrcD5CveNhdyHpIlInqet",
@@ -20358,7 +20612,7 @@
    "latar": 61,
    "officiell": true,
    "senast": "2026-12-17",
-   "kollad": "2026-12-25"
+   "kollad": "2027-01-01"
   },
   "Into The Grave": {
    "id": "4pSM2JAYhkRv4LTNT9gHRl",
@@ -21353,6 +21607,19 @@
    58.3899,
    13.8511
   ],
-  "Boozepack Cruisers|Övertorneå": null
+  "Boozepack Cruisers|Övertorneå": null,
+  "BERGEN|Bergen": [
+   60.3901,
+   5.3336
+  ],
+  "Best Western Hotell Hedåsen Restaurang & Bar|Sandviken": [
+   60.5912,
+   16.7677
+  ],
+  "Gärdet|Stockholm": [
+   59.3459,
+   18.0989
+  ],
+  "Hammarskjöldsalen|Jönköping": null
  }
 }

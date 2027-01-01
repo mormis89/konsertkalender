@@ -18366,10 +18366,10 @@
  },
  "E-Type": {
   "spotify": "53I4RAzuXWvaO1vzrCBJbD",
-  "lyssnare": 642900,
-  "datum": "2026-12-24",
-  "kalla": "spotify",
-  "hamtad": "2026-12-24",
+  "lyssnare": 637201,
+  "datum": "2027-01-01",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-01",
   "fest": {
    "ts": "2026-12-24",
    "status": "ok"
@@ -54604,7 +54604,12 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-30"
  },
- "Country Efter Jobbet": {},
+ "Country Efter Jobbet": {
+  "fest": {
+   "ts": "2027-01-01",
+   "status": "ingen"
+  }
+ },
  "Yellow Blend": {
   "spotify": "2RzsptGjI5kWF2bS3fDNcu",
   "lyssnare": 178,
@@ -54619,5 +54624,81 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-31"
  },
- "Los Malditos de la Cumbia": {}
+ "Los Malditos de la Cumbia": {},
+ "Lord Moyne": {
+  "spotify": "6e3mwyBa9D5yDHdzReMzSy",
+  "lyssnare": 25,
+  "datum": "2027-01-01",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-01"
+ },
+ "Crying Cojones": {
+  "spotify": "7tGhTG7Qo3OAfNEgPuwGMk",
+  "lyssnare": 7,
+  "datum": "2027-01-01",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-01"
+ },
+ "Mad Caddies": {
+  "spotify": "0cmBbO2sr4w0rRGt3rKvs6",
+  "lyssnare": 202836,
+  "datum": "2027-01-01",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-01",
+  "mbid": "cfb1c147-1046-4921-9c53-d3a226ebdb0b",
+  "genre_data": {
+   "mb": [
+    [
+     "ska",
+     4
+    ],
+    [
+     "punk",
+     2
+    ],
+    [
+     "dixieland",
+     1
+    ],
+    [
+     "jazz",
+     1
+    ],
+    [
+     "reggae",
+     1
+    ],
+    [
+     "rock",
+     1
+    ],
+    [
+     "ska punk",
+     1
+    ],
+    [
+     "rock and indie",
+     1
+    ],
+    [
+     "santa barbara",
+     1
+    ]
+   ],
+   "wd": [
+    "ska punk"
+   ],
+   "ma": [],
+   "status": "osaker",
+   "ts": "2027-01-01"
+  },
+  "genre_kalla": "musicbrainz+wikidata",
+  "genre": "Punkrock"
+ },
+ "Baskery": {
+  "deezer_fans": 558,
+  "deezer_id": 333270,
+  "deezer_datum": "2027-01-01"
+ },
+ "Zimmer Grandioso": {}
 }

@@ -1,17 +1,26 @@
-# Konsertrapport 2026-12-31
+# Konsertrapport 2027-01-01
 
-Källor hämtade 2026-12-31T11:58. 2415 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 337 dubbletter mellan källor slogs ihop, 611 finns redan i kalendern, 304 har under 80 000 lyssnare på alla band och 98 band saknar verifierade lyssnardata.
+Källor hämtade 2027-01-01T11:57. 2441 rock/metal-evenemang i Sverige, Danmark, Norge, Finland, Tyskland 2027-01-01–2028-12-31. 339 dubbletter mellan källor slogs ihop, 612 finns redan i kalendern, 308 har under 80 000 lyssnare på alla band och 100 band saknar verifierade lyssnardata.
 
-## Nya konserter som klarar gränsen (2)
+## Nya konserter som klarar gränsen (11)
 
 | id | datum | band | stad | arena | lyssnare | status | källa |
 |---|---|---|---|---|---|---|---|
-| K1 | 2027-07-23 | E-Type, Steven 'n' Seagulls, Sofie svensson & Dom där | Övertorneå | Boozepack Cruisers | 642 900 | Till salu | spelning.se |
-| K2 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
+| K1 | 2027-03-11 | Mad Caddies | Lund | Mejeriet | 202 836 | Till salu | spelning.se + Tickster API |
+| K2 | 2027-03-25 | 250kg Kärlek | Alingsås | Ringströms Restaurang | 256 179 | Okänd | spelning.se |
+| K3 | 2027-04-10 | E-Type | Karlstad | Nöjesfabriken | 642 900 | Till salu | Tickster API |
+| K4 | 2027-05-08 | E-Type | Norrköping | Arbis | 642 900 | Till salu | Tickster API |
+| K5 | 2027-05-29 | E-Type | Bergen | BERGEN | 642 900 | Till salu | Tickster API |
+| K6 | 2027-06-18 | E-Type | Nyköping | Hamnplan | 642 900 | Till salu | Tickster API |
+| K7 | 2027-07-02 | E-Type | Stockholm | Gärdet | 642 900 | Till salu | Tickster API |
+| K8 | 2027-07-10 | E-Type | Huskvarna | Utescenen, Huskvarna Folkets Park | 642 900 | Till salu | Tickster API |
+| K9 | 2027-08-05 | E-Type | Sandviken | Best Western Hotell Hedåsen Restaurang & Bar | 642 900 | Till salu | Tickster API |
+| K10 | 2027-08-07 | Smash Into Pieces | Linköping | Skylten | 1 016 484 | Till salu | spelning.se |
+| K11 | 2027-10-08 | Smokie | Jönköping | Hammarskjöldsalen | 1 813 426 | Okänd | spelning.se |
 
 \* under 120 000: skriv ut siffran på kortet.
 
-## Band som saknar lyssnarsiffra (98)
+## Band som saknar lyssnarsiffra (100)
 
 Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa körning.
 
@@ -26,6 +35,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Belsepub: The Cult Night! (2027-02-26, saknar Spotify-lyssnare)
 - Black & White Rock Party med Smoking Snakes & Bai Bang (2027-03-06, saknar Spotify-lyssnare)
 - Black Magic Fools (2027-02-05, saknar Spotify-lyssnare)
+- Black Sabbitch (2027-04-24, saknar Spotify-lyssnare)
 - Blandbandet (2027-01-05, saknar Spotify-lyssnare, 2027-01-08, saknar Spotify-lyssnare, 2027-01-09, saknar Spotify-lyssnare)
 - Bowhead - Khaion - Moondrifter (2027-01-15, saknar Spotify-lyssnare)
 - Breakpoint Down (2027-02-12, saknar Spotify-lyssnare)
@@ -96,6 +106,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - Strauss (2027-01-20, saknar Spotify-lyssnare)
 - Stuck On - ANDI ALMQVIST (2027-03-18, saknar Spotify-lyssnare)
 - Svakako (2027-02-27, saknar Spotify-lyssnare)
+- Svart Flaggath (2027-02-06, saknar Spotify-lyssnare)
 - Svenska Rocklegender (2027-01-24, saknar Spotify-lyssnare)
 - Swell Maps (UK) (2027-06-16, saknar Spotify-lyssnare)
 - TMS Bowie (2027-01-15, saknar Spotify-lyssnare, 2027-02-06, saknar Spotify-lyssnare, 2027-02-13, saknar Spotify-lyssnare, 2027-03-15, saknar Spotify-lyssnare)
@@ -104,8 +115,8 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 - The Cruisers Rock 'n' Roll Winter Party (2027-01-30, saknar Spotify-lyssnare)
 - The Daltones (2027-04-02, saknar Spotify-lyssnare, 2027-04-03, saknar Spotify-lyssnare, 2027-05-29, saknar Spotify-lyssnare)
 - The Floor Is Made Of Lava (2027-05-08, saknar Spotify-lyssnare)
-- Tiny Lizard (2027-02-06, saknar Spotify-lyssnare)
 - Troublemakers (2027-03-06, saknar Spotify-lyssnare)
+- Vargålder (2027-02-20, saknar Spotify-lyssnare)
 - Vedder Report (2027-05-22, saknar Spotify-lyssnare)
 - Waibenfalk Unplugged Samt Elvira Lindqvist (2027-02-27, saknar Spotify-lyssnare)
 - We Will Rock You (2027-01-05, saknar Spotify-lyssnare, 2027-01-08, saknar Spotify-lyssnare, 2027-01-09, saknar Spotify-lyssnare, 2027-01-15, saknar Spotify-lyssnare, 2027-01-16, saknar Spotify-lyssnare, 2027-01-22, saknar Spotify-lyssnare, 2027-01-23, saknar Spotify-lyssnare)
@@ -118,7 +129,7 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 
 | källa | hämtade | unika bidrag | nya kandidater |
 |---|---|---|---|
-| Tickster API | 231 | 70 | 0 |
+| Tickster API | 240 | 78 | 8 |
 | allthingslive.se | 236 | 193 | 0 |
 | billetto.se | 50 | 34 | 0 |
 | kafedeluxe.se | 2 | 1 | 0 |
@@ -126,16 +137,25 @@ Ingen verifierad Spotify-lyssnarsiffra. Kandidaterna prövas igen vid nästa kö
 | livenation.dk | 123 | 99 | 0 |
 | livenation.fi | 62 | 59 | 0 |
 | livenation.no | 104 | 96 | 0 |
-| livenation.se | 124 | 35 | 0 |
+| livenation.se | 124 | 34 | 0 |
 | metalgigs.se | 85 | 24 | 0 |
-| spelning.se | 1617 | 1340 | 2 |
+| spelning.se | 1636 | 1357 | 4 |
 | vega.dk | 46 | 38 | 0 |
 
-Bortfiltrerade (efter ihopslagning): pop/mjuk genre 987; redan i kalendern 611; under 80 000 lyssnare på alla band 304; ingen rock/metal-genre i källan 192; saknar lyssnardata (prövas igen) 137; uteslutet band 96; hoppad av ägaren 44; tribute/cover 42
+Bortfiltrerade (efter ihopslagning): pop/mjuk genre 996; redan i kalendern 612; under 80 000 lyssnare på alla band 308; ingen rock/metal-genre i källan 192; saknar lyssnardata (prövas igen) 139; uteslutet band 96; hoppad av ägaren 44; tribute/cover 43
 
 
-## Körning 2026-12-31T12:01
+## Körning 2027-01-01T12:00
 
-Inlagda automatiskt: 1. Festivalspelningar som hoppades över: 0.
-- 2027-07-23 E-Type, Övertorneå (Boozepack Cruisers)
-Nya festivaler: inga. Utökad line-up: Borås Live (+7 band).
+Inlagda automatiskt: 10. Festivalspelningar som hoppades över: 0.
+- 2027-03-11 Mad Caddies, Lund (Mejeriet)
+- 2027-03-25 250kg Kärlek, Alingsås (Ringströms Restaurang)
+- 2027-04-10 E-Type, Karlstad (Nöjesfabriken)
+- 2027-05-08 E-Type, Norrköping (Arbis)
+- 2027-05-29 E-Type, Bergen (BERGEN)
+- 2027-06-18 E-Type, Nyköping (Hamnplan)
+- 2027-07-02 E-Type, Stockholm (Gärdet)
+- 2027-07-10 E-Type, Huskvarna (Utescenen, Huskvarna Folkets Park)
+- 2027-08-05 E-Type, Sandviken (Best Western Hotell Hedåsen Restaurang & Bar)
+- 2027-10-08 Smokie, Jönköping (Hammarskjöldsalen)
+Nya festivaler: Subkultfestivalen 2027-07-01 (19 band), Sundsvall Block Party 2027-07-09 (6 band). Utökad line-up: Muskelrock (+24 band).
