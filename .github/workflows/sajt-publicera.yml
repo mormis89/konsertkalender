@@ -70,7 +70,7 @@ jobs:
             if [ -d design/ny ]; then cp -R design/ny _site/design/; fi
           fi
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Bygg delningssidor (förhandsvisning med bandbild när en länk delas)
         # Går det fel publiceras sajten ändå, bara utan förhandsvisningarna.
         continue-on-error: true
@@ -81,24 +81,24 @@ jobs:
         run: |
           node verktyg/sidor.js data.js _sidor "${{ steps.pages.outputs.base_url }}"
           cp -R _sidor/. _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       # GitHub hittar ibland inte den nyss uppladdade sidan ("Fetching artifact metadata failed").
       # Det går över efter en stund, så publiceringen provas upp till tre gånger.
       - id: deploy1
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Vänta en minut och försök igen
         if: steps.deploy1.outcome == 'failure'
         run: sleep 60
       - id: deploy2
         if: steps.deploy1.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Vänta tre minuter och försök en sista gång
         if: steps.deploy2.outcome == 'failure'
         run: sleep 180
       - id: deploy3
         if: steps.deploy2.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
