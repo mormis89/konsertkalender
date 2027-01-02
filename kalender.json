@@ -4976,6 +4976,16 @@
    "u": "https://secure.tickster.com/dfm8dcatma16a11"
   },
   {
+   "ad": "2027-01-02",
+   "a": "Mad Caddies",
+   "co": "Sverige",
+   "c": "Malmö",
+   "v": "Babel",
+   "d": "11 mars 2027",
+   "i": "2027-03-11",
+   "u": "https://secure.tickster.com/l3df262wdatmdzk"
+  },
+  {
    "ad": "2026-12-15",
    "a": "Kamelot",
    "co": "Sverige",
@@ -10551,7 +10561,8 @@
   "Ebba & The Flat Tire Band": "3qjsf5a83716il9IvkHodB",
   "Steven 'n' Seagulls": "77A9XsX4SDJlhB23yyUwQt",
   "Drängarna": "2HwptwPQ4lvpYimzOJcYoY",
-  "Mad Caddies": "0cmBbO2sr4w0rRGt3rKvs6"
+  "Mad Caddies": "0cmBbO2sr4w0rRGt3rKvs6",
+  "Zimmer Grandioso": "7yW6vsYxAJOC4EfxsRaxAz"
  },
  "GN": {
   "The Black Dahlia Murder": "Melodisk death metal",
@@ -13792,7 +13803,7 @@
   "Frozen Soul": "cirka 89 000",
   "Grade 2": "cirka 37 000",
   "Graveyard": "cirka 172 000",
-  "Gutalax": "cirka 78 000",
+  "Gutalax": "cirka 79 000",
   "HENGE": "cirka 139 000",
   "Hammerfall": "cirka 887 000",
   "Hellripper": "cirka 61 000",
@@ -14885,7 +14896,8 @@
   "Björnarna": "cirka 17 000",
   "Hyrda Knektar": "cirka 9 000",
   "Ebba & The Flat Tire Band": "cirka 300",
-  "Mad Caddies": "cirka 203 000"
+  "Mad Caddies": "cirka 203 000",
+  "Zimmer Grandioso": "cirka 4 000"
  },
  "IMG": {
   "The Black Dahlia Murder": "ab6761610000e5ebe026ca151707ae3679a94960",
@@ -15315,7 +15327,7 @@
   "Rush|2027-04-10": "Slutsålt",
   "GRÖNWALL|2027-07-16": "Slutsålt",
   "Kjell Höglund|2027-02-27": "Få biljetter kvar",
-  "Mgła|2027-03-29": "Få biljetter kvar",
+  "Mgła|2027-03-29": "Slutsålt",
   "Scorpions|2027-06-23": "Slutsålt",
   "Korslagda|2027-07-16": "Få biljetter kvar",
   "Floor Jansen|2027-02-04": "Få biljetter kvar",
@@ -15632,7 +15644,15 @@
   "Andy and the Rockets|2027-04-24": "250 SEK",
   "Saga|2027-04-28": "595 SEK",
   "Helix|2027-07-10": "595 SEK",
-  "Smokie|2027-10-08": "795 SEK"
+  "Smokie|2027-10-08": "795 SEK",
+  "Mad Caddies|2027-03-11": "365 SEK",
+  "E-Type|2027-04-10": "350 SEK",
+  "E-Type|2027-05-08": "495 SEK",
+  "E-Type|2027-05-29": "595 NOK",
+  "E-Type|2027-06-18": "495 SEK",
+  "E-Type|2027-07-02": "995 SEK",
+  "E-Type|2027-07-10": "595 SEK",
+  "E-Type|2027-08-05": "495 SEK"
  },
  "LB": {
   "Aktiv Dödshjelp": "Norge",
@@ -15874,7 +15894,8 @@
   "Valter Nilsson": "Sverige",
   "Dopelord": "Polen",
   "Helix": "Kanada",
-  "E-Type": "Sverige"
+  "E-Type": "Sverige",
+  "Mad Caddies": "USA"
  },
  "RA": {
   "Afsky": [
@@ -20342,7 +20363,7 @@
    "latar": 142,
    "officiell": false,
    "senast": "2026-12-25",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   },
   "Inferno Metal Festival": {
    "id": "2IEzue6gpWqyAGCC3IJARt",
@@ -20351,7 +20372,7 @@
    "latar": 91,
    "officiell": false,
    "senast": "2026-09-14",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   },
   "Wings of AOR": {
    "id": "7zqjCAodFXCztFw7k9KNBB",
@@ -20486,7 +20507,7 @@
    "latar": 191,
    "officiell": false,
    "senast": "2026-12-23",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   },
   "Alive Festival": {
    "id": "4EestUjWGbtKQSxuS1oyfy",
@@ -20510,10 +20531,10 @@
    "id": "5tsk9aFi5Dk2rEqxENxDlq",
    "namn": "Malmö Melodic 2027🎸",
    "av": "Stephan Seidel",
-   "latar": 129,
+   "latar": 161,
    "officiell": false,
-   "senast": "2026-12-23",
-   "kollad": "2026-12-26"
+   "senast": "2026-12-27",
+   "kollad": "2027-01-02"
   },
   "Wacken Open Air": {
    "id": "4EiBG9ArXknjFOavYB1JB3",
@@ -20585,7 +20606,7 @@
    "latar": 247,
    "officiell": false,
    "senast": "2026-12-10",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   },
   "Næstved Metalfest": {
    "id": "31oFwJCSQL6mozb8jVBXEP",
@@ -20600,10 +20621,10 @@
    "id": "1z0uc00vVP8fhkQrzYxWqr",
    "namn": "Muskelrock 2027",
    "av": "Simon Samuelsson",
-   "latar": 117,
+   "latar": 118,
    "officiell": false,
-   "senast": "2026-12-25",
-   "kollad": "2026-12-26"
+   "senast": "2026-12-27",
+   "kollad": "2027-01-02"
   },
   "Göteborg Brinner": {
    "id": "7hdjik0fY7hh54rTDuTaDc",
@@ -20621,16 +20642,16 @@
    "latar": 165,
    "officiell": false,
    "senast": "2026-12-12",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   },
   "Stonehenge Festival": {
-   "id": "4iUZjk2MKIsVnwtUNxPWB5",
-   "namn": "Stonehenge 2027",
-   "av": "Marc Ouwendijk",
-   "latar": 60,
+   "id": "7uJdfTInFaoS0WkWu0wILQ",
+   "namn": "Stonehenge Metal Festival 2027",
+   "av": "Robbert Flink",
+   "latar": 76,
    "officiell": false,
-   "senast": "2026-07-31",
-   "kollad": "2026-12-26"
+   "senast": "2026-09-04",
+   "kollad": "2027-01-02"
   },
   "dunk!festival": {
    "id": "1f9AJV59cF8o74FsPGWVaZ",
@@ -20639,7 +20660,7 @@
    "latar": 42,
    "officiell": false,
    "senast": "2026-12-19",
-   "kollad": "2026-12-26"
+   "kollad": "2027-01-02"
   }
  },
  "VP": {

@@ -1,166 +1,5 @@
 [
  {
-  "datum": "2026-12-18T18:23",
-  "antal": {
-   "Live Nation SE": 124,
-   "Live Nation DK": 129,
-   "Live Nation NO": 106,
-   "Live Nation FI": 63,
-   "Live Nation DE": 253,
-   "Live Nation UK": 1242,
-   "Live Nation NL": 69,
-   "Live Nation BE": 181,
-   "Live Nation PL": 61,
-   "Live Nation CZ": 23,
-   "livenation.ee": 5,
-   "livenation.lt": 2,
-   "spelning.se": 1480,
-   "VEGA": 49,
-   "Kafé de luxe": 4,
-   "All Things Live": 257,
-   "metalgigs.se": 60,
-   "Billetto": 108,
-   "Festivalsajter": 23
-  },
-  "tid": {
-   "Live Nation SE": 6.6,
-   "Live Nation DK": 6.8,
-   "Live Nation NO": 7.6,
-   "Live Nation FI": 4.7,
-   "Live Nation DE": 11.6,
-   "Live Nation UK": 68.4,
-   "Live Nation NL": 4.4,
-   "Live Nation BE": 13.2,
-   "Live Nation PL": 3.9,
-   "Live Nation CZ": 2.1,
-   "livenation.ee": 1.4,
-   "livenation.lt": 1.9,
-   "spelning.se": 25.9,
-   "VEGA": 1.4,
-   "Kafé de luxe": 1.4,
-   "All Things Live": 5.8,
-   "metalgigs.se": 17.0,
-   "Billetto": 7.9
-  },
-  "forsok": {
-   "Live Nation SE": 1,
-   "Live Nation DK": 1,
-   "Live Nation NO": 1,
-   "Live Nation FI": 1,
-   "Live Nation DE": 1,
-   "Live Nation UK": 1,
-   "Live Nation NL": 1,
-   "Live Nation BE": 1,
-   "Live Nation PL": 1,
-   "Live Nation CZ": 1,
-   "livenation.ee": 1,
-   "livenation.lt": 1,
-   "spelning.se": 1,
-   "VEGA": 1,
-   "Kafé de luxe": 1,
-   "All Things Live": 1,
-   "metalgigs.se": 1,
-   "Billetto": 1
-  },
-  "senast_ok": {
-   "Live Nation SE": "2026-12-18T18:23",
-   "Live Nation DK": "2026-12-18T18:23",
-   "Live Nation NO": "2026-12-18T18:23",
-   "Live Nation FI": "2026-12-18T18:23",
-   "Live Nation DE": "2026-12-18T18:23",
-   "Live Nation UK": "2026-12-18T18:23",
-   "Live Nation NL": "2026-12-18T18:23",
-   "Live Nation BE": "2026-12-18T18:23",
-   "Live Nation PL": "2026-12-18T18:23",
-   "Live Nation CZ": "2026-12-18T18:23",
-   "livenation.ee": "2026-12-18T18:23",
-   "livenation.lt": "2026-12-18T18:23",
-   "spelning.se": "2026-12-18T18:23",
-   "VEGA": "2026-12-18T18:23",
-   "Kafé de luxe": "2026-12-18T18:23",
-   "All Things Live": "2026-12-18T18:23",
-   "metalgigs.se": "2026-12-18T18:23",
-   "Festivalsajter": "2026-12-18T18:23",
-   "Billetto": "2026-12-18T18:23"
-  },
-  "statistik": {
-   "datum": "2026-12-18",
-   "kallor": {
-    "livenation.se": {
-     "hamtade": 124,
-     "unika": 37,
-     "kandidater": 1
-    },
-    "livenation.dk": {
-     "hamtade": 125,
-     "unika": 100,
-     "kandidater": 0
-    },
-    "livenation.no": {
-     "hamtade": 106,
-     "unika": 97,
-     "kandidater": 0
-    },
-    "livenation.fi": {
-     "hamtade": 62,
-     "unika": 59,
-     "kandidater": 0
-    },
-    "livenation.de": {
-     "hamtade": 181,
-     "unika": 165,
-     "kandidater": 0
-    },
-    "spelning.se": {
-     "hamtade": 1366,
-     "unika": 1168,
-     "kandidater": 0
-    },
-    "vega.dk": {
-     "hamtade": 45,
-     "unika": 37,
-     "kandidater": 0
-    },
-    "kafedeluxe.se": {
-     "hamtade": 2,
-     "unika": 2,
-     "kandidater": 0
-    },
-    "allthingslive.se": {
-     "hamtade": 232,
-     "unika": 177,
-     "kandidater": 0
-    },
-    "metalgigs.se": {
-     "hamtade": 56,
-     "unika": 15,
-     "kandidater": 0
-    },
-    "billetto.se": {
-     "hamtade": 48,
-     "unika": 30,
-     "kandidater": 0
-    },
-    "billetto.dk": {
-     "hamtade": 49,
-     "unika": 49,
-     "kandidater": 0
-    }
-   },
-   "bortfiltrerade": {
-    "pop/mjuk genre": 912,
-    "litet band enligt Deezer": 142,
-    "ingen rock/metal-genre i källan": 175,
-    "uteslutet band": 82,
-    "redan i kalendern": 499,
-    "under 80 000 lyssnare på alla band": 207,
-    "tribute/cover": 44,
-    "hoppad av Tim": 31,
-    "Spotify-ID-konflikt": 1
-   }
-  }
- },
- {
   "datum": "2026-12-18T22:22",
   "antal": {
    "Live Nation SE": 124,
@@ -3237,6 +3076,169 @@
     "uteslutet band": 96,
     "redan i kalendern": 612,
     "under 80 000 lyssnare på alla band": 308,
+    "tribute/cover": 43,
+    "hoppad av ägaren": 44
+   }
+  }
+ },
+ {
+  "datum": "2027-01-02T12:20",
+  "antal": {
+   "Live Nation SE": 124,
+   "Live Nation DK": 123,
+   "Live Nation NO": 104,
+   "Live Nation FI": 62,
+   "Live Nation DE": 249,
+   "Live Nation NL": 69,
+   "Live Nation BE": 179,
+   "Live Nation PL": 59,
+   "Live Nation CZ": 22,
+   "livenation.ee": 5,
+   "livenation.lt": 2,
+   "spelning.se": 1638,
+   "VEGA": 46,
+   "Kafé de luxe": 2,
+   "All Things Live": 237,
+   "metalgigs.se": 85,
+   "Billetto SE": 51,
+   "Tickster API": 241,
+   "Festivalsajter": 22
+  },
+  "tid": {
+   "Live Nation SE": 5.2,
+   "Live Nation DK": 5.9,
+   "Live Nation NO": 5.2,
+   "Live Nation FI": 3.5,
+   "Live Nation DE": 9.7,
+   "Live Nation NL": 3.5,
+   "Live Nation BE": 7.9,
+   "Live Nation PL": 3.1,
+   "Live Nation CZ": 1.3,
+   "livenation.ee": 1.1,
+   "livenation.lt": 1.3,
+   "spelning.se": 27.5,
+   "VEGA": 0.8,
+   "Kafé de luxe": 0.7,
+   "All Things Live": 5.0,
+   "metalgigs.se": 37.5,
+   "Billetto SE": 2.8,
+   "Tickster API": 2.0
+  },
+  "forsok": {
+   "Live Nation SE": 1,
+   "Live Nation DK": 1,
+   "Live Nation NO": 1,
+   "Live Nation FI": 1,
+   "Live Nation DE": 1,
+   "Live Nation NL": 1,
+   "Live Nation BE": 1,
+   "Live Nation PL": 1,
+   "Live Nation CZ": 1,
+   "livenation.ee": 1,
+   "livenation.lt": 1,
+   "spelning.se": 1,
+   "VEGA": 1,
+   "Kafé de luxe": 1,
+   "All Things Live": 1,
+   "metalgigs.se": 1,
+   "Billetto SE": 1,
+   "Tickster API": 1
+  },
+  "senast_ok": {
+   "Live Nation SE": "2027-01-02T12:20",
+   "Live Nation DK": "2027-01-02T12:20",
+   "Live Nation NO": "2027-01-02T12:20",
+   "Live Nation FI": "2027-01-02T12:20",
+   "Live Nation DE": "2027-01-02T12:20",
+   "Live Nation UK": "2026-12-28T12:27",
+   "Live Nation NL": "2027-01-02T12:20",
+   "Live Nation BE": "2027-01-02T12:20",
+   "Live Nation PL": "2027-01-02T12:20",
+   "Live Nation CZ": "2027-01-02T12:20",
+   "livenation.ee": "2027-01-02T12:20",
+   "livenation.lt": "2027-01-02T12:20",
+   "spelning.se": "2027-01-02T12:20",
+   "VEGA": "2027-01-02T12:20",
+   "Kafé de luxe": "2027-01-02T12:20",
+   "All Things Live": "2027-01-02T12:20",
+   "metalgigs.se": "2027-01-02T12:20",
+   "Festivalsajter": "2027-01-02T12:20",
+   "Billetto": "2026-12-18T18:23",
+   "Billetto SE": "2027-01-02T12:20",
+   "Nortic": "2026-12-20T05:18",
+   "Tickster API": "2027-01-02T12:20"
+  },
+  "statistik": {
+   "datum": "2027-01-02",
+   "kallor": {
+    "livenation.se": {
+     "hamtade": 124,
+     "unika": 35,
+     "kandidater": 0
+    },
+    "livenation.dk": {
+     "hamtade": 123,
+     "unika": 99,
+     "kandidater": 0
+    },
+    "livenation.no": {
+     "hamtade": 104,
+     "unika": 96,
+     "kandidater": 0
+    },
+    "livenation.fi": {
+     "hamtade": 62,
+     "unika": 59,
+     "kandidater": 0
+    },
+    "livenation.de": {
+     "hamtade": 181,
+     "unika": 165,
+     "kandidater": 0
+    },
+    "spelning.se": {
+     "hamtade": 1638,
+     "unika": 1359,
+     "kandidater": 1
+    },
+    "vega.dk": {
+     "hamtade": 46,
+     "unika": 38,
+     "kandidater": 0
+    },
+    "kafedeluxe.se": {
+     "hamtade": 2,
+     "unika": 1,
+     "kandidater": 0
+    },
+    "allthingslive.se": {
+     "hamtade": 236,
+     "unika": 193,
+     "kandidater": 0
+    },
+    "metalgigs.se": {
+     "hamtade": 85,
+     "unika": 24,
+     "kandidater": 0
+    },
+    "billetto.se": {
+     "hamtade": 51,
+     "unika": 35,
+     "kandidater": 0
+    },
+    "Tickster API": {
+     "hamtade": 241,
+     "unika": 78,
+     "kandidater": 1
+    }
+   },
+   "bortfiltrerade": {
+    "pop/mjuk genre": 996,
+    "ingen rock/metal-genre i källan": 192,
+    "saknar lyssnardata (prövas igen)": 140,
+    "uteslutet band": 96,
+    "redan i kalendern": 621,
+    "under 80 000 lyssnare på alla band": 311,
     "tribute/cover": 43,
     "hoppad av ägaren": 44
    }

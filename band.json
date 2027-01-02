@@ -11591,9 +11591,9 @@
   "mbid": "8f0762e1-5c72-4392-a022-9d77ffad3207",
   "mb_deezer": 1346242,
   "land": "Tjeckien",
-  "lyssnare": 78026,
-  "datum": "2026-12-02",
-  "kalla": "musicmetricsvault",
+  "lyssnare": 79400,
+  "datum": "2027-01-02",
+  "kalla": "spotify",
   "genre_kalla": "wikidata",
   "genre": "Goregrind",
   "genre_data": {
@@ -11606,7 +11606,8 @@
    "ma": [],
    "status": "osaker",
    "ts": "2026-12-18"
-  }
+  },
+  "hamtad": "2027-01-02"
  },
  "Smash Into Pieces": {
   "deezer_fans": 33730,
@@ -54624,7 +54625,12 @@
   "kalla": "spotapi",
   "hamtad": "2026-12-31"
  },
- "Los Malditos de la Cumbia": {},
+ "Los Malditos de la Cumbia": {
+  "fest": {
+   "ts": "2027-01-02",
+   "status": "ingen"
+  }
+ },
  "Lord Moyne": {
   "spotify": "6e3mwyBa9D5yDHdzReMzSy",
   "lyssnare": 25,
@@ -54693,12 +54699,61 @@
    "ts": "2027-01-01"
   },
   "genre_kalla": "musicbrainz+wikidata",
-  "genre": "Punkrock"
+  "genre": "Punkrock",
+  "wikidata": "Q1735689",
+  "land": "USA",
+  "land_datum": "2027-01-02",
+  "land_kalla": "wikidata"
  },
  "Baskery": {
   "deezer_fans": 558,
   "deezer_id": 333270,
   "deezer_datum": "2027-01-01"
  },
- "Zimmer Grandioso": {}
+ "Zimmer Grandioso": {
+  "fest": {
+   "ts": "2027-01-02",
+   "status": "ok"
+  },
+  "mbid": "76924497-8a14-43f4-ad74-e1873896aeb2",
+  "mb_land_kod": "SE",
+  "land": "Sverige",
+  "land_datum": "2027-01-02",
+  "land_kalla": "musicbrainz",
+  "spotify": "7yW6vsYxAJOC4EfxsRaxAz",
+  "lyssnare": 3800,
+  "datum": "2027-01-02",
+  "kalla": "spotify",
+  "hamtad": "2027-01-02",
+  "genre_data": {
+   "mb": [],
+   "wd": [],
+   "ma": [],
+   "status": "ingen",
+   "ts": "2027-01-02"
+  }
+ },
+ "Fiction": {
+  "spotify": "3qwoQ0CbIJGB4WZTMr9xCD",
+  "lyssnare": 512,
+  "datum": "2027-01-02",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-02"
+ },
+ "Scandinavian Jawbreakers": {
+  "spotify": "3cnSCWEKREG2VuiB1Jgo9L",
+  "lyssnare": 35,
+  "datum": "2027-01-02",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-02"
+ },
+ "Helvetesmaskinen": {
+  "spotify": "7sAokogeauHdslj679ouEz",
+  "lyssnare": 62,
+  "datum": "2027-01-02",
+  "kalla": "spotapi",
+  "hamtad": "2027-01-02"
+ },
+ "Himlen Bror": {},
+ "Coach'y": {}
 }
